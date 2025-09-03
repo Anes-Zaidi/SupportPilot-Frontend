@@ -1,0 +1,92 @@
+{
+  "title": "Mon Entreprise",
+  "subtitle": "Gérez les opérations de votre entreprise et votre assistant IA",
+  "dashboard": {
+    "title": "Tableau de bord de l'entreprise",
+    "subtitle": "Aperçu des performances de votre entreprise et de l'activité de votre assistant IA",
+    "stats": {
+      "totalConversations": "Conversations totales",
+      "activeUsers": "Utilisateurs actifs",
+      "responseTime": "Temps de réponse",
+      "aiAccuracy": "Précision IA",
+      "thisMonth": "Ce mois",
+      "last30Days": "30 derniers jours",
+      "average": "Moyenne",
+      "successRate": "Taux de réussite",
+      "newToday": "Nouveaux aujourd'hui",
+      "activeNow": "Actifs maintenant",
+      "resolved": "Résolus",
+      "pending": "En attente"
+    },
+    "quickActions": {
+      "title": "Actions rapides",
+      "configureAgent": "Configurer l'agent IA",
+      "manageIntegrations": "Gérer les intégrations",
+      "viewProducts": "Voir les produits",
+      "viewAnalytics": "Voir les analyses"
+    },
+    "recentActivity": {
+      "title": "Activité récente",
+      "noActivity": "Aucune activité récente"
+    }
+  },
+  "creation": {
+    "title": "Créez votre entreprise",
+    "subtitle": "Commencez par configurer le profil de votre entreprise. Vous pourrez gérer les produits, configurer votre assistant IA et connecter des intégrations.",
+    "modal": {
+      "title": "Créer une entreprise",
+      "businessName": "Nom de l'entreprise",
+      "businessNameRequired": "Le nom de l'entreprise est requis",
+      "businessNameMinLength": "Le nom de l'entreprise doit contenir au moins 2 caractères",
+      "description": "Description",
+      "optional": "Optionnel",
+      "enterBusinessName": "Entrez le nom de votre entreprise",
+      "enterBusinessDescription": "Entrez une description de votre entreprise",
+      "cancel": "Annuler",
+      "create": "Créer",
+      "creating": "Création..."
+    }
+  },
+  "states": {
+    "loading": "Chargement de votre entreprise...",
+    "error": "Erreur lors du chargement de l'entreprise",
+    "tryAgain": "Réessayer",
+    "noBusiness": "Aucune entreprise encore",
+    "createFirst": "Créez votre première entreprise pour commencer"
+  },
+  "status": {
+    "active": "Actif",
+    "inactive": "Inactif",
+    "pending": "En attente"
+  },
+  "integrations": {
+    "googleSheets": {
+      "connected": "Google Sheets connecté",
+      "notConnected": "Google Sheets non connecté"
+    },
+    "facebook": {
+      "connected": "Facebook connecté",
+      "notConnected": "Facebook non connecté"
+    }
+  },
+  "actions": {
+    "viewDetails": "Voir les détails",
+    "viewDashboard": "Voir le tableau de bord",
+    "manageIntegrations": "Gérer les intégrations",
+    "settings": "Paramètres",
+    "createBusiness": "Créez votre entreprise"
+  },
+  "meta": {
+    "createdOn": "Créé le"
+  },
+  "navigation": {
+    "breadcrumbs": {
+      "myBusiness": "Mon Entreprise",
+      "dashboard": "Tableau de bord",
+      "integrations": "Intégrations",
+      "products": "Produits",
+      "analytics": "Analyses",
+      "settings": "Paramètres"
+    }
+  }
+}

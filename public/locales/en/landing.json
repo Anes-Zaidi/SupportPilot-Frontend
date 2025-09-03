@@ -1,0 +1,141 @@
+{
+  "hero": {
+    "title": "Never miss a customer again.",
+    "subtitle": "Your AI copilot handles support & orders",
+    "description": "EcomCopilot automates customer service, order tracking, and routine business tasks, so you focus on growth — not inboxes.",
+    "getStarted": "Start Free Trial",
+    "watchDemo": "See Demo",
+    "trustedBy": "Trusted by 500+ ecommerce stores",
+    "badge": "AI COPILOT FOR CUSTOMER SERVICE",
+    "stats": {
+      "responseTime": "Average Response Time",
+      "alwaysAvailable": "Always Available",
+      "fasterService": "Faster Customer Service"
+    }
+  },
+  "features": {
+    "title": "Everything you need to",
+    "titleHighlight": "scale fast",
+    "subtitle": "Our AI copilot handles the heavy lifting so you can focus on what matters most - growing your business.",
+    "badge": "POWERFUL FEATURES",
+    "items": {
+      "orderManagement": {
+        "title": "📦 Smart Order Management",
+        "desc": "Track orders, update inventory, and handle returns automatically. Never miss a sale or lose track of customer requests.",
+        "highlight": "Never Miss a Sale",
+        "benefit": "Increase revenue by 25%"
+      },
+      "aiReplies": {
+        "title": "🤖 AI-Powered Replies",
+        "desc": "Instant responses to common questions, order status, and product inquiries. Keep customers happy around the clock.",
+        "highlight": "Keep Customers Happy 24/7",
+        "benefit": "Reduce response time by 95%"
+      },
+      "dashboard": {
+        "title": "📊 Growth Dashboard",
+        "desc": "See revenue, orders, customer satisfaction, and growth metrics all in one beautiful, easy-to-understand dashboard.",
+        "highlight": "See Everything in One Place",
+        "benefit": "Make data-driven decisions"
+      },
+      "speed": {
+        "title": "⚡ Lightning Speed",
+        "desc": "0.3-second response times ensure customers never wait. Fast support leads to higher satisfaction and more sales.",
+        "highlight": "0.3s Response Time",
+        "benefit": "300% better satisfaction"
+      },
+      "multiChannel": {
+        "title": "🌐 Multi-Channel Magic",
+        "desc": "WhatsApp, Facebook, Instagram, website chat - manage all customer conversations from one unified inbox.",
+        "highlight": "All Platforms United",
+        "benefit": "Save 15+ hours per week"
+      },
+      "security": {
+        "title": "🔒 Enterprise Security",
+        "desc": "Bank-level encryption and security. Your customer data and business information are always protected and private.",
+        "highlight": "Bank-Level Security",
+        "benefit": "100% data protection"
+      }
+    },
+    "cta": {
+      "title": "Ready to supercharge your business?",
+      "subtitle": "Join thousands of businesses that have already transformed their customer service with AI.",
+      "startTrial": "Start Free Trial",
+      "scheduleDemo": "Schedule Demo"
+    }
+  },
+  "betaAccess": {
+    "title": "Get Beta Access",
+    "subtitle": "Sign up now and get exclusive beta access to EcomCopilot",
+    "signUpButton": "Sign Up Now"
+  },
+  "navigation": {
+    "features": "Features",
+    "beta_access": "Beta Access",
+    "waitlist": "Waitlist",
+    "blog": "Blog",
+    "about": "About"
+  },
+  "waitlist": {
+    "title": "Join the Waitlist",
+    "subtitle": "Be among the first to experience the future of AI-powered customer service. Join our exclusive waitlist and get early access with special launch pricing.",
+    "badge": "Launching Soon",
+    "stats": {
+      "businessesWaiting": "Businesses Waiting",
+      "daysUntilLaunch": "Days Until Launch",
+      "earlyBirdDiscount": "Early Bird Discount"
+    },
+    "benefits": {
+      "earlyAccess": {
+        "title": "Early Access",
+        "description": "Be among the first to experience our revolutionary AI customer service platform"
+      },
+      "exclusiveDiscount": {
+        "title": "Exclusive Discount",
+        "description": "Get 50% off your first 3 months when we launch"
+      },
+      "prioritySupport": {
+        "title": "Priority Support",
+        "description": "Direct access to our founding team for personalized onboarding"
+      },
+      "launchInDays": {
+        "title": "Launch in Days",
+        "description": "We're launching in just a few days - don't miss out!"
+      }
+    },
+    "form": {
+      "title": "Reserve Your Spot",
+      "fullName": "Full Name",
+      "emailAddress": "Email Address",
+      "businessType": "Business Type",
+      "expectedConversations": "Expected Monthly Conversations",
+      "joinWaitlist": "Join Waitlist",
+      "joiningWaitlist": "Joining Waitlist...",
+      "noSpam": "No spam, ever. We'll only email you about the launch and early access.",
+      "success": {
+        "title": "You're on the list! 🎉",
+        "description": "Thanks for joining our waitlist. We'll notify you as soon as we launch!",
+        "nextSteps": "Next steps: Check your email for confirmation and keep an eye out for launch updates."
+      }
+    },
+    "whyJoin": "Why Join the Waitlist?",
+    "bottomCta": {
+      "title": "Can't wait to get started?",
+      "description": "Request beta access to test EcomCopilot by signing up!",
+      "seeDemo": "See Demo",
+      "learnMore": "Learn More"
+    }
+  },
+  "cta": {
+    "title": "Ready to Transform Your Customer Service?",
+    "subtitle": "Join thousands of businesses already using AceKya AI to automate their customer support and boost sales.",
+    "getStarted": "Get Started Free",
+    "noCredit": "No credit card required"
+  },
+  "footer": {
+    "about": "About",
+    "blog": "Blog",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "allRightsReserved": "All rights reserved"
+  }
+}

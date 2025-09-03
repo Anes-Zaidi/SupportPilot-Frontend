@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { createBusiness } from "@/app/lib/api";
-import { CreateBusinessRequest } from "@/app/lib/types";
+import { CreateBusinessRequest } from "@/app/lib/types/business.types";
 import { useTranslation } from "react-i18next";
+import { useDebounce } from "@/app/lib/hooks/useDebounce";
 
 interface BusinessCreationModalProps {
   isOpen: boolean;
@@ -29,13 +30,14 @@ export default function BusinessCreationModal({
     reset
   } = useForm<CreateBusinessRequest>();
 
-  const onSubmit = async (data: CreateBusinessRequest) => {
+  const onSubmit = useCallback(async (data: CreateBusinessRequest) => {
     setIsLoading(true);
     setError(null);
     
     try {
+    
       const response = await createBusiness({
-        ...data,
+        name: data.name,
         user_id: userId
       });
       
@@ -44,7 +46,6 @@ export default function BusinessCreationModal({
         onSuccess();
         onClose();
       } else {
-
         setError(response.error || "Failed to create business");
       }
     } catch (err) {
@@ -52,12 +53,14 @@ export default function BusinessCreationModal({
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [userId, reset, onSuccess, onClose]);
+
+  const debouncedOnSubmit = useDebounce(onSubmit, 1000);
 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black/20 bg-opacity-50 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-semibold text-gray-900">
@@ -65,7 +68,7 @@ export default function BusinessCreationModal({
           </h2>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600"
+            className="text-gray-800 hover:text-gray-600"
             disabled={isLoading}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,7 +77,7 @@ export default function BusinessCreationModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={handleSubmit(debouncedOnSubmit)} className="space-y-4">
           <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
               {t("businessName")} *
@@ -86,7 +89,7 @@ export default function BusinessCreationModal({
               })}
               type="text"
               id="name"
-              className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              className={`w-full px-3 py-2 border rounded-md text-gray-800   focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 errors.name ? "border-red-500" : "border-gray-300"
               }`}
               placeholder={t("enterBusinessName")}
@@ -96,26 +99,6 @@ export default function BusinessCreationModal({
               <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
             )}
           </div>
-
-          <div>
-            <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
-              {t("description")} ({t("optional")})
-            </label>
-            <textarea
-              {...register("description")}
-              id="description"
-              rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-              placeholder={t("enterBusinessDescription")}
-              disabled={isLoading}
-            />
-          </div>
-
-          {error && (
-            <div className="bg-red-50 border border-red-200 rounded-md p-3">
-              <p className="text-red-600 text-sm">{error}</p>
-            </div>
-          )}
 
           <div className="flex gap-3 pt-4">
             <button

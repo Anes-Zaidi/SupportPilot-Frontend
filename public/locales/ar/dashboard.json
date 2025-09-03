@@ -1,0 +1,65 @@
+{
+  "title": "لوحة التحكم",
+  "welcome": "مرحباً بعودتك!",
+  "overview": {
+    "title": "نظرة عامة",
+    "subtitle": "إليك ما يحدث مع عملك"
+  },
+  "stats": {
+    "messages": "الرسائل",
+    "orders": "الطلبات",
+    "channels": "القنوات",
+    "customers": "العملاء",
+    "revenue": "الإيرادات",
+    "conversion": "معدل التحويل",
+    "satisfaction": "رضا العملاء",
+    "growth": "النمو"
+  },
+  "charts": {
+    "messageOrderTrends": "اتجاهات الرسائل والطلبات",
+    "customerActivity": "نشاط العملاء",
+    "revenueAnalytics": "تحليلات الإيرادات",
+    "performanceMetrics": "مقاييس الأداء"
+  },
+  "quickActions": {
+    "title": "الإجراءات السريعة",
+    "configureAgent": "تكوين وكيل الذكاء الاصطناعي",
+    "manageIntegrations": "إدارة التكاملات",
+    "viewProducts": "عرض المنتجات",
+    "viewAnalytics": "عرض التحليلات",
+    "addProduct": "إضافة منتج",
+    "connectPlatform": "ربط منصة",
+    "reviewMessages": "مراجعة الرسائل",
+    "exportData": "تصدير البيانات"
+  },
+  "recentActivity": {
+    "title": "النشاط الأخير",
+    "viewAll": "عرض الكل",
+    "noActivity": "لا يوجد نشاط حديث لعرضه",
+    "newMessage": "رسالة جديدة من",
+    "newOrder": "تم وضع طلب جديد",
+    "integrationConnected": "تم ربط التكامل",
+    "agentConfigured": "تم تكوين وكيل الذكاء الاصطناعي"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllRead": "تحديد الكل كمقروء",
+    "noNotifications": "لا توجد إشعارات جديدة"
+  },
+  "performance": {
+    "title": "ملخص الأداء",
+    "thisWeek": "هذا الأسبوع",
+    "thisMonth": "هذا الشهر",
+    "lastMonth": "الشهر الماضي",
+    "compareWith": "مقارنة مع",
+    "increase": "زيادة",
+    "decrease": "انخفاض"
+  },
+  "integrationStatus": {
+    "title": "حالة التكاملات",
+    "connected": "متصل",
+    "disconnected": "غير متصل",
+    "error": "خطأ",
+    "configure": "تكوين"
+  }
+}

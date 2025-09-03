@@ -1,0 +1,92 @@
+{
+  "title": "عملي",
+  "subtitle": "إدارة عمليات عملك ومساعد الذكاء الاصطناعي",
+  "dashboard": {
+    "title": "لوحة تحكم الأعمال",
+    "subtitle": "نظرة عامة على أداء عملك ونشاط مساعد الذكاء الاصطناعي",
+    "stats": {
+      "totalConversations": "إجمالي المحادثات",
+      "activeUsers": "المستخدمون النشطون",
+      "responseTime": "وقت الاستجابة",
+      "aiAccuracy": "دقة الذكاء الاصطناعي",
+      "thisMonth": "هذا الشهر",
+      "last30Days": "آخر 30 يوم",
+      "average": "المتوسط",
+      "successRate": "معدل النجاح",
+      "newToday": "جديد اليوم",
+      "activeNow": "نشط الآن",
+      "resolved": "تم حلها",
+      "pending": "معلقة"
+    },
+    "quickActions": {
+      "title": "الإجراءات السريعة",
+      "configureAgent": "تكوين وكيل الذكاء الاصطناعي",
+      "manageIntegrations": "إدارة التكاملات",
+      "viewProducts": "عرض المنتجات",
+      "viewAnalytics": "عرض التحليلات"
+    },
+    "recentActivity": {
+      "title": "النشاط الأخير",
+      "noActivity": "لا يوجد نشاط حديث"
+    }
+  },
+  "creation": {
+    "title": "أنشئ عملك",
+    "subtitle": "ابدأ بإعداد ملف تعريف عملك. ستتمكن من إدارة المنتجات وتكوين مساعد الذكاء الاصطناعي وربط التكاملات.",
+    "modal": {
+      "title": "إنشاء عمل",
+      "businessName": "اسم العمل",
+      "businessNameRequired": "اسم العمل مطلوب",
+      "businessNameMinLength": "يجب أن يحتوي اسم العمل على حرفين على الأقل",
+      "description": "الوصف",
+      "optional": "اختياري",
+      "enterBusinessName": "أدخل اسم عملك",
+      "enterBusinessDescription": "أدخل وصفاً لعملك",
+      "cancel": "إلغاء",
+      "create": "إنشاء",
+      "creating": "جاري الإنشاء..."
+    }
+  },
+  "states": {
+    "loading": "جاري تحميل عملك...",
+    "error": "خطأ في تحميل العمل",
+    "tryAgain": "حاول مرة أخرى",
+    "noBusiness": "لا توجد أعمال بعد",
+    "createFirst": "أنشئ عملك الأول للبدء"
+  },
+  "status": {
+    "active": "نشط",
+    "inactive": "غير نشط",
+    "pending": "معلق"
+  },
+  "integrations": {
+    "googleSheets": {
+      "connected": "Google Sheets متصل",
+      "notConnected": "Google Sheets غير متصل"
+    },
+    "facebook": {
+      "connected": "فيسبوك متصل",
+      "notConnected": "فيسبوك غير متصل"
+    }
+  },
+  "actions": {
+    "viewDetails": "عرض التفاصيل",
+    "viewDashboard": "عرض لوحة التحكم",
+    "manageIntegrations": "إدارة التكاملات",
+    "settings": "الإعدادات",
+    "createBusiness": "أنشئ عملك"
+  },
+  "meta": {
+    "createdOn": "تم إنشاؤه في"
+  },
+  "navigation": {
+    "breadcrumbs": {
+      "myBusiness": "عملي",
+      "dashboard": "لوحة التحكم",
+      "integrations": "التكاملات",
+      "products": "المنتجات",
+      "analytics": "التحليلات",
+      "settings": "الإعدادات"
+    }
+  }
+}

@@ -1,213 +1,225 @@
 import axios from "axios";
 import { 
-  KpiData, 
-  ChartDataPoint, 
-  CreateBusinessRequest, 
-  CreateBusinessResponse,
-  User,
-  ApiResponse,
-  FacebookPage,
-  FacebookIntegrationResponse
-} from "./types";
+  Product,
+  ProductFormData,
+  CreateProductWithVariantsRequest,
+  CreateProductVariantRequest,
+  ProductVariantFormData,
+  DeleteProductVariantRequest,
+  DeleteProductRequest,
+  UpdateProductVariantRequest,
+} from "./types/products.types";
+import { FacebookPage } from "./types/types";
+import { ApiResponseType } from "./api/response";
+import { AgentConfig, SheetValidationResponse } from "./types/businessConfig.types";
+import { CreateBusinessRequest } from "./types/business.types";
 import type { Tables } from "./database.types";
+import { PublicSupabaseClient } from "./supabase";
+import { FacebookPageMetadata } from "./types/facebook.types";
+import { InstagramAccountMetadata, InstagramPageMetadata } from "./types/instagram.types";
 
-export type Business = Tables<"Business">;
+export type Business = Tables<"business">;
 
-const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000",
+const ai_services_api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_AI_API_URL ,
   withCredentials: true,
 });
 
-// Dashboard API
-export const fetchDashboardKpis = async (): Promise<KpiData> => {
-  try {
-    const response = await api.get<ApiResponse<KpiData>>("/api/v1/dashboard/kpis");
-    if (response.data.success && response.data.data) {
-      return response.data.data;
-    }
-    throw new Error(response.data.error || "Failed to fetch KPIs");
-  } catch (error: any) {
-    console.error("Error fetching KPIs:", error); 
-    // Return fallback data
-    return {
-      messages: 1200,
-      orders: 87,
-      channels: 3,
-    };
-  }
-};
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL,
+  withCredentials: true,
+});
 
-export const fetchDashboardChart = async (): Promise<ChartDataPoint[]> => {
-  try {
-    const response = await api.get<ApiResponse<{chart_data: ChartDataPoint[]}>>("/api/v1/dashboard/chart");
-    if (response.data.success && response.data.data) {
-      return response.data.data.chart_data;
-    }
-    throw new Error(response.data.error || "Failed to fetch chart data");
-  } catch (error: any) {
-    console.error("Error fetching chart data:", error);
-    // Return fallback data
-    return [
-      { date: "2024-06-01", messages: 100, orders: 8, conversions: 2 },
-      { date: "2024-06-02", messages: 150, orders: 12, conversions: 3 },
-    ];
-  }
-};
 
 // Business Management API
-export const createBusiness = async (data: CreateBusinessRequest): Promise<CreateBusinessResponse> => {
+export const createBusiness = async (data: CreateBusinessRequest): Promise<ApiResponseType<Business | null>> => {
   try {
-    const response = await api.post<ApiResponse<Business>>("/api/v1/business/create", data);
+    const response = await api.post<ApiResponseType<Business>>("/api/business/create", data);
 
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,  
-        business: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to create business"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.response?.data?.error || "Failed to create business"
-    };
-  }
-};
-
-export const getUserBusinesses = async (userId: string): Promise<ApiResponse<Business[]>> => {
-  try {
-    const response = await api.get<ApiResponse<{businesses: Business[]}>>(`/api/v1/business/user/${userId}`);
-    if (response.data.success && response.data.data) {
+    if (response.data && response.data) {
       return {
         success: true,
-        data: response.data.data.businesses
+        data: response.data.data,
       };
     }
     return {
       success: false,
-      error: response.data.error || "Failed to fetch businesses"
     };
   } catch (error: any) {
     return {
       success: false,
-      error: error.response?.data?.error || "Failed to fetch businesses"
+      error: error.response?.data?.error || "Failed to create business",
+      data: null
     };
   }
 };
 
-export const getBusinessById = async (businessId: string): Promise<ApiResponse<Business>> => {
+export const getUserBusinesses = async (userId: string): Promise<ApiResponseType<Business[]>> => {
   try {
-    const response = await api.get<ApiResponse<Business>>(`/api/v1/business/${businessId}`);
-    if (response.data.success && response.data.data) {
+    const businesses = await PublicSupabaseClient.from("business").select("*").eq("author_id", userId);
+    if (businesses.data) {
       return {
         success: true,
-        data: response.data.data
+        data: businesses.data
       };
     }
     return {
       success: false,
-      error: response.data.error || "Failed to fetch business"
+      error: "Failed to fetch businesses",
+      data: [],
+      message: "Failed to fetch businesses"
     };
   } catch (error: any) {
     return {
       success: false,
-      error: error.response?.data?.error || "Failed to fetch business"
+      error: "Failed to fetch businesses",
+      data: [],
+      message: "Failed to fetch businesses"
     };
   }
 };
 
-export const updateBusiness = async (businessId: string, data: Partial<Business>): Promise<ApiResponse<Business>> => {
+export const getBusinessById = async (businessId: string): Promise<ApiResponseType<Business>> => {
   try {
-    const response = await api.put<ApiResponse<Business>>(`/api/v1/business/${businessId}`, data);
-    if (response.data.success && response.data.data) {
+    const business = await  PublicSupabaseClient.from("business").select("*").eq("id", businessId).single();
+    if (business.data) {
       return {
         success: true,
-        data: response.data.data
+        data: business.data
       };
     }
     return {
       success: false,
-      error: response.data.error || "Failed to update business"
+      error: "Failed to fetch business",
+      message: "Failed to fetch business"
     };
   } catch (error: any) {
     return {
       success: false,
-      error: error.response?.data?.error || "Failed to update business"
+      error: "Failed to fetch business",
+      message: "Failed to fetch business"
     };
   }
 };
 
-// User Management API
-export const getCurrentUser = async (): Promise<ApiResponse<User>> => {
-  try {
-    const response = await api.get<ApiResponse<User>>("/api/v1/user/me");
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        data: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to fetch user"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.response?.data?.error || "Failed to fetch user"
-    };
-  }
-};
-
-export const updateUserProfile = async (data: Partial<User>): Promise<ApiResponse<User>> => {
-  try {
-    const response = await api.put<ApiResponse<User>>("/api/v1/user/profile", data);
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        data: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to update profile"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.response?.data?.error || "Failed to update profile"
-    };
-  }
-};
 
 // Facebook Integration API
-export const getFacebookPages = async (): Promise<FacebookIntegrationResponse> => {
+export const fetchPages = async (key: string, type: string): Promise<{
+  pages: Record<string, any>[] | null;
+  retrival_key: string | null;
+  error: string | null;
+}> => {
   try {
-    const response = await api.get<ApiResponse<{pages: FacebookPage[]}>>("/api/v1/facebook/pages");
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        pages: response.data.data.pages
-      };
+    let response;
+    if(type === "facebook") {
+      response = await api.get<ApiResponseType<{pagesMetadata: FacebookPageMetadata[], pageRetrievalKey: string}>>(`/api/channels/facebook/pages/${key}`);
+    }
+    if(type === "instagram") {
+      response = await api.get<ApiResponseType<{accountsMetadata: InstagramAccountMetadata[], accountRetrievalKey: string}>>(`/api/channels/instagram/accounts/${key}`);
+    }
+    if (response && response.data.success && response.data.data) {
+      if (type === "instagram") {
+        const instagramData = response.data.data as {accountsMetadata: InstagramAccountMetadata[], accountRetrievalKey: string};
+        console.log("Instagram Accounts: ", instagramData.accountsMetadata);
+        return {
+          pages: instagramData.accountsMetadata,
+          retrival_key: instagramData.accountRetrievalKey,
+          error: response?.data.error || null
+        };
+      } else {
+        const facebookData = response.data.data as {pagesMetadata: FacebookPageMetadata[], pageRetrievalKey: string};
+        console.log("Facebook Pages: ", facebookData.pagesMetadata);
+        return {
+          pages: facebookData.pagesMetadata,
+          retrival_key: facebookData.pageRetrievalKey,
+          error: response?.data.error || null
+        };
+      }
     }
     return {
-      success: false,
-      error: response.data.error || "Failed to fetch Facebook pages"
+      pages: null,
+      retrival_key: null,
+      error: response?.data.error || "Failed to fetch pages"
     };
   } catch (error: any) {
+    console.error("Error: ", error);
     return {
-      success: false,
-      error: error.response?.data?.error || "Failed to fetch Facebook pages"
+      pages: null,
+      retrival_key: null,
+      error: error.response?.data?.error || "Failed to fetch pages"
     };
   }
+}
+
+export const connectPageToBusiness = async (page: FacebookPage, business_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
+  const response = await api.post(`/api/channels/facebook/connect-page`, {
+    page_id: page.id,
+    retrival_key: retrival_key,
+    page_name: page.name,
+    user_id: user_id,
+    business_id: business_id,
+    page_picture: page.picture
+  });
+
+  if (response.status === 404) {
+    setError("Failed to connect page, Try again");
+    return false;
+  }
+
+  if (response.status === 401) {
+    setError("Unauthorized"); 
+    return false;
+  }
+
+  if (response.status === 400) {
+    setError("Facebook page already connected");
+    return false;
+  }
+
+  if (!response.data.success) {
+    const errorData = response.data.error;
+    throw new Error(errorData.error || "Failed to connect page");
+  }
+
+  return response.data.success;
 };
 
-export const connectFacebookPage = async (businessId: string, pageId: string): Promise<ApiResponse<Business>> => {
+export const connectInstagramAccountToBusiness = async (account: any, business_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
+  const response = await api.post(`/api/channels/instagram/connect-account`, {
+    account_id: account.id,
+    retrival_key: retrival_key,
+    account_name: account.name,
+    user_id: user_id,
+    business_id: business_id,
+    account_picture: account.picture
+  });
+
+  if (response.status === 404) {
+    setError("Failed to connect Instagram account, Try again");
+    return false;
+  }
+
+  if (response.status === 401) {
+    setError("Unauthorized"); 
+    return false;
+  }
+
+  if (response.status === 400) {
+    setError("Instagram account already connected");
+    return false;
+  }
+
+  if (!response.data.success) {
+    const errorData = response.data.error;
+    throw new Error(errorData.error || "Failed to connect Instagram account");
+  }
+
+  return response.data.success;
+};
+
+export const connectFacebookPage = async (businessId: string, pageId: string): Promise<ApiResponseType<Business>> => {
   try {
-    const response = await api.post<ApiResponse<Business>>(`/api/v1/facebook/connect`, {
+    const response = await api.post<ApiResponseType<Business>>(`/api/channels/facebook/connect`, {
       business_id: businessId,
       page_id: pageId
     });
@@ -229,9 +241,15 @@ export const connectFacebookPage = async (businessId: string, pageId: string): P
   }
 };
 
-export const disconnectFacebookPage = async (businessId: string): Promise<ApiResponse<Business>> => {
+export const disconnectFacebookPage = async (businessId: string, pageId: string, user_id: string): Promise<ApiResponseType<Business>> => {
   try {
-    const response = await api.delete<ApiResponse<Business>>(`/api/v1/facebook/disconnect/${businessId}`);
+    const response = await api.delete<ApiResponseType<Business>>(`/api/channels/facebook/delete-page`, {
+      data: {
+        business_id: businessId,
+        page_id: pageId,
+        user_id: user_id
+      }
+    });
     if (response.data.success && response.data.data) {
       return {
         success: true,
@@ -249,3 +267,332 @@ export const disconnectFacebookPage = async (businessId: string): Promise<ApiRes
     };
   }
 };
+
+
+export const saveAgentConfig = async (businessId: string, config: AgentConfig): Promise<ApiResponseType<Business>> => {
+  try {
+    const response = await api.put<ApiResponseType<Business>>(`/api/business/agent/update_config`, {
+      business_id: businessId,
+      config: config
+    });
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to save agent configuration"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to save agent configuration"
+    };
+  }
+};
+
+
+export const getAgentConfig = async (businessId: string): Promise<ApiResponseType<AgentConfig>> => {
+  try {
+    // Get business details from database
+    const { data: businessDetails, error: businessError } = await PublicSupabaseClient
+      .from("business_details")
+      .select("*")
+      .eq("business_id", businessId)
+      .single();
+
+    if (businessError) {
+      console.error('Failed to fetch business details:', businessError);
+      return {
+        success: false,
+        error: "Failed to get business details"
+      };
+    }
+
+    // Get agent config from database
+    const { data: agentConfig, error: configError } = await PublicSupabaseClient
+      .from("copilot_config")
+      .select("*")
+      .eq("business_id", businessId)
+      .single();
+
+    if (configError) {
+      console.error('Failed to fetch agent config:', configError);
+      return {
+        success: false,
+        error: "Failed to get agent configuration"
+      };
+    }
+
+    // Parse work hours if they exist
+    let workHours = [];
+    if (businessDetails?.work_hours) {
+      try {
+        workHours = JSON.parse(businessDetails.work_hours);
+      } catch (e) {
+        console.warn('Failed to parse work hours:', e);
+        workHours = [];
+      }
+    }
+
+    // Construct the AgentConfig structure
+    const config: AgentConfig = {
+      businessDetails: {
+        name: businessDetails?.name || '',
+        identity: businessDetails?.identity || '',
+        phone: businessDetails?.phone_number || '',
+        email: businessDetails?.email || '',
+        workHours: workHours,
+        isOnlineOnly: businessDetails?.is_online_only || false,
+      },
+      businessPolicies: businessDetails?.policies || {},
+      faqs: businessDetails?.faq || [],
+      personality: agentConfig?.personalities || [],
+      rules: agentConfig?.rules || [],
+    };
+
+    return {
+      success: true,
+      data: config
+    };
+  } catch (error: any) {
+    console.error('Unexpected error in getAgentConfig:', error);
+    return {
+      success: false,
+      error: error.message || "Failed to get agent configuration"
+    };
+  }
+}
+
+export const validateSheet = async (businessId: string, sheetUrl: string): Promise<SheetValidationResponse> => {
+  try {
+    const response = await api.post<SheetValidationResponse>(`/api/business/validate-sheet`, {
+      sheetUrl,
+      businessId
+    });
+    return response.data;
+  } catch (error: any) {
+    return {
+      success: false,
+      isValid: false,
+      error: error.response?.data?.error || "Failed to validate sheet"
+    };
+  }
+};
+
+export const addProduct = async (product: CreateProductWithVariantsRequest , user_id: string): Promise<ApiResponseType<Product>> => {
+  try {
+    const response = await api.post<ApiResponseType<Product>>(`/api/products/create`, {
+      product: product.product,
+      variants: product.variants,
+      user_id: user_id
+    });
+
+    console.log("response", response);
+
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to add product"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to add product"
+    };
+  }
+}
+
+
+export const deleteProduct = async (productId: string , businessId: string , author_id: string): Promise<ApiResponseType<Business>> => {
+  try {
+    const data : DeleteProductRequest = {
+      product_id: productId,
+      business_id: businessId,
+      author_id: author_id, 
+    }
+    const response = await api.delete<ApiResponseType<Business>>(`/api/products/delete`, {
+      data: data
+    });
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to delete product"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to delete product"
+    };
+  }
+}
+
+export const updateProduct = async (productId: string, product: ProductFormData, businessId: string, authorId: string): Promise<ApiResponseType<Product>> => {
+  try {
+    const updateData = {
+      product_id: parseInt(productId),
+      name: product.name,
+      description: product.description,
+      category: product.category,
+      price: product.price,
+      currency: product.currency,
+      author_id: authorId,
+      business_id: businessId,
+      variants: product.variants
+    };
+    
+    const response = await api.put<ApiResponseType<Product>>(`/api/products/update`, updateData);
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to update product"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to update product"
+    };
+  }
+}
+
+export const getProductById = async (product_id: string, business_id: string, user_id: string): Promise<ApiResponseType<Product>> => {
+  try {
+    const response = await api.get<ApiResponseType<Product>>(`/api/products/get`, {
+      params: {
+        product_id,
+        business_id,
+        user_id,
+        include_product_variants: true,
+        include_variants: true
+      }
+    });
+    if (response.data.success && response.data.data) {
+      return { success: true, data: response.data.data };
+    }
+    return { success: false, error: response.data.error || "Failed to get product" };
+  } catch (error: any) {
+    return { success: false, error: error.response?.data?.error || "Failed to get product" };
+  }
+}
+
+export const updateProductVariant = async (variantData: UpdateProductVariantRequest): Promise<ApiResponseType<any>> => {
+  try {
+    const response = await api.put<ApiResponseType<any>>(`/api/products/variants/update`, variantData);
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to update variant"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to update variant"
+    };
+  }
+}
+
+export const deleteProductVariant = async (product_variant_id: number, product_id: number, business_id: number , author_id: string): Promise<ApiResponseType<any>> => {
+  try {
+    const data : DeleteProductVariantRequest = {
+      product_variant_id: product_variant_id,
+      product_id: product_id,
+      business_id: business_id,
+      author_id: author_id
+    }
+    const response = await api.delete<ApiResponseType<any>>(`/api/products/variants/delete`, {
+      data: data
+    });
+    if (response.data.success) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to delete variant"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to delete variant"
+    };
+  }
+}
+
+
+export const createProductVariant = async (product_id: string, business_id: string, author_id: string, variantData: ProductVariantFormData): Promise<ApiResponseType<any>> => {
+  try {
+    const response = await api.post<ApiResponseType<any>>(`/api/products/variants/create`, {
+      product_id: product_id,
+      business_id: business_id,
+      author_id: author_id,
+      variant_data: variantData
+    });
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to create product variant"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to create product variant"
+    };
+  }
+}
+
+export const ToogleActiveProductVariant = async(product_variant_id: string, product_id: string, business_id: string, author_id: string, is_active: boolean): Promise<ApiResponseType<any>> => {
+  try {
+    const response = await api.post<ApiResponseType<any>>(`/api/products/variants/create`, {
+      product_id: product_id,
+      business_id: business_id,
+      author_id: author_id,
+      variant_data: {
+        is_active: is_active
+      }
+    });
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to toggle variant status"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to toggle variant status"
+    };
+  }
+}

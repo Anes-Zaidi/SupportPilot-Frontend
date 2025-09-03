@@ -1,0 +1,29 @@
+{
+  "waitlist": {
+    "errors": {
+      "email_already_exists": "This email is already registered on our waitlist",
+      "invalid_email": "Please enter a valid email address",
+      "name_too_short": "Name must be at least 2 characters long",
+      "name_required": "Name is required",
+      "email_required": "Email is required",
+      "business_type_required": "Please select a business type",
+      "expected_conversations_required": "Please select expected conversations",
+      "validation_failed": "Please check your form and try again",
+      "internal_server_error": "Something went wrong. Please try again later",
+      "network_error": "Network error. Please check your connection and try again",
+      "unknown_error": "An unexpected error occurred. Please try again"
+    },
+    "success": {
+      "joined_waitlist": "Successfully joined the waitlist!",
+      "welcome_message": "Welcome to AceKya AI! We'll notify you when we launch."
+    }
+  },
+  "common": {
+    "errors": {
+      "required_field": "This field is required",
+      "invalid_format": "Invalid format",
+      "server_error": "Server error occurred",
+      "try_again": "Please try again"
+    }
+  }
+}

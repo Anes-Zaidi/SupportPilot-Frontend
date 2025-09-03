@@ -1,0 +1,92 @@
+{
+  "title": "My Business",
+  "subtitle": "Manage your business operations and AI assistant",
+  "dashboard": {
+    "title": "Business Dashboard",
+    "subtitle": "Overview of your business performance and AI assistant activity",
+    "stats": {
+      "totalConversations": "Total Conversations",
+      "activeUsers": "Active Users",
+      "responseTime": "Response Time",
+      "aiAccuracy": "AI Accuracy",
+      "thisMonth": "This month",
+      "last30Days": "Last 30 days",
+      "average": "Average",
+      "successRate": "Success rate",
+      "newToday": "New Today",
+      "activeNow": "Active Now",
+      "resolved": "Resolved",
+      "pending": "Pending"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "configureAgent": "Configure AI Agent",
+      "manageIntegrations": "Manage Integrations",
+      "viewProducts": "View Products",
+      "viewAnalytics": "View Analytics"
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "noActivity": "No recent activity"
+    }
+  },
+  "creation": {
+    "title": "Create Your Business",
+    "subtitle": "Get started by setting up your business profile. You'll be able to manage products, configure your AI assistant, and connect integrations.",
+    "modal": {
+      "title": "Create Business",
+      "businessName": "Business Name",
+      "businessNameRequired": "Business name is required",
+      "businessNameMinLength": "Business name must be at least 2 characters",
+      "description": "Description",
+      "optional": "Optional",
+      "enterBusinessName": "Enter your business name",
+      "enterBusinessDescription": "Enter a description for your business",
+      "cancel": "Cancel",
+      "create": "Create",
+      "creating": "Creating..."
+    }
+  },
+  "states": {
+    "loading": "Loading your business...",
+    "error": "Error Loading Business",
+    "tryAgain": "Try Again",
+    "noBusiness": "No businesses yet",
+    "createFirst": "Create your first business to get started"
+  },
+  "status": {
+    "active": "Active",
+    "inactive": "Inactive", 
+    "pending": "Pending"
+  },
+  "integrations": {
+    "googleSheets": {
+      "connected": "Google Sheets Connected",
+      "notConnected": "Google Sheets Not Connected"
+    },
+    "facebook": {
+      "connected": "Facebook Connected",
+      "notConnected": "Facebook Not Connected"
+    }
+  },
+  "actions": {
+    "viewDetails": "View Details",
+    "viewDashboard": "View Dashboard",
+    "manageIntegrations": "Manage Integrations",
+    "settings": "Settings",
+    "createBusiness": "Create Your Business"
+  },
+  "meta": {
+    "createdOn": "Created on"
+  },
+  "navigation": {
+    "breadcrumbs": {
+      "myBusiness": "My Business",
+      "dashboard": "Dashboard",
+      "integrations": "Integrations",
+      "products": "Products",
+      "analytics": "Analytics",
+      "settings": "Settings"
+    }
+  }
+}

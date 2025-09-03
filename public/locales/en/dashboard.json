@@ -1,0 +1,65 @@
+{
+  "title": "Dashboard",
+  "welcome": "Welcome back!",
+  "overview": {
+    "title": "Overview",
+    "subtitle": "Here's what's happening with your business"
+  },
+  "stats": {
+    "messages": "Messages",
+    "orders": "Orders", 
+    "channels": "Channels",
+    "customers": "Customers",
+    "revenue": "Revenue",
+    "conversion": "Conversion Rate",
+    "satisfaction": "Customer Satisfaction",
+    "growth": "Growth"
+  },
+  "charts": {
+    "messageOrderTrends": "Message & Order Trends",
+    "customerActivity": "Customer Activity",
+    "revenueAnalytics": "Revenue Analytics",
+    "performanceMetrics": "Performance Metrics"
+  },
+  "quickActions": {
+    "title": "Quick Actions",
+    "configureAgent": "Configure AI Agent",
+    "manageIntegrations": "Manage Integrations",
+    "viewProducts": "View Products",
+    "viewAnalytics": "View Analytics",
+    "addProduct": "Add Product",
+    "connectPlatform": "Connect Platform",
+    "reviewMessages": "Review Messages",
+    "exportData": "Export Data"
+  },
+  "recentActivity": {
+    "title": "Recent Activity",
+    "viewAll": "View All",
+    "noActivity": "No recent activity to show",
+    "newMessage": "New message from",
+    "newOrder": "New order placed",
+    "integrationConnected": "Integration connected",
+    "agentConfigured": "AI agent configured"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "noNotifications": "No new notifications"
+  },
+  "performance": {
+    "title": "Performance Summary",
+    "thisWeek": "This week",
+    "thisMonth": "This month",
+    "lastMonth": "Last month",
+    "compareWith": "compared to",
+    "increase": "increase",
+    "decrease": "decrease"
+  },
+  "integrationStatus": {
+    "title": "Integration Status",
+    "connected": "Connected",
+    "disconnected": "Disconnected",
+    "error": "Error",
+    "configure": "Configure"
+  }
+}

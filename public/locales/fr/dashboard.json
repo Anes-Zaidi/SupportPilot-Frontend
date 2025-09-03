@@ -1,0 +1,65 @@
+{
+  "title": "Tableau de bord",
+  "welcome": "Bon retour !",
+  "overview": {
+    "title": "Aperçu",
+    "subtitle": "Voici ce qui se passe avec votre entreprise"
+  },
+  "stats": {
+    "messages": "Messages",
+    "orders": "Commandes",
+    "channels": "Canaux",
+    "customers": "Clients",
+    "revenue": "Revenus",
+    "conversion": "Taux de conversion",
+    "satisfaction": "Satisfaction client",
+    "growth": "Croissance"
+  },
+  "charts": {
+    "messageOrderTrends": "Tendances des messages et commandes",
+    "customerActivity": "Activité client",
+    "revenueAnalytics": "Analyses des revenus",
+    "performanceMetrics": "Métriques de performance"
+  },
+  "quickActions": {
+    "title": "Actions rapides",
+    "configureAgent": "Configurer l'agent IA",
+    "manageIntegrations": "Gérer les intégrations",
+    "viewProducts": "Voir les produits",
+    "viewAnalytics": "Voir les analyses",
+    "addProduct": "Ajouter un produit",
+    "connectPlatform": "Connecter une plateforme",
+    "reviewMessages": "Examiner les messages",
+    "exportData": "Exporter les données"
+  },
+  "recentActivity": {
+    "title": "Activité récente",
+    "viewAll": "Tout voir",
+    "noActivity": "Aucune activité récente à afficher",
+    "newMessage": "Nouveau message de",
+    "newOrder": "Nouvelle commande passée",
+    "integrationConnected": "Intégration connectée",
+    "agentConfigured": "Agent IA configuré"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Marquer tout comme lu",
+    "noNotifications": "Aucune nouvelle notification"
+  },
+  "performance": {
+    "title": "Résumé des performances",
+    "thisWeek": "Cette semaine",
+    "thisMonth": "Ce mois",
+    "lastMonth": "Le mois dernier",
+    "compareWith": "comparé à",
+    "increase": "augmentation",
+    "decrease": "diminution"
+  },
+  "integrationStatus": {
+    "title": "Statut des intégrations",
+    "connected": "Connecté",
+    "disconnected": "Déconnecté",
+    "error": "Erreur",
+    "configure": "Configurer"
+  }
+}

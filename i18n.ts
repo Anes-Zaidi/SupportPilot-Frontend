@@ -10,9 +10,21 @@ i18n
   .init({
     fallbackLng: 'en',
     supportedLngs: ['en', 'fr', 'ar'],
-    ns: ['common'],
+    ns: [
+      'common',
+      'user_menu', 
+      'agent_config',
+      'integrations',
+      'business',
+      'auth',
+      'landing',
+      'dashboard',
+      'products',
+      'ecommerce',
+      'errors'
+    ],
     defaultNS: 'common',
-    debug: process.env.NODE_ENV === 'development',
+    debug: false,
     interpolation: { escapeValue: false },
     backend: {
       loadPath: '/locales/{{lng}}/{{ns}}.json',
@@ -20,6 +32,9 @@ i18n
     detection: {
       order: ['cookie', 'localStorage', 'navigator', 'htmlTag'],
       caches: ['cookie'],
+    },
+    react: {
+      useSuspense: false, // Disable suspense for better SSR support
     },
   });
 

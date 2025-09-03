@@ -1,0 +1,174 @@
+{
+  "title": "Intégrations",
+  "subtitle": "Connectez votre entreprise aux plateformes populaires",
+  "backToIntegrations": "Retour à toutes les intégrations",
+  "ecommerce": {
+    "title": "Intégrations de plateformes e-commerce",
+    "subtitle": "Connectez vos plateformes e-commerce pour activer le service client alimenté par l'IA. Votre assistant IA aura un accès en temps réel à vos produits, commandes et données clients.",
+    "connectedAlert": "Connecté : Vous avez une intégration {{platform}} active. Une seule plateforme e-commerce peut être connectée par entreprise.",
+    "getStartedAlert": "Commencer : Connectez votre plateforme e-commerce pour activer le service client alimenté par l'IA. Choisissez la plateforme qui correspond à votre boutique.",
+    "whyConnect": "Pourquoi connecter votre boutique ?",
+    "benefits": {
+      "realTimeData": "Accès aux données en temps réel",
+      "realTimeDataDesc": "Obtenez un accès instantané aux informations produits, niveaux de stock et statut des commandes.",
+      "automatedOrders": "Traitement automatisé des commandes",
+      "automatedOrdersDesc": "Laissez votre assistant IA prendre les commandes et traiter automatiquement les demandes clients.",
+      "betterExperience": "Meilleure expérience",
+      "betterExperienceDesc": "Fournissez des recommandations produits précises et des mises à jour instantanées du statut des commandes."
+    },
+    "platforms": {
+      "shopify": {
+        "name": "Shopify",
+        "description": "Connectez votre boutique Shopify pour les données produits en temps réel et la gestion des commandes",
+        "features": [
+          "Synchronisation produits en temps réel",
+          "Création automatisée de commandes",
+          "Gestion des stocks",
+          "Accès aux données clients",
+          "Support multi-boutiques"
+        ],
+        "pricing": "99$/mois par boutique",
+        "difficulty": "Facile",
+        "setupTime": "5 minutes",
+        "connectTitle": "Connecter la boutique Shopify",
+        "connectSubtitle": "Connectez votre boutique Shopify",
+        "connectDescription": "Activez le service client alimenté par l'IA avec un accès en temps réel à vos produits, stocks et gestion des commandes.",
+        "connectYourStore": "Connectez votre boutique",
+        "connectionInstructions": "Entrez les détails de votre boutique ci-dessous. La connexion sera testée automatiquement.",
+        "storeUrl": "URL de la boutique",
+        "storeUrlPlaceholder": "ma-boutique.myshopify.com",
+        "storeUrlHelp": "Entrez l'URL .myshopify.com de votre boutique (sans https://)",
+        "accessToken": "Token d'accès Admin API",
+        "accessTokenPlaceholder": "shpat_...",
+        "accessTokenHelp": "Obtenez-le depuis votre admin Shopify → Apps → Développer des apps",
+        "testingConnection": "Test de connexion...",
+        "connectionReady": "Prêt à se connecter à {{shopName}} ({{currency}})",
+        "connectionFailed": "Échec de la connexion. Veuillez vérifier vos identifiants.",
+        "connectStore": "Connecter la boutique",
+        "cancel": "Annuler",
+        "getStarted": "Commencer",
+        "blockedByExisting": "Bloqué par une intégration existante",
+        "cannotConnect": "Impossible de connecter Shopify : Vous avez déjà une intégration {{platform}} active. Une seule plateforme e-commerce peut être connectée par entreprise. Veuillez d'abord déconnecter l'intégration existante.",
+        "tabs": {
+          "overview": "Aperçu",
+          "products": "Produits",
+          "settings": "Paramètres"
+        },
+        "connectedStore": "Boutique connectée",
+        "connectionIssues": "Problèmes de connexion",
+        "status": "Statut",
+        "connected": "Connecté",
+        "connectionError": "Erreur de connexion",
+        "apiVersion": "Version API",
+        "lastUpdated": "Dernière mise à jour",
+        "never": "Jamais",
+        "shopInformation": "Informations de la boutique",
+        "shopName": "Nom de la boutique",
+        "currency": "Devise",
+        "email": "Email",
+        "plan": "Plan",
+        "recentProducts": "Produits récents",
+        "refresh": "Actualiser",
+        "variants": "variantes",
+        "inStock": "en stock",
+        "viewAllProducts": "Voir tous les produits dans Shopify",
+        "noProductsFound": "Aucun produit trouvé",
+        "noProductsDescription": "Votre boutique n'a pas encore de produits, ou ils ne sont pas accessibles avec les permissions actuelles.",
+        "addProductsInShopify": "Ajouter des produits dans Shopify",
+        "dangerZone": "Zone dangereuse",
+        "disconnectStore": "Déconnecter la boutique",
+        "disconnectDescription": "Supprimer la connexion à votre boutique Shopify. Cela désactivera l'accès IA à vos produits et commandes.",
+        "disconnect": "Déconnecter",
+        "loadingIntegration": "Chargement de l'intégration Shopify...",
+        "successConnected": "🎉 Boutique Shopify connectée avec succès !",
+        "successDisconnected": "Boutique déconnectée avec succès",
+        "successCopied": "Copié dans le presse-papiers !",
+        "confirmDisconnect": "Êtes-vous sûr de vouloir déconnecter votre boutique Shopify ? Cela désactivera l'accès IA à vos produits et commandes.",
+        "failedToConnect": "❌ Échec de la connexion",
+        "failedToDisconnect": "Échec de la déconnexion de la boutique",
+        "failedToLoadStatus": "Échec du chargement du statut de la boutique",
+        "failedToTestConnection": "Échec du test de connexion",
+        "failedToLoadProducts": "Échec du chargement des produits - c'est normal s'il n'y a pas d'intégration existante"
+      },
+      "woocommerce": {
+        "name": "WooCommerce",
+        "description": "Connectez votre boutique WordPress WooCommerce (Bientôt disponible)",
+        "features": [
+          "Synchronisation catalogue produits",
+          "Gestion des commandes",
+          "Support client",
+          "Suivi des stocks",
+          "Intégration WordPress"
+        ],
+        "pricing": "99$/mois par boutique",
+        "difficulty": "Moyen",
+        "setupTime": "10 minutes"
+      }
+    },
+    "status": {
+      "available": "Disponible",
+      "comingSoon": "Bientôt disponible",
+      "beta": "Bêta",
+      "blocked": "Bloqué",
+      "configure": "Configurer {{platform}}",
+      "manage": "Gérer {{platform}}",
+      "anotherPlatformConnected": "Autre plateforme connectée",
+      "platformBlocked": "Plateforme bloquée",
+      "disconnectFirst": "Déconnectez d'abord {{platform}}"
+    }
+  },
+  "social": {
+    "title": "Intégrations réseaux sociaux",
+    "subtitle": "Connectez vos comptes réseaux sociaux pour un support client automatisé",
+    "facebook": {
+      "name": "Facebook",
+      "description": "Connectez les pages Facebook pour le support client Messenger",
+      "features": [
+        "Intégration Messenger",
+        "Gestion des pages",
+        "Réponses automatiques"
+      ]
+    },
+    "instagram": {
+      "name": "Instagram",
+      "description": "Gérez automatiquement les DM et commentaires Instagram",
+      "features": [
+        "Automatisation DM",
+        "Gestion des commentaires",
+        "Interactions stories"
+      ]
+    },
+    "whatsapp": {
+      "name": "WhatsApp",
+      "description": "Connectez WhatsApp Business pour un support client 24h/24",
+      "features": [
+        "Intégration API Business",
+        "Réponses automatisées",
+        "Gestion des commandes"
+      ]
+    }
+  },
+  "common": {
+    "connect": "Connecter",
+    "disconnect": "Déconnecter",
+    "connected": "Connecté",
+    "connecting": "Connexion...",
+    "disconnecting": "Déconnexion...",
+    "configure": "Configurer",
+    "manage": "Gérer",
+    "settings": "Paramètres",
+    "overview": "Aperçu",
+    "documentation": "Documentation",
+    "comingSoon": "Bientôt disponible",
+    "workingOnThis": "Nous travaillons sur cette intégration",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "save": "Sauvegarder",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "confirm": "Confirmer",
+    "close": "Fermer"
+  }
+}

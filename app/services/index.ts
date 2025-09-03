@@ -1,0 +1,32 @@
+/**
+ * Services module exports
+ * Centralized access to all service modules
+ */
+
+export { embeddingService } from './embeddingService';
+export { 
+  cacheService,
+  productsCacheService,
+  searchCacheService,
+  integrationsCacheService
+} from './cache';
+
+export type { 
+  EmbeddingOptions, 
+  ChunkingOptions, 
+  VectorQueryOptions, 
+  VectorQueryResult, 
+  VectorQueryResponse,
+  UpsertData 
+} from './embeddingService';
+
+export type {
+  CacheOptions,
+  CacheResult,
+  ProductData,
+  ProductsListData,
+  SearchHistoryEntry,
+  SearchResultsData,
+  IntegrationData,
+  IntegrationStatus
+} from './cache';

@@ -3,13 +3,13 @@ import Head from "next/head";
 import Header from "../components/Header";
 import Hero from "../components/Hero";
 import Features from "../components/Features";
-import Pricing from "../components/Pricing";
+import PlatformIntegrationAnimation from "../components/PlatformIntegrationAnimation";
+import Waitlist from "../components/Waitlist";
 import Footer from "../components/Footer";
-import LanguageSwitcher from "../components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
 export default function LandingPage() {
-  const { t } = useTranslation(); 
+  const { t } = useTranslation('landing'); 
   return (
     <>
       <Head>
@@ -17,12 +17,12 @@ export default function LandingPage() {
         <meta name="description" content={t("metaDescription")}/>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <div className="flex flex-col min-h-screen bg-gray-50">
+      <div className="flex flex-col min-h-screen bg-white">
         <Header />
         <main className="flex-1">
           <Hero />
           <Features />
-          <Pricing />
+          <Waitlist />
         </main>
         <Footer />
       </div>

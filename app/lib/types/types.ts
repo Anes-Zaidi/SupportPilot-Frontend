@@ -1,0 +1,51 @@
+import type { User as SupabaseUser } from "@supabase/supabase-js";
+import type { Database } from "../database.types";
+
+export type User = SupabaseUser;
+
+
+export type ChannelType = Database["public"]["Enums"]["ChannelType"];
+export type ChannelStatus = Database["public"]["Enums"]["ChannelStatus"];
+
+export type FacebookPage = {
+  id: string;
+  name: string;
+  picture?: string;
+  access_token: string;
+};
+
+export type InstagramAccount = {
+  id: string;
+  name: string;
+  picture?: string;
+  access_token: string;
+};
+
+export type ChannelRow = {
+  business_id: string;
+  type: string;
+  token: string;
+  token_expires_at: string;
+  external_id: string;
+  status: string;
+  name: string;
+  user_id: string;
+  metadata?: Record<string, any>;
+};
+
+
+export interface FacebookIntegrationResponse {
+  success: boolean;
+  pages?: FacebookPage[];
+  error?: string;
+}
+
+export interface InstagramIntegrationResponse {
+  success: boolean;
+  accounts?: InstagramAccount[];
+  error?: string;
+}
+
+
+
+

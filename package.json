@@ -6,13 +6,25 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "gen-types": "npx supabase gen types typescript --project-id trcxsqptndycoibdpcot > app/lib/database.types.ts"
   },
   "dependencies": {
+    "@langchain/textsplitters": "^0.1.0",
     "@radix-ui/react-avatar": "^1.1.10",
+    "@radix-ui/react-label": "^2.1.7",
+    "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tabs": "^1.1.13",
     "@supabase/supabase-js": "^2.51.0",
+    "@upstash/redis": "^1.35.3",
+    "@upstash/vector": "^1.2.2",
+    "autoprefixer": "^10.4.21",
     "axios": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cohere": "^1.1.1",
+    "cohere-ai": "^7.18.0",
+    "framer-motion": "^12.23.12",
     "i18next-browser-languagedetector": "^8.2.0",
     "i18next-http-backend": "^3.0.2",
     "lucide-react": "^0.525.0",
@@ -23,6 +35,9 @@
     "react-hook-form": "^7.60.0",
     "react-i18next": "^15.6.0",
     "react-icons": "^5.5.0",
+    "react-markdown": "^10.1.0",
+    "react-toastify": "^11.0.5",
+    "remark-gfm": "^4.0.1",
     "supabase": "^2.31.4",
     "tailwind-merge": "^3.3.1"
   },
@@ -35,6 +50,7 @@
     "eslint": "^9",
     "eslint-config-next": "15.4.1",
     "tailwindcss": "^4",
+    "tsx": "^4.20.3",
     "typescript": "^5"
   }
 }

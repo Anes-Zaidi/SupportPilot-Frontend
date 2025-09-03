@@ -1,0 +1,29 @@
+{
+  "waitlist": {
+    "errors": {
+      "email_already_exists": "Cet e-mail est déjà inscrit sur notre liste d'attente",
+      "invalid_email": "Veuillez saisir une adresse e-mail valide",
+      "name_too_short": "Le nom doit contenir au moins 2 caractères",
+      "name_required": "Le nom est requis",
+      "email_required": "L'e-mail est requis",
+      "business_type_required": "Veuillez sélectionner un type d'entreprise",
+      "expected_conversations_required": "Veuillez sélectionner les conversations attendues",
+      "validation_failed": "Veuillez vérifier votre formulaire et réessayer",
+      "internal_server_error": "Une erreur s'est produite. Veuillez réessayer plus tard",
+      "network_error": "Erreur réseau. Veuillez vérifier votre connexion et réessayer",
+      "unknown_error": "Une erreur inattendue s'est produite. Veuillez réessayer"
+    },
+    "success": {
+      "joined_waitlist": "Inscrit avec succès sur la liste d'attente !",
+      "welcome_message": "Bienvenue chez AceKya AI ! Nous vous notifierons dès le lancement."
+    }
+  },
+  "common": {
+    "errors": {
+      "required_field": "Ce champ est requis",
+      "invalid_format": "Format invalide",
+      "server_error": "Une erreur serveur s'est produite",
+      "try_again": "Veuillez réessayer"
+    }
+  }
+}

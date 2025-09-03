@@ -1,172 +1,125 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { supabase } from "../../lib/supabase"; 
+import { PublicSupabaseClient } from "@/app/lib/supabase";
+import { FaBolt, FaGoogle } from "react-icons/fa";
+import { Sparkles, Zap, Clock } from "lucide-react";
 
 export default function SignupPage() {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [loading, setLoading] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setErrorMsg(null);
-
-    const { name, email, password } = form;
-
-    // 1) Supabase Auth sign-up
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { full_name: name }, 
-        emailRedirectTo: `${window.location.origin}/`, 
-      },
-    });
-
-    if (error) {
-      setErrorMsg(error.message);
-      setLoading(false);
-      return;
-    }
-
-    // 2) If signUp succeeds, Supabase may require email confirmation before session is active.
-    //    We still send backend onboarding with the user id if available.
-    const user = data.user;
-    const access_token = data.session?.access_token; // may be null if email confirm required
-
-    try {
-      // 3) Tell backend to create user profile/business rows
-      await fetch("/api/onboarding/complete", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(access_token ? { Authorization: `Bearer ${access_token}` } : {}),
-        },
-        body: JSON.stringify({
-          user_id: user?.id,
-          full_name: name,
-          email,
-        }),
-      });
-    } catch (err) {
-      console.error("Onboarding failed", err);
-      // Non-fatal to signup; you may retry later
-    }
-
-    setLoading(false);
-    // Handle post-signup UI (e.g., show "Check your email" message)
-    alert("Check your email to confirm your account (if required).");
-  };
 
   const handleGoogleSignup = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
+    setLoading(true);
+    const { error } = await PublicSupabaseClient.auth.signInWithOAuth({
       provider: "google",
       options: {
         redirectTo: `${window.location.origin}/`,
       },
     });
-    if (error) alert(error.message);
-  };
-
-  const handleFacebookSignup = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "facebook",
-      options: {
-        redirectTo: `${window.location.origin}/`,
-      },
-    });
-    if (error) alert(error.message);
+    if (error) {
+      alert(error.message);
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-      <div className="max-w-md w-full bg-white p-8 rounded-xl shadow-lg">
-        <h2 className="text-2xl font-bold text-center text-blue-600 mb-6">
-          Sign Up to Acekya AI
-        </h2>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 px-4 py-12">
+      {/* Animated Background Elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-gradient-to-r from-indigo-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+      </div>
 
-        {/* OAuth Buttons */}
-        <button
-          onClick={handleGoogleSignup}
-          type="button"
-          className="w-full flex items-center justify-center gap-2 bg-white border border-gray-300 rounded-md py-2 mb-3 hover:bg-gray-100 transition"
-        >
-          {/* Google Icon */}
-          <span>Sign up with Google</span>
-        </button>
-        <button
-          onClick={handleFacebookSignup}
-          type="button"
-          className="w-full flex items-center justify-center gap-2 bg-blue-600 text-white rounded-md py-2 mb-6 hover:bg-blue-700 transition"
-        >
-          {/* Facebook Icon */}
-          <span>Sign up with Facebook</span>
-        </button>
+      <div className="max-w-md w-full relative z-10">
+        {/* Welcome Section */}
+        <div className="text-center mb-4 animate-fade-in">
 
-        <div className="flex items-center my-4">
-          <div className="flex-1 h-px bg-gray-200" />
-          <span className="mx-3 text-gray-400 text-sm">or</span>
-          <div className="flex-1 h-px bg-gray-200" />
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent mb-4">
+            Welcome to AceKya AI
+          </h1>
+          
+          <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+            Join thousands of businesses transforming their customer service with AI
+          </p>  
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <input
-            type="text"
-            name="name"
-            placeholder="Full Name"
-            value={form.name}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-200"
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            value={form.email}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-200"
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            value={form.password}
-            onChange={handleChange}
-            required
-            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-200"
-          />
+        {/* Signup Card */}
+        <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300">
+          <div className="text-center mb-6">
+            <div className="flex flex-col items-center justify-center">
+              <h2 className="text-2xl flex items-center justify-center font-bold text-gray-800 mb-2">
+                Get Started in
+              </h2>
+              <h2 className="text-2xl flex items-center justify-center font-bold text-gray-800 mb-2 gap-2">
+                Seconds
+                <FaBolt className="text-blue-500 animate-pulse" size={30} />
+              </h2>
+            </div>
+            <p className="text-gray-600">
+              Easy, fast, and convenient signup gets you started instantly
+            </p>
+          </div>
 
-          {errorMsg && (
-            <p className="text-red-600 text-sm">{errorMsg}</p>
-          )}
-
+          {/* Google Signup Button */}
           <button
-            type="submit"
+            onClick={handleGoogleSignup}
             disabled={loading}
-            className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition font-semibold disabled:opacity-60"
+            className="w-full flex items-center justify-center gap-3 bg-white border-2 border-gray-200 rounded-xl py-4 px-6 text-gray-700 font-semibold text-lg hover:border-blue-300 hover:bg-blue-50 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none group"
           >
-            {loading ? "Signing up..." : "Sign Up"}
+            {loading ? (
+              <div className="flex items-center gap-3">
+                <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                <span>Connecting...</span>
+              </div>
+            ) : (
+              <>
+                <FaGoogle className="w-6 h-6 text-red-500 group-hover:scale-110 transition-transform duration-200" />
+                <span>Continue with Google</span>
+              </>
+            )}
           </button>
-        </form>
 
-        <p className="text-center text-gray-500 text-sm mt-6">
-          Already have an account?{" "}
-          <Link
-            href="/login"
-            className="text-blue-600 hover:underline"
-          >
-            Log in
-          </Link>
-        </p>
+          {/* Trust Indicators */}
+          <div className="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+              <span>Secure</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
+              <span>No spam</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <div className="w-2 h-2 bg-purple-500 rounded-full"></div>
+              <span>Free forever</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom CTA */}
+        <div className="text-center mt-8">
+          <p className="text-sm text-gray-500">
+            Join 10,000+ businesses already using AceKya AI
+          </p>
+        </div>
       </div>
+
+      <style jsx>{`
+        @keyframes fade-in {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-fade-in {
+          animation: fade-in 0.6s ease-out;
+        }
+      `}</style>
     </div>
   );
 }

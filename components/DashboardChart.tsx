@@ -1,5 +1,5 @@
 "use client";
-import { ChartDataPoint } from "../app/lib/types";
+import { ChartDataPoint } from "../app/lib/types/types";
 import { useTranslation } from "react-i18next";
 
 interface DashboardChartProps {

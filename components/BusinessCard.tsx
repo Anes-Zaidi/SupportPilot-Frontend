@@ -1,5 +1,5 @@
 "use client";
-import { Business } from "@/app/lib/types";
+import { Business } from "@/app/lib/types/types";
 import { FaBuilding, FaGoogleDrive, FaFacebook, FaCalendar, FaEye, FaCog } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import Link from "next/link";

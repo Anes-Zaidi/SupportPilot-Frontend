@@ -1,0 +1,143 @@
+{
+  "metaTitle": "EcomCopilot – IA de Service Client Multicanal",
+  "metaDescription": "Gérez toutes vos conversations clients en un seul endroit. Connectez Facebook, Instagram et WhatsApp pour augmenter vos ventes et automatiser vos flux de travail.",
+  "hero": {
+    "title": "Ne manquez plus jamais un client.",
+    "subtitle": "Votre copilote IA gère le support et les commandes",
+    "description": "EcomCopilot automatise le service client, le suivi des commandes et les tâches commerciales routinières, vous permettant de vous concentrer sur la croissance — pas sur les boîtes de réception.",
+    "getStarted": "Commencer l'essai gratuit",
+    "watchDemo": "Voir la démo",
+    "trustedBy": "Approuvé par plus de 500 boutiques e-commerce",
+    "badge": "COPILOTE IA POUR LE SERVICE CLIENT",
+    "stats": {
+      "responseTime": "Temps de réponse moyen",
+      "alwaysAvailable": "Toujours disponible",
+      "fasterService": "Service client plus rapide"
+    }
+  },
+  "features": {
+    "title": "Tout ce dont vous avez besoin pour",
+    "titleHighlight": "grandir rapidement",
+    "subtitle": "Notre copilote IA s'occupe du travail difficile pour que vous puissiez vous concentrer sur ce qui compte le plus - faire croître votre entreprise.",
+    "badge": "FONCTIONNALITÉS PUISSANTES",
+    "items": {
+      "orderManagement": {
+        "title": "📦 Gestion intelligente des commandes",
+        "desc": "Suivez les commandes, mettez à jour l'inventaire et gérez les retours automatiquement. Ne manquez jamais une vente ou perdez le suivi des demandes clients.",
+        "highlight": "Ne manquez jamais une vente",
+        "benefit": "Augmentez les revenus de 25%"
+      },
+      "aiReplies": {
+        "title": "🤖 Réponses alimentées par l'IA",
+        "desc": "Réponses instantanées aux questions courantes, statut des commandes et demandes de produits. Gardez vos clients heureux 24h/24 et 7j/7.",
+        "highlight": "Gardez vos clients heureux 24/7",
+        "benefit": "Réduisez le temps de réponse de 95%"
+      },
+      "dashboard": {
+        "title": "📊 Tableau de bord de croissance",
+        "desc": "Voyez les revenus, commandes, satisfaction client et métriques de croissance dans un seul tableau de bord beau et facile à comprendre.",
+        "highlight": "Voyez tout en un seul endroit",
+        "benefit": "Prenez des décisions basées sur les données"
+      },
+      "speed": {
+        "title": "⚡ Vitesse éclair",
+        "desc": "Des temps de réponse de 0,3 seconde garantissent que les clients n'attendent jamais. Un support rapide mène à une satisfaction plus élevée et plus de ventes.",
+        "highlight": "Temps de réponse de 0,3s",
+        "benefit": "Satisfaction 300% meilleure"
+      },
+      "multiChannel": {
+        "title": "🌐 Magie multi-canaux",
+        "desc": "WhatsApp, Facebook, Instagram, chat du site web - gérez toutes les conversations clients depuis une seule boîte de réception unifiée.",
+        "highlight": "Toutes les plateformes unies",
+        "benefit": "Économisez 15+ heures par semaine"
+      },
+      "security": {
+        "title": "🔒 Sécurité d'entreprise",
+        "desc": "Chiffrement et sécurité de niveau bancaire. Vos données clients et informations commerciales sont toujours protégées et privées.",
+        "highlight": "Sécurité de niveau bancaire",
+        "benefit": "Protection des données 100%"
+      }
+    },
+    "cta": {
+      "title": "Prêt à booster votre entreprise ?",
+      "subtitle": "Rejoignez des milliers d'entreprises qui ont déjà transformé leur service client avec l'IA.",
+      "startTrial": "Commencer l'essai gratuit",
+      "scheduleDemo": "Programmer une démo"
+    }
+  },
+  "betaAccess": {
+    "title": "Obtenir l'accès bêta",
+    "subtitle": "Inscrivez-vous maintenant et obtenez un accès bêta exclusif à EcomCopilot",
+    "signUpButton": "S'inscrire maintenant"
+  },
+  "navigation": {
+    "features": "Fonctionnalités",
+    "beta_access": "Accès bêta",
+    "waitlist": "Liste d'attente",
+    "blog": "Blog",
+    "about": "À propos"
+  },
+  "waitlist": {
+    "title": "Rejoignez la liste d'attente",
+    "subtitle": "Soyez parmi les premiers à expérimenter l'avenir du service client alimenté par l'IA. Rejoignez notre liste d'attente exclusive et obtenez un accès anticipé avec des prix de lancement spéciaux.",
+    "badge": "Lancement prochain",
+    "stats": {
+      "businessesWaiting": "Entreprises en attente",
+      "daysUntilLaunch": "Jours jusqu'au lancement",
+      "earlyBirdDiscount": "Remise early bird"
+    },
+    "benefits": {
+      "earlyAccess": {
+        "title": "Accès anticipé",
+        "description": "Soyez parmi les premiers à expérimenter notre plateforme de service client révolutionnaire alimentée par l'IA"
+      },
+      "exclusiveDiscount": {
+        "title": "Remise exclusive",
+        "description": "Obtenez 50% de réduction sur vos 3 premiers mois lors du lancement"
+      },
+      "prioritySupport": {
+        "title": "Support prioritaire",
+        "description": "Accès direct à notre équipe fondatrice pour un accompagnement personnalisé"
+      },
+      "launchInDays": {
+        "title": "Lancement dans quelques jours",
+        "description": "Nous lançons dans quelques jours - ne manquez pas l'occasion !"
+      }
+    },
+    "form": {
+      "title": "Réservez votre place",
+      "fullName": "Nom complet",
+      "emailAddress": "Adresse e-mail",
+      "businessType": "Type d'entreprise",
+      "expectedConversations": "Conversations mensuelles attendues",
+      "joinWaitlist": "Rejoindre la liste d'attente",
+      "joiningWaitlist": "Rejoindre la liste d'attente...",
+      "noSpam": "Pas de spam, jamais. Nous ne vous enverrons des e-mails que concernant le lancement et l'accès anticipé.",
+      "success": {
+        "title": "Vous êtes sur la liste ! 🎉",
+        "description": "Merci d'avoir rejoint notre liste d'attente. Nous vous notifierons dès le lancement !",
+        "nextSteps": "Prochaines étapes : Vérifiez votre e-mail pour confirmation et surveillez les mises à jour de lancement."
+      }
+    },
+    "whyJoin": "Pourquoi rejoindre la liste d'attente ?",
+    "bottomCta": {
+      "title": "Impatient de commencer ?",
+      "description": "Demandez l'accès bêta pour tester EcomCopilot en vous inscrivant !",
+      "seeDemo": "Voir la démo",
+      "learnMore": "En savoir plus"
+    }
+  },
+  "cta": {
+    "title": "Prêt à transformer votre service client ?",
+    "subtitle": "Rejoignez des milliers d'entreprises qui utilisent déjà AceKya AI pour automatiser leur support client et augmenter les ventes.",
+    "getStarted": "Commencer gratuitement",
+    "noCredit": "Aucune carte de crédit requise"
+  },
+  "footer": {
+    "about": "À propos",
+    "blog": "Blog",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "allRightsReserved": "Tous droits réservés"
+  }
+}
