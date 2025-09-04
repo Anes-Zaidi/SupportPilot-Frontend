@@ -1,11 +1,7 @@
-import { getCurrentSupabaseUser } from "@/app/lib/session";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-// TODO: move to config file
-const _Config = {
-  BASE_URL: "http://localhost:3000",
-};
+import { config } from "@/app/core";
+import { getCurrentSupabaseUser } from "@/app/lib/session";
 
 export default function AffiliationLink() {
   const [link, setLink] = useState<string | null>(null);
@@ -14,7 +10,7 @@ export default function AffiliationLink() {
     (async () => {
       const currentUser = await getCurrentSupabaseUser();
       if (!currentUser) return;
-      setLink(`${_Config.BASE_URL}/affiliate?affiliateId=${currentUser.id}`);
+      setLink(`${config.BASE_URL}?affiliateId=${currentUser.id}`);
     })();
   }, []);
 

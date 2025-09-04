@@ -1,16 +1,35 @@
 "use client";
-import Head from "next/head";
-import Header from "../components/Header";
-import Hero from "../components/Hero";
-import Features from "../components/Features";
-import PlatformIntegrationAnimation from "../components/PlatformIntegrationAnimation";
-import Waitlist from "../components/Waitlist";
-import Footer from "../components/Footer";
+import { useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { logger } from "@/app/core";
+
+import Head from "next/head";
+import Hero from "@/components/Hero";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import Waitlist from "@/components/Waitlist";
+import Features from "@/components/Features";
 import AffiliationLink from "@/components/AffiliationLink";
+
+import { StoreAffilate } from "@/app/actions";
 
 export default function LandingPage() {
   const { t } = useTranslation("landing");
+
+  const searchParams = useSearchParams();
+  const affiliateId = searchParams.get("affiliateId");
+  useEffect(() => {
+    (async () => {
+      if (!affiliateId) return;
+      const result = await StoreAffilate(affiliateId);
+      logger.info(
+        result ? "Affiliate stored successfully" : "Failed to store affiliate",
+        affiliateId
+      );
+    })();
+  }, []);
+
   return (
     <>
       <Head>

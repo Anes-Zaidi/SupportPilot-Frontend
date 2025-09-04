@@ -1,11 +1,8 @@
 "use client";
 import React, { useState } from "react";
-import Link from "next/link";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { FaBolt, FaGoogle } from "react-icons/fa";
-import { Sparkles, Zap, Clock } from "lucide-react";
-import { TryAffiliate } from "../affiliate/actions";
-import { getCurrentSupabaseUser } from "@/app/lib/session";
+import { TryAffiliate } from "@/app/actions";
 import { logger } from "@/app/core";
 
 export default function SignupPage() {

@@ -4,10 +4,13 @@
  */
 
 interface Config {
+  // Frontend Configuration
+  BASE_URL: string;
+
   // API Configuration
   API_BASE_URL: string;
   BACKEND_URL: string;
-  
+
   // Supabase Configuration
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
@@ -15,40 +18,40 @@ interface Config {
   // Upstash Configuration
   UPSTASH_REDIS_REST_URL: string;
   UPSTASH_REDIS_REST_TOKEN: string;
-  
+
   // Encryption Configuration
   ENCRYPTION_KEY: string;
   ALGORITHM: string;
-  
+
   // Environment
   NODE_ENV: string;
   IS_DEVELOPMENT: boolean;
   IS_PRODUCTION: boolean;
-  
+
   // App Configuration
   APP_NAME: string;
   APP_VERSION: string;
-  
+
   // API Timeouts
   API_TIMEOUT: number;
   MAX_RETRIES: number;
-  
+
   // Cache Configuration
   CACHE_TTL_DEFAULT: number;
   CACHE_TTL_SHORT: number;
   CACHE_TTL_LONG: number;
-  
+
   // Specific cache TTLs for different operations
   CACHE_TTL_PRODUCTS_LIST: number;
   CACHE_TTL_PRODUCT_SEARCH: number;
   CACHE_TTL_PRODUCT_DETAIL: number;
   CACHE_TTL_INTEGRATIONS: number;
   CACHE_TTL_SEARCH_HISTORY: number;
-  
+
   // UI Configuration
   TOAST_DURATION: number;
   DEBOUNCE_DELAY: number;
-  
+
   // Pagination
   DEFAULT_PAGE_SIZE: number;
   MAX_PAGE_SIZE: number;
@@ -65,6 +68,10 @@ interface Config {
   // Upstash Vector Configuration
   UPSTASH_VECTOR_REST_URL: string;
   UPSTASH_VECTOR_REST_TOKEN: string;
+
+  // Affiliate Configuration
+  AFFILIATE_COOKIE_NAME: string;
+  AFFILIATE_COOKIE_MAX_AGE: number;
 }
 
 class ConfigManager {
@@ -84,87 +91,123 @@ class ConfigManager {
   }
 
   private loadConfig(): Config {
-    const nodeEnv = process.env.NODE_ENV || 'development';
-    
+    const nodeEnv = process.env.NODE_ENV || "development";
+
     return {
+      // Frontend Configuration
+      BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000",
+
       // API Configuration
-      API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000',
-      BACKEND_URL: process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:8000',
-      
+      API_BASE_URL:
+        process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000",
+      BACKEND_URL:
+        process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000",
+
       // Supabase Configuration
-      SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
-      SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_KEY || '',
+      SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || "",
+      SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_KEY || "",
 
       // Upstash Configuration
-      UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || '',
-      UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN || '',
-      
+      UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || "",
+      UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN || "",
+
       // Encryption Configuration
-      ENCRYPTION_KEY: process.env.ENCRYPTION_KEY || '',
-      ALGORITHM: process.env.ALGORITHM || 'aes-256-gcm',
-      
+      ENCRYPTION_KEY: process.env.ENCRYPTION_KEY || "",
+      ALGORITHM: process.env.ALGORITHM || "aes-256-gcm",
+
       // Environment
       NODE_ENV: nodeEnv,
-      IS_DEVELOPMENT: nodeEnv === 'development',
-      IS_PRODUCTION: nodeEnv === 'production',
-      
+      IS_DEVELOPMENT: nodeEnv === "development",
+      IS_PRODUCTION: nodeEnv === "production",
+
       // App Configuration
-      APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || 'AceKya AI',
-      APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0',
-      
+      APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || "AceKya AI",
+      APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0",
+
       // API Timeouts (in milliseconds)
-      API_TIMEOUT: parseInt(process.env.NEXT_PUBLIC_API_TIMEOUT || '30000'),
-      MAX_RETRIES: parseInt(process.env.NEXT_PUBLIC_MAX_RETRIES || '3'),
-      
+      API_TIMEOUT: parseInt(process.env.NEXT_PUBLIC_API_TIMEOUT || "30000"),
+      MAX_RETRIES: parseInt(process.env.NEXT_PUBLIC_MAX_RETRIES || "3"),
+
       // Cache Configuration (in seconds)
-      CACHE_TTL_DEFAULT: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_DEFAULT || '300'), // 5 minutes
-      CACHE_TTL_SHORT: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_SHORT || '60'), // 1 minute
-      CACHE_TTL_LONG: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_LONG || '3600'), // 1 hour
-      
+      CACHE_TTL_DEFAULT: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_DEFAULT || "300"
+      ), // 5 minutes
+      CACHE_TTL_SHORT: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_SHORT || "60"
+      ), // 1 minute
+      CACHE_TTL_LONG: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_LONG || "3600"
+      ), // 1 hour
+
       // Specific cache TTLs for different operations
-      CACHE_TTL_PRODUCTS_LIST: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_PRODUCTS_LIST || '3600'), // 1 hour
-      CACHE_TTL_PRODUCT_SEARCH: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_PRODUCT_SEARCH || '1800'), // 30 minutes
-      CACHE_TTL_PRODUCT_DETAIL: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_PRODUCT_DETAIL || '7200'), // 2 hours
-      CACHE_TTL_INTEGRATIONS: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_INTEGRATIONS || '1800'), // 30 minutes
-      CACHE_TTL_SEARCH_HISTORY: parseInt(process.env.NEXT_PUBLIC_CACHE_TTL_SEARCH_HISTORY || '86400'), // 24 hours
-      
+      CACHE_TTL_PRODUCTS_LIST: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_PRODUCTS_LIST || "3600"
+      ), // 1 hour
+      CACHE_TTL_PRODUCT_SEARCH: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_PRODUCT_SEARCH || "1800"
+      ), // 30 minutes
+      CACHE_TTL_PRODUCT_DETAIL: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_PRODUCT_DETAIL || "7200"
+      ), // 2 hours
+      CACHE_TTL_INTEGRATIONS: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_INTEGRATIONS || "1800"
+      ), // 30 minutes
+      CACHE_TTL_SEARCH_HISTORY: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_SEARCH_HISTORY || "86400"
+      ), // 24 hours
+
       // UI Configuration (in milliseconds)
-      TOAST_DURATION: parseInt(process.env.NEXT_PUBLIC_TOAST_DURATION || '5000'),
-      DEBOUNCE_DELAY: parseInt(process.env.NEXT_PUBLIC_DEBOUNCE_DELAY || '300'),
-      
+      TOAST_DURATION: parseInt(
+        process.env.NEXT_PUBLIC_TOAST_DURATION || "5000"
+      ),
+      DEBOUNCE_DELAY: parseInt(process.env.NEXT_PUBLIC_DEBOUNCE_DELAY || "300"),
+
       // Pagination
-      DEFAULT_PAGE_SIZE: parseInt(process.env.NEXT_PUBLIC_DEFAULT_PAGE_SIZE || '20'),
-      MAX_PAGE_SIZE: parseInt(process.env.NEXT_PUBLIC_MAX_PAGE_SIZE || '100'),
+      DEFAULT_PAGE_SIZE: parseInt(
+        process.env.NEXT_PUBLIC_DEFAULT_PAGE_SIZE || "20"
+      ),
+      MAX_PAGE_SIZE: parseInt(process.env.NEXT_PUBLIC_MAX_PAGE_SIZE || "100"),
 
       // Vector Database
-      GLOBAL_TOP_K: parseInt(process.env.NEXT_PUBLIC_GLOBAL_TOP_K || '5'),
+      GLOBAL_TOP_K: parseInt(process.env.NEXT_PUBLIC_GLOBAL_TOP_K || "5"),
 
       // E-commerce platforms that are mutually exclusive
-      ECOMMERCE_PLATFORMS: ['shopify', 'woocommerce', 'youcan'], // Removed 'square' to fix enum error
+      ECOMMERCE_PLATFORMS: ["shopify", "woocommerce", "youcan"], // Removed 'square' to fix enum error
 
       // Cohere Configuration
-      COHERE_KEY: process.env.COHERE_KEY || '',
+      COHERE_KEY: process.env.COHERE_KEY || "",
 
       // Upstash Vector Configuration
-      UPSTASH_VECTOR_REST_URL: process.env.UPSTASH_VECTOR_REST_URL || '',
-      UPSTASH_VECTOR_REST_TOKEN: process.env.UPSTASH_VECTOR_REST_TOKEN || '',
+      UPSTASH_VECTOR_REST_URL: process.env.UPSTASH_VECTOR_REST_URL || "",
+      UPSTASH_VECTOR_REST_TOKEN: process.env.UPSTASH_VECTOR_REST_TOKEN || "",
+
+      // Affiliate Configuration
+      AFFILIATE_COOKIE_NAME:
+        process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_NAME || "affiliateId",
+      AFFILIATE_COOKIE_MAX_AGE: parseInt(
+        process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_MAX_AGE || "86400"
+      ),
     };
   }
 
   private validateConfig(): void {
     const requiredFields: (keyof Config)[] = [
-      'SUPABASE_URL',
-      'SUPABASE_ANON_KEY',
+      "SUPABASE_URL",
+      "SUPABASE_ANON_KEY",
     ];
 
-    const missingFields = requiredFields.filter(field => !this.config[field]);
-    
+    const missingFields = requiredFields.filter((field) => !this.config[field]);
+
     if (missingFields.length > 0 && this.config.IS_PRODUCTION) {
-      throw new Error(`Missing required environment variables: ${missingFields.join(', ')}`);
+      throw new Error(
+        `Missing required environment variables: ${missingFields.join(", ")}`
+      );
     }
 
     if (missingFields.length > 0 && this.config.IS_DEVELOPMENT) {
-      console.warn(`Missing environment variables: ${missingFields.join(', ')}`);
+      console.warn(
+        `Missing environment variables: ${missingFields.join(", ")}`
+      );
     }
   }
 
@@ -172,9 +215,9 @@ class ConfigManager {
     return this.config;
   }
 
-  public getApiUrl(path: string = ''): string {
-    const baseUrl = this.config.API_BASE_URL.replace(/\/$/, '');
-    const cleanPath = path.replace(/^\//, '');
+  public getApiUrl(path: string = ""): string {
+    const baseUrl = this.config.API_BASE_URL.replace(/\/$/, "");
+    const cleanPath = path.replace(/^\//, "");
     return cleanPath ? `${baseUrl}/${cleanPath}` : baseUrl;
   }
 
@@ -187,7 +230,7 @@ class ConfigManager {
   }
 
   // Helper method to safely get environment variables with fallback
-  public static getEnv(key: string, fallback: string = ''): string {
+  public static getEnv(key: string, fallback: string = ""): string {
     return process.env[key] || fallback;
   }
 
@@ -195,7 +238,7 @@ class ConfigManager {
   public static getEnvBool(key: string, fallback: boolean = false): boolean {
     const value = process.env[key]?.toLowerCase();
     if (value === undefined) return fallback;
-    return value === 'true' || value === '1' || value === 'yes';
+    return value === "true" || value === "1" || value === "yes";
   }
 
   // Helper method to get numeric environment variables
@@ -213,6 +256,7 @@ export const configManager = ConfigManager.getInstance();
 
 // Export individual config values for convenience
 export const {
+  BASE_URL,
   API_BASE_URL,
   BACKEND_URL,
   SUPABASE_URL,
@@ -243,6 +287,8 @@ export const {
   COHERE_KEY,
   UPSTASH_VECTOR_REST_URL,
   UPSTASH_VECTOR_REST_TOKEN,
+  AFFILIATE_COOKIE_NAME,
+  AFFILIATE_COOKIE_MAX_AGE,
 } = config;
 
 export default config;
