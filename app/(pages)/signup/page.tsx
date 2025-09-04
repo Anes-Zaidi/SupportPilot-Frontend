@@ -4,6 +4,8 @@ import Link from "next/link";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { FaBolt, FaGoogle } from "react-icons/fa";
 import { Sparkles, Zap, Clock } from "lucide-react";
+import { TryAffiliate } from "../affiliate/actions";
+import { getCurrentSupabaseUser } from "@/app/lib/session";
 
 export default function SignupPage() {
   const [loading, setLoading] = useState(false);
@@ -20,6 +22,7 @@ export default function SignupPage() {
       alert(error.message);
       setLoading(false);
     }
+    await TryAffiliate();
   };
 
   return (
@@ -33,14 +36,14 @@ export default function SignupPage() {
       <div className="max-w-md w-full relative z-10">
         {/* Welcome Section */}
         <div className="text-center mb-4 animate-fade-in">
-
           <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent mb-4">
             Welcome to AceKya AI
           </h1>
-          
+
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            Join thousands of businesses transforming their customer service with AI
-          </p>  
+            Join thousands of businesses transforming their customer service
+            with AI
+          </p>
         </div>
 
         {/* Signup Card */}
@@ -115,7 +118,7 @@ export default function SignupPage() {
             transform: translateY(0);
           }
         }
-        
+
         .animate-fade-in {
           animation: fade-in 0.6s ease-out;
         }
