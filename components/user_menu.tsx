@@ -15,8 +15,7 @@ import {
   FaUserCircle, 
   FaBuilding,
   FaQuestionCircle,
-  FaChevronDown,
-  FaRocket
+  FaChevronDown
 } from "react-icons/fa";
 
 function User() {

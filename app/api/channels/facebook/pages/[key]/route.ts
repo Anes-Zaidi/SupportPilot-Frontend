@@ -95,7 +95,6 @@ export async function GET(req: Request, { params }: { params: { key: string } })
         picture,
       });
 
-      console.log("pagesMetadata", pagesMetadata);
 
       // Small delay to avoid rate limiting
       await new Promise(resolve => setTimeout(resolve, 100));

@@ -92,8 +92,7 @@ export default function ProductVariantFormModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (validateForm()) {
-      console.log("formData", formData); // variants have a value here 
+    if (validateForm()) { 
       onSubmit(formData);
       onClose();
     }

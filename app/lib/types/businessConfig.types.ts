@@ -12,7 +12,7 @@ export interface WorkHours {
     personality?: string[];
     faqs?: FAQ[];
     businessPolicies?: BusinessPolicies;
-    businessDetails: BusinessDetails;
+    businessDetails?: BusinessDetails;
     rules?: string[];
     sheetUrl?: string;
     inventorySheetUrl?: string;

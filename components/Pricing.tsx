@@ -90,7 +90,13 @@ const plans = [
   }
 ];
 
-const currencies = [
+type Currency = {
+  code: string;
+  symbol: string;
+  name: string;
+}
+
+const currencies : Currency[] = [
   { code: 'USD', symbol: '$', name: 'US Dollar' },
   { code: 'EUR', symbol: '€', name: 'Euro' },
   { code: 'DZD', symbol: 'د.ج', name: 'Algerian Dinar' }
@@ -135,7 +141,7 @@ export default function Pricing() {
           <div className="flex items-center justify-center gap-4 mb-8">
             <span className="text-sm font-medium text-gray-700">{t('pricing.currency')}:</span>
             <div className="flex bg-white rounded-lg border border-gray-200 overflow-hidden">
-              {currencies.map((currency) => (
+              {currencies.map((currency : Currency) => (
                 <button
                   key={currency.code}
                   onClick={() => setSelectedCurrency(currency.code)}

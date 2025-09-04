@@ -38,7 +38,6 @@ export default function ProductFormModal({
         setFormData(initialData);
         // Parse existing variants to populate local state
         if (initialData.variants && Array.isArray(initialData.variants) && initialData.variants.length > 0) {
-          console.log("initialData.variants", initialData.variants);
           // Ensure each variant has the correct structure
           setVariantTypesState(initialData.variants);
         } else {

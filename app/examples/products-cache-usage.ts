@@ -5,6 +5,7 @@
 
 import { productsCacheService } from '@/app/services/cache';
 import { warmProductsListCache, warmProductCache } from '@/app/lib/cache/productsCacheWarming';
+import logger from '@/app/core/logger';
 
 // Example 1: Basic products list caching
 export async function getBusinessProducts(businessId: number) {
@@ -13,7 +14,7 @@ export async function getBusinessProducts(businessId: number) {
     const cachedResult = await productsCacheService.getProductsList(businessId);
     
     if (cachedResult.data) {
-      console.log(`Found ${cachedResult.data.products.length} cached products`);
+      logger.info(`Found ${cachedResult.data.products.length} cached products`);
       return cachedResult.data.products;
     }
 
@@ -36,7 +37,7 @@ export async function getBusinessProducts(businessId: number) {
     
     return [];
   } catch (error) {
-    console.error('Error fetching products:', error);
+    logger.error('Error fetching products:', error);
     return [];
   }
 }
@@ -50,7 +51,7 @@ export async function getProductDetails(productId: string, businessId: number, d
     const cachedResult = await productsCacheService.getProduct(productId, cacheType);
     
     if (cachedResult.data) {
-      console.log(`Found cached product ${productId} (${cacheType})`);
+      logger.info(`Found cached product ${productId} (${cacheType})`);
       return cachedResult.data;
     }
 
@@ -59,7 +60,7 @@ export async function getProductDetails(productId: string, businessId: number, d
     
     return product;
   } catch (error) {
-    console.error('Error fetching product details:', error);
+    logger.error('Error fetching product details:', error);
     return null;
   }
 }
@@ -71,7 +72,7 @@ export async function searchProducts(businessId: number, query: string) {
     const cachedResult = await productsCacheService.getProductSearch(businessId, query);
     
     if (cachedResult.data) {
-      console.log(`Found ${cachedResult.data.results.length} cached search results for "${query}"`);
+      logger.info(`Found ${cachedResult.data.results.length} cached search results for "${query}"`);
       return cachedResult.data.results;
     }
 
@@ -86,7 +87,7 @@ export async function searchProducts(businessId: number, query: string) {
     
     return [];
   } catch (error) {
-    console.error('Error searching products:', error);
+    logger.error('Error searching products:', error);
     return [];
   }
 }
@@ -98,7 +99,7 @@ export async function getProductInventory(businessId: number, productId: string)
     const cachedResult = await productsCacheService.getInventory(businessId, productId);
     
     if (cachedResult.data) {
-      console.log(`Found cached inventory for product ${productId}: ${cachedResult.data.quantity}`);
+      logger.info(`Found cached inventory for product ${productId}: ${cachedResult.data.quantity}`);
       return cachedResult.data;
     }
 
@@ -113,7 +114,7 @@ export async function getProductInventory(businessId: number, productId: string)
     
     return null;
   } catch (error) {
-    console.error('Error fetching inventory:', error);
+    logger.error('Error fetching inventory:', error);
     return null;
   }
 }
@@ -136,14 +137,14 @@ export async function getMultipleProducts(productIds: string[], cacheType: 'full
       }
     }
     
-    console.log(`Found ${products.length} cached products, ${missingProductIds.length} missing`);
+    logger.info(`Found ${products.length} cached products, ${missingProductIds.length} missing`);
     
     // For missing products, you would typically fetch them individually
     // and then cache them using setMultipleProducts
     
     return products;
   } catch (error) {
-    console.error('Error fetching multiple products:', error);
+    logger.error('Error fetching multiple products:', error);
     return [];
   }
 }
@@ -157,9 +158,9 @@ export async function handleProductUpdate(businessId: number, productId: string)
     // Also invalidate the products list since it might contain this product
     await productsCacheService.invalidateProductsList(businessId);
     
-    console.log(`Invalidated cache for product ${productId} and business ${businessId} products list`);
+    logger.info(`Invalidated cache for product ${productId} and business ${businessId} products list`);
   } catch (error) {
-    console.error('Error invalidating cache:', error);
+    logger.error('Error invalidating cache:', error);
   }
 }
 
@@ -171,16 +172,16 @@ export async function handleInventoryUpdate(businessId: number, productId: strin
     // Also invalidate the product cache since inventory is part of product data
     await productsCacheService.invalidateProduct(productId);
     
-    console.log(`Invalidated inventory and product cache for ${productId}`);
+    logger.info(`Invalidated inventory and product cache for ${productId}`);
   } catch (error) {
-    console.error('Error invalidating inventory cache:', error);
+    logger.error('Error invalidating inventory cache:', error);
   }
 }
 
 // Example 7: Cache warming for better performance
 export async function warmCacheForNewBusiness(businessId: number) {
   try {
-    console.log(`Warming cache for new business ${businessId}`);
+    logger.info(`Warming cache for new business ${businessId}`);
     
     // Warm the products list cache
     const productsListData = await warmProductsListCache(businessId, { 
@@ -198,11 +199,11 @@ export async function warmCacheForNewBusiness(businessId: number) {
       
       await Promise.all(warmingPromises);
       
-      console.log(`Successfully warmed cache for business ${businessId}: ${productsListData.products.length} products list + ${topProducts.length} individual products`);
+      logger.info(`Successfully warmed cache for business ${businessId}: ${productsListData.products.length} products list + ${topProducts.length} individual products`);
     }
     
   } catch (error) {
-    console.error('Error warming cache:', error);
+    logger.error('Error warming cache:', error);
   }
 }
 
@@ -212,15 +213,15 @@ export async function checkCacheHealth() {
     const isHealthy = await productsCacheService.isHealthy();
     const stats = await productsCacheService.getStats();
     
-    console.log(`Cache health: ${isHealthy ? 'Healthy' : 'Unhealthy'}`);
+    logger.info(`Cache health: ${isHealthy ? 'Healthy' : 'Unhealthy'}`);
     
     if (stats) {
-      console.log('Cache stats:', stats);
+      logger.info('Cache stats:', stats);
     }
     
     return { healthy: isHealthy, stats };
   } catch (error) {
-    console.error('Error checking cache health:', error);
+    logger.error('Error checking cache health:', error);
     return { healthy: false, stats: null };
   }
 }
@@ -279,7 +280,7 @@ export async function getProductsWithFallback(businessId: number) {
     const staleResult = await productsCacheService.get(`products_list_${businessId}_stale`);
     
     if (staleResult.data) {
-      console.warn('Using stale cache data as fallback');
+      logger.warn('Using stale cache data as fallback');
       return { 
         products: staleResult.data, 
         source: 'stale_cache',
@@ -290,7 +291,7 @@ export async function getProductsWithFallback(businessId: number) {
     return { products: [], source: 'empty', timestamp: new Date().toISOString() };
     
   } catch (error) {
-    console.error('Error in getProductsWithFallback:', error);
+    logger.error('Error in getProductsWithFallback:', error);
     return { products: [], source: 'error', timestamp: new Date().toISOString() };
   }
 }

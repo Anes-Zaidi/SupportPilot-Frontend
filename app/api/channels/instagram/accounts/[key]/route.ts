@@ -86,8 +86,6 @@ export async function GET(req: Request, { params }: { params: { key: string } })
           name: accountName,
           picture,
         });
-
-        console.log("Instagram account found:", accountName, "with page_id:", pageId);
       }
     }
 

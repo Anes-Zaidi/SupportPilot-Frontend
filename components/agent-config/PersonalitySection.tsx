@@ -1,5 +1,5 @@
 import { FaUser, FaHandshake, FaSmile, FaCoffee, FaFire, FaHeart, FaGraduationCap } from "react-icons/fa";
-import { PersonalityTrait } from "@/app/(pages)/my-businesses/dashboard/[id]/agent-config/deafualt_values";
+import { PersonalityTrait } from "@/app/lib/deafualt_values";
 
 interface PersonalitySectionProps {
   personalities: PersonalityTrait[];

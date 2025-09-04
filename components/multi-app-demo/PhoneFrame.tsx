@@ -19,7 +19,7 @@ export const PhoneFrame: React.FC<PhoneFrameProps> = ({
   currentNotification
 }) => {
   return (
-    <div className="relative bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 rounded-[3rem] p-3 shadow-2xl mx-auto w-72 sm:w-80 md:w-96 transform hover:scale-105 transition-all duration-300">
+    <div className="relative bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 rounded-[3rem] p-3 shadow-2xl mx-auto w-72 sm:w-80 md:w-96 transform hover:scale-102 transition-all duration-300">
       {/* Phone Notch */}
       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-6 bg-black rounded-b-3xl z-20"></div>
       

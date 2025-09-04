@@ -6,6 +6,7 @@ import { CreateProductVariantRequest, Currency } from '@/app/lib/types/products.
 import { ApiResponse } from '@/app/lib/api/response';
 import { RetrieveProductEmbedding, storeProductEmbedding } from '@/app/lib/api/embedd';
 import { load_product_to_redis } from '@/app/lib/api/redis';
+import logger from '@/app/core/logger';
 
 export async function POST(req: Request) {
   try {
@@ -71,12 +72,12 @@ export async function POST(req: Request) {
       await storeProductEmbedding(product_id, full_product);
       result = await load_product_to_redis(full_product);
       if(result){
-        console.log("Product loaded to redis successfully");
+        logger.info("Product loaded to redis successfully");
       }else{
-        console.log("Product not loaded to redis");
+        logger.error("Product not loaded to redis");
       }
     } catch (embedErr: any) {
-      console.warn('Embedding pipeline failed, but variant created:', embedErr?.message || String(embedErr));
+      logger.warn('Embedding pipeline failed, but variant created:', embedErr?.message || String(embedErr));
     }
 
 
