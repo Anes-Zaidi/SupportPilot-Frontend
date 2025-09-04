@@ -65,6 +65,10 @@ interface Config {
   // Upstash Vector Configuration
   UPSTASH_VECTOR_REST_URL: string;
   UPSTASH_VECTOR_REST_TOKEN: string;
+
+  // Affiliate Configuration
+  AFFILIATE_COOKIE_NAME: string;
+  AFFILIATE_COOKIE_MAX_AGE: number;
 }
 
 class ConfigManager {
@@ -148,6 +152,10 @@ class ConfigManager {
       // Upstash Vector Configuration
       UPSTASH_VECTOR_REST_URL: process.env.UPSTASH_VECTOR_REST_URL || '',
       UPSTASH_VECTOR_REST_TOKEN: process.env.UPSTASH_VECTOR_REST_TOKEN || '',
+
+      // Affiliate Configuration
+      AFFILIATE_COOKIE_NAME: process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_NAME || 'affiliateId',
+      AFFILIATE_COOKIE_MAX_AGE: parseInt(process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_MAX_AGE || '86400'), // 1 day in seconds
     };
   }
 
@@ -243,6 +251,8 @@ export const {
   COHERE_KEY,
   UPSTASH_VECTOR_REST_URL,
   UPSTASH_VECTOR_REST_TOKEN,
+  AFFILIATE_COOKIE_NAME,
+  AFFILIATE_COOKIE_MAX_AGE,
 } = config;
 
 export default config;

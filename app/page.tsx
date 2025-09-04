@@ -7,7 +7,7 @@ import PlatformIntegrationAnimation from "../components/PlatformIntegrationAnima
 import Waitlist from "../components/Waitlist";
 import Footer from "../components/Footer";
 import { useTranslation } from "react-i18next";
-import AffiliationLink from "@/app/components/AffiliationLink";
+import AffiliationLink from "../components/AffiliationLink";
 
 export default function LandingPage() {
   const { t } = useTranslation("landing");

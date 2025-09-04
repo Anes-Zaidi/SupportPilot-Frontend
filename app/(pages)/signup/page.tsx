@@ -6,6 +6,7 @@ import { FaBolt, FaGoogle } from "react-icons/fa";
 import { Sparkles, Zap, Clock } from "lucide-react";
 import { TryAffiliate } from "../affiliate/actions";
 import { getCurrentSupabaseUser } from "@/app/lib/session";
+import { logger } from "@/app/core";
 
 export default function SignupPage() {
   const [loading, setLoading] = useState(false);
@@ -22,7 +23,9 @@ export default function SignupPage() {
       alert(error.message);
       setLoading(false);
     }
-    await TryAffiliate();
+
+    const result = await TryAffiliate();
+    logger.debug("Affiliate result:", result);
   };
 
   return (

@@ -5,15 +5,10 @@ import { getCurrentSupabaseUser, getSession } from "@/app/lib/session";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
 import { cookies } from "next/headers";
-
-// TODO: move to config file
-const _Config = {
-  AFFILIATE_COOKIE_NAME: "affiliateId",
-  AFFILIATE_COOKIE_MAX_AGE: 60 * 60 * 24,
-};
+import { AFFILIATE_COOKIE_NAME, AFFILIATE_COOKIE_MAX_AGE } from "@/app/core/config";
 
 function getAffiliateCookie(cookiesStore: ReadonlyRequestCookies) {
-  const affiliateId = cookiesStore.get(_Config.AFFILIATE_COOKIE_NAME);
+  const affiliateId = cookiesStore.get(AFFILIATE_COOKIE_NAME);
   return affiliateId?.value || null;
 }
 
@@ -22,14 +17,14 @@ function setAffiliateCookie(
   affiliateId: string
 ) {
   cookiesStore.set({
-    name: _Config.AFFILIATE_COOKIE_NAME,
-    maxAge: _Config.AFFILIATE_COOKIE_MAX_AGE,
+    name: AFFILIATE_COOKIE_NAME,
+    maxAge: AFFILIATE_COOKIE_MAX_AGE,
     value: affiliateId,
   });
 }
 
 function clearAffiliateCookie(cookiesStore: ReadonlyRequestCookies) {
-  cookiesStore.delete(_Config.AFFILIATE_COOKIE_NAME);
+  cookiesStore.delete(AFFILIATE_COOKIE_NAME);
 }
 
 // returns true if successful
