@@ -14,9 +14,8 @@ export default function Affiliation() {
     (async () => {
       if (!affiliateId) return;
       const result = await StoreAffilate(affiliateId);
-      alert(result);
     })();
-    // router.replace("/");
+    router.replace("/");
   }, []);
 
   return <>Affiliating...</>;
