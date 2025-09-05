@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResponse } from "@/app/lib/api/response";
+import { ApiResult } from "@/app/lib/api/response";
 import {
   semanticSearchProducts,
   hydrateMatchesWithProducts,
@@ -14,17 +14,23 @@ export async function GET(req: Request) {
     const url = new URL(req.url);
     const sp = url.searchParams;
 
-    const businessId = Number(sp.get("business_id") ?? sp.get("businessId") ?? "");
+    const businessId = Number(
+      sp.get("business_id") ?? sp.get("businessId") ?? ""
+    );
     const q = sp.get("q") || sp.get("query");
     const topK = Math.min(Math.max(Number(sp.get("topK") || 20), 1), 50);
     const hydrate = (sp.get("hydrate") || "false").toLowerCase() === "true";
-    const includeFullText = (sp.get("includeFullText") || "false").toLowerCase() === "true";
-    const maxFullText = Math.min(Math.max(Number(sp.get("maxFullText") || 3), 0), 10);
+    const includeFullText =
+      (sp.get("includeFullText") || "false").toLowerCase() === "true";
+    const maxFullText = Math.min(
+      Math.max(Number(sp.get("maxFullText") || 3), 0),
+      10
+    );
     const user_id = sp.get("user_id") || "";
 
     if (!Number.isFinite(businessId) || !q) {
       return NextResponse.json(
-        ApiResponse.error("Missing or invalid 'business_id' or 'q'"),
+        ApiResult.error("Missing or invalid 'business_id' or 'q'"),
         { status: 400 }
       );
     }
@@ -53,7 +59,7 @@ export async function GET(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResponse.success({
+      ApiResult.success({
         query: q,
         business_id: businessId,
         topK,
@@ -66,7 +72,7 @@ export async function GET(req: Request) {
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResponse.error(error?.message || String(error), "Test search failed"),
+      ApiResult.error(error?.message || String(error), "Test search failed"),
       { status: 500 }
     );
   }

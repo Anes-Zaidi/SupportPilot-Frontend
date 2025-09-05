@@ -1,35 +1,39 @@
 import { CohereClient } from "cohere-ai";
 import { Index } from "@upstash/vector";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-import type { AgentConfig, FAQ, BusinessPolicies } from "../types/businessConfig.types";
+import type {
+  AgentConfig,
+  FAQ,
+  BusinessPolicies,
+} from "../types/businessConfig.types";
 import type { BusinessDetails } from "../types/business.types";
-import { ApiResponse, ApiResponseType } from "../api/response";
+import { ApiResult, ApiResponseType } from "../api/response";
 import { PrivateSupabaseClient } from "../api/privateSupabaseClient";
 import { NextResponse } from "next/server";
 
 // Simple logger service
 class Logger {
   private context: string;
-  
+
   constructor(context: string) {
     this.context = context;
   }
-  
+
   info(message: string, data?: any) {
-    console.log(`[INFO] [${this.context}] ${message}`, data || '');
+    console.log(`[INFO] [${this.context}] ${message}`, data || "");
   }
-  
+
   warn(message: string, data?: any) {
-    console.warn(`[WARN] [${this.context}] ${message}`, data || '');
+    console.warn(`[WARN] [${this.context}] ${message}`, data || "");
   }
-  
+
   error(message: string, error?: any) {
-    console.error(`[ERROR] [${this.context}] ${message}`, error || '');
+    console.error(`[ERROR] [${this.context}] ${message}`, error || "");
   }
-  
+
   debug(message: string, data?: any) {
-    if (process.env.NODE_ENV === 'development') {
-      console.log(`[DEBUG] [${this.context}] ${message}`, data || '');
+    if (process.env.NODE_ENV === "development") {
+      console.log(`[DEBUG] [${this.context}] ${message}`, data || "");
     }
   }
 }
@@ -50,10 +54,13 @@ const index = new Index({
 });
 
 // Embed a batch of texts with retry and correct inputType
-async function embedTexts(texts: string[], inputType: "search_document" | "search_query" = "search_document"): Promise<number[][]> {
+async function embedTexts(
+  texts: string[],
+  inputType: "search_document" | "search_query" = "search_document"
+): Promise<number[][]> {
   const maxAttempts = 3;
   let lastError: any = null;
-  
+
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const resp = await cohere.embed({
@@ -61,16 +68,16 @@ async function embedTexts(texts: string[], inputType: "search_document" | "searc
         model: "embed-multilingual-v3.0",
         inputType,
       });
-      
+
       const embeddings = Array.isArray(resp.embeddings)
         ? (resp.embeddings as number[][])
         : (resp.embeddings as any).float;
-        
+
       return embeddings as number[][];
     } catch (err) {
       lastError = err;
       console.warn(`Embedding attempt ${attempt} failed:`, err);
-      
+
       if (attempt < maxAttempts) {
         const delay = 250 * attempt;
         console.log(`Retrying in ${delay}ms...`);
@@ -78,15 +85,18 @@ async function embedTexts(texts: string[], inputType: "search_document" | "searc
       }
     }
   }
-  
-  throw lastError || new Error("Failed to embed texts after all retry attempts");
+
+  throw (
+    lastError || new Error("Failed to embed texts after all retry attempts")
+  );
 }
 
 function buildDocs(config: AgentConfig): DocEntry[] {
   const docs: DocEntry[] = [];
 
   try {
-    const businessPolicies = (config?.businessPolicies || {}) as Partial<BusinessPolicies>;
+    const businessPolicies = (config?.businessPolicies ||
+      {}) as Partial<BusinessPolicies>;
     const faqs = Array.isArray(config?.faqs) ? (config.faqs as FAQ[]) : [];
 
     // FAQs → one doc per Q/A
@@ -97,15 +107,17 @@ function buildDocs(config: AgentConfig): DocEntry[] {
       if (text) docs.push({ name: "faq", id, text });
     }
 
-
     // Business policies → flatten key/value
     Object.entries(businessPolicies).forEach(([key, val]) => {
       if (val == null || val === "") return; // Skip empty values
-      docs.push({ name: "policies", id: `business_policies_${key}`, text: String(val) });
+      docs.push({
+        name: "policies",
+        id: `business_policies_${key}`,
+        text: String(val),
+      });
     });
-
   } catch (error) {
-    console.error('Error building documents:', error);
+    console.error("Error building documents:", error);
     // Return empty array if there's an error
     return [];
   }
@@ -113,21 +125,31 @@ function buildDocs(config: AgentConfig): DocEntry[] {
   return docs;
 }
 
-export async function updateBusinessAgentConfigToVector(businessId: string, config: AgentConfig): Promise<ApiResponse<string>>
-{
-  const logger = new Logger('updateBusinessAgentConfig');
-  
-  logger.info('Starting agent config update', { businessId, configKeys: Object.keys(config) });
-  
+export async function updateBusinessAgentConfigToVector(
+  businessId: string,
+  config: AgentConfig
+): Promise<ApiResult<string>> {
+  const logger = new Logger("updateBusinessAgentConfig");
+
+  logger.info("Starting agent config update", {
+    businessId,
+    configKeys: Object.keys(config),
+  });
+
   // Validate environment variables
-  if (!process.env.COHERE_KEY || !process.env.UPSTASH_VECTOR_REST_URL || !process.env.UPSTASH_VECTOR_REST_TOKEN) {
-    const error = "Missing required environment variables for embeddings or vector index.";
-    logger.error(error, { 
+  if (
+    !process.env.COHERE_KEY ||
+    !process.env.UPSTASH_VECTOR_REST_URL ||
+    !process.env.UPSTASH_VECTOR_REST_TOKEN
+  ) {
+    const error =
+      "Missing required environment variables for embeddings or vector index.";
+    logger.error(error, {
       hasCohereKey: !!process.env.COHERE_KEY,
       hasUpstashUrl: !!process.env.UPSTASH_VECTOR_REST_URL,
-      hasUpstashToken: !!process.env.UPSTASH_VECTOR_REST_TOKEN
+      hasUpstashToken: !!process.env.UPSTASH_VECTOR_REST_TOKEN,
     });
-    return ApiResponse.error(error);
+    return ApiResult.error(error);
   }
 
   // Validate businessId
@@ -135,85 +157,115 @@ export async function updateBusinessAgentConfigToVector(businessId: string, conf
   if (!Number.isFinite(bId) || bId <= 0) {
     const error = `Invalid businessId: ${businessId}`;
     logger.error(error, { businessId, parsedId: bId });
-    return ApiResponse.error(error);
+    return ApiResult.error(error);
   }
-  
-    logger.info('Environment validation passed', { businessId: bId });
-  
+
+  logger.info("Environment validation passed", { businessId: bId });
+
   // Validate config structure
-  if (!config || typeof config !== 'object') {
-    const error = 'Invalid config: config must be an object';
+  if (!config || typeof config !== "object") {
+    const error = "Invalid config: config must be an object";
     logger.error(error, { config });
-    return ApiResponse.error(error);
+    return ApiResult.error(error);
   }
-  
+
   // Check if config has at least some content to process
-  const hasContent = (
+  const hasContent =
     (Array.isArray(config.faqs) && config.faqs.length > 0) ||
-    (config.businessDetails && Object.keys(config.businessDetails).some(key => config.businessDetails?.[key as keyof BusinessDetails])) ||
-    (config.businessPolicies && Object.keys(config.businessPolicies || {}).some(key => (config.businessPolicies || {})[key as keyof BusinessPolicies]))
-  );
-  
+    (config.businessDetails &&
+      Object.keys(config.businessDetails).some(
+        (key) => config.businessDetails?.[key as keyof BusinessDetails]
+      )) ||
+    (config.businessPolicies &&
+      Object.keys(config.businessPolicies || {}).some(
+        (key) => (config.businessPolicies || {})[key as keyof BusinessPolicies]
+      ));
+
   if (!hasContent) {
-    const error = 'Config has no processable content (empty FAQs, business details, and policies)';
+    const error =
+      "Config has no processable content (empty FAQs, business details, and policies)";
     logger.warn(error, { config });
-    return ApiResponse.error(error);
+    return ApiResult.error(error);
   }
-  
+
   // 1) Remove old vectors for this business
   try {
-    logger.info('Attempting to delete old vectors', { businessId: bId });
-    
+    logger.info("Attempting to delete old vectors", { businessId: bId });
+
     // Upstash Vector JS supports delete with a filter
     // Align filter syntax with existing queries (no quotes around value)
-    const deleteResult = await (index as any).delete({ filter: `type="${BUSINESS_INFO_TYPE}"` });
-    logger.info('Successfully deleted old vectors', { deleteResult });
+    const deleteResult = await (index as any).delete({
+      filter: `type="${BUSINESS_INFO_TYPE}"`,
+    });
+    logger.info("Successfully deleted old vectors", { deleteResult });
   } catch (e) {
-    logger.warn('Failed to delete previous vectors', { error: e, businessId: bId });
+    logger.warn("Failed to delete previous vectors", {
+      error: e,
+      businessId: bId,
+    });
     // Continue with the process even if deletion fails
   }
 
   // 2) Build raw docs from config fields
-  logger.info('Building documents from config', { 
-    hasFaqs: Array.isArray(config?.faqs), 
+  logger.info("Building documents from config", {
+    hasFaqs: Array.isArray(config?.faqs),
     faqCount: Array.isArray(config?.faqs) ? config.faqs.length : 0,
     hasBusinessDetails: !!config?.businessDetails,
-    hasBusinessPolicies: !!config?.businessPolicies
+    hasBusinessPolicies: !!config?.businessPolicies,
   });
-  
+
   const docs = buildDocs(config);
-  logger.info('Documents built successfully', { docCount: docs.length, docTypes: docs.map(d => d.name) });
-  
+  logger.info("Documents built successfully", {
+    docCount: docs.length,
+    docTypes: docs.map((d) => d.name),
+  });
+
   if (docs.length === 0) {
-    logger.warn('No content to index for this configuration', { config });
-    return ApiResponse.success("No content to index for this configuration.");
+    logger.warn("No content to index for this configuration", { config });
+    return ApiResult.success("No content to index for this configuration.");
   }
 
   // 3) Chunk each doc and embed
-  logger.info('Starting text chunking and embedding process', { docCount: docs.length });
-  
-  const splitter = new RecursiveCharacterTextSplitter({ chunkSize: 1200, chunkOverlap: 150 });
+  logger.info("Starting text chunking and embedding process", {
+    docCount: docs.length,
+  });
+
+  const splitter = new RecursiveCharacterTextSplitter({
+    chunkSize: 1200,
+    chunkOverlap: 150,
+  });
   const vectors: Array<{ id: string; vector: number[]; metadata: any }> = [];
 
   for (const doc of docs) {
     try {
-      logger.debug('Processing document', { docId: doc.id, docName: doc.name, textLength: doc.text.length });
-      
+      logger.debug("Processing document", {
+        docId: doc.id,
+        docName: doc.name,
+        textLength: doc.text.length,
+      });
+
       const chunks = await splitter.splitText(doc.text);
       if (chunks.length === 0) {
-        logger.warn('No chunks produced for document', { docId: doc.id, docName: doc.name });
+        logger.warn("No chunks produced for document", {
+          docId: doc.id,
+          docName: doc.name,
+        });
         continue;
       }
-      
-      logger.debug('Text split into chunks', { docId: doc.id, chunkCount: chunks.length });
-      
-      const embeddings = await embedTexts(chunks, "search_document");
-      logger.debug('Embeddings generated', { docId: doc.id, embeddingCount: embeddings.length });
-      
-      embeddings.forEach((vector, idx) => {
 
-        if(typeof chunks[idx] === "object" && chunks[idx] !== null)
-        {
+      logger.debug("Text split into chunks", {
+        docId: doc.id,
+        chunkCount: chunks.length,
+      });
+
+      const embeddings = await embedTexts(chunks, "search_document");
+      logger.debug("Embeddings generated", {
+        docId: doc.id,
+        embeddingCount: embeddings.length,
+      });
+
+      embeddings.forEach((vector, idx) => {
+        if (typeof chunks[idx] === "object" && chunks[idx] !== null) {
           chunks[idx] = JSON.stringify(chunks[idx]);
         }
         vectors.push({
@@ -227,49 +279,67 @@ export async function updateBusinessAgentConfigToVector(businessId: string, conf
         });
       });
     } catch (error) {
-      logger.error('Failed to process document', { docId: doc.id, docName: doc.name, error });
+      logger.error("Failed to process document", {
+        docId: doc.id,
+        docName: doc.name,
+        error,
+      });
       // Continue with other documents
     }
   }
-  
-  logger.info('Text processing completed', { totalVectors: vectors.length });
+
+  logger.info("Text processing completed", { totalVectors: vectors.length });
 
   if (vectors.length === 0) {
-    logger.warn('No vectors produced; nothing to index', { businessId: bId });
-    return ApiResponse.success("No chunks produced; nothing to index.");
+    logger.warn("No vectors produced; nothing to index", { businessId: bId });
+    return ApiResult.success("No chunks produced; nothing to index.");
   }
 
   // 4) Bulk upsert to Upstash Vector
   try {
-    logger.info('Starting vector upsert', { vectorCount: vectors.length, businessId: bId });
-    
+    logger.info("Starting vector upsert", {
+      vectorCount: vectors.length,
+      businessId: bId,
+    });
+
     const upsertResult = await index.upsert(vectors as any);
-    logger.info('Vector upsert completed successfully', { upsertResult, businessId: bId });
-    
-    return ApiResponse.success(`Indexed ${vectors.length} chunks for business ${bId}.`);
+    logger.info("Vector upsert completed successfully", {
+      upsertResult,
+      businessId: bId,
+    });
+
+    return ApiResult.success(
+      `Indexed ${vectors.length} chunks for business ${bId}.`
+    );
   } catch (e: any) {
     const errorMessage = `Upstash upsert failed: ${e?.message || e}`;
-    logger.error(errorMessage, { error: e, businessId: bId, vectorCount: vectors.length });
-    return ApiResponse.error(errorMessage);
+    logger.error(errorMessage, {
+      error: e,
+      businessId: bId,
+      vectorCount: vectors.length,
+    });
+    return ApiResult.error(errorMessage);
   }
 }
 
+export async function updateBusinessDetailsToDB(
+  businessId: string,
+  config: AgentConfig
+): Promise<ApiResult<string>> {
+  const logger = new Logger("updateBusinessDetailsToDB");
+  logger.info("Starting business details update", {
+    businessId,
+    configKeys: Object.keys(config),
+  });
 
-
-export async function updateBusinessDetailsToDB(businessId: string, config: AgentConfig): Promise<ApiResponse<string>>
-{
-  const logger = new Logger('updateBusinessDetailsToDB');
-  logger.info('Starting business details update', { businessId, configKeys: Object.keys(config) });
-  
   const bId = Number(businessId);
   if (!Number.isFinite(bId) || bId <= 0) {
     const error = `Invalid businessId: ${businessId}`;
     logger.error(error, { businessId, parsedId: bId });
-    return NextResponse.json(ApiResponse.error(error), { status: 500 });
+    return NextResponse.json(ApiResult.error(error), { status: 500 });
   }
 
   try {
-
     const newBusinessDetails = {
       name: config.businessDetails?.name,
       identity: config.businessDetails?.identity,
@@ -278,7 +348,9 @@ export async function updateBusinessDetailsToDB(businessId: string, config: Agen
       business_id: bId,
       phone_number: config.businessDetails?.phone,
       email: config.businessDetails?.email,
-      work_hours: config.businessDetails?.workHours ? JSON.stringify(config.businessDetails.workHours) : null,
+      work_hours: config.businessDetails?.workHours
+        ? JSON.stringify(config.businessDetails.workHours)
+        : null,
     };
 
     const newAgentConfig = {
@@ -287,49 +359,74 @@ export async function updateBusinessDetailsToDB(businessId: string, config: Agen
       rules: config.rules,
     };
 
-    logger.info('Attempting to insert business details', { newBusinessDetails, newAgentConfig });
-
-    const insert_resp = await PrivateSupabaseClient
-      .from("business_details")
-      .upsert(newBusinessDetails, { 
-        onConflict: 'business_id',
-        ignoreDuplicates: false 
-      });
-    if (insert_resp.error) {
-      const errorMsg = insert_resp.error.message || insert_resp.error.details || insert_resp.error.hint || 'Unknown database error';
-      logger.error('Failed to insert new business details', { error: insert_resp.error, businessId: bId, details: newBusinessDetails });
-      return NextResponse.json(ApiResponse.error(`Database insert failed: ${errorMsg}`), { status: 500 });
-    }
-
-    const insert_agent_config_resp = await PrivateSupabaseClient
-      .from("copilot_config")
-      .upsert(newAgentConfig, { 
-        onConflict: 'business_id',
-        ignoreDuplicates: false 
-      });
-    logger.info('Agent config insert response', { response: insert_agent_config_resp, hasError: !!insert_agent_config_resp.error });
-    
-    if (insert_agent_config_resp.error) {
-      const errorMsg = insert_agent_config_resp.error.message || insert_agent_config_resp.error.details || insert_agent_config_resp.error.hint || 'Unknown database error';
-      logger.error('Failed to insert new agent config', { 
-        error: insert_agent_config_resp.error, 
-        errorObject: JSON.stringify(insert_agent_config_resp.error),
-        businessId: bId, 
-        config: newAgentConfig 
-      });
-      return NextResponse.json(ApiResponse.error(`Agent config insert failed: ${errorMsg}`), { status: 500 });
-    }
-
-    logger.info('New business details inserted successfully', { businessId: bId });
-
-    return ApiResponse.success("Business details updated successfully.");
-  } catch (error: any) {
-    logger.error('Failed to update business details', { 
-      error: error.message || error, 
-      errorStack: error.stack,
-      businessId: bId 
+    logger.info("Attempting to insert business details", {
+      newBusinessDetails,
+      newAgentConfig,
     });
-    return ApiResponse.error(`Unexpected error: ${error.message || error}`);
+
+    const insert_resp = await PrivateSupabaseClient.from(
+      "business_details"
+    ).upsert(newBusinessDetails, {
+      onConflict: "business_id",
+      ignoreDuplicates: false,
+    });
+    if (insert_resp.error) {
+      const errorMsg =
+        insert_resp.error.message ||
+        insert_resp.error.details ||
+        insert_resp.error.hint ||
+        "Unknown database error";
+      logger.error("Failed to insert new business details", {
+        error: insert_resp.error,
+        businessId: bId,
+        details: newBusinessDetails,
+      });
+      return NextResponse.json(
+        ApiResult.error(`Database insert failed: ${errorMsg}`),
+        { status: 500 }
+      );
+    }
+
+    const insert_agent_config_resp = await PrivateSupabaseClient.from(
+      "copilot_config"
+    ).upsert(newAgentConfig, {
+      onConflict: "business_id",
+      ignoreDuplicates: false,
+    });
+    logger.info("Agent config insert response", {
+      response: insert_agent_config_resp,
+      hasError: !!insert_agent_config_resp.error,
+    });
+
+    if (insert_agent_config_resp.error) {
+      const errorMsg =
+        insert_agent_config_resp.error.message ||
+        insert_agent_config_resp.error.details ||
+        insert_agent_config_resp.error.hint ||
+        "Unknown database error";
+      logger.error("Failed to insert new agent config", {
+        error: insert_agent_config_resp.error,
+        errorObject: JSON.stringify(insert_agent_config_resp.error),
+        businessId: bId,
+        config: newAgentConfig,
+      });
+      return NextResponse.json(
+        ApiResult.error(`Agent config insert failed: ${errorMsg}`),
+        { status: 500 }
+      );
+    }
+
+    logger.info("New business details inserted successfully", {
+      businessId: bId,
+    });
+
+    return ApiResult.success("Business details updated successfully.");
+  } catch (error: any) {
+    logger.error("Failed to update business details", {
+      error: error.message || error,
+      errorStack: error.stack,
+      businessId: bId,
+    });
+    return ApiResult.error(`Unexpected error: ${error.message || error}`);
   }
 }
-

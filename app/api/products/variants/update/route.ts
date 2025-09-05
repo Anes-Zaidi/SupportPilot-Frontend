@@ -1,9 +1,8 @@
-import { NextResponse } from 'next/server';
-import { PrivateSupabaseClient } from '../../../../lib/api/privateSupabaseClient';
-import { verifyBusinessOwnership } from '../../../../lib/business/verifyBusinessOwnership';
-import { ApiResponse } from '@/app/lib/api/response';
-import { UpdateProductVariantRequest } from '@/app/lib/types/products.types';
-
+import { NextResponse } from "next/server";
+import { PrivateSupabaseClient } from "../../../../lib/api/privateSupabaseClient";
+import { verifyBusinessOwnership } from "../../../../lib/business/verifyBusinessOwnership";
+import { ApiResult } from "@/app/lib/api/response";
+import { UpdateProductVariantRequest } from "@/app/lib/types/products.types";
 
 export async function PUT(req: Request) {
   try {
@@ -15,7 +14,7 @@ export async function PUT(req: Request) {
 
     if (!business_id || !product_id || !user_id) {
       return NextResponse.json(
-        ApiResponse.error('business_id, product_id and user_id are required'),
+        ApiResult.error("business_id, product_id and user_id are required"),
         { status: 400 }
       );
     }
@@ -30,10 +29,11 @@ export async function PUT(req: Request) {
     } else {
       // Fallback: find the first variant of this product that matches the provided description (if any)
       // In a real setup, the FE should always send the product_variant_id
-      const { data: pv, error: pvErr } = await PrivateSupabaseClient
-        .from('product_variant')
-        .select('id')
-        .eq('product_id', product_id)
+      const { data: pv, error: pvErr } = await PrivateSupabaseClient.from(
+        "product_variant"
+      )
+        .select("id")
+        .eq("product_id", product_id)
         .limit(1)
         .maybeSingle();
       if (pvErr) throw new Error(pvErr.message);
@@ -41,7 +41,9 @@ export async function PUT(req: Request) {
     }
 
     if (!productVariantId) {
-      return NextResponse.json(ApiResponse.error('Product variant not found'), { status: 404 });
+      return NextResponse.json(ApiResult.error("Product variant not found"), {
+        status: 404,
+      });
     }
 
     // Prepare patch fields for product_variant table
@@ -50,35 +52,39 @@ export async function PUT(req: Request) {
     if (data.quantity !== undefined) patch.quantity = Number(data.quantity);
     if (data.is_active !== undefined) patch.is_active = !!data.is_active;
 
-    if(data.variant_options){
+    if (data.variant_options) {
       patch.variant_options = data.variant_options;
     }
 
     // Update the product_variant core fields
-    const { error: updateErr } = await PrivateSupabaseClient
-      .from('product_variant')
+    const { error: updateErr } = await PrivateSupabaseClient.from(
+      "product_variant"
+    )
       .update(patch)
-      .eq('id', productVariantId)
-      .eq('product_id', product_id)
-      .eq('business_id', business_id);
+      .eq("id", productVariantId)
+      .eq("product_id", product_id)
+      .eq("business_id", business_id);
     if (updateErr) throw new Error(updateErr.message);
 
-
     // Return the updated record
-    const { data: updated, error: fetchErr } = await PrivateSupabaseClient
-      .from('product_variant')
-      .select('*')
-      .eq('id', productVariantId)
+    const { data: updated, error: fetchErr } = await PrivateSupabaseClient.from(
+      "product_variant"
+    )
+      .select("*")
+      .eq("id", productVariantId)
       .single();
     if (fetchErr) throw new Error(fetchErr.message);
 
-    return NextResponse.json(ApiResponse.success(updated, 'Variant updated successfully'));
+    return NextResponse.json(
+      ApiResult.success(updated, "Variant updated successfully")
+    );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResponse.error(error.message || String(error), 'Failed to update variant'),
+      ApiResult.error(
+        error.message || String(error),
+        "Failed to update variant"
+      ),
       { status: 400 }
     );
   }
 }
-
-

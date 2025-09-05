@@ -1,24 +1,25 @@
-export class ApiResponse<T> {
-  static success<T>(data: T, message = "Success"): ApiResponse<T> {
+export namespace ApiResponse {
+  export function success<T>(data: T): ApiResult<T> {
     return {
       success: true,
       data,
-      message,
     };
   }
 
-  static error<T = null>(message = "Error", error?: string): ApiResponse<T> {
+  export function error<T>(...messages: string[]): ApiResult<T> {
     return {
       success: false,
-      message,
-      error,
+      error: messages.join(" "),
     };
   }
 }
 
-export type ApiResponseType<T> = {
-  success: boolean;
-  data?: T;
-  message?: string;
-  error?: string;
-};
+export type ApiResult<T> =
+  | {
+      success: true;
+      data: T;
+    }
+  | {
+      success: false;
+      error: string;
+    };

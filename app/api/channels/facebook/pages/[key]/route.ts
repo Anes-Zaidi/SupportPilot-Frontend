@@ -1,30 +1,32 @@
 import { NextResponse } from "next/server";
-import { ApiResponse } from "@/app/lib/api/response";
+import { ApiResult } from "@/app/lib/api/response";
 import { redis } from "@/app/lib/redis";
 import { FacebookPageMetadata } from "@/app/lib/types/facebook.types";
 import { v4 as uuidv4 } from "uuid";
 
 const FB_GRAPH_VERSION = "v23.0";
 
-export async function GET(req: Request, { params }: { params: { key: string } }) {
+export async function GET(
+  req: Request,
+  { params }: { params: { key: string } }
+) {
   try {
     const { key } = await params;
 
     // Get payload from Redis
     const value = await redis.get(key);
     if (!value) {
-      return NextResponse.json(
-        ApiResponse.error("Payload not found in Redis"),
-        { status: 404 }
-      );
+      return NextResponse.json(ApiResult.error("Payload not found in Redis"), {
+        status: 404,
+      });
     }
 
     let payload;
     try {
       // Handle case where value might already be parsed
-      if (typeof value === 'string') {
+      if (typeof value === "string") {
         payload = JSON.parse(value);
-      } else if (typeof value === 'object' && value !== null) {
+      } else if (typeof value === "object" && value !== null) {
         payload = value; // Already an object
       } else {
         throw new Error(`Unexpected value type: ${typeof value}`);
@@ -33,7 +35,7 @@ export async function GET(req: Request, { params }: { params: { key: string } })
       console.error("JSON parse error:", parseError);
       console.error("Value that failed to parse:", value);
       return NextResponse.json(
-        ApiResponse.error(`Invalid JSON in Redis: ${parseError}`),
+        ApiResult.error(`Invalid JSON in Redis: ${parseError}`),
         { status: 500 }
       );
     }
@@ -41,7 +43,7 @@ export async function GET(req: Request, { params }: { params: { key: string } })
 
     if (!longToken) {
       return NextResponse.json(
-        ApiResponse.error("Long token not found in payload"),
+        ApiResult.error("Long token not found in payload"),
         { status: 400 }
       );
     }
@@ -57,7 +59,7 @@ export async function GET(req: Request, { params }: { params: { key: string } })
 
     if (!pagesResponse.ok) {
       return NextResponse.json(
-        ApiResponse.error(`Facebook API error: ${pagesResponse.statusText}`),
+        ApiResult.error(`Facebook API error: ${pagesResponse.statusText}`),
         { status: pagesResponse.status }
       );
     }
@@ -95,26 +97,28 @@ export async function GET(req: Request, { params }: { params: { key: string } })
         picture,
       });
 
-
       // Small delay to avoid rate limiting
-      await new Promise(resolve => setTimeout(resolve, 100));
+      await new Promise((resolve) => setTimeout(resolve, 100));
     }
 
     // Store access tokens in Redis for 10 minutes
-    await redis.set(pageRetrievalKey, JSON.stringify(pagesAccessTokens), { ex: 600 });
+    await redis.set(pageRetrievalKey, JSON.stringify(pagesAccessTokens), {
+      ex: 600,
+    });
 
     return NextResponse.json(
-      ApiResponse.success(
-        {pagesMetadata, pageRetrievalKey},
+      ApiResult.success(
+        { pagesMetadata, pageRetrievalKey },
         "Pages retrieved successfully"
       ),
       { status: 200 }
     );
-
   } catch (error: any) {
     console.error("Error in Facebook pages route:", error);
     return NextResponse.json(
-      ApiResponse.error(`Failed to get payload from Redis: ${error.message || String(error)}`),
+      ApiResult.error(
+        `Failed to get payload from Redis: ${error.message || String(error)}`
+      ),
       { status: 500 }
     );
   }

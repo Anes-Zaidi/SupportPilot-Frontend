@@ -14,6 +14,7 @@ import AffiliationLink from "@/components/AffiliationLink";
 
 import { CacheAffiliate, StoreAffiliate } from "@/app/actions";
 import { getCurrentSupabaseUser } from "./lib/session";
+import Leaderboard from "@/components/Leaderboard";
 
 export default function LandingPage() {
   const { t } = useTranslation("landing");
@@ -51,6 +52,7 @@ export default function LandingPage() {
           <Hero />
           <Features />
           <Waitlist />
+          <Leaderboard />
           <AffiliationLink />
         </main>
         <Footer />
