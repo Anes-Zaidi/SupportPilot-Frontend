@@ -2,6 +2,13 @@ import { useState, useEffect, useRef } from 'react';
 import { AppScreen, Notification } from '../types';
 import { initialScreens, conversationQueue, notificationQueue } from '../config';
 
+// generate unique IDs
+let messageIdCounter = 0;
+const generateUniqueId = () => {
+  messageIdCounter += 1;
+  return `${Date.now()}-${messageIdCounter}`;
+};
+
 export const useMultiAppDemo = (autoStart: boolean = true) => {
   const [screens, setScreens] = useState<AppScreen[]>([]);
   const [currentApp, setCurrentApp] = useState<string>('facebook');
@@ -50,7 +57,7 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
             ? {
                 ...screen,
                 messages: [...screen.messages, {
-                  id: Date.now().toString(),
+                  id: generateUniqueId(),
                   sender: 'ai',
                   text: "I can see your order #12345 is currently being processed and will ship tomorrow. You'll receive a tracking number via email.",
                   time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -107,7 +114,7 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
             customerName: currentConversation.customerName,
             messages: [
               { 
-                id: Date.now().toString(),
+                id: generateUniqueId(),
                 sender: 'customer', 
                 text: currentConversation.message, 
                 time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
@@ -136,13 +143,13 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
                 ...screen,
                 messages: [
                   { 
-                    id: (Date.now() - 1000).toString(), // Slightly earlier timestamp
+                    id: generateUniqueId(),
                     sender: 'customer', 
                     text: currentConversation.message, 
                     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                   },
                   {
-                    id: Date.now().toString(),
+                    id: generateUniqueId(),
                     sender: 'ai',
                     text: currentConversation.response,
                     time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })

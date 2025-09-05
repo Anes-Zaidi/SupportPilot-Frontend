@@ -15,43 +15,29 @@ import {
 export default function Hero() {
   const { t } = useTranslation('landing');
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative w-full min-h-screen flex items-top justify-center overflow-hidden">
       {/* Modern Blue/Cyan Background */}
       <div className="absolute inset-0 bg-gradient-to-br from-white via-cyan-50 to-blue-100"></div>
       
-      {/* Geometric Pattern Overlay */}
-      <div className="absolute inset-0 opacity-40">
-        <div className="absolute top-0 left-0 w-full h-full" style={{
-          backgroundImage: `radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-                           radial-gradient(circle at 75% 75%, rgba(6, 182, 212, 0.1) 0%, transparent 50%)`
-        }}></div>
-      </div>
-      
-      {/* Subtle Grid Pattern */}
-      <div className="absolute inset-0 opacity-20" style={{
-        backgroundImage: `linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-                         linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px)`,
-        backgroundSize: '40px 40px'
-      }}></div>
-      
-      <div className="relative w-full mx-auto px-4 py-10">
+      <div className="relative w-full mx-auto px-4 py-5">
         {/* Grid Layout: Text on Left, Phone on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           
           {/* Left Column - Text Content */}
-          <div className="text-center md:text-left ">
+          <div className="text-center md:text-left mt-10">
             {/* Main Headline */}
-            <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-6 leading-tight">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">
               <span className="block">{t('hero.title')}</span>
-              <span className="block">{t('hero.subtitle')}</span>
-              <span className="inline-flex items-center gap-4">  
-                <span className="text-gray-900">{ALWAYS_AVAILABLE}</span>
-                <FaBolt className="text-blue-500 w-8 h-8 md:w-12 md:h-12" />
-              </span>
+              <div className="">
+                {t('hero.subtitle')}
+                <span className="inline-flex items-center gap-4">  
+
+                </span>
+              </div>
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-xl  md:text-2xl text-gray-600 mb-12 max-w-2xl leading-relaxed">
+            <p className="text-md  md:text-xl text-gray-600 mb-12 max-w-2xl leading-relaxed">
               {t('hero.description')}
               <br />
             </p>
@@ -75,7 +61,7 @@ export default function Hero() {
           </div>
 
           {/* Right Column - Phone Animation */}
-          <div className="flex justify-center lg:justify-end ">
+          <div className="flex justify-center lg:justify-end">
             <div className="">
               <MultiAppDemo autoStart={true} />
             </div>

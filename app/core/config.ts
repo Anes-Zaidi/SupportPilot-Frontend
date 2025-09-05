@@ -11,6 +11,7 @@ interface Config {
   // Supabase Configuration
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
+  SUPABASE_ROLE_KEY: string;
 
   // Upstash Configuration
   UPSTASH_REDIS_REST_URL: string;
@@ -69,11 +70,14 @@ interface Config {
   // Affiliate Configuration
   AFFILIATE_COOKIE_NAME: string;
   AFFILIATE_COOKIE_MAX_AGE: number;
+
+  // Client URL
+  CLIENT_URL: string;
 }
 
 class ConfigManager {
   private static instance: ConfigManager;
-  private config: Config;
+  private config: Config; 
 
   private constructor() {
     this.config = this.loadConfig();
@@ -98,6 +102,7 @@ class ConfigManager {
       // Supabase Configuration
       SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
       SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_KEY || '',
+      SUPABASE_ROLE_KEY: process.env.SP_SERVICE_ROLE_KEY || '',
 
       // Upstash Configuration
       UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || '',
@@ -113,7 +118,7 @@ class ConfigManager {
       IS_PRODUCTION: nodeEnv === 'production',
       
       // App Configuration
-      APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || 'AceKya AI',
+      APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || 'EcomCopilot',
       APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0',
       
       // API Timeouts (in milliseconds)
@@ -156,6 +161,9 @@ class ConfigManager {
       // Affiliate Configuration
       AFFILIATE_COOKIE_NAME: process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_NAME || 'affiliateId',
       AFFILIATE_COOKIE_MAX_AGE: parseInt(process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_MAX_AGE || '86400'), // 1 day in seconds
+
+      // Client URL
+      CLIENT_URL: process.env.NEXT_PUBLIC_CLIENT_URL || 'http://localhost:3000',
     };
   }
 
@@ -163,6 +171,7 @@ class ConfigManager {
     const requiredFields: (keyof Config)[] = [
       'SUPABASE_URL',
       'SUPABASE_ANON_KEY',
+      'SUPABASE_ROLE_KEY',
     ];
 
     const missingFields = requiredFields.filter(field => !this.config[field]);
@@ -225,6 +234,7 @@ export const {
   BACKEND_URL,
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
+  SUPABASE_ROLE_KEY,
   ENCRYPTION_KEY,
   ALGORITHM,
   NODE_ENV,
@@ -253,6 +263,7 @@ export const {
   UPSTASH_VECTOR_REST_TOKEN,
   AFFILIATE_COOKIE_NAME,
   AFFILIATE_COOKIE_MAX_AGE,
+  CLIENT_URL,
 } = config;
 
 export default config;

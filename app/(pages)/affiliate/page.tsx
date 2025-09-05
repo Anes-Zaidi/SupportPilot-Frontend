@@ -7,7 +7,7 @@ import { StoreAffilate } from "./actions";
 
 export default function Affiliation() {
   const searchParams = useSearchParams();
-  const affiliateId = searchParams.get("affiliateId");
+  const affiliateId = searchParams?.get("affiliateId");
   const router = useRouter();
 
   useEffect(() => {

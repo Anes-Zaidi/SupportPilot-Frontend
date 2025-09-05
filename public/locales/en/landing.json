@@ -66,7 +66,10 @@
   "betaAccess": {
     "title": "Get Beta Access",
     "subtitle": "Sign up now and get exclusive beta access to EcomCopilot",
-    "signUpButton": "Sign Up Now"
+    "signUpButton": "Sign Up Now",
+    "requestBeta": "Request Beta Access",
+    "requestBetaSuccess": "Beta Access Requested successfully",
+    "requestBetaDescription": "We'll review your request and get back to you shortly via email."     
   },
   "navigation": {
     "features": "Features",

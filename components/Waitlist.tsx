@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import { z } from "zod";
 import { BUSINESSES_WAITING, RESPONSE_TIME_DISPLAY, ALWAYS_AVAILABLE } from "../app/core/constants";
-
+import BetaAccess from "./BetaAccess";
 
 const WaitlistFormSchema = z.object({
   email: z.string().email('invalid_email'),
@@ -413,26 +413,8 @@ export default function Waitlist() {
           </div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center mt-16" id="beta-access">
-          <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              {t('waitlist.bottomCta.title')}
-            </h3>
-            <p className="text-gray-600 mb-6">
-              {t('waitlist.bottomCta.description')}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link 
-              href="/signup"
-              className="inline-flex items-center bg-gradient-to-r from-cyan-600 to-blue-600 text-white px-8 py-4 rounded-lg hover:from-cyan-700 hover:to-blue-700 transition-all duration-200 font-semibold text-lg shadow-lg"
-            >
-              <FaRocket className="w-5 h-5 mr-2" />
-              {t('betaAccess.signUpButton')}
-            </Link>
-            </div>
-          </div>
-        </div>
+        {/* Beta access section */}
+          <BetaAccess />
       </div>
     </section>
   );
