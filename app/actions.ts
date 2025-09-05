@@ -41,7 +41,7 @@ export async function StoreAffiliate(userId: string): Promise<ApiResult<null>> {
   const doStore = async (): Promise<ApiResult<null>> => {
     const affiliateId = cookiesStore.get(config.AFFILIATE_COOKIE_NAME)?.value;
     if (!affiliateId) {
-      logger.error("[StoreAffiliate] You don't have an affiliate");
+      // logger.error("[StoreAffiliate] You don't have an affiliate");
       return ApiResponse.error("You don't have an affiliate");
     }
 
@@ -97,14 +97,20 @@ export type Affiliation = {
 export async function fetchTopAffiliations(
   n: number
 ): Promise<ApiResult<Affiliation[]>> {
-  const { data, error } = await PrivateSupabaseClient.from("affiliate")
-    .select("id, affiliations")
-    .order("array_length(affiliations, 1)", { ascending: false })
+  const { data, error } = await PrivateSupabaseClient.from(
+    "affiliate_with_count"
+  )
+    .select("id, affiliations_count")
+    .order("affiliations_count", { ascending: false })
     .limit(n);
   if (error || !data) {
     logger.error(
-      "[fetchTopAffiliations] Failed to fetch top affiliations:",
-      error?.message
+      `[fetchTopAffiliations] Failed to fetch top affiliations:, ${JSON.stringify(
+        {
+          error,
+          data,
+        }
+      )}`
     );
     return ApiResponse.error(
       "Failed to fetch top affiliations:",
@@ -132,9 +138,7 @@ export async function fetchTopAffiliations(
   const ret = data.map((affiliation_record) => ({
     userId: affiliation_record.id,
     username: profileMap.get(affiliation_record.id) ?? "Unknown",
-    invites: Array.isArray(affiliation_record.affiliations)
-      ? affiliation_record.affiliations.length
-      : 0,
+    invites: affiliation_record.affiliations_count || 0,
   }));
   return ApiResponse.success(ret);
 }
@@ -143,9 +147,9 @@ export async function fetchUserAffiliation(
   userId: string
 ): Promise<ApiResult<Affiliation>> {
   const { data: affiliate, error } = await PrivateSupabaseClient.from(
-    "affiliate"
+    "affiliate_with_count"
   )
-    .select("id, affiliations")
+    .select("id, affiliations_count")
     .eq("id", userId)
     .single();
   if (error || !affiliate) {
@@ -178,9 +182,7 @@ export async function fetchUserAffiliation(
   const ret = {
     userId: affiliate.id,
     username: profile.name ?? "Unknown",
-    invites: Array.isArray(affiliate.affiliations)
-      ? affiliate.affiliations.length
-      : 0,
+    invites: affiliate.affiliations_count || 0,
   };
   return ApiResponse.success(ret);
 }
@@ -190,10 +192,11 @@ export async function fetchUserAffiliationRank(
   userId: string
 ): Promise<ApiResult<number>> {
   // Fetch all affiliates ordered by number of invites descending
-  const { data, error } = await PrivateSupabaseClient.from("affiliate")
-    .select("id, affiliations")
-    .order("array_length(affiliations, 1)", { ascending: false });
-
+  const { data, error } = await PrivateSupabaseClient.from(
+    "affiliate_with_count"
+  )
+    .select("id, affiliations_count")
+    .order("affiliations_count", { ascending: false });
   if (error || !data) {
     logger.error(
       "[fetchUserAffiliationRank] Failed to fetch affiliations for ranking:",
@@ -209,7 +212,6 @@ export async function fetchUserAffiliationRank(
   const rank = data.findIndex(
     (affiliation_record) => affiliation_record.id === userId
   );
-
   if (rank === -1) {
     logger.error("[fetchUserAffiliationRank] User not found in affiliations");
     return ApiResponse.error("User not found in affiliations");
