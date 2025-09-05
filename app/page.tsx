@@ -12,7 +12,8 @@ import Waitlist from "@/components/Waitlist";
 import Features from "@/components/Features";
 import AffiliationLink from "@/components/AffiliationLink";
 
-import { CacheAffiliate } from "@/app/actions";
+import { CacheAffiliate, StoreAffiliate } from "@/app/actions";
+import { getCurrentSupabaseUser } from "./lib/session";
 
 export default function LandingPage() {
   const { t } = useTranslation("landing");
@@ -20,17 +21,22 @@ export default function LandingPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const affiliateId = searchParams.get("affiliateId");
+
   useEffect(() => {
     (async () => {
       if (!affiliateId) return;
-      const result = await CacheAffiliate(affiliateId);
-      logger.info(
-        result ? "Affiliate stored successfully" : "Failed to store affiliate",
-        affiliateId
-      );
+      await CacheAffiliate(affiliateId);
     })();
-    // router.replace("/");
+    router.replace("/");
   }, [affiliateId]);
+
+  useEffect(() => {
+    (async () => {
+      const user = await getCurrentSupabaseUser();
+      if (!user) return;
+      await StoreAffiliate(user.id);
+    })();
+  }, []);
 
   return (
     <>
