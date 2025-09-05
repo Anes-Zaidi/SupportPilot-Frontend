@@ -21,7 +21,7 @@ import {
 
 export default function ProductsPage() {
   const { t } = useTranslation('common');
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
   const [user, setUser] = useState<User | null>(null);

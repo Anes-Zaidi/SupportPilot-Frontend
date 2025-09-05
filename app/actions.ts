@@ -1,24 +1,24 @@
 "use server";
 
-import { getCurrentSupabaseUser, getSession } from "@/app/lib/session";
+import { getCurrentSupabaseUser } from "@/app/lib/session";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
-import { cookies } from "next/headers";
 import { config } from "@/app/core";
+import { ApiResponse } from "./lib/api/response";
+import { cookies } from "next/headers";
 
 // returns true if successful
-export async function StoreAffilate(affiliateId: string): Promise<boolean> {
-  // make sure user is not affiliating themselves
-  const session = await getSession();
-  if (session && session.user.id == affiliateId) return false;
-
-  // make sure affiliateId is valid
+export async function CacheAffiliate(
+  affiliateId: string
+): Promise<ApiResponse<null>> {
+  // make sure affiliateId is valid,
+  // TODO: make sure the user deosn't try to affiliate themselves
   const { data: affiliate_user, error } = await PrivateSupabaseClient.from(
     "profile"
   )
     .select("id")
     .eq("id", affiliateId)
     .single();
-  if (error || !affiliate_user) return false;
+  if (error || !affiliate_user) return ApiResponse.error("Invalid affiliate");
 
   // store affiliateId in cookie for 1 day
   const cookiesStore = await cookies();
@@ -28,29 +28,26 @@ export async function StoreAffilate(affiliateId: string): Promise<boolean> {
     value: affiliateId,
   });
 
-  return true;
+  return ApiResponse.success(null);
 }
 
 // returns true if successful
-export async function TryAffiliate(): Promise<boolean> {
-  // check if affiliateId cookie exists, done on server side for security
+// TODO: don't trust userId passed in, get from session instead
+export async function StoreAffiliate(
+  userId: string
+): Promise<ApiResponse<null>> {
   const cookiesStore = await cookies();
-  const affiliateId = cookiesStore.get(config.AFFILIATE_COOKIE_NAME)?.value;
-  if (!affiliateId) return false;
 
-  // make sure user is not affiliating themselves
-  const session = await getSession();
-  if (session && session.user.id == affiliateId) return false;
+  const affiliateId = cookiesStore.get(config.AFFILIATE_COOKIE_NAME)?.value;
+  if (affiliateId && userId == affiliateId)
+    return ApiResponse.error("You cannot affiliate yourself");
 
   // increment affiliations count on affiliate's profile
-  const { error } = await PrivateSupabaseClient.rpc("increment_field", {
-    table_name: "profile",
-    row_id: affiliateId,
-    column_name: "affiliations",
-    amount: 1,
+  const { error } = await PrivateSupabaseClient.from("affiliations").insert({
+    affiliate_id: affiliateId,
+    user_id: userId,
   });
-  if (error) return false;
+  if (error) return ApiResponse.error(error.message);
 
-  cookiesStore.delete(config.AFFILIATE_COOKIE_NAME);
-  return true;
+  return ApiResponse.success(null);
 }

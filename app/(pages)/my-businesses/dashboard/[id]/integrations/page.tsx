@@ -28,6 +28,7 @@ import { BusinessLayout } from "@/components/business";
 import StatsOverview from "./components/StatsOverview";
 import CategoryGrid from "./components/CategoryGrid";
 import { Integration } from "./components/types";
+import routes from "@/app/lib/routes";
 
 
 const integrations: Integration[] = [
@@ -146,12 +147,12 @@ export default function IntegrationsPage() {
     <BusinessLayout
       title="Integrations"
       subtitle="Connect your platforms to enable AI-powered customer service"
+      className="p-4 sm:p-6 lg:p-8"
       breadcrumbs={[
-        { label: "My Business", href: "/my-businesses" },
-        { label: "Dashboard", href: `/my-businesses/dashboard/${id}` },
+        { label: "My Business", href: routes.myBusinesses },
+        { label: "Dashboard", href: routes.DashboardId(id) },
         { label: "Integrations" }
       ]}
-      className="p-4 sm:p-6 lg:p-8"
     >
       <div className="max-w-7xl mx-auto space-y-8">
         
@@ -178,95 +179,6 @@ export default function IntegrationsPage() {
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
-            <StatsOverview />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">       
-              {/* Quick Setup */}
-              <Card className="bg-gradient-to-br from-blue-50 to-indigo-50 border-blue-200">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-blue-700">
-                    <Zap className="w-5 h-5" />
-                    Quick Setup
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-blue-600">Get started with the most popular integrations</p>
-                  <div className="space-y-2">
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-blue-300 text-blue-700 hover:bg-blue-50"
-                      onClick={() => window.location.href = `/my-businesses/dashboard/${id}/integrations/ecommerce/shopify`}
-                    >
-                      <Store className="w-4 h-4 mr-2" />
-                      Connect Shopify Store
-                      <ArrowRight className="w-4 h-4 ml-auto" />
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-blue-300 text-blue-700 hover:bg-blue-50"
-                      onClick={() => window.location.href = `/my-businesses/dashboard/${id}/integrations/social/facebook`}
-                    >
-                      <FaFacebook className="w-4 h-4 mr-2" />
-                      Connect Facebook Page
-                      <ArrowRight className="w-4 h-4 ml-auto" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Setup Guide */}
-              <Card className="bg-gradient-to-br from-green-50 to-emerald-50 border-green-200">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-green-700">
-                    <BookOpen className="w-5 h-5" />
-                    Need Help?
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-sm text-green-600">Get guidance on setting up your integrations</p>
-                  <div className="space-y-2">
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-green-300 text-green-700 hover:bg-green-50"
-                      onClick={() => window.location.href = `/my-businesses/dashboard/${id}/integrations/setup/guide`}
-                    >
-                      <BookOpen className="w-4 h-4 mr-2" />
-                      Setup Guide
-                      <ArrowRight className="w-4 h-4 ml-auto" />
-                    </Button>
-                    <Button 
-                      variant="outline" 
-                      className="w-full justify-start border-green-300 text-green-700 hover:bg-green-50"
-                      onClick={() => window.location.href = `/my-businesses/dashboard/${id}/integrations/setup/troubleshoot`}
-                    >
-                      <Settings className="w-4 h-4 mr-2" />
-                      Troubleshooting
-                      <ArrowRight className="w-4 h-4 ml-auto" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Recent Activity */}
-            <Card>
-              <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg border border-green-200">
-                    <CheckCircle className="w-5 h-5 text-green-600" />
-                    <div className="flex-1">
-                      <p className="text-sm font-medium">Facebook integration connected</p>
-                      <p className="text-xs text-gray-500">2 hours ago</p>
-                    </div>
-                  </div>
-                  <div className="text-center py-4 text-gray-500 text-sm">
-                    More integrations will show activity here
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
           </TabsContent>
 
           <TabsContent value="ecommerce" className="space-y-6">

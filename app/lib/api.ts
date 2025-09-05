@@ -269,7 +269,7 @@ export const disconnectFacebookPage = async (businessId: string, pageId: string,
 };
 
 
-export const saveAgentConfig = async (businessId: string, config: AgentConfig): Promise<ApiResponseType<Business>> => {
+export const saveConfig = async (businessId: string, config: AgentConfig): Promise<ApiResponseType<Business>> => {
   try {
     const response = await api.put<ApiResponseType<Business>>(`/api/business/agent/update_config`, {
       business_id: businessId,

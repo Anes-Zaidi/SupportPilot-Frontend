@@ -72,21 +72,17 @@ export default function Hero() {
               </button>
             </div>
 
-            {/* Social Proof */}
-            <div className="flex items-center gap-4 mb-8">
-              <div className="flex -space-x-2">
-                {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div
-                    key={i}
-                    className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-semibold text-sm"
-                  >
-                    {String.fromCharCode(64 + i)}
-                  </div>
-                ))}
-              </div>
-              <span className="text-gray-900 font-semibold">{t('hero.trustedBy', `Trusted by ${TRUSTED_BY_BUSINESSES}+ ecommerce stores`)}</span>
-            </div>
+          </div>
 
+          {/* Right Column - Phone Animation */}
+          <div className="flex justify-center lg:justify-end ">
+            <div className="">
+              <MultiAppDemo autoStart={true} />
+            </div>
+          </div>
+
+        </div>
+          <div className="flex flex-col items-center justify-center w-full mt-10">
             {/* Speed indicators */}
             <div className="grid grid-cols-3 gap-8 max-w-md">
               <div className="text-center">
@@ -102,15 +98,23 @@ export default function Hero() {
                 <div className="text-gray-600">{t('hero.stats.fasterService')}</div>
               </div>
             </div>
-          </div>
 
-          {/* Right Column - Phone Animation */}
-          <div className="flex justify-center lg:justify-end ">
-            <div className="transform scale-90">
-              <MultiAppDemo autoStart={true} />
+            {/* Social Proof */}
+            <div className="flex items-center gap-4 mb-8">
+              <div className="flex -space-x-2">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div
+                    key={i}
+                    className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white font-semibold text-sm"
+                  >
+                    {String.fromCharCode(64 + i)}
+                  </div>
+                ))}
+              </div>
+              <span className="text-gray-900 font-semibold">{t('hero.trustedBy', `Trusted by ${TRUSTED_BY_BUSINESSES}+ ecommerce stores`)}</span>
             </div>
           </div>
-        </div>
+
       </div>
 
       {/* Modern Floating Elements */}

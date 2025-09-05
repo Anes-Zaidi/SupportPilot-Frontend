@@ -186,7 +186,7 @@ class ConfigManager {
         process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_NAME || "affiliateId",
       AFFILIATE_COOKIE_MAX_AGE: parseInt(
         process.env.NEXT_PUBLIC_AFFILIATE_COOKIE_MAX_AGE || "86400"
-      ),
+      ), // 1 day in seconds
     };
   }
 

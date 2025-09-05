@@ -50,7 +50,6 @@ export async function POST(req: Request) {
     // Create the business 
     const business = await createBusiness(body.user_id, body.name);
     
-    console.log("Body: ", business);
     // If our createBusiness returns null/undefined on failure:
     if (!business || !business.id) {
       throw new Error("Failed to create business");

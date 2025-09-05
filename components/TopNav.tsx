@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { User } from "@supabase/supabase-js";
-import { FaRobot, FaBell, FaSearch, FaCog } from "react-icons/fa";
+import { FaBell, FaSearch, FaCog } from "react-icons/fa";
 import { PublicSupabaseClient } from "../app/lib/supabase";
 import Avatar from "./avatar";
 import LanguageSwitcher from "./LanguageSwitcher";

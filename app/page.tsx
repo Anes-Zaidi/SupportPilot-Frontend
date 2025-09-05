@@ -1,6 +1,6 @@
 "use client";
 import { useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 import { logger } from "@/app/core";
 
@@ -12,23 +12,25 @@ import Waitlist from "@/components/Waitlist";
 import Features from "@/components/Features";
 import AffiliationLink from "@/components/AffiliationLink";
 
-import { StoreAffilate } from "@/app/actions";
+import { CacheAffiliate } from "@/app/actions";
 
 export default function LandingPage() {
   const { t } = useTranslation("landing");
 
+  const router = useRouter();
   const searchParams = useSearchParams();
   const affiliateId = searchParams.get("affiliateId");
   useEffect(() => {
     (async () => {
       if (!affiliateId) return;
-      const result = await StoreAffilate(affiliateId);
+      const result = await CacheAffiliate(affiliateId);
       logger.info(
         result ? "Affiliate stored successfully" : "Failed to store affiliate",
         affiliateId
       );
     })();
-  }, []);
+    // router.replace("/");
+  }, [affiliateId]);
 
   return (
     <>

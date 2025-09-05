@@ -20,7 +20,6 @@ export const fetchProduct = async (
       if (response.success && response.data) {
         setProduct(response.data as Product);
         const variant = response.data.variants as VariantType[]; 
-        console.log('variant', variant);
         setVariantTypes(variant);
       } else {
         console.error("Error fetching product:", response.error);

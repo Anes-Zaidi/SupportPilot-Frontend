@@ -4,7 +4,7 @@ import { FaQuestionCircle, FaPlus, FaTrash, FaInfoCircle, FaUser, FaShieldAlt, F
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
 import { useParams, useRouter } from "next/navigation";
-import { saveAgentConfig, getAgentConfig } from "@/app/lib/api";
+import { saveConfig, getAgentConfig } from "@/app/lib/api";
 import { 
   LIMITS, 
   validateBusinessDetails, 
@@ -31,16 +31,17 @@ import { policyTemplates,
   productSheetExample,
   FAQ,
   PersonalityTrait,
-  BusinessPolicies
-} from "./deafualt_values";
+  BusinessPolicies}
+from "@/app/lib/deafualt_values";
 import { User } from "@/app/lib/types/types";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
+import routes from "@/app/lib/routes";
 
 
 
 export default function AgentConfigPage() {
   const { t } = useTranslation('agent_config');
-  const { id } = useParams();
+  const { id } = useParams() as { id: string };
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   
@@ -529,7 +530,7 @@ export default function AgentConfigPage() {
         sheetUrl
       };
       
-      const response = await saveAgentConfig(id as string, config);
+      const response = await saveConfig(id as string, config);
       
       if (response.success) {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
@@ -599,12 +600,13 @@ export default function AgentConfigPage() {
 
   return (
     <BusinessLayout
-      title="AI Agent Configuration"
-      subtitle="Customize your AI assistant's personality and behavior"
+      title="Knowledge Base"
+      subtitle="Customize your knowledge base"
       breadcrumbs={[
-        { label: "My Business", href: "/my-businesses" },
-        { label: "Dashboard", href: `/my-businesses/dashboard/${id}` },
-        { label: "AI Configuration" }
+        { label: "My Business", href: routes.myBusinesses },
+        {label: "Dashboard", href: routes.DashboardId(id)},
+        {label: "Knowledge Base"},
+        {label: "Text"}
       ]}
       headerAction={
         hasUnsavedChanges ? (
@@ -622,9 +624,9 @@ export default function AgentConfigPage() {
           <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Configure Your AI Assistant</h2>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Configure Your Knowledge Base</h2>
                 <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                  Customize your AI assistant's personality, business details, FAQs, and policies to provide exceptional customer experiences.
+                  Customize your knowledge base to provide detailed information to your customers.
                 </p>
               </div>
             </div>

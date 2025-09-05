@@ -57,9 +57,6 @@ export default function AuthCallbackPage() {
         setType(typeParam);
       }
 
-      // Debug logging
-      console.log("Type param:", typeParam);
-      console.log("Search params:", Object.fromEntries(searchParams?.entries() || []));
 
       // Try to detect type from URL or default to facebook
       let detectedType = typeParam || "facebook" as PlatformType;
@@ -76,7 +73,6 @@ export default function AuthCallbackPage() {
       }
 
       const { pages , retrival_key , error } = await fetchPages(key, detectedType);
-      console.log("Pages: ", pages);
 
       if(pages) {
         setFacebookData(pages);

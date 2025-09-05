@@ -1,9 +1,9 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
 // Supported locales
-const locales = ['en', 'fr', 'ar'];
-const defaultLocale = 'en';
+const locales = ["en", "fr", "ar"];
+const defaultLocale = "en";
 
 // Get locale from request
 function getLocale(request: NextRequest): string {
@@ -14,24 +14,24 @@ function getLocale(request: NextRequest): string {
   );
 
   if (pathnameHasLocale) {
-    return pathname.split('/')[1];
+    return pathname.split("/")[1];
   }
 
   // Check Accept-Language header
-  const acceptLanguage = request.headers.get('accept-language');
+  const acceptLanguage = request.headers.get("accept-language");
   if (acceptLanguage) {
     const preferredLocale = acceptLanguage
-      .split(',')[0]
-      .split('-')[0]
+      .split(",")[0]
+      .split("-")[0]
       .toLowerCase();
-    
+
     if (locales.includes(preferredLocale)) {
       return preferredLocale;
     }
   }
 
   // Check cookies
-  const localeCookie = request.cookies.get('locale')?.value;
+  const localeCookie = request.cookies.get("locale")?.value;
   if (localeCookie && locales.includes(localeCookie)) {
     return localeCookie;
   }
@@ -44,10 +44,10 @@ export function middleware(request: NextRequest) {
 
   // Skip middleware for API routes, static files, and Next.js internals
   if (
-    pathname.startsWith('/api/') ||
-    pathname.startsWith('/_next/') ||
-    pathname.startsWith('/locales/') ||
-    pathname.includes('.') // Static files
+    pathname.startsWith("/api/") ||
+    pathname.startsWith("/_next/") ||
+    pathname.startsWith("/locales/") ||
+    pathname.includes(".") // Static files
   ) {
     return NextResponse.next();
   }
@@ -59,11 +59,11 @@ export function middleware(request: NextRequest) {
 
   if (pathnameHasLocale) {
     // Extract locale and set cookie
-    const locale = pathname.split('/')[1];
+    const locale = pathname.split("/")[1];
     const response = NextResponse.next();
-    response.cookies.set('locale', locale, { 
+    response.cookies.set("locale", locale, {
       maxAge: 60 * 60 * 24 * 365, // 1 year
-      path: '/' 
+      path: "/",
     });
     return response;
   }
@@ -72,17 +72,17 @@ export function middleware(request: NextRequest) {
   // This allows the existing routes to work while still detecting language
   const locale = getLocale(request);
   const response = NextResponse.next();
-  response.cookies.set('locale', locale, { 
+  response.cookies.set("locale", locale, {
     maxAge: 60 * 60 * 24 * 365, // 1 year
-    path: '/' 
+    path: "/",
   });
-  
+
   return response;
 }
 
 export const config = {
   matcher: [
     // Skip all internal paths (_next)
-    '/((?!_next|api|favicon.ico|locales).*)',
+    "/((?!_next|api|favicon.ico|locales).*)",
   ],
 };

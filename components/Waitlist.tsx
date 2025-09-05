@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { FaRocket, FaClock, FaUsers, FaGift, FaCheckCircle, FaArrowRight, FaExclamationTriangle } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-import { Button } from "./ui/button";
 import Link from "next/link";
 import { z } from "zod";
 import { BUSINESSES_WAITING, RESPONSE_TIME_DISPLAY, ALWAYS_AVAILABLE } from "../app/core/constants";

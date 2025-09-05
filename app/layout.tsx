@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import "@app/globals.css";
-import I18nProvider from "@/components/I18nProvider";
+import "./globals.css";
+import I18nProvider from "../components/I18nProvider";
 import { Poppins } from "next/font/google";
 
 const poppins = Poppins({

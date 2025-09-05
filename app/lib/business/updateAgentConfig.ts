@@ -5,6 +5,7 @@ import type { AgentConfig, FAQ, BusinessPolicies } from "../types/businessConfig
 import type { BusinessDetails } from "../types/business.types";
 import { ApiResponse, ApiResponseType } from "../api/response";
 import { PrivateSupabaseClient } from "../api/privateSupabaseClient";
+import { NextResponse } from "next/server";
 
 // Simple logger service
 class Logger {
@@ -149,7 +150,7 @@ export async function updateBusinessAgentConfigToVector(businessId: string, conf
   // Check if config has at least some content to process
   const hasContent = (
     (Array.isArray(config.faqs) && config.faqs.length > 0) ||
-    (config.businessDetails && Object.keys(config.businessDetails).some(key => config.businessDetails[key as keyof BusinessDetails])) ||
+    (config.businessDetails && Object.keys(config.businessDetails).some(key => config.businessDetails?.[key as keyof BusinessDetails])) ||
     (config.businessPolicies && Object.keys(config.businessPolicies || {}).some(key => (config.businessPolicies || {})[key as keyof BusinessPolicies]))
   );
   
@@ -264,7 +265,7 @@ export async function updateBusinessDetailsToDB(businessId: string, config: Agen
   if (!Number.isFinite(bId) || bId <= 0) {
     const error = `Invalid businessId: ${businessId}`;
     logger.error(error, { businessId, parsedId: bId });
-    return ApiResponse.error(error);
+    return NextResponse.json(ApiResponse.error(error), { status: 500 });
   }
 
   try {
@@ -297,7 +298,7 @@ export async function updateBusinessDetailsToDB(businessId: string, config: Agen
     if (insert_resp.error) {
       const errorMsg = insert_resp.error.message || insert_resp.error.details || insert_resp.error.hint || 'Unknown database error';
       logger.error('Failed to insert new business details', { error: insert_resp.error, businessId: bId, details: newBusinessDetails });
-      return ApiResponse.error(`Database insert failed: ${errorMsg}`);
+      return NextResponse.json(ApiResponse.error(`Database insert failed: ${errorMsg}`), { status: 500 });
     }
 
     const insert_agent_config_resp = await PrivateSupabaseClient
@@ -316,7 +317,7 @@ export async function updateBusinessDetailsToDB(businessId: string, config: Agen
         businessId: bId, 
         config: newAgentConfig 
       });
-      return ApiResponse.error(`Agent config insert failed: ${errorMsg}`);
+      return NextResponse.json(ApiResponse.error(`Agent config insert failed: ${errorMsg}`), { status: 500 });
     }
 
     logger.info('New business details inserted successfully', { businessId: bId });

@@ -1,5 +1,7 @@
 import { PublicSupabaseClient } from "./supabase";
-import type { Session, User } from "@supabase/supabase-js";
+import { createClient, type Session, type User } from "@supabase/supabase-js";
+import { config } from "../core";
+import { ReadonlyRequestCookies } from "next/dist/server/web/spec-extension/adapters/request-cookies";
 
 export async function getSession(): Promise<Session | null> {
   const {

@@ -6,7 +6,7 @@ import { getProductById as getProductByIdApi } from "../api";
 import { Currency } from "../types/products.types";
 import { Variant } from "../types/products.types";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
-
+import logger from "@/app/core/logger";
 
 const cohere = new CohereClient({ token: process.env.COHERE_KEY! });
 
@@ -85,7 +85,7 @@ export async function createProductEmbedding(input: Partial<Product> & { product
         const [embedding] = await embedTexts([text]);
         return embedding;
     } catch (error) {
-        console.error(`❌ Error creating product embedding:`, error);
+        logger.error(`❌ Error creating product embedding:`, error);
         throw new Error(`Error creating product embedding: ${error}`);
     }
 }
@@ -128,7 +128,7 @@ export async function storeProductEmbedding(productId: number, productData: Part
 
             await index.upsert(vectors as any);
             console.log(`✅ Stored ${chunks.length} chunks for product ${productId} with pointer ${chunksKey}`);
-            return true;
+            logger.info(`✅ Stored ${chunks.length} chunks for product ${productId} with pointer ${chunksKey}`);
         }
 
         // Non-chunked: inline metadata with single embedding
@@ -163,7 +163,7 @@ export async function storeProductEmbedding(productId: number, productData: Part
         console.log(`✅ Stored product ${productId} in Upstash Vector`);
         return true;
     } catch (error) {
-        console.error(`❌ Error storing product ${productId} in Upstash Vector:`, error);
+        logger.error(`❌ Error storing product ${productId} in Upstash Vector:`, error);
         throw new Error(`Error storing product in Upstash Vector: ${error}`);
     }
 }
@@ -187,11 +187,11 @@ export async function RetrieveProductEmbedding(businessId: number , productQuery
             includeVectors: false,
         });
 
-        console.log("Product retrieved ----------:", results);
-        console.log(`✅ Restored product from business ${businessId} in Upstash Vector`);
+        logger.info("Product retrieved ----------:", results);
+        logger.info(`✅ Restored product from business ${businessId} in Upstash Vector`);
         return true;
     } catch (error) {
-        console.error(`❌ Error restoring product ${businessId} in Upstash Vector:`, error);
+        logger.error(`❌ Error restoring product ${businessId} in Upstash Vector:`, error);
         throw new Error(`Error restoring product in Upstash Vector: ${error}`);
     }
 }
@@ -214,7 +214,7 @@ export async function retrieveProductContentByPointer(chunksKey: string, chunkIn
         }
         return { content: chunks.join("\n\n"), chunksCount: count };
     } catch (error) {
-        console.error(`❌ Error retrieving content via pointer ${chunksKey}:`, error);
+        logger.error(`❌ Error retrieving content via pointer ${chunksKey}:`, error);
         throw new Error(`Error retrieving content via pointer: ${error}`);
     }
 }

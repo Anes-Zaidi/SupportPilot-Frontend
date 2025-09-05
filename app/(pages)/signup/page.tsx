@@ -2,8 +2,10 @@
 import React, { useState } from "react";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { FaBolt, FaGoogle } from "react-icons/fa";
-import { TryAffiliate } from "@/app/actions";
+import { StoreAffiliate } from "@/app/actions";
 import { logger } from "@/app/core";
+import { useRouter } from "next/navigation";
+import { getCurrentSupabaseUser } from "@/app/lib/session";
 
 export default function SignupPage() {
   const [loading, setLoading] = useState(false);
@@ -20,9 +22,11 @@ export default function SignupPage() {
       alert(error.message);
       setLoading(false);
     }
-
-    const result = await TryAffiliate();
-    logger.debug("Affiliate result:", result);
+    const currUser = await getCurrentSupabaseUser();
+    if (currUser) {
+      const result = await StoreAffiliate(currUser.id);
+      logger.debug("Affiliate result:", result);
+    }
   };
 
   return (
