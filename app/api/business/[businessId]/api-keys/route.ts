@@ -30,8 +30,9 @@ export interface CreateApiKeyRequest {
 // POST - Generate a new API key
 export async function POST(
   request: NextRequest,
-  { params }: { params: { businessId: string } }
+  { params }: { params: Promise<{ businessId: string }> }
 ) {
+  const { businessId } = await params;
   const body = await request.json();
   const userId = getUserIdFromRequest(request, body);
   
@@ -42,7 +43,7 @@ export async function POST(
     );
   }
   
-  return createApiKey(request, params.businessId, userId, body);
+  return createApiKey(request, businessId, userId, body);
 }
 
 async function createApiKey(
@@ -171,8 +172,9 @@ async function createApiKey(
 // GET - Fetch all API keys for a business
 export async function GET(
   request: NextRequest,
-  { params }: { params: { businessId: string } }
+  { params }: { params: Promise<{ businessId: string }> }
 ) {
+  const { businessId } = await params;
   const userId = getUserIdFromRequest(request);
   
   if (!userId) {
@@ -182,7 +184,7 @@ export async function GET(
     );
   }
   
-  return getApiKeys(request, params.businessId, userId);
+  return getApiKeys(request, businessId, userId);
 }
 
 async function getApiKeys(

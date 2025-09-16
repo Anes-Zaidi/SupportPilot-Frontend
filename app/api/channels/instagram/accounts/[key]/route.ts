@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { redis } from "@/app/lib/redis";
 import { InstagramAccountMetadata } from "@/app/lib/types/instagram.types";
 import { v4 as uuidv4 } from "uuid";
@@ -8,7 +8,7 @@ const FB_GRAPH_VERSION = "v23.0";
 
 export async function GET(
   req: Request,
-  { params }: { params: { key: string } }
+  { params }: { params: Promise<{ key: string }> }
 ) {
   try {
     const { key } = await params;
@@ -16,7 +16,7 @@ export async function GET(
     // Get payload from Redis
     const value = await redis.get(key);
     if (!value) {
-      return NextResponse.json(ApiResult.error("Payload not found in Redis"), {
+      return NextResponse.json(createErrorResponse("Payload not found in Redis"), {
         status: 404,
       });
     }
@@ -35,7 +35,7 @@ export async function GET(
       console.error("JSON parse error:", parseError);
       console.error("Value that failed to parse:", value);
       return NextResponse.json(
-        ApiResult.error(`Invalid JSON in Redis: ${parseError}`),
+        createErrorResponse(`Invalid JSON in Redis: ${parseError}`),
         { status: 500 }
       );
     }
@@ -43,7 +43,7 @@ export async function GET(
 
     if (!longToken) {
       return NextResponse.json(
-        ApiResult.error("Long token not found in payload"),
+        createErrorResponse("Long token not found in payload"),
         { status: 400 }
       );
     }
@@ -61,7 +61,7 @@ export async function GET(
 
     if (instagramAccounts.length === 0) {
       return NextResponse.json(
-        ApiResult.success(
+        createSuccessResponse(
           { accountsMetadata: [], accountRetrievalKey },
           "No Instagram accounts found"
         ),
@@ -103,7 +103,7 @@ export async function GET(
     });
 
     return NextResponse.json(
-      ApiResult.success(
+      createSuccessResponse(
         { accountsMetadata, accountRetrievalKey },
         "Instagram accounts retrieved successfully"
       ),
@@ -112,7 +112,7 @@ export async function GET(
   } catch (error: any) {
     console.error("Error in Instagram accounts route:", error);
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         `Failed to get payload from Redis: ${error.message || String(error)}`
       ),
       { status: 500 }

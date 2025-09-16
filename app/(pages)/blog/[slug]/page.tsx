@@ -1,6 +1,5 @@
-"use client";
 import React from 'react';
-import Head from 'next/head';
+import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FaCalendar, FaClock, FaUser, FaShare, FaTags, FaTwitter, FaLinkedin, FaFacebook } from 'react-icons/fa';
@@ -9,8 +8,22 @@ import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/config';
 
+// Define blog post type
+interface BlogPost {
+  title: string;
+  excerpt: string;
+  category: string;
+  author: string;
+  date: string;
+  readTime: string;
+  tags: string[];
+  image?: string;
+  imageAlt?: string;
+  content: string;
+}
+
 // This would normally come from a CMS or database
-const blogPosts: Record<string, any> = {
+const blogPosts: Record<string, BlogPost> = {
   "ai-customer-support-success-stories": {
     title: "How Major Companies Are Revolutionizing Customer Support with AI",
     excerpt: "Real results from Verizon, Klarna, Lyft, and other industry leaders. Discover the measurable impact of AI-powered customer support across different industries.",
@@ -165,7 +178,7 @@ If you're ready to join the companies already seeing these results, consider exp
 *Interested in learning more about AI-powered customer support solutions? Many businesses are now exploring how to implement similar systems for their own operations, with impressive results across various industries and use cases.*
     `
   },
-  // "ai-customer-service-2025": {
+  "ai-customer-service-2025": {
     title: "The Complete Guide to AI Customer Service in 2025",
     excerpt: "Discover how AI is revolutionizing customer service for ecommerce businesses. Learn strategies, benefits, and implementation tips.",
     category: "AI Customer Service",
@@ -351,16 +364,50 @@ The question isn't whether you should implement AI customer service, but how qui
 
 Ready to get started? Try ${COMPANY_NAME}'s customer service platform with a free 14-day trial and see the difference AI can make for your business.
   `
-  };
+  }
+};
 
-interface BlogPostProps {
-  params: {
+interface BlogPostPageProps {
+  params: Promise<{
     slug: string;
+  }>;
+}
+
+// Generate metadata for SEO
+export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = blogPosts[slug];
+
+  if (!post) {
+    return {
+      title: 'Post Not Found',
+    };
+  }
+
+  const shareUrl = `https://acekya.ai/blog/${slug}`;
+
+  return {
+    title: `${post.title} - ${COMPANY_NAME} Blog`,
+    description: post.excerpt,
+    keywords: post.tags.join(', '),
+    authors: [{ name: post.author }],
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: 'article',
+      url: shareUrl,
+      publishedTime: post.date,
+      authors: [post.author],
+      tags: post.tags,
+    },
+    alternates: {
+      canonical: shareUrl,
+    },
   };
 }
 
-export default function BlogPost({ params }: BlogPostProps) {
-  const { slug } = params;
+export default async function BlogPost({ params }: BlogPostPageProps) {
+  const { slug } = await params;
   const post = blogPosts[slug];
 
   if (!post) {
@@ -371,26 +418,6 @@ export default function BlogPost({ params }: BlogPostProps) {
   const shareTitle = encodeURIComponent(post.title);
 
   return (
-    <>
-      <Head>
-        <title>{post.title} - {COMPANY_NAME} Blog</title>
-        <meta name="description" content={post.excerpt} />
-        <meta name="keywords" content={post.tags.join(', ')} />
-        <meta name="author" content={post.author} />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={post.excerpt} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={shareUrl} />
-        <meta property="article:author" content={post.author} />
-        <meta property="article:published_time" content={post.date} />
-        <meta property="article:section" content={post.category} />
-        {post.tags.map((tag: string) => (
-          <meta key={tag} property="article:tag" content={tag} />
-        ))}
-        <link rel="canonical" href={shareUrl} />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
 
       <div className="min-h-screen bg-white">
         {/* Header */}
@@ -556,6 +583,5 @@ export default function BlogPost({ params }: BlogPostProps) {
           </div>
         </section>
       </div>
-    </>
   );
 }

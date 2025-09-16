@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { businessId: string } }
+  { params }: { params: Promise<{ businessId: string }> }
 ) {
   try {
-    const businessId = params.businessId;
+    const { businessId } = await params;
 
     if (!businessId) {
-      return NextResponse.json(ApiResult.error("Business ID is required"));
+      return NextResponse.json(createErrorResponse("Business ID is required"));
     }
 
     // Delete the integration
@@ -22,17 +22,17 @@ export async function DELETE(
     if (error) {
       console.error("Database delete error:", error);
       return NextResponse.json(
-        ApiResult.error("Failed to disconnect integration")
+        createErrorResponse("Failed to disconnect integration")
       );
     }
 
     return NextResponse.json(
-      ApiResult.success("Integration disconnected successfully")
+      createSuccessResponse("Integration disconnected successfully")
     );
   } catch (error) {
     console.error("Disconnect error:", error);
     return NextResponse.json(
-      ApiResult.error("Failed to disconnect integration")
+      createErrorResponse("Failed to disconnect integration")
     );
   }
 }

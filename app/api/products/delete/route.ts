@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrivateSupabaseClient } from "../../../lib/api/privateSupabaseClient";
 import { verifyBusinessOwnership } from "../../../lib/business/verifyBusinessOwnership";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse , createSuccessResponse} from "@/app/lib/api/response";
 import { DeleteProductRequest } from "@/app/lib/types/products.types";
 
 export async function DELETE(req: Request) {
@@ -14,7 +14,7 @@ export async function DELETE(req: Request) {
 
     if (!author_id || !business_id || !product_id) {
       return NextResponse.json(
-        ApiResult.error("Author ID, Business ID, and Product ID are required"),
+        createErrorResponse("Author ID, Business ID, and Product ID are required"),
         { status: 400 }
       );
     }
@@ -34,7 +34,7 @@ export async function DELETE(req: Request) {
     }
 
     if (!existingProduct) {
-      return NextResponse.json(ApiResult.error("Product not found"), {
+      return NextResponse.json(createErrorResponse("Product not found"), {
         status: 404,
       });
     }
@@ -49,12 +49,12 @@ export async function DELETE(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success(true, "Product deleted successfully"),
+      createSuccessResponse(true, "Product deleted successfully"),
       { status: 200 }
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         error.message || String(error),
         "Failed to delete product"
       ),

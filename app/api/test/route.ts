@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import {
   semanticSearchProducts,
   hydrateMatchesWithProducts,
@@ -30,7 +30,7 @@ export async function GET(req: Request) {
 
     if (!Number.isFinite(businessId) || !q) {
       return NextResponse.json(
-        ApiResult.error("Missing or invalid 'business_id' or 'q'"),
+        createErrorResponse("Missing or invalid 'business_id' or 'q'"),
         { status: 400 }
       );
     }
@@ -59,7 +59,7 @@ export async function GET(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success({
+      createSuccessResponse({
         query: q,
         business_id: businessId,
         topK,
@@ -72,7 +72,7 @@ export async function GET(req: Request) {
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResult.error(error?.message || String(error), "Test search failed"),
+      createErrorResponse(error?.message || String(error), "Test search failed"),
       { status: 500 }
     );
   }

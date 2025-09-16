@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrivateSupabaseClient } from "../../../lib/api/privateSupabaseClient";
 import { verifyBusinessOwnership } from "../../../lib/business/verifyBusinessOwnership";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import {
   CreateProductWithVariantsRequest,
   VariantType,
@@ -22,7 +22,7 @@ export async function POST(req: Request) {
 
     if (!product) {
       return NextResponse.json(
-        ApiResult.error("Product payload is required", "Invalid request"),
+        createErrorResponse("Product payload is required", "Invalid request"),
         { status: 400 }
       );
     }
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
 
     if (!author_id || !business_id || Number.isNaN(business_id)) {
       return NextResponse.json(
-        ApiResult.error("Author ID and Business ID are required"),
+        createErrorResponse("Author ID and Business ID are required"),
         { status: 400 }
       );
     }
@@ -87,12 +87,12 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success(insertedProduct, "Product created successfully"),
+      createSuccessResponse(insertedProduct, "Product created successfully"),
       { status: 201 }
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         error.message || String(error),
         "Failed to create product"
       ),

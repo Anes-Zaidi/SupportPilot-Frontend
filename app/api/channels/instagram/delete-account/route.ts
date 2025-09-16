@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { InstagramAccountUnsubscribeRequest } from "@/app/lib/types/instagram.types";
 import { verifyBusinessOwnership } from "@/app/lib/business/verifyBusinessOwnership";
 import { deleteInstagramChannel } from "@/app/lib/channels/deleteInstagramChannel";
@@ -14,7 +14,7 @@ export async function DELETE(req: Request) {
 
     if (!business_id || !account_id || !user_id) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           "Missing required fields: business_id, account_id, and user_id are required"
         ),
         { status: 400 }
@@ -23,7 +23,7 @@ export async function DELETE(req: Request) {
 
     const businessId = parseInt(business_id);
     if (isNaN(businessId)) {
-      return NextResponse.json(ApiResult.error("Invalid business ID"), {
+      return NextResponse.json(createErrorResponse("Invalid business ID"), {
         status: 400,
       });
     }
@@ -42,13 +42,13 @@ export async function DELETE(req: Request) {
 
     if (error) {
       return NextResponse.json(
-        ApiResult.error(`Database error: ${error.message}`),
+        createErrorResponse(`Database error: ${error.message}`),
         { status: 500 }
       );
     }
 
     if (!channels || channels.length === 0) {
-      return NextResponse.json(ApiResult.error("Access token not found"), {
+      return NextResponse.json(createErrorResponse("Access token not found"), {
         status: 404,
       });
     }
@@ -65,7 +65,7 @@ export async function DELETE(req: Request) {
     );
     if (!unsubscribeResponse.success) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           `Failed to unsubscribe from account: ${unsubscribeResponse.error_message}`
         ),
         { status: 500 }
@@ -73,13 +73,13 @@ export async function DELETE(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success("Instagram account deleted successfully"),
+      createSuccessResponse("Instagram account deleted successfully"),
       { status: 200 }
     );
   } catch (error: any) {
     console.error("Error deleting Instagram account:", error);
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         `Failed to delete Instagram account: ${error.message || String(error)}`
       ),
       { status: 500 }

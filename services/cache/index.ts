@@ -8,6 +8,9 @@ export { productsCacheService } from './ProductsCacheService';
 export { searchCacheService } from './SearchCacheService';
 export { integrationsCacheService } from './IntegrationsCacheService';
 
+// Export a default cache service (using products cache as default)
+export { productsCacheService as cacheService } from './ProductsCacheService';
+
 // Export types from individual service files
 export type {
   ProductData,

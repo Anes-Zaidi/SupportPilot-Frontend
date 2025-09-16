@@ -127,11 +127,11 @@ export default function AboutPage() {
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-              We're on a <span className="text-blue-600">mission</span> to democratize AI
+              We&apos;re on a <span className="text-blue-600">mission</span> to democratize AI
             </h1>
             
             <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-12 leading-relaxed">
-              Every small business deserves enterprise-level customer service. We're making advanced AI 
+              Every small business deserves enterprise-level customer service. We&apos;re making advanced AI 
               accessible to businesses of all sizes, helping them compete with the big players.
             </p>
 
@@ -158,24 +158,24 @@ export default function AboutPage() {
                 <div className="prose prose-lg text-gray-600">
                   <p className="mb-6">
                     It started with a simple observation: small businesses were losing customers because 
-                    they couldn't respond fast enough to inquiries. While big corporations had teams of 
+                    they couldn&apos;t respond fast enough to inquiries. While big corporations had teams of 
                     support agents and expensive software, small business owners were stuck answering 
                     messages manually at 2 AM.
                   </p>
                   <p className="mb-6">
                     Our founder, Anes Nasrallah ZAIDI, experienced this firsthand while helping friends 
                     run online stores. He saw talented entrepreneurs losing sales simply because they 
-                    couldn't be online 24/7. But more importantly, he himself had suffered through 
+                    couldn&apos;t be online 24/7. But more importantly, he himself had suffered through 
                     terrible customer service experiences, waiting hours for responses, getting generic 
                     automated replies, and feeling like just another number in a queue.
                   </p>
                   <p className="mb-6">
-                    That's when he decided to build AceKya AI - to give every small business the power 
+                    That&apos;s when he decided to build AceKya AI - to give every small business the power 
                     of enterprise-level AI customer service, without the enterprise price tag. He wanted 
                     to create the kind of customer service experience he wished he had received.
                   </p>
                   <p>
-                    Today, we're building towards our goal of serving businesses worldwide, helping them provide instant, 
+                    Today, we&apos;re building towards our goal of serving businesses worldwide, helping them provide instant, 
                     intelligent customer service that never sleeps.
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export default function AboutPage() {
                 Meet Our Team
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                We're a passionate founder dedicated to making advanced AI accessible 
+                We&apos;re a passionate founder dedicated to making advanced AI accessible 
                 to small businesses, helping them thrive in the digital age.
               </p>
             </div>
@@ -323,8 +323,8 @@ export default function AboutPage() {
               Ready to Join Our Mission?
             </h2>
             <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-              Whether you're a business looking to grow or a talented individual wanting to make 
-              an impact, we'd love to hear from you.
+              Whether you&apos;re a business looking to grow or a talented individual wanting to make 
+              an impact, we&apos;d love to hear from you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link 

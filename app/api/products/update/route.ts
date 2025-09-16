@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
 import { verifyBusinessOwnership } from "@/app/lib/business/verifyBusinessOwnership";
 import { getProductById } from "@/app/lib/products/getProductByID";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 
 export async function PUT(req: Request) {
   try {
@@ -15,7 +15,7 @@ export async function PUT(req: Request) {
     // Validate required IDs
     if (!author_id || !business_id || !product_id) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           `Author ID, Business ID, and Product ID are required ${author_id} ${business_id} ${product_id}`
         ),
         { status: 400 }
@@ -26,7 +26,7 @@ export async function PUT(req: Request) {
     await verifyBusinessOwnership(business_id, author_id);
     const product = await getProductById(product_id, business_id, author_id);
     if (!product) {
-      return NextResponse.json(ApiResult.error("Product not found"), {
+      return NextResponse.json(createErrorResponse("Product not found"), {
         status: 404,
       });
     }
@@ -122,12 +122,12 @@ export async function PUT(req: Request) {
       .eq("id", product_id);
 
     return NextResponse.json(
-      ApiResult.success(updatedFields, "Product updated successfully"),
+      createSuccessResponse(updatedFields, "Product updated successfully"),
       { status: 200 }
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResult.error(error.message, "Failed to update product"),
+      createErrorResponse(error.message, "Failed to update product"),
       { status: 400 }
     );
   }

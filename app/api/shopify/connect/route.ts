@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { encrypt } from "@/app/lib/encryption";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import axios from "axios";
 import { ECOMMERCE_PLATFORMS } from "@/app/core/config";
 
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
     const businessId = searchParams.get("business_id");
 
     if (!businessId) {
-      return NextResponse.json(ApiResult.error("Business ID is required"), {
+      return NextResponse.json(createErrorResponse("Business ID is required"), {
         status: 400,
       });
     }
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     if (!store_url || !access_token) {
       return NextResponse.json(
-        ApiResult.error("Store URL and access token are required"),
+        createErrorResponse("Store URL and access token are required"),
         { status: 400 }
       );
     }
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     const testResult = testResponse.data;
 
     if (!testResult.valid) {
-      return NextResponse.json(ApiResult.error(testResult.error), {
+      return NextResponse.json(createErrorResponse(testResult.error), {
         status: 400,
       });
     }
@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
     if (checkError) {
       console.error("Database check error:", checkError);
       return NextResponse.json(
-        ApiResult.error("Failed to check existing integrations"),
+        createErrorResponse("Failed to check existing integrations"),
         { status: 500 }
       );
     }
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
 
     if (existingNonShopifyIntegration) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           `This business already has a ${existingNonShopifyIntegration.platform} integration. Only one e-commerce platform can be connected per business. Please disconnect the existing integration first.`
         ),
         { status: 409 }
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
       if (error) {
         console.error("Database update error:", error);
         return NextResponse.json(
-          ApiResult.error("Failed to update integration"),
+          createErrorResponse("Failed to update integration"),
           { status: 500 }
         );
       }
@@ -148,7 +148,7 @@ export async function POST(request: NextRequest) {
       if (error) {
         console.error("Database insert error:", error);
         return NextResponse.json(
-          ApiResult.error("Failed to save integration"),
+          createErrorResponse("Failed to save integration"),
           { status: 500 }
         );
       }
@@ -156,7 +156,7 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(
-      ApiResult.success({
+      createSuccessResponse({
         integration: {
           id: result.id,
           business_id: result.business_id,
@@ -172,7 +172,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("Shopify connect error:", error);
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         "Failed to connect store",
         error instanceof Error ? error.message : "Unknown error"
       ),

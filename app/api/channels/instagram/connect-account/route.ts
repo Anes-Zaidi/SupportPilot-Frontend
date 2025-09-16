@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { redis } from "@/app/lib/redis";
 import { InstagramAccountSelectionRequest } from "@/app/lib/types/instagram.types";
 import { verifyBusinessOwnership } from "@/app/lib/business/verifyBusinessOwnership";
@@ -27,14 +27,14 @@ export async function POST(req: Request) {
       !account_name ||
       !user_id
     ) {
-      return NextResponse.json(ApiResult.error("Missing required fields"), {
+      return NextResponse.json(createErrorResponse("Missing required fields"), {
         status: 400,
       });
     }
 
     const businessId = parseInt(business_id);
     if (isNaN(businessId)) {
-      return NextResponse.json(ApiResult.error("Invalid business ID"), {
+      return NextResponse.json(createErrorResponse("Invalid business ID"), {
         status: 400,
       });
     }
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
     // Verify if Instagram is already linked
     const instagramIsLinked = await verifyIfInstagramIsLinked(businessId);
     if (instagramIsLinked) {
-      return NextResponse.json(ApiResult.error("Instagram is already linked"), {
+      return NextResponse.json(createErrorResponse("Instagram is already linked"), {
         status: 400,
       });
     }
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
     const accountsAccessTokensData = await redis.get(retrival_key);
     if (!accountsAccessTokensData) {
       return NextResponse.json(
-        ApiResult.error("Accounts access tokens not found"),
+        createErrorResponse("Accounts access tokens not found"),
         { status: 404 }
       );
     }
@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     );
     if (!accountData) {
       return NextResponse.json(
-        ApiResult.error("Account access token not found"),
+        createErrorResponse("Account access token not found"),
         { status: 404 }
       );
     }
@@ -78,7 +78,7 @@ export async function POST(req: Request) {
 
     if (!pageAccessToken) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           "Facebook page access token not found. Instagram messaging requires the page access token."
         ),
         { status: 400 }
@@ -107,7 +107,7 @@ export async function POST(req: Request) {
     );
     if (!subscribeResponse.success) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           `Failed to subscribe to account: ${subscribeResponse.error_message}`
         ),
         { status: 500 }
@@ -115,13 +115,13 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success("Instagram account connected successfully"),
+      createSuccessResponse("Instagram account connected successfully"),
       { status: 200 }
     );
   } catch (error: any) {
     console.error("Error connecting Instagram account:", error);
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         `Failed to connect Instagram account: ${error.message || String(error)}`
       ),
       { status: 500 }

@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
 import { getUserBusinesses } from "@/app/lib/api/getUserBusinesses";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 
 export async function GET(
   _req: Request,
-  { params }: { params: { user_id?: string } }
+  { params }: { params: Promise<{ user_id?: string }> }
 ) {
   try {
-    const user_id = params.user_id;
+    const { user_id } = await params;
 
     if (!user_id) {
       return NextResponse.json(
-        ApiResult.error("userId parameter is required"),
+        createErrorResponse("userId parameter is required"),
         { status: 400 }
       );
     }
@@ -19,11 +19,11 @@ export async function GET(
     const businesses = await getUserBusinesses(user_id);
 
     return NextResponse.json(
-      ApiResult.success({ businesses }, "User businesses fetched"),
+      createSuccessResponse({ businesses }),
       { status: 200 }
     );
   } catch (err: any) {
-    return NextResponse.json(ApiResult.error(err.message || String(err)), {
+    return NextResponse.json(createErrorResponse(err.message || String(err)), {
       status: 500,
     });
   }

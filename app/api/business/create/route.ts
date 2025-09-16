@@ -4,7 +4,7 @@ import { getUser } from "@/app/lib/api/getUser";
 import { createBusiness } from "@/app/lib/api/createBusiness";
 import { createStock } from "@/app/lib/api/createStock";
 import { CreateBusinessRequest } from "@/app/lib/types/business.types";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 
 export async function POST(req: Request) {
   try {
@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     // Validate body
     if (!body?.user_id || !body?.name) {
       return NextResponse.json(
-        ApiResult.error("user_id and name are required"),
+        createErrorResponse("user_id and name are required"),
         { status: 400 }
       );
     }
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
     // Fetch user
     const user = await getUser(body.user_id);
     if (!user) {
-      return NextResponse.json(ApiResult.error("User not found"), {
+      return NextResponse.json(createErrorResponse("User not found"), {
         status: 404,
       });
     }
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
 
     if (existingBusinesses && existingBusinesses.length > 0) {
       return NextResponse.json(
-        ApiResult.error("You can only have one business"),
+        createErrorResponse("You can only have one business"),
         { status: 400 }
       );
     }
@@ -55,12 +55,13 @@ export async function POST(req: Request) {
     await createStock(business.id);
 
     return NextResponse.json(
-      ApiResult.success("Business created successfully"),
+      createSuccessResponse("Business created successfully"),
       { status: 200 }
     );
   } catch (err: any) {
-    return NextResponse.json(ApiResult.error(err.message || String(err)), {
+    return NextResponse.json(createErrorResponse(err.message || String(err)), {
       status: 500,
     });
-  }
+  } 
 }
+  

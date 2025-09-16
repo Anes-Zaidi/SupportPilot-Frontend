@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
 import { getProductById as verifyAndGetProduct } from "@/app/lib/products/getProductByID";
 
@@ -14,7 +14,7 @@ export async function GET(req: Request) {
 
     if (!productIdParam || !businessIdParam || !userId) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           "product_id, business_id and user_id are required",
           "Invalid request"
         ),
@@ -26,7 +26,7 @@ export async function GET(req: Request) {
     const business_id = parseInt(businessIdParam as string);
     if (Number.isNaN(product_id) || Number.isNaN(business_id)) {
       return NextResponse.json(
-        ApiResult.error("product_id and business_id must be valid numbers"),
+        createErrorResponse("product_id and business_id must be valid numbers"),
         { status: 400 }
       );
     }
@@ -74,12 +74,12 @@ export async function GET(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success(product, "Product fetched successfully"),
+      createSuccessResponse(product, "Product fetched successfully"),
       { status: 200 }
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResult.error(error.message || String(error), "Failed to get product"),
+      createErrorResponse(error.message || String(error), "Failed to get product"),
       { status: 400 }
     );
   }

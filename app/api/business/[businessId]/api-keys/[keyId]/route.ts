@@ -13,8 +13,9 @@ const logger = getLogger('API:ApiKeys');
 // DELETE - Soft delete an API key
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { businessId: string; keyId: string } }
+  { params }: { params: Promise<{ businessId: string; keyId: string }> }
 ) {
+  const { businessId, keyId } = await params;
   const userId = getUserIdFromRequest(request);
   
   if (!userId) {
@@ -24,7 +25,7 @@ export async function DELETE(
     );
   }
   
-  return deleteApiKey(request, params.businessId, params.keyId, userId);
+  return deleteApiKey(request, businessId, keyId, userId);
 }
 
 async function deleteApiKey(

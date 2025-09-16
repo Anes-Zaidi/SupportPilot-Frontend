@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { PrivateSupabaseClient } from "../../../../lib/api/privateSupabaseClient";
 import { verifyBusinessOwnership } from "../../../../lib/business/verifyBusinessOwnership";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { UpdateProductVariantRequest } from "@/app/lib/types/products.types";
 
 export async function PUT(req: Request) {
@@ -14,7 +14,7 @@ export async function PUT(req: Request) {
 
     if (!business_id || !product_id || !user_id) {
       return NextResponse.json(
-        ApiResult.error("business_id, product_id and user_id are required"),
+        createErrorResponse("business_id, product_id and user_id are required"),
         { status: 400 }
       );
     }
@@ -41,7 +41,7 @@ export async function PUT(req: Request) {
     }
 
     if (!productVariantId) {
-      return NextResponse.json(ApiResult.error("Product variant not found"), {
+      return NextResponse.json(createErrorResponse("Product variant not found"), {
         status: 404,
       });
     }
@@ -76,11 +76,11 @@ export async function PUT(req: Request) {
     if (fetchErr) throw new Error(fetchErr.message);
 
     return NextResponse.json(
-      ApiResult.success(updated, "Variant updated successfully")
+      createSuccessResponse(updated, "Variant updated successfully")
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         error.message || String(error),
         "Failed to update variant"
       ),

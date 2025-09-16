@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiResult } from "@/app/lib/api/response";
+import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { redis } from "@/app/lib/redis";
 import { FacebookPageSelectionRequest } from "@/app/lib/types/facebook.types";
 import { verifyBusinessOwnership } from "@/app/lib/business/verifyBusinessOwnership";
@@ -21,14 +21,14 @@ export async function POST(req: Request) {
     } = body;
 
     if (!business_id || !page_id || !retrival_key || !page_name || !user_id) {
-      return NextResponse.json(ApiResult.error("Missing required fields"), {
+      return NextResponse.json(createErrorResponse("Missing required fields"), {
         status: 400,
       });
     }
 
     const businessId = parseInt(business_id);
     if (isNaN(businessId)) {
-      return NextResponse.json(ApiResult.error("Invalid business ID"), {
+      return NextResponse.json(createErrorResponse("Invalid business ID"), {
         status: 400,
       });
     }
@@ -39,7 +39,7 @@ export async function POST(req: Request) {
     // Verify if Facebook is already linked
     const facebookIsLinked = await verifyIfFacebookIsLinked(businessId);
     if (facebookIsLinked) {
-      return NextResponse.json(ApiResult.error("Facebook is already linked"), {
+      return NextResponse.json(createErrorResponse("Facebook is already linked"), {
         status: 400,
       });
     }
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
     const pagesAccessTokensData = await redis.get(retrival_key);
     if (!pagesAccessTokensData) {
       return NextResponse.json(
-        ApiResult.error("Pages access tokens not found"),
+        createErrorResponse("Pages access tokens not found"),
         { status: 404 }
       );
     }
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       (page: any) => page.id === page_id
     );
     if (!pageData) {
-      return NextResponse.json(ApiResult.error("Page access token not found"), {
+      return NextResponse.json(createErrorResponse("Page access token not found"), {
         status: 404,
       });
     }
@@ -79,7 +79,7 @@ export async function POST(req: Request) {
     );
     if (!subscribeResponse.success) {
       return NextResponse.json(
-        ApiResult.error(
+        createErrorResponse(
           `Failed to subscribe to page: ${subscribeResponse.error_message}`
         ),
         { status: 500 }
@@ -87,13 +87,13 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json(
-      ApiResult.success("Facebook page connected successfully"),
+      createSuccessResponse("Facebook page connected successfully"),
       { status: 200 }
     );
   } catch (error: any) {
     console.error("Error connecting Facebook page:", error);
     return NextResponse.json(
-      ApiResult.error(
+      createErrorResponse(
         `Failed to connect Facebook page: ${error.message || String(error)}`
       ),
       { status: 500 }

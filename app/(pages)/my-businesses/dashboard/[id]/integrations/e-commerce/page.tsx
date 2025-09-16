@@ -7,10 +7,11 @@ export const metadata: Metadata = {
   description: 'Connect your e-commerce platforms to enable AI-powered customer service',
 };
 
-export default function Page({ params }: { params: { id: string } }) {
+export default async function Page({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   return (
     <Suspense fallback={<div>Loading...</div>}>
-      <EcommerceIntegrationsPage businessId={params.id} />
+      <EcommerceIntegrationsPage businessId={id} />
     </Suspense>
   );
 }
