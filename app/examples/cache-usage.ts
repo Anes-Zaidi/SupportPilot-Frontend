@@ -8,7 +8,7 @@ import {
   productsCacheService, 
   searchCacheService, 
   integrationsCacheService 
-} from '@/app/services/cache';
+} from '@/services/cache';
 
 // Example 1: Using the unified cache service (backwards compatible)
 export async function legacyUsageExample(businessId: number) {

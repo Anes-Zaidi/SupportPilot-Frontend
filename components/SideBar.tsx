@@ -14,7 +14,8 @@ import {
   Zap,
   Rocket,
   Settings,
-  MessageCircle
+  MessageCircle,
+  Key
 } from "lucide-react";
 import AceKyaLogo from "./AceKyaLogo";
 import routes from "@/app/lib/routes";
@@ -268,6 +269,23 @@ export default function Sidebar({ onClose }: SidebarProps = {}) {
                 </Link>
               </div>
             )}
+          </li>
+
+          {/* API Keys Section */}
+          <li>
+            <Link
+              href={routes.ApiKeys(id)}
+              className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-200 ${
+                isActive(routes.ApiKeys(id))
+                  ? 'bg-blue-100 text-blue-700' 
+                  : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
+              }`}
+            >
+              <span className="mr-3 text-lg">
+                <Key className="w-4 h-4" />
+              </span>
+              <span className="font-medium">API Keys</span>
+            </Link>
           </li>
 
           {/* Deploy Section */}

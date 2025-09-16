@@ -3,7 +3,7 @@
  * Demonstrates how to use the ProductsCacheService in various scenarios
  */
 
-import { productsCacheService } from '@/app/services/cache';
+import { productsCacheService } from '@/services/cache';
 import { warmProductsListCache, warmProductCache } from '@/app/lib/cache/productsCacheWarming';
 import logger from '@/app/core/logger';
 

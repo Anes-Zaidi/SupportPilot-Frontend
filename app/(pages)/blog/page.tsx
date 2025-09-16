@@ -4,6 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { FaSearch, FaCalendar, FaClock, FaUser, FaArrowRight, FaTags } from 'react-icons/fa';
 import PageNavigation from '@/components/PageNavigation';
+import { COMPANY_NAME } from '@/app/core/config';
 
 const blogCategories = [
   "All",
@@ -16,83 +17,96 @@ const blogCategories = [
 
 const blogPosts = [
   {
-    id: "ai-customer-service-2024",
-    title: "The Complete Guide to AI Customer Service in 2024",
-    excerpt: "Discover how AI is revolutionizing customer service for ecommerce businesses. Learn strategies, benefits, and implementation tips.",
-    category: "AI Customer Service",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-15",
-    readTime: "8 min read",
-    featured: true,
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "AI Customer Service illustration",
-    tags: ["AI", "Customer Service", "Automation", "Ecommerce"]
-  },
-  {
-    id: "increase-sales-ai-chatbot",
-    title: "How AI Chatbots Increased Sales by 40% for Small Businesses",
-    excerpt: "Real case studies showing how small ecommerce stores used AI chatbots to boost conversions and customer satisfaction.",
+    id: "ai-customer-support-success-stories",
+    title: "How Major Companies Are Revolutionizing Customer Support with AI",
+    excerpt: "Real results from Verizon, Klarna, Lyft, and other industry leaders. Discover the measurable impact of AI-powered customer support across different industries.",
     category: "Case Studies",
     author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-12",
-    readTime: "6 min read",
+    date: "2025-01-15",
+    readTime: "12 min read",
     featured: true,
     image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "AI Chatbot helping customers",
-    tags: ["Case Study", "Sales", "ROI", "Small Business"]
-  },
-  {
-    id: "ecommerce-customer-support-mistakes",
-    title: "7 Costly Customer Support Mistakes Killing Your Ecommerce Business",
-    excerpt: "Avoid these common customer service pitfalls that drive customers away and hurt your bottom line.",
-    category: "Ecommerce Tips",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-10",
-    readTime: "5 min read",
-    featured: false,
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "Customer support mistakes illustration",
-    tags: ["Customer Support", "Mistakes", "Best Practices"]
-  },
-  {
-    id: "whatsapp-business-automation",
-    title: "WhatsApp Business Automation: Complete Setup Guide",
-    excerpt: "Step-by-step guide to automating your WhatsApp Business with AI for better customer engagement.",
-    category: "Technology Trends",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-08",
-    readTime: "7 min read",
-    featured: false,
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "WhatsApp Business automation",
-    tags: ["WhatsApp", "Automation", "Setup Guide"]
-  },
-  {
-    id: "24-7-customer-service-benefits",
-    title: "Why 24/7 Customer Service is Essential for Ecommerce Success",
-    excerpt: "Learn why round-the-clock customer support is crucial for modern ecommerce and how to implement it cost-effectively.",
-    category: "Business Growth",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-05",
-    readTime: "4 min read",
-    featured: false,
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "24/7 Customer Service",
-    tags: ["24/7 Support", "Customer Experience", "Growth"]
-  },
-  {
-    id: "ai-vs-human-customer-service",
-    title: "AI vs Human Customer Service: Finding the Perfect Balance",
-    excerpt: "Discover when to use AI and when human touch is essential for optimal customer experience.",
-    category: "AI Customer Service",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-03",
-    readTime: "6 min read",
-    featured: false,
-    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "AI vs Human Customer Service",
-    tags: ["AI vs Human", "Customer Experience", "Strategy"]
+    imageAlt: "AI Customer Support Success Stories",
+    tags: ["AI", "Case Studies", "Customer Support", "ROI", "Success Stories"]
   }
+  // {
+  //   id: "ai-customer-service-2024",
+  //   title: "The Complete Guide to AI Customer Service in 2024",
+  //   excerpt: "Discover how AI is revolutionizing customer service for ecommerce businesses. Learn strategies, benefits, and implementation tips.",
+  //   category: "AI Customer Service",
+  //   author: "Anes Nasrallah ZAIDI",
+  //   date: "2025-08-15",
+  //   readTime: "8 min read",
+  //   featured: true,
+  //   image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop&crop=center",
+  //   imageAlt: "AI Customer Service illustration",
+  //   tags: ["AI", "Customer Service", "Automation", "Ecommerce"]
+  // },
+  // {
+  //   id: "increase-sales-ai-chatbot",
+  //   title: "How AI Chatbots Increased Sales by 40% for Small Businesses",
+  //   excerpt: "Real case studies showing how small ecommerce stores used AI chatbots to boost conversions and customer satisfaction.",
+  //   category: "Case Studies",
+  //   author: "Anes Nasrallah ZAIDI",
+  //   date: "2025-08-12",
+  //   readTime: "6 min read",
+  //   featured: true,
+  //   image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=300&fit=crop&crop=center",
+  //   imageAlt: "AI Chatbot helping customers",
+  //   tags: ["Case Study", "Sales", "ROI", "Small Business"]
+  // },
+  // {
+  //   id: "ecommerce-customer-support-mistakes",
+  //   title: "7 Costly Customer Support Mistakes Killing Your Ecommerce Business",
+  //   excerpt: "Avoid these common customer service pitfalls that drive customers away and hurt your bottom line.",
+  //   category: "Ecommerce Tips",
+  //   author: "Anes Nasrallah ZAIDI",
+  //   date: "2025-08-10",
+  //   readTime: "5 min read",
+  //   featured: false,
+  //   image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop&crop=center",
+  //   imageAlt: "Customer support mistakes illustration",
+  //   tags: ["Customer Support", "Mistakes", "Best Practices"]
+  // },
+  // {
+  //   id: "whatsapp-business-automation",
+  //   title: "WhatsApp Business Automation: Complete Setup Guide",
+  //   excerpt: "Step-by-step guide to automating your WhatsApp Business with AI for better customer engagement.",
+  //   category: "Technology Trends",
+  //   author: "Anes Nasrallah ZAIDI",
+  //   date: "2025-08-08",
+  //   readTime: "7 min read",
+  //   featured: false,
+  //   image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=300&fit=crop&crop=center",
+  //   imageAlt: "WhatsApp Business automation",
+  //   tags: ["WhatsApp", "Automation", "Setup Guide"]
+  // },
+  // {
+  //   id: "24-7-customer-service-benefits",
+  //   title: "Why 24/7 Customer Service is Essential for Ecommerce Success",
+  //   excerpt: "Learn why round-the-clock customer support is crucial for modern ecommerce and how to implement it cost-effectively.",
+  //   category: "Business Growth",
+  //   author: "Anes Nasrallah ZAIDI",
+  //   date: "2025-08-05",
+  //   readTime: "4 min read",
+  //   featured: false,
+  //   image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop&crop=center",
+  //   imageAlt: "24/7 Customer Service",
+  //   tags: ["24/7 Support", "Customer Experience", "Growth"]
+  // },
+  // {
+  //   id: "ai-vs-human-customer-service",
+  //   title: "AI vs Human Customer Service: Finding the Perfect Balance",
+  //   excerpt: "Discover when to use AI and when human touch is essential for optimal customer experience.",
+  //   category: "AI Customer Service",
+  //   author: "Anes Nasrallah ZAIDI",
+  //   date: "2025-08-03",
+  //   readTime: "6 min read",
+  //   featured: false,
+  //   image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop&crop=center",
+  //   imageAlt: "AI vs Human Customer Service",
+  //   tags: ["AI vs Human", "Customer Experience", "Strategy"]
+  // }
 ];
 
 export default function BlogPage() {
@@ -112,11 +126,11 @@ export default function BlogPage() {
   return (
     <>
       <Head>
-        <title>Blog - AceKya AI | AI Customer Service Insights & Tips</title>
+        <title>Blog - {COMPANY_NAME} | AI Customer Service Insights & Tips</title>
         <meta name="description" content="Expert insights on AI customer service, ecommerce automation, and business growth strategies. Learn how to scale your business with AI-powered customer support." />
         <meta name="keywords" content="AI customer service blog, ecommerce automation, chatbot tips, business growth, customer support strategies" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="AceKya AI Blog - AI Customer Service Insights" />
+        <meta property="og:title" content="{COMPANY_NAME} Blog - AI Customer Service Insights" />
         <meta property="og:description" content="Expert insights on AI customer service and ecommerce automation to help grow your business." />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://acekya.ai/blog" />

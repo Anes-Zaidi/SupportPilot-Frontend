@@ -256,7 +256,6 @@ export default function AgentConfigPage() {
         console.error('Error fetching agent configuration:', error);
         // Set up default initial config on error
         initialConfigRef.current = {
-          personality: [],
           faqs: [...defaultFaqs],
           businessPolicies: {
             privacyPolicy: "",
@@ -279,8 +278,7 @@ export default function AgentConfigPage() {
             },
             workHours: [],
           },
-          rules: [...defaultRules],
-          sheetUrl: ''
+          rules: [...defaultRules]
         };
         setHasUnsavedChanges(false);
       } finally {
@@ -298,7 +296,6 @@ export default function AgentConfigPage() {
     if (!initialConfigRef.current) return false;
     
     const currentConfig = {
-      personality: selectedPersonalities,
       faqs,
       businessPolicies,
       businessDetails: {
@@ -311,11 +308,10 @@ export default function AgentConfigPage() {
         workHours,
       },
       rules,
-      sheetUrl
     };
 
     return JSON.stringify(currentConfig) !== JSON.stringify(initialConfigRef.current);
-  }, [selectedPersonalities, faqs, businessPolicies, businessName, businessIdentity, phone, email, isOnlineOnly, address, workHours, rules, sheetUrl]);
+  }, [faqs, businessPolicies, businessName, businessIdentity, phone, email, isOnlineOnly, address, workHours, rules]);
 
   // Navigation interception - only triggers when user tries to leave
   useEffect(() => {
@@ -514,7 +510,6 @@ export default function AgentConfigPage() {
     
     try {
       const config = {
-        personality: selectedPersonalities,
         faqs,
         businessPolicies,
         businessDetails: {
@@ -536,7 +531,6 @@ export default function AgentConfigPage() {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
         // Update initial config to current state after successful save
         initialConfigRef.current = {
-          personality: selectedPersonalities,
           faqs,
           businessPolicies,
           businessDetails: {
@@ -562,7 +556,7 @@ export default function AgentConfigPage() {
     } finally {
       setIsSaving(false);
     }
-  }, [selectedPersonalities, faqs, businessPolicies, businessName, businessIdentity, phone, email, workHours, rules, sheetUrl, id, t]);
+  }, [faqs, businessPolicies, businessName, businessIdentity, phone, email, workHours, rules, sheetUrl, id, t]);
 
   const debouncedSaveSettings = useDebounce(handleSaveSettings, 1000);
 
@@ -646,23 +640,7 @@ export default function AgentConfigPage() {
             <div>
               {(isMobile || isTablet) ? (
                 // Mobile/Tablet Accordion Layout
-                <div>
-                  <AccordionSection
-                title={t("agentPersonality")}
-                isOpen={openSections.includes('personality')}
-                onToggle={() => toggleSection('personality')}
-                icon={FaUser}
-              >
-                <div className="py-2">
-                  <PersonalitySection
-                    personalities={personalities}
-                    selectedPersonalities={selectedPersonalities}
-                    onTogglePersonality={togglePersonality}
-                    t={t}
-                    isMobile={true}
-                  />
-                </div>
-              </AccordionSection>
+                <div className="space-y-4">
 
               <AccordionSection 
                 title={t("businessDetails")}
@@ -890,28 +868,6 @@ export default function AgentConfigPage() {
               ) : (
             // Desktop Layout
             <>
-              {/* Agent Personality Section */}
-              <Card padding="lg">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-blue-100 rounded-xl">
-                    <FaUser className="text-blue-600 text-xl" />
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-xl font-bold text-gray-900">{t("agentPersonality")}</h2>
-                    <p className="text-gray-600 text-sm">Choose how your AI agent communicates with customers</p>
-                  </div>
-                  <button onClick={() => setPersonalityPopup(true)} className="text-blue-600 hover:text-blue-800 transition-colors p-2 hover:bg-blue-50 rounded-lg" title={t("personalityHelp")}>
-                    <FaQuestionCircle className="w-5 h-5" />
-                  </button>
-                </div>
-                <PersonalitySection
-                  personalities={personalities}
-                  selectedPersonalities={selectedPersonalities}
-                  onTogglePersonality={togglePersonality}
-                  t={t}
-                  isMobile={false}
-                />
-              </Card>
 
               {/* Business Details Section */}
               <Card padding="lg">

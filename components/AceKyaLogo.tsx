@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { COMPANY_NAME } from '@/app/core/config';
 
 interface AceKyaLogoProps {
   size?: 'sm' | 'md' | 'lg';
@@ -70,7 +71,7 @@ export default function AceKyaLogo({
         {showText && (
           <div>
             <h1 className={`${currentSize.text} font-bold ${currentVariant.text}`}>
-              EcomCopilot
+              {COMPANY_NAME}
             </h1>
             <p className={`${currentSize.subtitle} ${currentVariant.subtitle}`}>
               Customer Service AI

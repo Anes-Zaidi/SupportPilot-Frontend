@@ -1,8 +1,8 @@
 {
   "hero": {
     "title": "Never miss a customer again.",
-    "subtitle": "Your AI copilot handles support & orders",
-    "description": "EcomCopilot automates customer service, order tracking, and routine business tasks, so you focus on growth — not inboxes.",
+    "subtitle": "Your AI copilot handles support 24/7",
+    "description": "Create your Copilot to automate customer service, so you can focus on growth — not inboxes.",
     "getStarted": "Start Free Trial",
     "watchDemo": "See Demo",
     "trustedBy": "Trusted by 500+ ecommerce stores",
@@ -18,42 +18,75 @@
     "titleHighlight": "scale fast",
     "subtitle": "Our AI copilot handles the heavy lifting so you can focus on what matters most - growing your business.",
     "badge": "POWERFUL FEATURES",
-    "items": {
-      "orderManagement": {
-        "title": "📦 Smart Order Management",
-        "desc": "Track orders, update inventory, and handle returns automatically. Never miss a sale or lose track of customer requests.",
-        "highlight": "Never Miss a Sale",
-        "benefit": "Increase revenue by 25%"
+    "sections": {
+      "customerSupport": {
+        "title": "Powerful Customer Support",
+        "items": {
+          "handleQuestions": {
+            "title": "📧 Handle 1000+ Customer Questions in Minutes",
+            "desc": "Process thousands of customer inquiries simultaneously with lightning-fast AI responses. Scale your support without scaling your team.",
+            "highlight": "Handle 1000+ Questions in Minutes",
+            "benefit": "Scale support 10x faster"
+          },
+          "lightningSpeed": {
+            "title": "⚡ Lightning Speed",
+            "desc": "0.3-second response times ensure customers never wait. Fast support leads to higher satisfaction and more sales.",
+            "highlight": "0.3s Response Time",
+            "benefit": "300% better satisfaction"
+          },
+          "multiChannel": {
+            "title": "🌐 Multi-Channel Magic",
+            "desc": "WhatsApp, Facebook, Instagram, website chat - manage all customer conversations from one unified inbox.",
+            "highlight": "All Platforms United",
+            "benefit": "Save 15+ hours per week"
+          },
+          "humanInLoop": {
+            "title": "👥 Human in Loop",
+            "desc": "Escalate to human when needed. Seamlessly transfer complex issues to your team while AI handles routine questions automatically.",
+            "highlight": "Escalate to Human When Needed",
+            "benefit": "Perfect balance of AI and human touch"
+          }
+        }
       },
-      "aiReplies": {
-        "title": "🤖 AI-Powered Replies",
-        "desc": "Instant responses to common questions, order status, and product inquiries. Keep customers happy around the clock.",
-        "highlight": "Keep Customers Happy 24/7",
-        "benefit": "Reduce response time by 95%"
+      "dataSecurity": {
+        "title": "Data Security & Sync",
+        "items": {
+          "realTimeSync": {
+            "title": "🔄 Sync with Real-Time Data",
+            "desc": "Connect your agent to systems like order management tools, CRMs, and more to seamlessly access data ranging from order details to active subscriptions and beyond.",
+            "highlight": "Real-Time Data Integration",
+            "benefit": "Always accurate, up-to-date information"
+          },
+          "enterpriseSecurity": {
+            "title": "🔒 Enterprise Security",
+            "desc": "Bank-level encryption and security. Your customer data and business information are always protected and private.",
+            "highlight": "Bank-Level Security",
+            "benefit": "100% data protection"
+          }
+        }
       },
-      "dashboard": {
-        "title": "📊 Growth Dashboard",
-        "desc": "See revenue, orders, customer satisfaction, and growth metrics all in one beautiful, easy-to-understand dashboard.",
-        "highlight": "See Everything in One Place",
-        "benefit": "Make data-driven decisions"
-      },
-      "speed": {
-        "title": "⚡ Lightning Speed",
-        "desc": "0.3-second response times ensure customers never wait. Fast support leads to higher satisfaction and more sales.",
-        "highlight": "0.3s Response Time",
-        "benefit": "300% better satisfaction"
-      },
-      "multiChannel": {
-        "title": "🌐 Multi-Channel Magic",
-        "desc": "WhatsApp, Facebook, Instagram, website chat - manage all customer conversations from one unified inbox.",
-        "highlight": "All Platforms United",
-        "benefit": "Save 15+ hours per week"
-      },
-      "security": {
-        "title": "🔒 Enterprise Security",
-        "desc": "Bank-level encryption and security. Your customer data and business information are always protected and private.",
-        "highlight": "Bank-Level Security",
-        "benefit": "100% data protection"
+      "devFriendly": {
+        "title": "Dev Friendly",
+        "items": {
+          "easyIntegration": {
+            "title": "🔌 Easy Integration",
+            "desc": "APIs, Webhooks, and Web Widget ready to integrate with your existing systems. Get up and running in minutes, not months.",
+            "highlight": "APIs, Webhooks, Web Widget",
+            "benefit": "Deploy in minutes"
+          },
+          "universalCompatibility": {
+            "title": "🌍 Universal Compatibility",
+            "desc": "Works with any website, platform, or system. No matter your tech stack, we've got you covered with seamless integration.",
+            "highlight": "Works with Any Website",
+            "benefit": "No platform limitations"
+          },
+          "developerTools": {
+            "title": "🛠️ Developer Tools & Documentation",
+            "desc": "Comprehensive documentation, SDKs, and developer tools to make integration smooth and efficient for your technical team.",
+            "highlight": "Complete Developer Resources",
+            "benefit": "Faster development cycles"
+          }
+        }
       }
     },
     "cta": {
@@ -73,6 +106,7 @@
   },
   "navigation": {
     "features": "Features",
+    "how_it_works": "How It Works",
     "beta_access": "Beta Access",
     "waitlist": "Waitlist",
     "blog": "Blog",
@@ -130,9 +164,68 @@
   },
   "cta": {
     "title": "Ready to Transform Your Customer Service?",
-    "subtitle": "Join thousands of businesses already using AceKya AI to automate their customer support and boost sales.",
+    "subtitle": "Join thousands of businesses already using EcomCopilot to automate their customer support and boost sales.",
     "getStarted": "Get Started Free",
     "noCredit": "No credit card required"
+  },
+  "leaderboard": {
+    "badge": "AFFILIATE LEADERBOARD",
+    "title": "Affiliate Leaderboard",
+    "subtitle": "Top referral performers in our community",
+    "empty": "No referrals yet"
+  },
+  "affiliation": {
+    "badge": "AFFILIATE PROGRAM",
+    "title": "Your Affiliation Link",
+    "subtitle": "Share this link to earn rewards when others join",
+    "shareTitle": "Join EcomCopilot",
+    "shareText": "Check out this amazing AI platform!",
+    "share": "Share Link",
+    "viewStats": "View Stats",
+    "loginRequired": "Please log in to get your affiliation link",
+    "totalReferrals": "Total Referrals",
+    "totalEarnings": "Total Earnings",
+    "activeReferrals": "Active Referrals",
+    "bonus": "Bonus",
+    "bonusTitle": "Earn 20% commission",
+    "bonusDescription": "Get rewarded for every successful referral to EcomCopilot"
+  },
+  "howItWorks" : {
+    "badge": "HOW IT WORKS",
+    "title": "Get started in",
+    "titleHighlight": "3 simple steps",
+    "steps":{
+      "1":{
+        "title" : "Build and Customize Your Copilot",
+        "description" : "Create your AI copilot and customize it to fit your brand and business needs.",
+        "features":{
+          "0":"Create your AI copilot and train it on your business information to fit your brand and business.",
+          "1":"Customize its name, personality, and behavior to match your brand voice and tone",
+          "2":"Add your rules and policies to the copilot",
+          "3":"Invite teammates and manage access with roles and permissions"
+        }
+      },
+      "2":{
+        "title" : "Connect to your platforms",
+        "description" : "Integrate your Copilot with your websites, social media platforms, and communication channels.",
+        "features":{
+          "0":"Connect your social media (Facebook, Instagram, Gmail, and WhatsApp)",
+          "1":"Integrate your Copilot easily into any website",
+          "2":"Connect with your CRM and other business tools",
+          "3":"Use APIs and webhooks for custom workflows"
+        }
+      },
+      "3":{
+        "title" : "Deploy & Monitor",
+        "description" : "Deploy and test your Copilot performance.",
+        "features":{
+          "0":"Use our playground to test and fine-tune your Copilot locally",
+          "1":"Analyze your Copilot's performance and improve with real-time analytics",
+          "2":"Launch your Copilot on your website and start helping your customers",
+          "3":"Continuously optimize responses with human-in-the-loop reviews"
+        }
+      }
+    }
   },
   "footer": {
     "about": "About",

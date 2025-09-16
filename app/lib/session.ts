@@ -1,5 +1,5 @@
 import { PublicSupabaseClient } from "./supabase";
-import type { Session, User } from "@supabase/supabase-js";
+import { type Session, type User } from "@supabase/supabase-js";
 
 export async function getSession(): Promise<Session | null> {
   const {

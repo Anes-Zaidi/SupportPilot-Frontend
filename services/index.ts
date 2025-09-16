@@ -4,6 +4,7 @@
  */
 
 export { embeddingService } from './embeddingService';
+export { emailService } from './emailService';
 export { 
   cacheService,
   productsCacheService,
@@ -19,6 +20,16 @@ export type {
   VectorQueryResponse,
   UpsertData 
 } from './embeddingService';
+
+export type {
+  EmailTemplate,
+  EmailOptions,
+  WaitlistEmailData,
+  WelcomeEmailData,
+  AffiliateEmailData,
+  PasswordResetEmailData,
+  EmailResult,
+} from './emailService';
 
 export type {
   CacheOptions,

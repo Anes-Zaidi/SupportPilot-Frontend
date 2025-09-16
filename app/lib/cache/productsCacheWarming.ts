@@ -3,11 +3,11 @@
  * Provides utilities for pre-loading and warming the products cache
  */
 
-import { productsCacheService } from '@/app/services/cache';
+import { productsCacheService } from '@/services/cache';
 import { decrypt } from '@/app/lib/encryption';
 import { PrivateSupabaseClient } from '@/app/lib/api/privateSupabaseClient';
 import { getLogger } from '@/app/core';
-import type { ProductData, ProductsListData } from '@/app/services/cache';
+import type { ProductData, ProductsListData } from '@/services/cache';
 
 const logger = getLogger('ProductsCacheWarming');
 

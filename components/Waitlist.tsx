@@ -6,6 +6,8 @@ import Link from "next/link";
 import { z } from "zod";
 import { BUSINESSES_WAITING, RESPONSE_TIME_DISPLAY, ALWAYS_AVAILABLE } from "../app/core/constants";
 import BetaAccess from "./BetaAccess";
+import SuccessModal from "./SuccessModal";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 const WaitlistFormSchema = z.object({
   email: z.string().email('invalid_email'),
@@ -19,6 +21,7 @@ type WaitlistForm = z.infer<typeof WaitlistFormSchema>;
 export default function Waitlist() {
   const { t } = useTranslation('landing');
   const { t: tErrors } = useTranslation('errors');
+  const { registerElement, getAnimationClasses } = useScrollAnimation();
   
   const [formData, setFormData] = useState<WaitlistForm>({
     email: "",
@@ -29,7 +32,7 @@ export default function Waitlist() {
   const [errors, setErrors] = useState<Partial<WaitlistForm>>({});
   const [serverError, setServerError] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const validateForm = (): boolean => {
     try {
@@ -89,11 +92,6 @@ export default function Waitlist() {
       const result = await response.json();
 
       if (!response.ok) {
-        // Debug: Log the actual response structure
-        console.log('API Error Response:', result);
-        console.log('Response error field:', result.error);
-        console.log('Response message field:', result.message);
-        console.log('Full result object:', JSON.stringify(result, null, 2));
         
         // More robust error handling - check multiple possible locations for error codes
         let errorCode = null;
@@ -135,20 +133,17 @@ export default function Waitlist() {
       }
 
       setIsSubmitting(false);
-      setIsSubmitted(true);
+      setShowSuccessModal(true);
       
-      // Reset form after 3 seconds
-      setTimeout(() => {
-        setIsSubmitted(false);
-        setFormData({
-          email: "",
-          name: "",
-          businessType: "",
-          expectedConversations: ""
-        });
-        setErrors({});
-        setServerError("");
-      }, 3000);
+      // Reset form after modal is closed
+      setFormData({
+        email: "",
+        name: "",
+        businessType: "",
+        expectedConversations: ""
+      });
+      setErrors({});
+      setServerError("");
 
     } catch (error) {
       console.error('Waitlist submission error:', error);
@@ -170,42 +165,18 @@ export default function Waitlist() {
     }
     return "";
   };
-
-  const benefits = [
-    {
-      icon: FaRocket,
-      title: t('waitlist.benefits.earlyAccess.title'),
-      description: t('waitlist.benefits.earlyAccess.description')
-    },
-    {
-      icon: FaGift,
-      title: t('waitlist.benefits.exclusiveDiscount.title'),
-      description: t('waitlist.benefits.exclusiveDiscount.description')
-    },
-    {
-      icon: FaUsers,
-      title: t('waitlist.benefits.prioritySupport.title'),
-      description: t('waitlist.benefits.prioritySupport.description')
-    },
-    {
-      icon: FaClock,
-      title: t('waitlist.benefits.launchInDays.title'),
-      description: t('waitlist.benefits.launchInDays.description')
-    }
-  ];
-
+  
   const stats = [
-    { number: RESPONSE_TIME_DISPLAY, label: t('waitlist.stats.responseTime') },
-    { number: ALWAYS_AVAILABLE, label: t('waitlist.stats.alwaysAvailable') },
-    { number: `${BUSINESSES_WAITING}+`, label: t('waitlist.stats.businessesWaiting') },
-    { number: "95%", label: t('waitlist.stats.satisfactionRate') }
+    // { number: "2025/10/XX", label: t('waitlist.stats.daysUntilLaunch') },
+    { number: "50%", label: t('waitlist.stats.earlyBirdDiscount') },
+    { number: `${10}+`, label: t('waitlist.stats.businessesWaiting') }, 
   ];
 
   return (
     <section className="w-full py-20 bg-gradient-to-br from-cyan-50 via-blue-50 to-cyan-50" id="waitlist">
       <div className="max-w-7xl mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className={getAnimationClasses('waitlist-header', 'text-center mb-16')} {...registerElement('waitlist-header')}>
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-cyan-100 text-cyan-800 text-sm font-medium mb-6">
             <FaRocket className="w-4 h-4 mr-2" />
             {t('waitlist.badge')}
@@ -218,7 +189,7 @@ export default function Waitlist() {
           </p>
           
           {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-8 mb-12">
+          <div className={getAnimationClasses('waitlist-stats', 'flex flex-wrap justify-center gap-8 mb-12', { delay: 200 })} {...registerElement('waitlist-stats')}>
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
                 <div className="text-3xl font-bold text-cyan-600 mb-1">{stat.number}</div>
@@ -228,41 +199,12 @@ export default function Waitlist() {
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left Column - Benefits */}
-          <div className="space-y-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">
-              {t('waitlist.whyJoin')}
-            </h3>
-            <div className="space-y-6">
-              {benefits.map((benefit, index) => {
-                const IconComponent = benefit.icon;
-                return (
-                  <div key={index} className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center">
-                      <IconComponent className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-semibold text-gray-900 mb-2">
-                        {benefit.title}
-                      </h4>
-                      <p className="text-gray-600">
-                        {benefit.description}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
+        <div className="flex md:px-10 items-center justify-center">
           {/* Right Column - Form */}
-          <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
-            {!isSubmitted ? (
-              <>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                  {t('waitlist.form.title')}
-                </h3>
+          <div className={getAnimationClasses('waitlist-form', 'bg-white w-full md:w-[50%] rounded-2xl shadow-xl p-8 border border-gray-100', { delay: 400 })} {...registerElement('waitlist-form')}>
+            <h3 className="text-2xl font-bold text-gray-900 mb-6">
+              {t('waitlist.form.title')}
+            </h3>
                 
                 {/* Server Error Display */}
                 {serverError && (
@@ -321,7 +263,7 @@ export default function Waitlist() {
 
                   <div>
                     <label htmlFor="businessType" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('waitlist.form.businessType')} <span className="text-gray-500">(Optional)</span>
+                      {t('waitlist.form.businessType')}
                     </label>
                     <select
                       id="businessType"
@@ -332,7 +274,7 @@ export default function Waitlist() {
                         errors.businessType ? 'border-red-500' : 'border-gray-300'
                       }`}
                     >
-                      <option value="">Select your business type (optional)</option>
+                      <option value="">Select your business type </option>
                       <option value="ecommerce">E-commerce Store</option>
                       <option value="saas">SaaS Company</option>
                       <option value="agency">Digital Agency</option>
@@ -347,7 +289,7 @@ export default function Waitlist() {
 
                   <div>
                     <label htmlFor="expectedConversations" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('waitlist.form.expectedConversations')} <span className="text-gray-500">(Optional)</span>
+                      {t('waitlist.form.expectedConversations')}
                     </label>
                     <select
                       id="expectedConversations"
@@ -358,7 +300,7 @@ export default function Waitlist() {
                         errors.expectedConversations ? 'border-red-500' : 'border-gray-300'
                       }`}
                     >
-                      <option value="">Select expected conversations (optional)</option>
+                      <option value="">Select expected conversations</option>
                       <option value="1-100">1 - 100 conversations/month</option>
                       <option value="100-1000">100 - 1,000 conversations/month</option>
                       <option value="1000-10000">1,000 - 10,000 conversations/month</option>
@@ -391,31 +333,19 @@ export default function Waitlist() {
                 <p className="text-sm text-gray-500 mt-4 text-center">
                   {t('waitlist.form.noSpam')}
                 </p>
-              </>
-            ) : (
-              <div className="text-center py-8">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <FaCheckCircle className="w-8 h-8 text-green-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                  {tErrors('waitlist.success.joined_waitlist')}
-                </h3>
-                <p className="text-gray-600 mb-4">
-                  {tErrors('waitlist.success.welcome_message')}
-                </p>
-                <div className="bg-cyan-50 rounded-lg p-4">
-                  <p className="text-sm text-cyan-800">
-                    <strong>{t('waitlist.form.success.nextSteps')}</strong>
-                  </p>
-                </div>
-              </div>
-            )}
           </div>
         </div>
 
         {/* Beta access section */}
           <BetaAccess />
       </div>
+      
+      {/* Success Modal */}
+      <SuccessModal 
+        isOpen={showSuccessModal}
+        onClose={() => setShowSuccessModal(false)}
+        type="waitlist"
+      />
     </section>
   );
 }

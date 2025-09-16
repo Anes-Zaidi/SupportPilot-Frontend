@@ -7,10 +7,165 @@ import { FaCalendar, FaClock, FaUser, FaShare, FaTags, FaTwitter, FaLinkedin, Fa
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
+import { COMPANY_NAME } from '@/app/core/config';
 
 // This would normally come from a CMS or database
 const blogPosts: Record<string, any> = {
-  "ai-customer-service-2025": {
+  "ai-customer-support-success-stories": {
+    title: "How Major Companies Are Revolutionizing Customer Support with AI",
+    excerpt: "Real results from Verizon, Klarna, Lyft, and other industry leaders. Discover the measurable impact of AI-powered customer support across different industries.",
+    category: "Case Studies",
+    author: "Anes Nasrallah ZAIDI",
+    date: "2025-01-15",
+    readTime: "12 min read",
+    tags: ["AI", "Case Studies", "Customer Support", "ROI", "Success Stories"],
+    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=400&fit=crop&crop=center",
+    imageAlt: "AI Customer Support Success Stories showing major companies using AI",
+    content: `
+# How Major Companies Are Revolutionizing Customer Support with AI
+
+*Real results from Verizon, Klarna, Lyft, and other industry leaders*
+
+The customer support landscape is undergoing a dramatic transformation. While many businesses are still debating whether to adopt AI-powered customer service, forward-thinking companies are already reaping massive rewards. Let's explore the real-world impact of AI customer support across different industries.
+
+## Verizon: Predicting Customer Needs Before They Call
+
+**The Challenge**: Verizon was struggling with long wait times and inefficient call routing, leading to frustrated customers and increased churn.
+
+**The Solution**: They implemented generative AI to predict why customers are calling and automatically route them to the right agents.
+
+**The Results**:
+- **100,000+ customers retained** who might have otherwise left
+- **80% improvement** in call reason matching accuracy
+- **Significantly reduced** in-store visit times
+- **Better customer satisfaction** through faster, more accurate service
+
+## Klarna: Massive Cost Savings Through Automation
+
+**The Challenge**: As a rapidly growing fintech company, Klarna needed to scale customer support without proportionally increasing costs.
+
+**The Solution**: They automated large parts of their customer service with AI, replacing traditional tools and implementing intelligent chatbots.
+
+**The Results**:
+- **Millions in cost savings** through labor replacement
+- **Massive query automation** handling routine inquiries
+- **Improved efficiency** while maintaining service quality
+- **Scalable support** that grows with the business
+
+*Note: Klarna also learned valuable lessons about balancing automation with human touch, highlighting the importance of strategic AI implementation.*
+
+## Lyft: 87% Faster Driver Support
+
+**The Challenge**: Lyft's driver support team was overwhelmed with routine queries, leading to slow resolution times and frustrated drivers.
+
+**The Solution**: They partnered with Anthropic's Claude AI to handle driver support queries automatically.
+
+**The Results**:
+- **87% reduction** in resolution times for driver requests
+- **Improved driver satisfaction** through faster support
+- **Better resource allocation** for complex issues
+- **Enhanced operational efficiency**
+
+## OPPO: 83% Chatbot Resolution Rate
+
+**The Challenge**: OPPO, a major electronics manufacturer, faced high volumes of recurring customer inquiries, especially during product launches and peak demand periods.
+
+**The Solution**: They deployed an intelligent chatbot and ticketing system to handle routine inquiries automatically.
+
+**The Results**:
+- **83% chatbot resolution rate** - most issues solved without human intervention
+- **57% increase** in customer repurchase rates
+- **94% positive customer feedback** on support experience
+- **24/7 availability** for customer inquiries
+
+## IndiGo Airlines: 300+ Automated Customer Journeys
+
+**The Challenge**: As one of India's largest airlines, IndiGo needed to handle thousands of customer inquiries daily while maintaining high service standards.
+
+**The Solution**: They automated over 300 customer journeys using conversational AI and chatbots, reserving human agents for complex cases.
+
+**The Results**:
+- **300+ automated customer journeys** handling routine requests
+- **24/7 customer support availability**
+- **Reduced agent costs** while maintaining service quality
+- **Improved response times** across all touchpoints
+
+## Liberty London: 73% Faster First Replies
+
+**The Challenge**: This iconic retail brand needed to improve ticket resolution times and ensure customer inquiries reached the right team quickly.
+
+**The Solution**: They implemented AI-powered tools to classify and route customer support tickets by intent, sentiment, and urgency.
+
+**The Results**:
+- **11% reduction** in overall ticket resolution times
+- **73% improvement** in first reply times
+- **Higher customer satisfaction** scores
+- **Better resource utilization** across support teams
+
+## Telstra: AI-Powered Agent Assistance
+
+**The Challenge**: Australia's largest telecommunications company needed to help their support agents access customer information faster and reduce handling times.
+
+**The Solution**: They created "Ask Telstra" using Azure and OpenAI to assist agents by summarizing customer history and retrieving relevant information quickly.
+
+**The Results**:
+- **Faster agent onboarding** for new support staff
+- **Reduced handling times** for customer inquiries
+- **Quick access** to customer context and history
+- **Improved service quality** through better-informed agents
+
+## Key Takeaways: What These Success Stories Teach Us
+
+### 1. **Measurable ROI is Achievable**
+Every company in our analysis saw concrete, measurable benefits. From Verizon's 100,000 retained customers to Klarna's millions in cost savings, the numbers speak for themselves.
+
+### 2. **Speed Matters More Than Ever**
+AI consistently reduces response times across all industries. Whether it's Lyft's 87% faster resolution or Liberty London's 73% improvement in first replies, speed is a universal benefit.
+
+### 3. **Customer Experience Improves Dramatically**
+Better service leads to higher satisfaction, increased retention, and improved loyalty. OPPO's 57% increase in repurchase rates and 94% positive feedback demonstrate this clearly.
+
+### 4. **Cost Efficiency is Significant**
+The financial benefits are substantial. Klarna saved millions, while companies like IndiGo reduced agent costs while maintaining service quality.
+
+### 5. **Strategic Implementation is Key**
+Success requires thoughtful planning. Companies that achieved the best results balanced automation with human oversight, ensuring complex issues still receive personal attention.
+
+## Industry-Wide Transformation
+
+These success stories span multiple industries:
+
+- **Telecommunications** (Verizon, Telstra): Improved routing and agent assistance
+- **Fintech** (Klarna): Massive cost savings through automation
+- **Transportation** (Lyft): Dramatically faster support resolution
+- **Electronics** (OPPO): High-volume inquiry handling
+- **Airlines** (IndiGo): 24/7 automated customer journeys
+- **Retail** (Liberty London): Intelligent ticket classification
+
+## The Future of Customer Support
+
+The companies we've examined aren't just using AI as a cost-cutting measure—they're fundamentally reimagining how customer support works. They're creating systems that:
+
+- **Anticipate customer needs** before problems arise
+- **Provide instant, accurate responses** to routine inquiries
+- **Free human agents** to focus on complex, high-value interactions
+- **Scale effortlessly** with business growth
+- **Deliver consistent, high-quality service** 24/7
+
+## Ready to Transform Your Customer Support?
+
+The evidence is clear: AI-powered customer support isn't just a trend—it's a competitive necessity. Companies that embrace this technology are seeing remarkable improvements in efficiency, cost savings, and customer satisfaction.
+
+If you're ready to join the companies already seeing these results, consider exploring AI solutions for your customer support needs. The future of customer service is here, and it's delivering measurable value for businesses willing to embrace it.
+
+*The companies mentioned in this article represent just a fraction of the organizations successfully implementing AI in customer support. The technology is becoming more accessible and effective every day, making it an ideal time to explore how AI can transform your customer service operations.*
+
+---
+
+*Interested in learning more about AI-powered customer support solutions? Many businesses are now exploring how to implement similar systems for their own operations, with impressive results across various industries and use cases.*
+    `
+  },
+  // "ai-customer-service-2025": {
     title: "The Complete Guide to AI Customer Service in 2025",
     excerpt: "Discover how AI is revolutionizing customer service for ecommerce businesses. Learn strategies, benefits, and implementation tips.",
     category: "AI Customer Service",
@@ -194,475 +349,9 @@ AI customer service isn't just a trend—it's the future of business communicati
 
 The question isn't whether you should implement AI customer service, but how quickly you can get started. With the right platform and strategy, you can transform your customer experience and drive significant business results.
 
-Ready to get started? Try AceKya AI's customer service platform with a free 14-day trial and see the difference AI can make for your business.
-    `
-  },
-  "increase-sales-ai-chatbot": {
-    title: "How AI Chatbots Increased Sales by 40% for Small Businesses",
-    excerpt: "Real case studies showing how small ecommerce stores used AI chatbots to boost conversions and customer satisfaction.",
-    category: "Case Studies",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-12",
-    readTime: "6 min read",
-    tags: ["Case Study", "Sales", "ROI", "Small Business"],
-    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&h=400&fit=crop&crop=center",
-    imageAlt: "AI Chatbot helping customers with their shopping experience",
-    content: `
-# How AI Chatbots Increased Sales by 40% for Small Businesses
-
-When Sarah launched her boutique clothing store online, she was handling customer inquiries manually through Instagram DMs, WhatsApp, and email. Like many small business owners, she was overwhelmed by the constant stream of questions about sizing, availability, and shipping.
-
-That's when she decided to try AI customer service automation. The results? A 40% increase in sales within just three months.
-
-## The Challenge: Overwhelmed by Customer Inquiries
-
-Sarah's story is common among small ecommerce businesses:
-
-### Before AI Implementation:
-- **Response time**: 4-8 hours on average
-- **Missed inquiries**: 30% of messages went unanswered during busy periods
-- **Lost sales**: Customers abandoned purchases due to slow responses
-- **Personal burnout**: Sarah was answering messages until midnight
-
-### The Breaking Point
-During Black Friday weekend, Sarah received over 200 customer inquiries in 48 hours. She couldn't keep up, and her conversion rate dropped to just 2% as frustrated customers went to competitors who responded faster.
-
-## The Solution: AI-Powered Customer Service
-
-Sarah implemented AceKya AI's customer service automation across all her channels. Here's what changed:
-
-### Immediate Response Times
-- **Before**: 4-8 hours average response time
-- **After**: 0.3 seconds average response time
-- **Result**: 95% customer satisfaction score
-
-### 24/7 Availability
-The AI chatbot handled inquiries around the clock:
-- Late-night questions from international customers
-- Weekend shopping assistance
-- Holiday season support without additional staff
-
-### Personalized Product Recommendations
-The AI analyzed customer preferences and purchase history to suggest relevant items:
-- "Based on your previous purchases, you might like..."
-- Size recommendations based on past orders
-- Complementary product suggestions
-
-## The Results: 40% Sales Increase
-
-### Month 1: Foundation Building
-- **Sales increase**: 12%
-- **Response rate**: 98% (up from 70%)
-- **Customer satisfaction**: 85%
-
-### Month 2: Optimization and Learning
-- **Sales increase**: 25%
-- **Cart recovery**: 15% of abandoned carts were saved
-- **Average order value**: Increased by 18%
-
-### Month 3: Full Optimization
-- **Sales increase**: 40%
-- **Customer retention**: Improved by 30%
-- **Time saved**: Sarah gained back 4 hours daily
-
-## Case Study 2: Tech Accessories Store
-
-Mark runs an online tech accessories store and faced similar challenges:
-
-### The Problem
-- High cart abandonment rate (68%)
-- Customers confused about product compatibility
-- Limited customer support hours (9 AM - 5 PM)
-
-### The AI Solution
-Mark's AI chatbot was trained to:
-- Answer compatibility questions instantly
-- Provide technical specifications
-- Offer installation guidance
-- Process warranty claims
-
-### The Results
-- **Cart abandonment**: Reduced to 45%
-- **Sales increase**: 35% in 2 months
-- **Support tickets**: Decreased by 60%
-- **Customer satisfaction**: Increased to 92%
-
-## Case Study 3: Home Decor Boutique
-
-Lisa's home decor business struggled with seasonal demand fluctuations:
-
-### Seasonal Challenges
-- **Peak season**: Couldn't handle inquiry volume
-- **Off-season**: Expensive to maintain full staff
-- **Product questions**: Complex interior design advice needed
-
-### AI Implementation
-The AI was equipped with:
-- Room visualization capabilities
-- Style matching algorithms
-- Inventory management integration
-- Seasonal trend information
-
-### Impressive Results
-- **Peak season sales**: Increased by 55%
-- **Off-season efficiency**: Maintained service quality with reduced costs
-- **Customer engagement**: 3x more interactions per visitor
-- **Repeat customers**: Increased by 45%
-
-## Key Success Factors
-
-### 1. Comprehensive Training
-All successful implementations included:
-- Detailed product information
-- Brand voice guidelines
-- Common customer scenarios
-- Integration with existing systems
-
-### 2. Multi-Channel Approach
-Businesses saw best results when AI was implemented across:
-- WhatsApp Business
-- Instagram Direct Messages
-- Facebook Messenger
-- Website chat
-- Email support
-
-### 3. Human-AI Collaboration
-The most successful businesses used AI for:
-- Initial customer contact
-- Routine inquiries
-- Product information
-- Order processing
-
-While humans handled:
-- Complex problem-solving
-- High-value customer relationships
-- Creative design consultations
-- Escalated issues
-
-## ROI Analysis
-
-### Average Investment
-- **Setup time**: 2-3 days
-- **Monthly cost**: $49-199 depending on volume
-- **Training time**: 1 week for optimization
-
-### Average Returns (First 3 Months)
-- **Sales increase**: 35-40%
-- **Time saved**: 20-25 hours per week
-- **Customer satisfaction**: +30 points
-- **Cost per conversation**: Reduced by 75%
-
-### Break-Even Timeline
-Most businesses achieved ROI within 4-6 weeks of implementation.
-
-## Implementation Best Practices
-
-### Week 1: Setup and Integration
-- Connect all communication channels
-- Upload product catalog and FAQs
-- Set up inventory integration
-- Configure brand voice and tone
-
-### Week 2: Testing and Refinement
-- Test common customer scenarios
-- Refine responses based on feedback
-- Optimize escalation triggers
-- Train team on AI management
-
-### Week 3: Soft Launch
-- Launch to 50% of traffic
-- Monitor performance metrics
-- Collect customer feedback
-- Make necessary adjustments
-
-### Week 4: Full Launch
-- Enable for all customers
-- Promote AI availability
-- Track success metrics
-- Plan for ongoing optimization
-
-## Common Mistakes to Avoid
-
-### 1. Insufficient Training
-Don't launch without proper AI training:
-- Incomplete product information
-- Missing brand guidelines
-- Inadequate scenario testing
-
-### 2. No Human Backup
-Always have human escalation available:
-- Complex technical issues
-- Upset customers
-- High-value transactions
-
-### 3. Ignoring Analytics
-Monitor these metrics regularly:
-- Response accuracy
-- Customer satisfaction
-- Conversion rates
-- Escalation frequency
-
-## The Future of AI in Small Business
-
-These case studies represent just the beginning. As AI technology continues to advance, small businesses will gain access to even more sophisticated capabilities:
-
-### Predictive Customer Service
-- Anticipating customer needs
-- Proactive problem resolution
-- Personalized shopping experiences
-
-### Advanced Integration
-- Seamless CRM connectivity
-- Automated inventory management
-- Intelligent pricing optimization
-
-### Voice and Video Support
-- Natural conversation capabilities
-- Visual product demonstrations
-- Multi-language support
-
-## Getting Started
-
-Ready to achieve similar results for your business? Here's how to get started:
-
-### Step 1: Assess Your Current Situation
-- Calculate your current response times
-- Identify your busiest inquiry types
-- Measure your current conversion rates
-
-### Step 2: Set Clear Goals
-- Define success metrics
-- Set realistic timelines
-- Plan for gradual implementation
-
-### Step 3: Choose the Right Platform
-Look for:
-- Multi-channel integration
-- Easy customization
-- Robust analytics
-- Scalable pricing
-
-### Step 4: Launch and Optimize
-- Start with a pilot program
-- Gather customer feedback
-- Continuously improve performance
-- Scale based on results
-
-## Conclusion
-
-The small businesses featured in these case studies all share one thing in common: they took action. While their competitors continued to struggle with manual customer service, these forward-thinking entrepreneurs embraced AI technology and reaped the rewards.
-
-A 40% increase in sales isn't just possible—it's proven. With the right AI customer service platform and implementation strategy, your business can achieve similar results.
-
-Don't wait for your competitors to gain the advantage. Start your AI customer service journey today with a free trial and see what's possible for your business.
-    `
-  },
-  "whatsapp-business-automation": {
-    title: "WhatsApp Business Automation: Complete Setup Guide",
-    excerpt: "Step-by-step guide to automating your WhatsApp Business with AI for better customer engagement.",
-    category: "Technology Trends",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-08",
-    readTime: "7 min read",
-    tags: ["WhatsApp", "Automation", "Setup Guide"],
-    image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=400&fit=crop&crop=center",
-    imageAlt: "WhatsApp Business automation setup",
-    content: `
-# WhatsApp Business Automation: Complete Setup Guide
-
-WhatsApp Business has become one of the most powerful tools for customer communication. With over 2 billion users worldwide, it's essential for businesses to leverage this platform effectively.
-
-## Why Automate WhatsApp Business?
-
-Automation can transform your WhatsApp Business experience by:
-- Handling high message volumes efficiently
-- Providing instant responses to common questions
-- Reducing manual workload for your team
-- Improving customer satisfaction with faster responses
-
-## Getting Started with WhatsApp Business API
-
-### Step 1: Set Up Your WhatsApp Business Account
-1. Download WhatsApp Business app
-2. Verify your business phone number
-3. Complete your business profile
-4. Set up business hours and away messages
-
-### Step 2: Choose Your Automation Platform
-Several platforms integrate with WhatsApp Business:
-- **AceKya AI**: AI-powered customer service automation
-- **Zapier**: Workflow automation
-- **ManyChat**: Chatbot platform
-- **Twilio**: Programmable messaging
-
-### Step 3: Configure Automated Responses
-Set up automated responses for:
-- Welcome messages
-- Frequently asked questions
-- Business hours information
-- Order status updates
-
-## Best Practices for WhatsApp Automation
-
-### 1. Personalization
-Always personalize your automated messages:
-- Use customer names when available
-- Reference previous conversations
-- Provide relevant product recommendations
-
-### 2. Human Handoff
-Ensure smooth transitions to human agents:
-- Set clear escalation triggers
-- Provide agent context
-- Maintain conversation continuity
-
-### 3. Message Timing
-Respect customer time zones and preferences:
-- Send messages during business hours
-- Allow customers to opt out
-- Provide immediate responses
-
-## Advanced Automation Features
-
-### AI-Powered Responses
-Modern AI can understand context and provide intelligent responses:
-- Natural language processing
-- Context awareness
-- Learning from interactions
-- Multi-language support
-
-### Integration Capabilities
-Connect WhatsApp with your business tools:
-- CRM systems
-- E-commerce platforms
-- Payment processors
-- Inventory management
-
-## Measuring Success
-
-Track these key metrics:
-- Response time
-- Customer satisfaction
-- Conversion rates
-- Cost per conversation
-- Resolution rate
-
-## Conclusion
-
-WhatsApp Business automation is essential for modern businesses. Start with basic automation and gradually implement more advanced features as you learn and grow.
-
-Ready to automate your WhatsApp Business? Try AceKya AI's platform for seamless integration and AI-powered customer service.
-    `
-  },
-  "ecommerce-customer-support-mistakes": {
-    title: "7 Costly Customer Support Mistakes Killing Your Ecommerce Business",
-    excerpt: "Avoid these common customer service pitfalls that drive customers away and hurt your bottom line.",
-    category: "Ecommerce Tips",
-    author: "Anes Nasrallah ZAIDI",
-    date: "2025-08-10",
-    readTime: "5 min read",
-    tags: ["Customer Support", "Mistakes", "Best Practices"],
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop&crop=center",
-    imageAlt: "Customer support mistakes illustration",
-    content: `
-# 7 Costly Customer Support Mistakes Killing Your Ecommerce Business
-
-Customer support can make or break your ecommerce business. Here are the seven most common mistakes that could be costing you customers and revenue.
-
-## Mistake 1: Slow Response Times
-
-Customers expect quick responses. Slow support leads to:
-- Abandoned carts
-- Negative reviews
-- Lost sales
-- Customer frustration
-
-**Solution**: Implement AI-powered instant responses and set clear response time expectations.
-
-## Mistake 2: Ignoring Social Media
-
-Social media is where customers go for help:
-- Monitor all platforms
-- Respond to comments and messages
-- Use social listening tools
-- Engage proactively
-
-**Solution**: Integrate social media support into your customer service strategy.
-
-## Mistake 3: Poor Knowledge Base
-
-Customers want to help themselves:
-- Create comprehensive FAQs
-- Include step-by-step guides
-- Add video tutorials
-- Keep information updated
-
-**Solution**: Build a robust, searchable knowledge base.
-
-## Mistake 4: No Self-Service Options
-
-Modern customers prefer self-service:
-- FAQ sections
-- Chatbots
-- Video tutorials
-- Interactive guides
-
-**Solution**: Provide multiple self-service options.
-
-## Mistake 5: Inconsistent Information
-
-Conflicting information confuses customers:
-- Centralize information
-- Train all team members
-- Regular updates
-- Version control
-
-**Solution**: Maintain a single source of truth for all information.
-
-## Mistake 6: Ignoring Customer Feedback
-
-Customer feedback is valuable:
-- Collect feedback regularly
-- Act on suggestions
-- Show customers you listen
-- Continuous improvement
-
-**Solution**: Implement a systematic feedback collection and action system.
-
-## Mistake 7: No Proactive Support
-
-Don't wait for problems:
-- Monitor customer behavior
-- Reach out before issues arise
-- Provide helpful tips
-- Anticipate needs
-
-**Solution**: Use data and AI to predict and prevent customer issues.
-
-## The Cost of These Mistakes
-
-These mistakes can cost you:
-- 20-30% of potential customers
-- Significant revenue loss
-- Damaged reputation
-- Increased support costs
-
-## How to Fix Them
-
-1. **Audit your current support**
-2. **Identify specific issues**
-3. **Implement solutions gradually**
-4. **Measure improvements**
-5. **Iterate and optimize**
-
-## Conclusion
-
-Avoiding these mistakes can significantly improve your customer satisfaction and business performance. Start with the most impactful changes and work your way through the list.
-
-Remember: Great customer support is an investment, not an expense.
-    `
-  }
-};
+Ready to get started? Try ${COMPANY_NAME}'s customer service platform with a free 14-day trial and see the difference AI can make for your business.
+  `
+  };
 
 interface BlogPostProps {
   params: {
@@ -684,7 +373,7 @@ export default function BlogPost({ params }: BlogPostProps) {
   return (
     <>
       <Head>
-        <title>{post.title} - AceKya AI Blog</title>
+        <title>{post.title} - {COMPANY_NAME} Blog</title>
         <meta name="description" content={post.excerpt} />
         <meta name="keywords" content={post.tags.join(', ')} />
         <meta name="author" content={post.author} />

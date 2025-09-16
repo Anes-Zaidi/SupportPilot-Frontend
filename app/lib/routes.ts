@@ -39,6 +39,9 @@ const routes = {
 
   // Agent Settings
   AgentSettings(id:string): string {return `/my-businesses/dashboard/${id}/agent-settings`},
+
+  // API Keys
+  ApiKeys(id:string): string {return `/my-businesses/dashboard/${id}/api-keys`},
 }
 
 export default routes;

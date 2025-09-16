@@ -3,6 +3,7 @@ import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import AceKyaLogo from "./AceKyaLogo";
 import { useTranslation } from "react-i18next";
+import { COMPANY_NAME } from '@/app/core/config';
 
 export default function Footer() {
   const { t } = useTranslation('landing');
@@ -25,7 +26,7 @@ export default function Footer() {
           <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
         </div>
       </div>
-      <div className="text-center text-gray-400 text-xs mt-4">&copy; {new Date().getFullYear()} Acekya AI. {t('footer.allRightsReserved')}.</div>
+      <div className="text-center text-gray-400 text-xs mt-4">&copy; {new Date().getFullYear()} {COMPANY_NAME}. {t('footer.allRightsReserved')}.</div>
     </footer>
   );
 } 

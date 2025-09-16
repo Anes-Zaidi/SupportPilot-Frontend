@@ -3,8 +3,8 @@
   "metaDescription": "Gérez toutes vos conversations clients en un seul endroit. Connectez Facebook, Instagram et WhatsApp pour augmenter vos ventes et automatiser vos flux de travail.",
   "hero": {
     "title": "Ne manquez plus jamais un client.",
-    "subtitle": "Votre copilote IA gère le support et les commandes",
-    "description": "EcomCopilot automatise le service client, le suivi des commandes et les tâches commerciales routinières, vous permettant de vous concentrer sur la croissance — pas sur les boîtes de réception.",
+    "subtitle": "Votre copilote IA gère le support 24/7",
+    "description": "Créez votre Copilote personnalisé pour automatiser le service client, afin que vous puissiez vous concentrer sur la croissance — pas sur les boîtes de réception.",
     "getStarted": "Commencer l'essai gratuit",
     "watchDemo": "Voir la démo",
     "trustedBy": "Approuvé par plus de 500 boutiques e-commerce",
@@ -20,42 +20,75 @@
     "titleHighlight": "grandir rapidement",
     "subtitle": "Notre copilote IA s'occupe du travail difficile pour que vous puissiez vous concentrer sur ce qui compte le plus - faire croître votre entreprise.",
     "badge": "FONCTIONNALITÉS PUISSANTES",
-    "items": {
-      "orderManagement": {
-        "title": "📦 Gestion intelligente des commandes",
-        "desc": "Suivez les commandes, mettez à jour l'inventaire et gérez les retours automatiquement. Ne manquez jamais une vente ou perdez le suivi des demandes clients.",
-        "highlight": "Ne manquez jamais une vente",
-        "benefit": "Augmentez les revenus de 25%"
+    "sections": {
+      "customerSupport": {
+        "title": "Support Client Puissant",
+        "items": {
+          "handleQuestions": {
+            "title": "📧 Gérer 1000+ Questions Clients en Minutes",
+            "desc": "Traitez des milliers de demandes clients simultanément avec des réponses IA ultra-rapides. Évoluez votre support sans évoluer votre équipe.",
+            "highlight": "Gérer 1000+ Questions en Minutes",
+            "benefit": "Évoluer le support 10x plus vite"
+          },
+          "lightningSpeed": {
+            "title": "⚡ Vitesse éclair",
+            "desc": "Des temps de réponse de 0,3 seconde garantissent que les clients n'attendent jamais. Un support rapide mène à une satisfaction plus élevée et plus de ventes.",
+            "highlight": "Temps de réponse de 0,3s",
+            "benefit": "Satisfaction 300% meilleure"
+          },
+          "multiChannel": {
+            "title": "🌐 Magie multi-canaux",
+            "desc": "WhatsApp, Facebook, Instagram, chat du site web - gérez toutes les conversations clients depuis une seule boîte de réception unifiée.",
+            "highlight": "Toutes les plateformes unies",
+            "benefit": "Économisez 15+ heures par semaine"
+          },
+          "humanInLoop": {
+            "title": "👥 Humain dans la Boucle",
+            "desc": "Escaladez vers un humain quand nécessaire. Transférez sans effort les problèmes complexes à votre équipe pendant que l'IA gère automatiquement les questions routinières.",
+            "highlight": "Escaladez vers un Humain Quand Nécessaire",
+            "benefit": "Équilibre parfait entre IA et touche humaine"
+          }
+        }
       },
-      "aiReplies": {
-        "title": "🤖 Réponses alimentées par l'IA",
-        "desc": "Réponses instantanées aux questions courantes, statut des commandes et demandes de produits. Gardez vos clients heureux 24h/24 et 7j/7.",
-        "highlight": "Gardez vos clients heureux 24/7",
-        "benefit": "Réduisez le temps de réponse de 95%"
+      "dataSecurity": {
+        "title": "Sécurité des Données et Synchronisation",
+        "items": {
+          "realTimeSync": {
+            "title": "🔄 Synchronisation avec les Données en Temps Réel",
+            "desc": "Connectez votre agent à des systèmes comme les outils de gestion des commandes, les CRM et plus encore pour accéder de manière transparente aux données allant des détails des commandes aux abonnements actifs et au-delà.",
+            "highlight": "Intégration de Données en Temps Réel",
+            "benefit": "Informations toujours précises et à jour"
+          },
+          "enterpriseSecurity": {
+            "title": "🔒 Sécurité d'entreprise",
+            "desc": "Chiffrement et sécurité de niveau bancaire. Vos données clients et informations commerciales sont toujours protégées et privées.",
+            "highlight": "Sécurité de niveau bancaire",
+            "benefit": "Protection des données 100%"
+          }
+        }
       },
-      "dashboard": {
-        "title": "📊 Tableau de bord de croissance",
-        "desc": "Voyez les revenus, commandes, satisfaction client et métriques de croissance dans un seul tableau de bord beau et facile à comprendre.",
-        "highlight": "Voyez tout en un seul endroit",
-        "benefit": "Prenez des décisions basées sur les données"
-      },
-      "speed": {
-        "title": "⚡ Vitesse éclair",
-        "desc": "Des temps de réponse de 0,3 seconde garantissent que les clients n'attendent jamais. Un support rapide mène à une satisfaction plus élevée et plus de ventes.",
-        "highlight": "Temps de réponse de 0,3s",
-        "benefit": "Satisfaction 300% meilleure"
-      },
-      "multiChannel": {
-        "title": "🌐 Magie multi-canaux",
-        "desc": "WhatsApp, Facebook, Instagram, chat du site web - gérez toutes les conversations clients depuis une seule boîte de réception unifiée.",
-        "highlight": "Toutes les plateformes unies",
-        "benefit": "Économisez 15+ heures par semaine"
-      },
-      "security": {
-        "title": "🔒 Sécurité d'entreprise",
-        "desc": "Chiffrement et sécurité de niveau bancaire. Vos données clients et informations commerciales sont toujours protégées et privées.",
-        "highlight": "Sécurité de niveau bancaire",
-        "benefit": "Protection des données 100%"
+      "devFriendly": {
+        "title": "Ami des Développeurs",
+        "items": {
+          "easyIntegration": {
+            "title": "🔌 Intégration Facile",
+            "desc": "APIs, Webhooks et Widget Web prêts à s'intégrer avec vos systèmes existants. Déployez en minutes, pas en mois.",
+            "highlight": "APIs, Webhooks, Widget Web",
+            "benefit": "Déploiement en minutes"
+          },
+          "universalCompatibility": {
+            "title": "🌍 Compatibilité Universelle",
+            "desc": "Fonctionne avec n'importe quel site web, plateforme ou système. Peu importe votre stack technologique, nous vous couvrons avec une intégration transparente.",
+            "highlight": "Fonctionne avec N'importe quel Site Web",
+            "benefit": "Aucune limitation de plateforme"
+          },
+          "developerTools": {
+            "title": "🛠️ Outils et Documentation pour Développeurs",
+            "desc": "Documentation complète, SDKs et outils de développement pour rendre l'intégration fluide et efficace pour votre équipe technique.",
+            "highlight": "Ressources Développeur Complètes",
+            "benefit": "Cycles de développement plus rapides"
+          }
+        }
       }
     },
     "cta": {
@@ -75,6 +108,7 @@
   },
   "navigation": {
     "features": "Fonctionnalités",
+    "how_it_works": "Comment ça marche",
     "beta_access": "Accès bêta",
     "waitlist": "Liste d'attente",
     "blog": "Blog",
@@ -132,9 +166,68 @@
   },
   "cta": {
     "title": "Prêt à transformer votre service client ?",
-    "subtitle": "Rejoignez des milliers d'entreprises qui utilisent déjà AceKya AI pour automatiser leur support client et augmenter les ventes.",
+    "subtitle": "Rejoignez des milliers d'entreprises qui utilisent déjà EcomCopilot pour automatiser leur support client et augmenter les ventes.",
     "getStarted": "Commencer gratuitement",
     "noCredit": "Aucune carte de crédit requise"
+  },
+  "leaderboard": {
+    "badge": "CLASSEMENT DES AFFILIÉS",
+    "title": "Classement des Affiliés",
+    "subtitle": "Meilleurs performeurs de parrainage de notre communauté",
+    "empty": "Aucun parrainage pour le moment"
+  },
+  "affiliation": {
+    "badge": "PROGRAMME D'AFFILIATION",
+    "title": "Votre lien d'affiliation",
+    "subtitle": "Partagez ce lien pour gagner des récompenses quand d'autres rejoignent",
+    "shareTitle": "Rejoignez EcomCopilot",
+    "shareText": "Découvrez cette plateforme IA incroyable !",
+    "share": "Partager le lien",
+    "viewStats": "Voir les statistiques",
+    "loginRequired": "Veuillez vous connecter pour obtenir votre lien d'affiliation",
+    "totalReferrals": "Total des parrainages",
+    "totalEarnings": "Gains totaux",
+    "activeReferrals": "Parrainages actifs",
+    "bonus": "Bonus",
+    "bonusTitle": "Gagnez 20% de commission",
+    "bonusDescription": "Soyez récompensé pour chaque parrainage réussi sur EcomCopilot"
+  },
+  "howItWorks" : {
+    "badge": "COMMENT ÇA MARCHE",
+    "title": "Démarrez en",
+    "titleHighlight": "3 étapes simples",
+    "steps":{
+      "1":{
+        "title" : "Créez et personnalisez votre Copilote",
+        "description" : "Créez votre copilote IA et personnalisez-le pour correspondre à votre marque et à vos besoins métier.",
+        "features":{
+          "0":"Créez votre copilote IA et entraînez-le sur les informations de votre entreprise",
+          "1":"Personnalisez son nom, sa personnalité et son comportement pour correspondre à votre ton de marque",
+          "2":"Ajoutez vos règles et politiques au copilote",
+          "3":"Invitez des coéquipiers et gérez les accès avec des rôles et permissions"
+        }
+      },
+      "2":{
+        "title" : "Connectez-le à vos plateformes",
+        "description" : "Intégrez votre Copilote à vos sites web, réseaux sociaux et canaux de communication.",
+        "features":{
+          "0":"Connectez vos réseaux sociaux (Facebook, Instagram, Gmail et WhatsApp)",
+          "1":"Intégrez facilement votre Copilote à n'importe quel site web",
+          "2":"Connectez-vous à votre CRM et à d'autres outils métier",
+          "3":"Utilisez des APIs et webhooks pour des flux personnalisés"
+        }
+      },
+      "3":{
+        "title" : "Déployez et Surveillez",
+        "description" : "Déployez et testez les performances de votre Copilote.",
+        "features":{
+          "0":"Utilisez notre bac à sable pour tester et affiner votre Copilote localement",
+          "1":"Analysez les performances de votre Copilote et améliorez-le avec nos analyses en temps réel",
+          "2":"Lancez votre Copilote sur votre site et commencez à aider vos clients",
+          "3":"Optimisez en continu les réponses avec des revues humaines"
+        }
+      }
+    }
   },
   "footer": {
     "about": "À propos",

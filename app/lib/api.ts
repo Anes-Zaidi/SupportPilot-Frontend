@@ -10,7 +10,7 @@ import {
   UpdateProductVariantRequest,
 } from "./types/products.types";
 import { FacebookPage } from "./types/types";
-import { ApiResponseType } from "./api/response";
+import { ApiResult, ApiResponseType } from "./api/response";
 import { AgentConfig, SheetValidationResponse } from "./types/businessConfig.types";
 import { CreateBusinessRequest } from "./types/business.types";
 import type { Tables } from "./database.types";
@@ -596,3 +596,62 @@ export const ToogleActiveProductVariant = async(product_variant_id: string, prod
     };
   }
 }
+
+// Beta Access API
+export const requestBetaAccess = async (userId: string): Promise<ApiResponseType<any>> => {
+  try {
+    const response = await api.patch<ApiResponseType<any>>(`/api/beta-access`, null, {
+      params: {
+        user_id: userId
+      }
+    });
+    
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to request beta access"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to request beta access"
+    };
+  }
+};
+
+export const getBetaAccessStatus = async (userId: string): Promise<ApiResponseType<{
+  requestedBetaAccess: boolean;
+  betaAccessGranted: boolean;
+}>> => {
+  try {
+    const response = await api.get<ApiResponseType<{
+      requestedBetaAccess: boolean;
+      betaAccessGranted: boolean;
+    }>>(`/api/beta-access`, {
+      params: {
+        user_id: userId
+      }
+    });
+    
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to fetch beta access status"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to fetch beta access status"
+    };
+  }
+};

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { decrypt } from '@/app/lib/encryption';
 import { PrivateSupabaseClient } from '@/app/lib/api/privateSupabaseClient';
-import { productsCacheService } from '@/app/services/cache';
-import { embeddingService } from '@/app/services/embeddingService';
+import { productsCacheService } from '@/services/cache';
+import { embeddingService } from '@/services/embeddingService';
 import { getLogger } from '@/app/core';
 import { config } from '@/app/core/config';
 

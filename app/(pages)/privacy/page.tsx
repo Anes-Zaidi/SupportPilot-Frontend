@@ -2,14 +2,18 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaArrowLeft, FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaChevronDown, FaChevronUp, FaShieldAlt } from 'react-icons/fa';
+import { FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaChevronDown, FaChevronUp, FaShieldAlt } from 'react-icons/fa';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import PageNavigation from '@/components/PageNavigation';
+import { COMPANY_NAME } from '@/app/core/config';
 
 const privacySections = [
   {
     id: 'overview',
     title: 'Privacy Overview',
     icon: FaShieldAlt,
-    content: `At AceKya AI, your privacy is our top priority. We believe in complete transparency about how we handle your data. This policy explains what information we collect, how we use it, and most importantly - what we DON'T do with your data.`
+    content: `At ${COMPANY_NAME}, your privacy is our top priority. We believe in complete transparency about how we handle your data. This policy explains what information we collect, how we use it, and most importantly - what we DON'T do with your data.`
   },
   {
     id: 'data-collection',
@@ -17,10 +21,10 @@ const privacySections = [
     icon: FaDatabase,
     content: `We only collect information that's essential for providing our AI customer service platform:
 
-• **Account Information**: Your name, email address, and company details when you sign up
-• **Usage Data**: How you use our platform to improve our service (anonymized)  
-• **Customer Conversations**: Messages processed by our AI (encrypted and never read by humans)
-• **Technical Data**: IP address, browser type, and device information for security purposes`
+- **Account Information**: Your name, email address, and company details when you sign up
+- **Usage Data**: How you use our platform to improve our service (anonymized)  
+- **Customer Conversations**: Messages processed by our AI (encrypted and never read by humans)
+- **Technical Data**: IP address, browser type, and device information for security purposes`
   },
   {
     id: 'data-usage',
@@ -28,11 +32,11 @@ const privacySections = [
     icon: FaUserShield,
     content: `Your data is used exclusively to provide and improve our service:
 
-• **Service Delivery**: Processing customer conversations through our AI
-• **Account Management**: Managing your subscription and providing support
-• **Platform Improvement**: Analyzing usage patterns to enhance our AI (anonymized data only)
-• **Security**: Protecting your account and preventing fraud
-• **Communication**: Sending important updates about your account or our service`
+- **Service Delivery**: Processing customer conversations through our AI
+- **Account Management**: Managing your subscription and providing support
+- **Platform Improvement**: Analyzing usage patterns to enhance our AI (anonymized data only)
+- **Security**: Protecting your account and preventing fraud
+- **Communication**: Sending important updates about your account or our service`
   },
   {
     id: 'data-protection',
@@ -40,11 +44,11 @@ const privacySections = [
     icon: FaLock,
     content: `We implement industry-leading security measures:
 
-• **Encryption**: All data is encrypted in transit and at rest using AES-256 encryption
-• **Access Controls**: Strict employee access controls with multi-factor authentication
-• **Regular Audits**: Quarterly security audits and penetration testing
-• **Secure Infrastructure**: SOC 2 Type II compliant hosting with AWS
-• **Data Minimization**: We only collect and store data that's absolutely necessary`
+- **Encryption**: All data is encrypted in transit and at rest using AES-256 encryption
+- **Access Controls**: Strict employee access controls with multi-factor authentication
+- **Regular Audits**: Quarterly security audits and penetration testing
+- **Secure Infrastructure**: SOC 2 Type II compliant hosting with AWS
+- **Data Minimization**: We only collect and store data that's absolutely necessary`
   },
   {
     id: 'data-sharing',
@@ -52,12 +56,12 @@ const privacySections = [
     icon: FaGlobe,
     content: `We have a simple policy on data sharing:
 
-**WE DO NOT SELL YOUR DATA. PERIOD.**
+## WE DO NOT SELL YOUR DATA. PERIOD.
 
 We only share data in these limited circumstances:
-• **Service Providers**: Trusted partners who help us operate our platform (under strict agreements)
-• **Legal Requirements**: When required by law or to protect our legal rights
-• **Business Transfer**: In the unlikely event of a merger or acquisition (with your consent)
+- **Service Providers**: Trusted partners who help us operate our platform (under strict agreements)
+- **Legal Requirements**: When required by law or to protect our legal rights
+- **Business Transfer**: In the unlikely event of a merger or acquisition (with your consent)
 
 We never share your customer conversations or personal information for marketing purposes.`
   },
@@ -67,9 +71,9 @@ We never share your customer conversations or personal information for marketing
     icon: FaCookie,
     content: `We use cookies responsibly:
 
-• **Essential Cookies**: Required for the platform to function (login sessions, security)
-• **Analytics Cookies**: Help us understand how you use our platform (anonymized)
-• **Preference Cookies**: Remember your settings and preferences
+- **Essential Cookies**: Required for the platform to function (login sessions, security)
+- **Analytics Cookies**: Help us understand how you use our platform (anonymized)
+- **Preference Cookies**: Remember your settings and preferences
 
 You can control cookie settings in your browser. Disabling essential cookies may affect platform functionality.`
   },
@@ -79,12 +83,12 @@ You can control cookie settings in your browser. Disabling essential cookies may
     icon: FaUserShield,
     content: `You have complete control over your data:
 
-• **Access**: Request a copy of all data we have about you
-• **Correction**: Update or correct any inaccurate information
-• **Deletion**: Request deletion of your data (subject to legal requirements)
-• **Portability**: Export your data in a machine-readable format
-• **Objection**: Object to certain types of data processing
-• **Restriction**: Request we limit how we process your data
+- **Access**: Request a copy of all data we have about you
+- **Correction**: Update or correct any inaccurate information
+- **Deletion**: Request deletion of your data (subject to legal requirements)
+- **Portability**: Export your data in a machine-readable format
+- **Objection**: Object to certain types of data processing
+- **Restriction**: Request we limit how we process your data
 
 Contact us anytime to exercise these rights.`
   },
@@ -94,10 +98,10 @@ Contact us anytime to exercise these rights.`
     icon: FaDatabase,
     content: `We keep your data only as long as necessary:
 
-• **Account Data**: Retained while your account is active, deleted within 30 days of account closure
-• **Conversation Data**: Processed in real-time, not stored permanently unless required for service delivery
-• **Usage Analytics**: Anonymized data may be retained for product improvement
-• **Legal Requirements**: Some data may be retained longer if required by law`
+- **Account Data**: Retained while your account is active, deleted within 30 days of account closure
+- **Conversation Data**: Processed in real-time, not stored permanently unless required for service delivery
+- **Usage Analytics**: Anonymized data may be retained for product improvement
+- **Legal Requirements**: Some data may be retained longer if required by law`
   },
   {
     id: 'international',
@@ -105,10 +109,10 @@ Contact us anytime to exercise these rights.`
     icon: FaGlobe,
     content: `If you're outside the United States:
 
-• **Secure Transfers**: All international data transfers use approved safeguards
-• **Privacy Shield**: We comply with applicable international privacy frameworks
-• **Local Laws**: We respect local privacy laws including GDPR, CCPA, and others
-• **Data Localization**: Option to store data in your region (enterprise plans)`
+- **Secure Transfers**: All international data transfers use approved safeguards
+- **Privacy Shield**: We comply with applicable international privacy frameworks
+- **Local Laws**: We respect local privacy laws including GDPR, CCPA, and others
+- **Data Localization**: Option to store data in your region (enterprise plans)`
   },
   {
     id: 'contact',
@@ -116,14 +120,15 @@ Contact us anytime to exercise these rights.`
     icon: FaEnvelope,
     content: `Questions about privacy? We're here to help:
 
-**Privacy Officer**: privacy@acekya.ai
-**General Support**: support@acekya.ai
-**Mailing Address**: 
-AceKya AI Privacy Team
-[Your Address]
+**Privacy Officer**: privacy@acekya.ai  
+**General Support**: support@acekya.ai  
+
+## Mailing Address:
+${COMPANY_NAME} Privacy Team  
+[Your Address]  
 [City, State, ZIP]
 
-Response time: We respond to all privacy inquiries within 48 hours.`
+**Response time**: We respond to all privacy inquiries within 48 hours.`
   }
 ];
 
@@ -152,11 +157,11 @@ export default function PrivacyPage() {
   return (
     <>
       <Head>
-        <title>Privacy Policy - AceKya AI | Your Data, Your Control</title>
-        <meta name="description" content="Learn how AceKya AI protects your privacy. We don't sell your data, use bank-level encryption, and give you complete control over your information." />
+        <title>Privacy Policy - {COMPANY_NAME} | Your Data, Your Control</title>
+        <meta name="description" content="Learn how {COMPANY_NAME} protects your privacy. We don't sell your data, use bank-level encryption, and give you complete control over your information." />
         <meta name="keywords" content="privacy policy, data protection, GDPR compliance, customer data security, AI privacy" />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Privacy Policy - AceKya AI" />
+        <meta property="og:title" content="Privacy Policy - {COMPANY_NAME}" />
         <meta property="og:description" content="Transparent privacy practices. We protect your data with bank-level security and never sell your information." />
         <meta property="og:type" content="website" />
         <link rel="canonical" href="https://acekya.ai/privacy" />
@@ -165,17 +170,25 @@ export default function PrivacyPage() {
 
       <div className="min-h-screen bg-gradient-to-br from-white via-cyan-50 to-blue-50">
         {/* Header */}
-        <div className="bg-white border-b border-gray-200 sticky top-0 z-50">
-          <div className="max-w-7xl mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <Link 
-                href="/"
-                className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium transition-colors"
-              >
-                <FaArrowLeft className="w-4 h-4" />
-                <span>Back to Home</span>
-              </Link>
-              <div className="text-sm text-gray-500">
+        <PageNavigation 
+          title="Privacy Policy"
+          subtitle="Your Privacy, Our Promise"
+          backUrl="/"
+          backText="Back to Home"
+        />
+
+        {/* Last Updated Info */}
+        <div className="bg-gray-50 border-b border-gray-200">
+          <div className="max-w-7xl mx-auto px-4 py-3">
+            <div className="flex items-center justify-between text-sm text-gray-500">
+              <nav className="flex items-center space-x-2">
+                <Link href="/" className="hover:text-blue-600 transition-colors">
+                  Home
+                </Link>
+                <span className="text-gray-400">/</span>
+                <span className="text-gray-900 font-medium">Privacy Policy</span>
+              </nav>
+              <div>
                 Last updated: December 2024
               </div>
             </div>
@@ -282,8 +295,21 @@ export default function PrivacyPage() {
                       
                       <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
                         <div className="pl-16 lg:pl-0">
-                          <div className="text-gray-700 leading-relaxed whitespace-pre-line">
-                            {section.content}
+                          <div className="prose prose-gray max-w-none text-gray-700 leading-relaxed">
+                            <ReactMarkdown 
+                              remarkPlugins={[remarkGfm]}
+                              components={{
+                                h2: ({children}) => <h2 className="text-lg font-bold text-gray-900 mt-6 mb-3">{children}</h2>,
+                                h3: ({children}) => <h3 className="text-base font-semibold text-gray-900 mt-4 mb-2">{children}</h3>,
+                                p: ({children}) => <p className="mb-3 leading-relaxed">{children}</p>,
+                                ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1">{children}</ul>,
+                                ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1">{children}</ol>,
+                                li: ({children}) => <li className="ml-2">{children}</li>,
+                                strong: ({children}) => <strong className="font-semibold text-gray-900">{children}</strong>,
+                              }}
+                            >
+                              {section.content}
+                            </ReactMarkdown>
                           </div>
                         </div>
                       </div>

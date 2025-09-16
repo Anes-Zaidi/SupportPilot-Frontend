@@ -31,11 +31,11 @@ export const appConfig = {
 export const initialScreens: Omit<AppScreen, 'id'>[] = [
   {
     app: 'facebook',
-    customerName: 'Sarah Johnson',
+    customerName: 'Sara Mohamed',
     messages: [
-      { id: '1', sender: 'customer', text: "Hi! I have a question about my order #12345", time: '2:30 PM' },
-      { id: '2', sender: 'ai', text: "Hello Sarah! I'd be happy to help with your order. Let me check the details for you.", time: '2:31 PM' },
-      { id: '3', sender: 'customer', text: "Great, thank you!", time: '2:31 PM' }
+      { id: '1', sender: 'customer', text: "مرحباً! لدي سؤال عن طلبي #12345", time: '2:30 PM' },
+      { id: '2', sender: 'ai', text: "أهلاً سارة! سأكون سعيداً لمساعدتك مع طلبك. دعيني أتحقق من التفاصيل", time: '2:31 PM' },
+      { id: '3', sender: 'customer', text: "رائع، شكراً لك!", time: '2:31 PM' }
     ],
     isActive: true
   },
@@ -49,9 +49,9 @@ export const initialScreens: Omit<AppScreen, 'id'>[] = [
   },
   {
     app: 'whatsapp',
-    customerName: 'Emma Davis',
+    customerName: 'Ahmed Al-Sharif',
     messages: [
-      { id: '1', sender: 'customer', text: "Can I change my delivery address?", time: '2:33 PM' }
+      { id: '1', sender: 'customer', text: "متى سيصل طلبي؟ لقد انتظرت أسبوعاً كاملاً", time: '2:33 PM' }
     ],
     isActive: false
   },
@@ -65,116 +65,171 @@ export const initialScreens: Omit<AppScreen, 'id'>[] = [
   }
 ];
 
-export const conversationQueue: Conversation[] = [
+// Single source of truth for all conversations and their notifications
+// Languages rotate: English → Arabic → French → Spanish → Italian
+const conversationData: Array<{
+  app: 'facebook' | 'instagram' | 'whatsapp' | 'gmail';
+  customerName: string;
+  message: string;
+  response: string;
+  time: string;
+}> = [
+  // Cycle 1: English → Arabic → French → Spanish → Italian
   {
     app: 'instagram',
     customerName: 'Mike Chen',
     message: 'When will my package arrive?',
-    response: "Hi Mike! Your package is scheduled to arrive on Friday between 2-4 PM. You'll get a notification when it's out for delivery! 📦"
-  },
-  {
-    app: 'whatsapp',
-    customerName: 'Emma Davis',
-    message: 'Can I change my delivery address?',
-    response: "Hello Emma! Absolutely, I can help you update your delivery address. Please provide the new address and I'll update it right away. 🏠"
-  },
-  {
-    app: 'gmail',
-    customerName: 'John Smith',
-    message: 'Order confirmation for #12346',
-    response: "Hi John! Thank you for your order #12346! Your confirmation has been sent and your items will be processed within 24 hours. ✅"
-  },
-  {
-    app: 'instagram',
-    customerName: 'Lisa Wang',
-    message: 'Do you have this in size L?',
-    response: "Hi Lisa! Yes, we have that item in size L. Would you like me to check the current stock and add it to your cart? 👕"
-  },
-  {
-    app: 'whatsapp',
-    customerName: 'David Kim',
-    message: 'My order is missing an item',
-    response: "Hi David! I'm sorry to hear that. Let me check your order details and help you get the missing item sorted out right away. 📦"
-  },
-  {
-    app: 'gmail',
-    customerName: 'Sophie Brown',
-    message: 'Bulk order inquiry for our company',
-    response: "Hello Sophie! We'd love to discuss bulk ordering options for your company. Let me connect you with our B2B team. 💼"
-  },
-  {
-    app: 'instagram',
-    customerName: 'Alex Rivera',
-    message: "What's your return policy?",
-    response: "Hey Alex! Our return policy allows returns within 30 days of purchase. Items must be unused and in original packaging. 🔄"
-  },
-  {
-    app: 'whatsapp',
-    customerName: 'Maria Garcia',
-    message: 'Can you help me track my lost package?',
-    response: "Hi Maria! I'll help you track your lost package. Can you provide your order number so I can investigate? 🔍"
-  },
-  {
-    app: 'gmail',
-    customerName: 'Tom Wilson',
-    message: 'Do you ship internationally?',
-    response: "Hi Tom! Yes, we ship to over 50 countries worldwide. Shipping times vary by location. Where are you located? 🌍"
-  }
-];
-
-export const notificationQueue: Omit<Notification, 'id'>[] = [
-  {
-    app: 'instagram',
-    title: 'Mike Chen',
-    message: 'When will my package arrive?',
+    response: "Hi Mike! Your package is scheduled to arrive on Friday between 2-4 PM. You'll get a notification when it's out for delivery! 📦",
     time: '2:32 PM'
   },
   {
     app: 'whatsapp',
-    title: 'Emma Davis',
-    message: 'Can I change my delivery address?',
-    time: '2:33 PM'
-  },
-  {
-    app: 'gmail',
-    title: 'John Smith',
-    message: 'Order confirmation for #12346',
-    time: '2:34 PM'
-  },
-  {
-    app: 'instagram',
-    title: 'Lisa Wang',
-    message: 'Do you have this in size L?',
-    time: '2:35 PM'
-  },
-  {
-    app: 'whatsapp',
-    title: 'David Kim',
-    message: 'My order is missing an item',
+    customerName: 'Ahmed Ziani',
+    message: 'Salam khouya, L9it un probleme avec un produit chrito 3likom le dernier jour.',
+    response: "Salam Ahmed! Donnez moi plus de détials et votre numéro de commande pour que je puisse vous aider.",
     time: '2:36 PM'
   },
   {
-    app: 'gmail',
-    title: 'Sophie Brown',
-    message: 'Bulk order inquiry for our company',
-    time: '2:37 PM'
+    app: 'facebook',
+    customerName: 'Marie Dubois',
+    message: 'Bonjour, est-ce que ce produit est disponible en taille L?',
+    response: "Bonjour Marie! Oui, ce produit est disponible en taille L. Je peux vous l'ajouter au panier tout de suite. Souhaitez-vous passer commande? 👕",
+    time: '2:34 PM'
   },
   {
-    app: 'instagram',
-    title: 'Alex Rivera',
-    message: "What's your return policy?",
-    time: '2:38 PM'
+    app: 'gmail',
+    customerName: 'Ahmed Al-Sharif',
+    message: 'متى سيصل طلبي؟ لقد انتظرت أسبوعاً كاملاً',
+    response: "مرحباً أحمد! أعتذر عن التأخير. طلبك #12347 في طريقه إليك وسيصل غداً. ستحصل على رسالة تتبع قريباً 📦",
+    time: '2:33 PM'
   },
+  // {
+  //   app: 'instagram',
+  //   customerName: 'Carlos Rodriguez',
+  //   message: '¿Cuándo llegará mi pedido? He estado esperando una semana',
+  //   response: "¡Hola Carlos! Disculpa la demora. Tu pedido #12348 está en camino y llegará mañana. Te enviaremos el número de seguimiento pronto 📦",
+  //   time: '2:35 PM'
+  // },
+  
+  // Cycle 2: English → Arabic → French → Spanish → Italian
+  // {
+  //   app: 'gmail',
+  //   customerName: 'John Smith',
+  //   message: 'Order confirmation for #12346',
+  //   response: "Hi John! Thank you for your order #12346! Your confirmation has been sent and your items will be processed within 24 hours. ✅",
+  //   time: '2:37 PM'
+  // },
   {
     app: 'whatsapp',
-    title: 'Maria Garcia',
-    message: 'Can you help me track my lost package?',
+    customerName: 'Pierre Martin',
+    message: 'Combien de temps prend la livraison en France?',
+    response: "Bonjour Pierre! La livraison en France métropolitaine prend généralement 2-3 jours ouvrés. Nous proposons aussi la livraison express en 24h. 🇫🇷",
     time: '2:39 PM'
   },
   {
     app: 'gmail',
-    title: 'Tom Wilson',
-    message: 'Do you ship internationally?',
+    customerName: 'Hamid Ben Ali',
+    message: 'Salam, Rakom overt le venderi wla no?',
+    response: "Salam Hamid! Oui nous avons ouvert le vendredi de 14h à 18h.",
     time: '2:40 PM'
-  }
+  },
+  {
+    app: 'instagram',
+    customerName: 'Mohammed Kareem',
+    message: '7bit ne3ref votre politique de retour?',
+    response: "Bonjour Mohammed! Oui, nous avons une politique de retour. Vous pouvez retourner un produit dans les 15 jours suivant la date de livraison avec le bon d'achat. 🔄",
+    time: '2:41 PM'
+  },
+  
+  {
+    app: 'facebook',
+    customerName: 'Antoine Rousseau',
+    message: 'Avez-vous des codes de réduction disponibles?',
+    response: "Salut Antoine! Oui, utilisez le code WELCOME10 pour 10% de réduction sur votre première commande. Valable jusqu'à la fin du mois! 🎉",
+    time: '2:49 PM'
+  },
+  {
+    app: 'instagram',
+    customerName: 'Fatima Al-Nour',
+    message: 'هل يمكنني تغيير لون المنتج؟',
+    response: "أهلاً فاطمة! بالطبع يمكنك تغيير اللون. المنتج متوفر بـ 5 ألوان مختلفة. أي لون تفضلين؟ 🎨",
+    time: '2:38 PM'
+  },
+  {
+    app: 'gmail',
+    customerName: 'Alex Rivera',
+    message: "I would like to pass by your office today, are you open?",
+    response: "Hey Alex! Yes we open all days from 9am to 5pm.",
+    time: '2:47 PM'
+  },
+
+  // Cycle 3: English → Arabic → French → Spanish → Italian
+  {
+    app: 'whatsapp',
+    customerName: 'David Kim',
+    message: 'My order is missing an item',
+    response: "Hi David! I'm sorry to hear that. Let me check your order details and help you get the missing item sorted out right away. 📦",
+    time: '2:42 PM'
+  },
+  {
+    app: 'gmail',
+    customerName: 'Omar Al-Masri',
+    message: 'استفسار عن سياسة الإرجاع والاستبدال',
+    response: "مرحباً عمر! يمكنك إرجاع أي منتج خلال 30 يوماً من الشراء. المنتج يجب أن يكون في حالته الأصلية. هل تحتاج مساعدة في إرجاع منتج معين؟ 🔄",
+    time: '2:43 PM'
+  },
+  {
+    app: 'instagram',
+    customerName: 'Sophie Leroy',
+    message: 'Je souhaite retourner ma commande #12351',
+    response: "Bonjour Sophie! Bien sûr, je peux vous aider avec le retour de votre commande #12351. Vous avez 30 jours pour effectuer un retour gratuit. 📦",
+    time: '2:44 PM'
+  },
+  // {
+  //   app: 'whatsapp',
+  //   customerName: 'Diego Martinez',
+  //   message: '¿Envían a toda España? ¿Cuánto cuesta el envío?',
+  //   response: "¡Hola Diego! Sí, enviamos a toda España. El envío estándar cuesta 4.95€ y es gratis para pedidos superiores a 50€. ¡También tenemos envío express! 🇪🇸",
+  //   time: '2:45 PM'
+  // },
+  // {
+  //   app: 'gmail',
+  //   customerName: 'Alessandro Bianchi',
+  //   message: 'Il prodotto che ho ricevuto è difettoso, vorrei un rimborso',
+  //   response: "Ciao Alessandro! Mi dispiace per il problema. Processerò immediatamente il rimborso. Riceverai il denaro entro 3-5 giorni lavorativi 💰",
+  //   time: '2:46 PM'
+  // },
+
+  // Cycle 4: English → Arabic → French → Spanish → Italian
+  {
+    app: 'whatsapp',
+    customerName: 'Layla Hassan',
+    message: 'هل تشحنون للمملكة العربية السعودية؟',
+    response: "أهلاً ليلى! نعم نشحن لجميع دول الخليج بما في ذلك السعودية. الشحن يستغرق 3-5 أيام عمل والدفع عند الاستلام متاح 🇸🇦",
+    time: '2:48 PM'
+  },
+
+  // {
+  //   app: 'instagram',
+  //   customerName: 'Isabella Lopez',
+  //   message: '¿Hacen descuentos para pedidos grandes? Necesito comprar para mi empresa',
+  //   response: "¡Hola Isabella! Sí, ofrecemos descuentos para pedidos corporativos. Para más de 10 unidades, 15% de descuento. ¿Cuántas piezas necesitas? 💼",
+  //   time: '2:50 PM'
+  // },
 ];
+
+// Generate conversation queue from the single source
+export const conversationQueue: Conversation[] = conversationData.map(item => ({
+  app: item.app,
+  customerName: item.customerName,
+  message: item.message,
+  response: item.response
+}));
+
+// Generate notification queue from the single source
+export const notificationQueue: Omit<Notification, 'id'>[] = conversationData.map(item => ({
+  app: item.app,
+  title: item.customerName,
+  message: item.message,
+  time: item.time
+}));

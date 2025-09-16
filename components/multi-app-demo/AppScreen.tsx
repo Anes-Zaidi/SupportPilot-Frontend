@@ -13,7 +13,7 @@ interface AppScreenProps {
 export const AppScreen: React.FC<AppScreenProps> = ({ screen, currentApp, isTyping }) => {
   return (
     <div
-      className={`absolute inset-0 bg-white rounded-2xl overflow-hidden transition-all duration-500 shadow-lg flex flex-col ${
+      className={`absolute inset-0 bg-white overflow-hidden transition-all duration-500 shadow-lg flex flex-col ${
         screen.app === currentApp ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
       }`}
     >

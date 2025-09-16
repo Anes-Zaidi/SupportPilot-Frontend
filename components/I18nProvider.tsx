@@ -37,13 +37,14 @@ export default function I18nProvider({
 
     // Update HTML attributes
     document.documentElement.lang = currentLocale;
-    document.documentElement.dir = currentLocale === 'ar' ? 'rtl' : 'ltr';
+    document.documentElement.dir = 'ltr';
   }, [locale]);
 
   // Listen for language changes
   useEffect(() => {
     const handleLanguageChange = (lng: string) => {
       document.documentElement.lang = lng;
+      document.documentElement.dir ='ltr';
     };
 
     i18n.on('languageChanged', handleLanguageChange);

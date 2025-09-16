@@ -7,5 +7,4 @@ const supabaseAnonKey = config.SUPABASE_ANON_KEY!;
 if (!supabaseUrl || !supabaseAnonKey) {
   throw new Error(`Supabase URL and Anon Key must be defined`);
 }
-
 export const PublicSupabaseClient = createClient(supabaseUrl, supabaseAnonKey);

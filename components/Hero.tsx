@@ -4,6 +4,8 @@ import { FaBolt, FaArrowRight, FaPaperPlane } from "react-icons/fa";
 import { MultiAppDemo } from "./multi-app-demo";
 import { useTranslation } from "react-i18next";
 import {smoothScrollTo} from "../app/lib/utils/SmoothScrool";
+import { GridBackground } from "./GridBackground";
+import { useImmediateAnimation } from "@/hooks/useImmediateAnimation";
 import { 
   BUSINESSES_WAITING, 
   TRUSTED_BY_BUSINESSES, 
@@ -14,6 +16,8 @@ import {
 
 export default function Hero() {
   const { t } = useTranslation('landing');
+  const { getAnimationClasses } = useImmediateAnimation();
+
   return (
     <section className="relative w-full min-h-screen flex items-top justify-center overflow-hidden">
       {/* Modern Blue/Cyan Background */}
@@ -21,29 +25,32 @@ export default function Hero() {
       
       <div className="relative w-full mx-auto px-4 py-5">
         {/* Grid Layout: Text on Left, Phone on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 gap-6 items-center">
           
           {/* Left Column - Text Content */}
-          <div className="text-center md:text-left mt-10">
+          <GridBackground 
+            className="text-center md:text-left mt-10"
+            gridSize={60}
+            opacity={0.2}
+            gradientDirection="horizontal"
+            gradientIntensity="medium"
+          >
             {/* Main Headline */}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6 leading-tight">
+            <h1 className={`text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight text-center ${getAnimationClasses()}`}>
               <span className="block">{t('hero.title')}</span>
               <div className="">
                 {t('hero.subtitle')}
-                <span className="inline-flex items-center gap-4">  
-
-                </span>
               </div>
             </h1>
 
             {/* Sub-headline */}
-            <p className="text-md  md:text-xl text-gray-600 mb-12 max-w-2xl leading-relaxed">
+            <p className={`text-md  md:text-xl text-gray-600 mb-12 w-full leading-relaxed text-center ${getAnimationClasses(300)}`}>
               {t('hero.description')}
               <br />
             </p>
 
             {/* Call-to-Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-12">
+            <div className={`flex flex-col sm:flex-row gap-4 mb-15 items-center justify-center ${getAnimationClasses(500)}`}>
               <button 
                 onClick={() => smoothScrollTo('waitlist')}
                 className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
@@ -57,20 +64,19 @@ export default function Hero() {
                 🔐 {t('hero.requestBeta', 'Request Beta Access')}
               </button>
             </div>
-
-          </div>
+          </GridBackground>
 
           {/* Right Column - Phone Animation */}
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center lg:justify-center">
             <div className="">
               <MultiAppDemo autoStart={true} />
             </div>
           </div>
 
         </div>
-          <div className="flex flex-col items-center justify-center w-full mt-10">
+          <div className="flex flex-col items-center justify-center w-full mt-10 gap-5">
             {/* Speed indicators */}
-            <div className="grid grid-cols-3 gap-8 max-w-md">
+            <div className="grid grid-cols-3 gap-8 w-full">
               <div className="text-center">
                 <div className="text-3xl font-bold text-blue-600 mb-2">{RESPONSE_TIME_DISPLAY}</div>
                 <div className="text-gray-600">{t('hero.stats.responseTime')}</div>
@@ -85,8 +91,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Social Proof */}
-            <div className="flex items-center gap-4 mb-8">
+            {/* Social Proof
+            <div className="flex flex-col items-center gap-4 mb-8">
               <div className="flex -space-x-2">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
@@ -97,8 +103,8 @@ export default function Hero() {
                   </div>
                 ))}
               </div>
-              <span className="text-gray-900 font-semibold">{t('hero.trustedBy', `Trusted by ${TRUSTED_BY_BUSINESSES}+ ecommerce stores`)}</span>
-            </div>
+              <span className="text-gray-900 text-center font-semibold">{t('hero.trustedBy', `Trusted by ${TRUSTED_BY_BUSINESSES}+ ecommerce stores`)}</span>
+            </div> */}
           </div>
 
       </div>

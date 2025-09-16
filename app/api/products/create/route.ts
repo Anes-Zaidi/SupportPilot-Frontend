@@ -1,9 +1,12 @@
-import { NextResponse } from 'next/server';
-import { PrivateSupabaseClient } from '../../../lib/api/privateSupabaseClient';
-import { verifyBusinessOwnership } from '../../../lib/business/verifyBusinessOwnership';
-import { ApiResponse } from '@/app/lib/api/response';
-import { CreateProductWithVariantsRequest, VariantType } from '@/app/lib/types/products.types';
-import { storeProductEmbedding } from '@/app/lib/api/embedd';
+import { NextResponse } from "next/server";
+import { PrivateSupabaseClient } from "../../../lib/api/privateSupabaseClient";
+import { verifyBusinessOwnership } from "../../../lib/business/verifyBusinessOwnership";
+import { ApiResult } from "@/app/lib/api/response";
+import {
+  CreateProductWithVariantsRequest,
+  VariantType,
+} from "@/app/lib/types/products.types";
+import { storeProductEmbedding } from "@/app/lib/api/embedd";
 
 function capitalize(word: string): string {
   if (!word) return word;
@@ -19,7 +22,7 @@ export async function POST(req: Request) {
 
     if (!product) {
       return NextResponse.json(
-        ApiResponse.error('Product payload is required', 'Invalid request'),
+        ApiResult.error("Product payload is required", "Invalid request"),
         { status: 400 }
       );
     }
@@ -29,7 +32,7 @@ export async function POST(req: Request) {
 
     if (!author_id || !business_id || Number.isNaN(business_id)) {
       return NextResponse.json(
-        ApiResponse.error('Author ID and Business ID are required'),
+        ApiResult.error("Author ID and Business ID are required"),
         { status: 400 }
       );
     }
@@ -45,11 +48,11 @@ export async function POST(req: Request) {
     }
 
     // Insert product
-    const { data: insertedProduct, error: insertError } = await PrivateSupabaseClient
-      .from('product')
-      .insert(productPayload)
-      .select('*')
-      .single();
+    const { data: insertedProduct, error: insertError } =
+      await PrivateSupabaseClient.from("product")
+        .insert(productPayload)
+        .select("*")
+        .single();
 
     if (insertError) {
       throw new Error(insertError.message);
@@ -62,11 +65,11 @@ export async function POST(req: Request) {
       const capitalized = capitalize(name);
       const slug = name.toLowerCase();
 
-      const { data: insertedType, error: typeError } = await PrivateSupabaseClient
-        .from('variant_option_type')
-        .insert({ name: capitalized, slug, product_id: insertedProduct.id })
-        .select('*')
-        .single();
+      const { data: insertedType, error: typeError } =
+        await PrivateSupabaseClient.from("variant_option_type")
+          .insert({ name: capitalized, slug, product_id: insertedProduct.id })
+          .select("*")
+          .single();
 
       if (typeError) {
         throw new Error(typeError.message);
@@ -74,26 +77,26 @@ export async function POST(req: Request) {
 
       const values = Array.isArray(variant.value) ? variant.value : [];
       for (const value of values) {
-        const { error: valueError } = await PrivateSupabaseClient
-          .from('variant_option_value')
-          .insert({ variant_option_type_id: insertedType.id, value });
+        const { error: valueError } = await PrivateSupabaseClient.from(
+          "variant_option_value"
+        ).insert({ variant_option_type_id: insertedType.id, value });
         if (valueError) {
           throw new Error(valueError.message);
         }
       }
     }
 
-
     return NextResponse.json(
-      ApiResponse.success(insertedProduct, 'Product created successfully'),
+      ApiResult.success(insertedProduct, "Product created successfully"),
       { status: 201 }
     );
   } catch (error: any) {
     return NextResponse.json(
-      ApiResponse.error(error.message || String(error), 'Failed to create product'),
+      ApiResult.error(
+        error.message || String(error),
+        "Failed to create product"
+      ),
       { status: 400 }
     );
   }
 }
-
-

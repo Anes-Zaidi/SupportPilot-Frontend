@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { productsCacheService } from '@/app/services/cache';
+import { productsCacheService } from '@/services/cache';
 import { getLogger } from '@/app/core';
 
 const logger = getLogger('ProductsCacheInvalidationAPI');
