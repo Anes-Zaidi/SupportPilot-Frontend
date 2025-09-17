@@ -106,16 +106,16 @@ class ConfigManager {
 
     return {
       // Frontend Configuration
-      BASE_URL: process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000",
+      BASE_URL: process.env.NEXT_PUBLIC_FRONT_END_URL || "https://ecomcopilot.net",
+ 
+      CLIENT_URL: process.env.NEXT_PUBLIC_FRONT_END_URL || "https://ecomcopilot.net", // for backward compatibility
 
-      // Client URL
-      CLIENT_URL: process.env.NEXT_PUBLIC_CLIENT_URL || "http://localhost:3000",
 
       // API Configuration
       API_BASE_URL:
-        process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000",
+        process.env.NEXT_PUBLIC_API_BASE_URL || "https://ecomcopilot.net",
       BACKEND_URL:
-        process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:8000",
+        process.env.NEXT_PUBLIC_BACKEND_URL || "https://acekya-ai.onrender.com",
 
       // Supabase Configuration
       SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',

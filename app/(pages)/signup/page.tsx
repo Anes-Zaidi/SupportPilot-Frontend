@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AceKyaLogo from "@/components/AceKyaLogo";
 import { BUSINESSES_WAITING } from "@/app/core/constants";
+import { config } from "@/app/core/config";
 
 export default function SignupPage() {
   const { t } = useTranslation('auth');
@@ -16,7 +17,7 @@ export default function SignupPage() {
     const { error } = await PublicSupabaseClient.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/`,
+        redirectTo: `${config.CLIENT_URL}/`,
       },
     });
     if (error) {
