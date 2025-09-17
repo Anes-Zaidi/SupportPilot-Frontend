@@ -14,17 +14,23 @@ export default function SignupPage() {
 
   const handleGoogleSignup = async () => {
     setLoading(true);
+    
+    // Use window.location.origin for production-safe redirect
+    const redirectUrl = typeof window !== 'undefined' 
+      ? `${window.location.origin}/` 
+      : config.CLIENT_URL;
+      
     const { error } = await PublicSupabaseClient.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${config.CLIENT_URL}/`,
+        redirectTo: redirectUrl,
       },
     });
     if (error) {
       alert(error.message); 
       setLoading(false);
     }
-};
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-white px-4 py-12">
