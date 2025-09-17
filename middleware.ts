@@ -41,12 +41,6 @@ function getLocale(request: NextRequest): string {
 }
 
 export async function middleware(request: NextRequest) {
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_ROLE_KEY;
-  const res = NextResponse.next()
-  const supabase = createMiddlewareClient({ req: request, res }, {supabaseUrl, supabaseKey})
-  await supabase.auth.getSession() // refreshes cookies if expired
-  return res
 }
 
 export const configK = {
