@@ -6,7 +6,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = process.env.SUPABASE_URL!;
-const supabaseServiceRoleKey = process.env.SP_SERVICE_ROLE_KEY!;
+const supabaseServiceRoleKey = process.env.SUPABASE_ROLE_KEY!;
 
 
 export const PrivateSupabaseClient = createClient(supabaseUrl, supabaseServiceRoleKey);
