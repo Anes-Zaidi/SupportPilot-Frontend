@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs'
-import { config } from "./app/core/config";
 
 // Supported locales
 const locales = ["en", "fr", "ar"];
@@ -42,8 +41,8 @@ function getLocale(request: NextRequest): string {
 }
 
 export async function middleware(request: NextRequest) {
-  const supabaseUrl = config.SUPABASE_URL;
-  const supabaseKey = config.SUPABASE_ROLE_KEY;
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_ROLE_KEY;
   const res = NextResponse.next()
   const supabase = createMiddlewareClient({ req: request, res }, {supabaseUrl, supabaseKey})
   await supabase.auth.getSession() // refreshes cookies if expired
