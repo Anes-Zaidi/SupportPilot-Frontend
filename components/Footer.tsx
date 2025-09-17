@@ -3,7 +3,7 @@ import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import Link from "next/link";
 import AceKyaLogo from "./AceKyaLogo";
 import { useTranslation } from "react-i18next";
-import { COMPANY_NAME } from '@/app/core/config';
+import { COMPANY_NAME } from '@/app/core/constants';
 
 export default function Footer() {
   const { t } = useTranslation('landing');

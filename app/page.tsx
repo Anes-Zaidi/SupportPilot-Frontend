@@ -17,6 +17,21 @@ import { CacheAffiliate, StoreAffiliate } from "@/app/actions";
 import { getCurrentSupabaseUser } from "./lib/session";
 import Leaderboard from "@/components/Leaderboard";
 
+// Extend Window interface
+declare global {
+  interface Window {
+    ecomCopilotConfig: {
+      primaryColor: string;
+      welcomeText: string;
+      suggestedQuestions: string[];
+      apiToken: string;
+      showPopups: boolean;
+      popupMessages: string[];
+      popupDelay: number;
+      popupInterval: number;
+    };
+  }
+}
 
 function LandingPageContent() {
   const { t } = useTranslation("landing");
@@ -42,6 +57,20 @@ function LandingPageContent() {
     router.replace("/");
   }, [affiliateId]);
 
+  // Set the configuration immediately when component mounts
+  useEffect(() => {
+    window.ecomCopilotConfig = {
+      primaryColor: '#3b82f6',
+      welcomeText: 'Hello! How can I help you?',
+      suggestedQuestions: ['Why is having a copilot important for my business?', 'What is ecomcopilot?'],
+      apiToken: "ecom_xOknZftuW1QXnL8Pt10FHwpsA0hOcvPJ1oI06q7nvYyJOOtzE0FvCWn-KpoR6C8U",
+      showPopups: true,
+      popupMessages: ['Hello! How can I help you?', 'Are you curious to know how ecomcopilot works?', 'Let\'s see how you can build your own AT-Copilot, just like me 😎'],
+      popupDelay: 10000,
+      popupInterval: 45000,
+    };
+  }, []);
+
   return (
     <>
       <Head>
@@ -63,32 +92,13 @@ function LandingPageContent() {
         <Footer />
       </div>
 
-      {/* EcomCopilot Widget Configuration */}
+      {/* EcomCopilot Widget Script */}
       <Script
-        id="ecomcopilot-config"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{
-          __html: `
-            window.ecomCopilotConfig = {
-              primaryColor: '#3b82f6',
-              welcomeText: 'Hello! How can I help you?',
-              apiToken: '1234567890',
-              suggestedQuestions: ['What are your hours?', 'Do you ship internationally?'],
-              showPopups: true,
-              popupMessages: ['👋 Need help? We\\'re here to assist you!', '💬 Have a question? Click to chat with us!'],
-              popupDelay: 10000,
-              popupInterval: 45000
-            };
-          `,
-        }}
-      />
-
-      {/* EcomCopilot Widget Script via jsDelivr CDN */}
-      <Script
-        src="https://cdn.jsdelivr.net/gh/Anes-Zaidi/EcomCopilot-ChatWebWidget@main/ecomcopilot/dist/ecomcopilot.min.js?purge"
+        src="https://ecom-copilot-chat-web-widget.vercel.app/ecomcopilot/dist/ecomcopilot.min.js"
         strategy="afterInteractive"
         onLoad={() => {
-          console.log('EcomCopilot script loaded successfully from jsDelivr');
+          console.log('EcomCopilot script loaded successfully');
+          console.log('Config available:', window.ecomCopilotConfig);
         }}
         onError={(error) => {
           console.error('Failed to load EcomCopilot script:', error);

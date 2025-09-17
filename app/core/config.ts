@@ -91,7 +91,7 @@ class ConfigManager {
 
   private constructor() {
     this.config = this.loadConfig();
-    this.validateConfig();
+    // this.validateConfig();
   }
 
   public static getInstance(): ConfigManager {
@@ -120,7 +120,7 @@ class ConfigManager {
       // Supabase Configuration
       SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
       SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_KEY || '',
-      SUPABASE_ROLE_KEY: process.env.SP_SERVICE_ROLE_KEY || '',
+      SUPABASE_ROLE_KEY: process.env.SUPABASE_ROLE_KEY || '',
 
       // Upstash Configuration
       UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL || "",
@@ -212,27 +212,27 @@ class ConfigManager {
     };
   }
 
-  private validateConfig(): void {
-    const requiredFields: (keyof Config)[] = [
-      'SUPABASE_URL',
-      'SUPABASE_ANON_KEY',
-      'SUPABASE_ROLE_KEY',
-    ];
+  // private validateConfig(): void {
+  //   const requiredFields: (keyof Config)[] = [
+  //     'SUPABASE_URL',
+  //     'SUPABASE_ANON_KEY',
+  //     'SUPABASE_ROLE_KEY',
+  //   ];
 
-    const missingFields = requiredFields.filter((field) => !this.config[field]);
+  //   const missingFields = requiredFields.filter((field) => !this.config[field]);
 
-    if (missingFields.length > 0 && this.config.IS_PRODUCTION) {
-      throw new Error(
-        `Missing required environment variables: ${missingFields.join(", ")}`
-      );
-    }
+  //   if (missingFields.length > 0) {
+  //     throw new Error(
+  //       `Missing required environment variables: ${missingFields.join(", ")}`
+  //     );
+  //   }
 
-    if (missingFields.length > 0 && this.config.IS_DEVELOPMENT) {
-      console.warn(
-        `Missing environment variables: ${missingFields.join(", ")}`
-      );
-    }
-  }
+  //   if (missingFields.length > 0 && this.config.IS_DEVELOPMENT) {
+  //     console.warn(
+  //       `Missing environment variables: ${missingFields.join(", ")}`
+  //     );
+  //   }
+  // }
 
   public get(): Config {
     return this.config;

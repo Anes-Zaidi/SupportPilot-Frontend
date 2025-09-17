@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { COMPANY_NAME } from '@/app/core/config';
+import { COMPANY_NAME } from '@/app/core/constants';
 
 interface AceKyaLogoProps {
   size?: 'sm' | 'md' | 'lg';

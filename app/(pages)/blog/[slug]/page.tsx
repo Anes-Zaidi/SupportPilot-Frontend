@@ -6,7 +6,7 @@ import { FaCalendar, FaClock, FaUser, FaShare, FaTags, FaTwitter, FaLinkedin, Fa
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
-import { COMPANY_NAME } from '@/app/core/config';
+import { COMPANY_NAME } from '@/app/core/constants';
 
 // Define blog post type
 interface BlogPost {

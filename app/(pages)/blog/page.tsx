@@ -4,7 +4,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { FaSearch, FaCalendar, FaClock, FaUser, FaArrowRight, FaTags } from 'react-icons/fa';
 import PageNavigation from '@/components/PageNavigation';
-import { COMPANY_NAME } from '@/app/core/config';
+import { COMPANY_NAME } from '@/app/core/constants';
 
 const blogCategories = [
   "All",

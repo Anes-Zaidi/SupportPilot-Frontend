@@ -6,7 +6,7 @@ import { FaHandshake, FaRocket, FaUsers, FaCreditCard, FaShieldAlt, FaGavel, FaE
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
-import { COMPANY_NAME } from '@/app/core/config';
+import { COMPANY_NAME } from '@/app/core/constants';
 
 const termsSections = [
   {
