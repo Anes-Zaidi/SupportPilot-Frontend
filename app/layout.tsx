@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import I18nProvider from "../components/I18nProvider";
 import { Poppins } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -30,6 +32,8 @@ export default function RootLayout({
         style={{ fontFamily: "var(--font-poppins), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
       >
         <I18nProvider locale={params?.locale}>{children}</I18nProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

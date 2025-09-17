@@ -25,6 +25,8 @@
     "@supabase/supabase-js": "^2.51.0",
     "@upstash/redis": "^1.35.3",
     "@upstash/vector": "^1.2.2",
+    "@vercel/analytics": "^1.5.0",
+    "@vercel/speed-insights": "^1.2.0",
     "autoprefixer": "^10.4.21",
     "axios": "^1.10.0",
     "class-variance-authority": "^0.7.1",
