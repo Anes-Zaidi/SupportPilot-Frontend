@@ -193,14 +193,15 @@ class EmailService {
         [
           'You\'ll be among the first to access our AI-powered customer service platform',
           'Get exclusive early-bird pricing when we launch',
-          'We\'ll notify you with email at about the launch',
+          'We\'ll notify you with email about the launch',
           'Join our community of forward-thinking businesses'
         ],
         'What\'s Next?',
-        'Visit Our Website',
-        config.CLIENT_URL,
+        'Join Our Discord Community',
+        config.DISCORD_COMMUNITY_URL,
         data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : '',
-        data.expectedConversations ? `Expected Volume: ${data.expectedConversations}` : ''
+        data.expectedConversations ? `Expected Volume: ${data.expectedConversations}` : '',
+        'primary'
       ),
       text: `
         Welcome to EcomCopilot!
@@ -212,8 +213,11 @@ class EmailService {
         What's Next?
         - You'll be among the first to access our AI-powered customer service platform
         - Get exclusive early-bird pricing when we launch
-        - We'll notify with this email about the launch
+        - We'll notify you with this email about the launch
         - Join our community of forward-thinking businesses
+        
+        💬 Join our Discord community to chat with our team, get instant help, and stay updated on the latest features!
+        Discord: ${config.DISCORD_COMMUNITY_URL}
         
         ${data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : ''}
         ${data.expectedConversations ? `Expected Volume: ${data.expectedConversations}` : ''}
@@ -222,7 +226,7 @@ class EmailService {
         
         Questions? Contact us at ${this.supportEmail}
         
-        © 2024 EcomCopilot. All rights reserved.
+        © 2025 EcomCopilot. All rights reserved.
       `,
     };
   }
@@ -235,17 +239,17 @@ class EmailService {
         'Hi ' + data.name + '!',
         'Your EcomCopilot account is now active and ready to use! 🚀',
         [
-          'Set up your first AI assistant',
+          'Set up your first AI Copilot',
           'Connect your business channels',
-          'Train your AI with your business knowledge',
+          'Train your Copilot with your business knowledge',
           'Start automating customer support'
         ],
         'Get Started',
-        'Go to Dashboard',
-        `${config.CLIENT_URL}/dashboard`,
+        'Join Discord Community',
+        `${config.DISCORD_COMMUNITY_URL}`,
         '',
-        '',
-        'success'
+        'You will be notified with this email about the launch!',
+        'primary'
       ),
       text: `
         Welcome to EcomCopilot!
@@ -254,17 +258,20 @@ class EmailService {
         
         Your EcomCopilot account is now active and ready to use! 🚀
         
-        Get Started:
-        1. Set up your first AI assistant
+        You will be able to:
+        1. Set up your first AI Copilot
         2. Connect your business channels
-        3. Train your AI with your business knowledge
+        3. Train your Copilot with your business knowledge
         4. Start automating customer support
         
-        Go to Dashboard: ${config.CLIENT_URL}/dashboard
+        We will notify you with this email about the launch!
+        
+        💬 Join our Discord community for instant support and updates!
+        Discord: ${config.DISCORD_COMMUNITY_URL}
         
         Need Help? Contact us at ${this.supportEmail}
         
-        © 2024 EcomCopilot. All rights reserved.
+        © 2025 EcomCopilot. All rights reserved.
       `,
     };
   }
@@ -287,7 +294,7 @@ class EmailService {
         data.affiliateLink,
         `Your Affiliate Link: ${data.affiliateLink}`,
         `Current Referrals: ${data.referralCount}`,
-        'warning'
+        'info'
       ),
       text: `
         Your Affiliate Link is Ready!
@@ -306,6 +313,9 @@ class EmailService {
         Current Referrals: ${data.referralCount}
         
         Share Your Link: ${data.affiliateLink}
+        
+        💬 Join our Discord community to connect with other affiliates and get support!
+        Discord: ${config.DISCORD_COMMUNITY_URL}
         
         © 2024 EcomCopilot. All rights reserved.
       `,
@@ -416,10 +426,10 @@ class EmailService {
         border: '#2563eb'
       },
       success: {
-        gradient: 'linear-gradient(135deg, #10b981, #059669)',
-        accent: '#10b981',
-        button: 'linear-gradient(135deg, #10b981, #059669)',
-        border: '#10b981'
+        gradient: 'linear-gradient(135deg, #0891b2, #0e7490)',
+        accent: '#0891b2',
+        button: 'linear-gradient(135deg, #0891b2, #0e7490)',
+        border: '#0891b2'
       },
       warning: {
         gradient: 'linear-gradient(135deg, #f59e0b, #d97706)',

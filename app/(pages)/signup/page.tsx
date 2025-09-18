@@ -54,7 +54,7 @@ export default function SignupPage() {
           </h1>
 
           <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            {t('googleSignup.subtitle')}
+            {t('googleSignup.subtitle', { BUSINESSES_WAITING })}
           </p>
         </div>
 
@@ -93,13 +93,6 @@ export default function SignupPage() {
               </>
             )}
           </button>
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="text-center mt-8">
-          <p className="text-sm text-gray-500">
-            {t('googleSignup.joinBusinesses', { BUSINESSES_WAITING })}
-          </p>
         </div>
       </div>
 

@@ -229,6 +229,50 @@
       }
     }
   },
+  "faq": {
+    "badge": "QUESTIONS FRÉQUEMMENT POSÉES",
+    "title": "Vous avez des questions ? Nous avons les réponses",
+    "subtitle": "Tout ce que vous devez savoir sur EcomCopilot et comment il peut transformer votre service client.",
+    "items": {
+      "whatIsEcomCopilot": {
+        "question": "Qu'est-ce qu'EcomCopilot ?",
+        "answer": "EcomCopilot est une plateforme IA qui permet aux entreprises de créer et de lancer leur propre copilote de service client. Il peut gérer les demandes clients 24/7, fournir des réponses instantanées et escalader les problèmes complexes vers des agents humains quand nécessaire, sans aucune compétence en programmation ou en technologie."
+      },
+      "howDoesItWork": {
+        "question": "Comment fonctionne EcomCopilot ?",
+        "answer": "EcomCopilot utilise une IA avancée pour comprendre les questions clients et fournir des réponses précises. Vous l'entraînez simplement avec les informations de votre entreprise, le connectez à vos plateformes (site web, réseaux sociaux, etc.), et il commence à gérer automatiquement les demandes clients tout en apprenant de chaque interaction."
+      },
+      "pricing": {
+        "question": "Quelles sont les options de tarification ?",
+        "answer": "Nous proposons des plans tarifaires flexibles pour s'adapter aux entreprises de toutes tailles. Commencez avec notre essai gratuit pour tester la plateforme, puis choisissez parmi nos plans échelonnés basés sur votre volume de conversations et vos besoins en fonctionnalités. Les premiers adoptants bénéficient de tarifs de lancement spéciaux avec jusqu'à 50% de réduction."
+      },
+      "integration": {
+        "question": "Quelle est la facilité d'intégration avec mes systèmes existants ?",
+        "answer": "Très facile ! EcomCopilot offre des options d'intégration simples incluant des APIs, des webhooks et des widgets prêts à l'emploi. Vous pouvez le connecter à votre site web, plateformes de réseaux sociaux, systèmes CRM et autres outils métier en quelques minutes avec notre guide de configuration étape par étape."
+      },
+      "dataSecurity": {
+        "question": "Mes données sont-elles sécurisées ?",
+        "answer": "Absolument. Nous utilisons un chiffrement de niveau bancaire et suivons les normes de sécurité d'entreprise. Vos données clients et informations commerciales sont toujours protégées et privées. Nous sommes conformes au RGPD et ne partageons jamais vos données avec des tiers sans votre consentement explicite."
+      },
+      "customization": {
+        "question": "Puis-je personnaliser les réponses IA pour correspondre à ma marque ?",
+        "answer": "Oui ! Vous pouvez entièrement personnaliser la personnalité, le ton et les réponses de votre copilote IA pour correspondre à la voix de votre marque. Définissez des règles personnalisées, ajoutez vos politiques d'entreprise et entraînez-le sur vos produits et services spécifiques pour assurer des interactions clients cohérentes et alignées sur la marque."
+      },
+      "support": {
+        "question": "Quel type de support fournissez-vous ?",
+        "answer": "Nous fournissons un support complet incluant documentation, tutoriels vidéo, support par e-mail et support prioritaire pour les utilisateurs premium. Notre équipe est également disponible via notre communauté Discord pour une aide rapide et des discussions sur les fonctionnalités."
+      },
+      "trial": {
+        "question": "Puis-je essayer EcomCopilot avant d'acheter ?",
+        "answer": "Oui ! Nous offrons un essai gratuit pour que vous puissiez tester toutes les fonctionnalités et voir comment EcomCopilot fonctionne avec votre entreprise. Aucune carte de crédit requise pour commencer. Vous pouvez également rejoindre notre liste d'attente pour un accès anticipé et des tarifs de lancement spéciaux."
+      }
+    },
+    "cta": {
+      "subtitle": "Vous avez encore des questions ? Rejoignez notre communauté discord ou demandez l'accès bêta !",
+      "joinDiscord": "Rejoindre Discord",
+      "waitlist": "Demander l'accès bêta"
+    }
+  },
   "footer": {
     "about": "À propos",
     "blog": "Blog",

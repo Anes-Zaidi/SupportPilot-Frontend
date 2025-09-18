@@ -12,7 +12,7 @@ export async function GET() {
     if (result.success) {
       return NextResponse.json({
         success: true,
-        message: 'Welcome email sent successfully to echoai30@gmail.com',
+        message: 'Waitlist welcome email sent successfully to echoai30@gmail.com',
         messageId: result.messageId,
       });
     } else {
@@ -20,7 +20,7 @@ export async function GET() {
         {
           success: false,
           error: result.error,
-          message: 'Failed to send welcome email',
+          message: 'Failed to send waitlist welcome email',
         },
         { status: 500 }
       );
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
 
     switch (emailType) {
       case 'welcome':
-        result = await emailService.sendUserWelcome({
+        result = await emailService.sendWaitlistWelcome({
           name: userName,
           email: targetEmail,
         });

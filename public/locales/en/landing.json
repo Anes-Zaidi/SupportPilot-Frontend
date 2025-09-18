@@ -227,6 +227,50 @@
       }
     }
   },
+  "faq": {
+    "badge": "FREQUENTLY ASKED QUESTIONS",
+    "title": "Got Questions? We've Got Answers",
+    "subtitle": "Everything you need to know about EcomCopilot and how it can transform your customer service.",
+    "items": {
+      "whatIsEcomCopilot": {
+        "question": "What is EcomCopilot?",
+        "answer": "EcomCopilot is an AI-powered platform that enables businesses to create and launch their own customer service copilot. It can handle customer inquiries around the clock, deliver instant responses, and seamlessly escalate complex issues to human agents—all without requiring any coding or technical skills."
+      },
+      "howDoesItWork": {
+        "question": "How does EcomCopilot work?",
+        "answer": "EcomCopilot uses advanced AI to understand customer questions and provide accurate responses. You simply train it with your business information, connect it to your platforms (website, social media, etc.), and it starts handling customer inquiries automatically while learning from each interaction."
+      },
+      "pricing": {
+        "question": "What are the pricing options?",
+        "answer": "We offer flexible pricing plans to suit businesses of all sizes. Start with our free trial to test the platform, then choose from our tiered plans based on your conversation volume and feature needs. Early adopters get special launch pricing with up to 50% off."
+      },
+      "integration": {
+        "question": "How easy is it to integrate with my existing systems?",
+        "answer": "Very easy! EcomCopilot offers simple integration options including APIs, webhooks, and ready-to-use widgets. You can connect it to your website, social media platforms, CRM systems, and other business tools in just a few minutes with our step-by-step setup guide."
+      },
+      "dataSecurity": {
+        "question": "Is my data secure?",
+        "answer": "Absolutely. We use bank-level encryption and follow enterprise security standards. Your customer data and business information are always protected and private. We're GDPR compliant and never share your data with third parties without your explicit consent."
+      },
+      "customization": {
+        "question": "Can I customize the AI responses to match my brand?",
+        "answer": "Yes! You can fully customize your AI copilot's personality, tone, and responses to match your brand voice. Set custom rules, add your business policies, and train it on your specific products and services to ensure consistent, on-brand customer interactions."
+      },
+      "support": {
+        "question": "What kind of support do you provide?",
+        "answer": "We provide comprehensive support including documentation, video tutorials, email support, and priority support for premium users. Our team is also available through our Discord community for quick help and feature discussions."
+      },
+      "trial": {
+        "question": "Can I try EcomCopilot before purchasing?",
+        "answer": "Yes! We offer a free trial so you can test all features and see how EcomCopilot works with your business. No credit card required to start. You can also join our waitlist for early access and special launch pricing."
+      }
+    },
+    "cta": {
+      "subtitle": "Still have questions? Join our community discord or request beta access!",
+      "joinDiscord": "Join Discord",
+      "waitlist": "Request Beta Access"
+    }   
+  },
   "footer": {
     "about": "About",
     "blog": "Blog",

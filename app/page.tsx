@@ -11,11 +11,11 @@ import Footer from "@/components/Footer";
 import Waitlist from "@/components/Waitlist";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
-import AffiliationLink from "@/components/AffiliationLink";
+import FAQ from "@/components/FAQ";
 
 import { CacheAffiliate, StoreAffiliate } from "@/app/actions";
 import { getCurrentSupabaseUser } from "./lib/session";
-import Leaderboard from "@/components/Leaderboard";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
 // Extend Window interface
 declare global {
@@ -35,7 +35,7 @@ declare global {
 
 function LandingPageContent() {
   const { t } = useTranslation("landing");
-
+  const { getAnimationClasses, registerElement } = useScrollAnimation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const affiliateId = searchParams?.get("affiliateId");
@@ -65,8 +65,8 @@ function LandingPageContent() {
       suggestedQuestions: ['Why is having a copilot important for my business?', 'What is ecomcopilot?'],
       apiToken: "ecom_xOknZftuW1QXnL8Pt10FHwpsA0hOcvPJ1oI06q7nvYyJOOtzE0FvCWn-KpoR6C8U",
       showPopups: true,
-      popupMessages: ['Hello! How can I help you?', 'Are you curious to know how ecomcopilot works?', 'Let\'s see how you can build your own AT-Copilot, just like me 😎'],
-      popupDelay: 10000,
+      popupMessages: ['Hello! How can I help you?', 'Are you curious to know how ecomcopilot works?', 'Let\'s see how you can build your own AI-Copilot - just like me 😎'],
+      popupDelay: 40000,
       popupInterval: 45000,
     };
   }, []);
@@ -86,8 +86,7 @@ function LandingPageContent() {
           <Features />
           <HowItWorks />
           <Waitlist />
-          {/* <Leaderboard /> */}
-          {/* <AffiliationLink /> */}
+          <FAQ />
         </main>
         <Footer />
       </div>

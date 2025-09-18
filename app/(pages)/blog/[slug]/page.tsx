@@ -1,5 +1,6 @@
+"use client";
 import React from 'react';
-import { Metadata } from 'next';
+import Head from 'next/head';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FaCalendar, FaClock, FaUser, FaShare, FaTags, FaTwitter, FaLinkedin, FaFacebook } from 'react-icons/fa';
@@ -7,6 +8,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
+import config from '@/app/core/config';
 
 // Define blog post type
 interface BlogPost {
@@ -368,53 +370,20 @@ Ready to get started? Try ${COMPANY_NAME}'s customer service platform with a fre
 };
 
 interface BlogPostPageProps {
-  params: Promise<{
+  params: {
     slug: string;
-  }>;
-}
-
-// Generate metadata for SEO
-export async function generateMetadata({ params }: BlogPostPageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const post = blogPosts[slug];
-
-  if (!post) {
-    return {
-      title: 'Post Not Found',
-    };
-  }
-
-  const shareUrl = `https://acekya.ai/blog/${slug}`;
-
-  return {
-    title: `${post.title} - ${COMPANY_NAME} Blog`,
-    description: post.excerpt,
-    keywords: post.tags.join(', '),
-    authors: [{ name: post.author }],
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      type: 'article',
-      url: shareUrl,
-      publishedTime: post.date,
-      authors: [post.author],
-      tags: post.tags,
-    },
-    alternates: {
-      canonical: shareUrl,
-    },
   };
 }
 
-export default async function BlogPost({ params }: BlogPostPageProps) {
-  const { slug } = await params;
+export default function BlogPost({ params }: BlogPostPageProps) {
+  const { slug } = params;
   const post = blogPosts[slug];
 
   if (!post) {
     notFound();
   }
 
-  const shareUrl = `https://acekya.ai/blog/${slug}`;
+  const shareUrl = `${config.BASE_URL}/blog/${slug}`;
   const shareTitle = encodeURIComponent(post.title);
 
   return (

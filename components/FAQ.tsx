@@ -1,98 +1,121 @@
 "use client";
-import React, { useState } from 'react';
-import { FaChevronDown, FaShopify, FaShieldAlt, FaBolt, FaHeadset, FaCog, FaRocket } from 'react-icons/fa';
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { useFadeInAnimation } from "@/hooks/useFadeInAnimation";
+import { config } from "@/app/core/config";
 
-const faqs = [
-  {
-    icon: FaShopify,
-    question: "Can it connect with Shopify / WooCommerce / Odoo?",
-    answer: "Yes! AceKya AI integrates seamlessly with all major ecommerce platforms including Shopify, WooCommerce, Odoo, BigCommerce, and more. Setup takes just 5 minutes with our one-click integrations.",
-    color: "text-green-500"
-  },
-  {
-    icon: FaBolt,
-    question: "What if AI makes mistakes?",
-    answer: "Our AI is trained on millions of ecommerce conversations and has 95% accuracy. For complex issues, it seamlessly hands off to human agents. Plus, you can review and customize all AI responses to match your brand voice.",
-    color: "text-blue-500"
-  },
-  {
-    icon: FaShieldAlt,
-    question: "Is my data safe and secure?",
-    answer: "Absolutely. We use bank-level encryption, SOC 2 compliance, and GDPR-compliant data handling. Your customer data never leaves our secure servers, and we never share or sell your information.",
-    color: "text-purple-500"
-  },
-  {
-    icon: FaHeadset,
-    question: "Do I still need human customer service?",
-    answer: "AceKya AI handles 80% of common inquiries automatically. For complex issues, VIP customers, or escalations, it seamlessly transfers to your human team with full context. Best of both worlds!",
-    color: "text-orange-500"
-  },
-  {
-    icon: FaCog,
-    question: "How long does setup take?",
-    answer: "Most businesses are up and running in under 15 minutes. Connect your platforms, customize your AI's personality, and you're ready to go. Our team provides free setup assistance if needed.",
-    color: "text-cyan-500"
-  },
-  {
-    icon: FaRocket,
-    question: "What if my business grows quickly?",
-    answer: "AceKya AI scales automatically with your business. Whether you get 10 or 10,000 messages per day, our AI handles them all instantly. No need to hire more staff or upgrade plans.",
-    color: "text-red-500"
-  }
-];
+interface FAQItem {
+  id: string;
+  question: string;
+  answer: string;
+}
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const { t } = useTranslation("landing");
+  const { getAnimationClasses, registerElement } = useScrollAnimation();
+  const { getStaggeredClasses } = useFadeInAnimation({ delay: 200, staggerDelay: 150 });
+  const [openItems, setOpenItems] = useState<Set<string>>(new Set());
 
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+  const toggleItem = (id: string) => {
+    const newOpenItems = new Set(openItems);
+    if (newOpenItems.has(id)) {
+      newOpenItems.delete(id);
+    } else {
+      newOpenItems.add(id);
+    }
+    setOpenItems(newOpenItems);
   };
 
+  // Get FAQ data from translations
+  const faqItems: FAQItem[] = [
+    {
+      id: "what-is-ecomcopilot",
+      question: t("faq.items.whatIsEcomCopilot.question"),
+      answer: t("faq.items.whatIsEcomCopilot.answer")
+    },
+    {
+      id: "how-does-it-work",
+      question: t("faq.items.howDoesItWork.question"),
+      answer: t("faq.items.howDoesItWork.answer")
+    },
+    {
+      id: "pricing",
+      question: t("faq.items.pricing.question"),
+      answer: t("faq.items.pricing.answer")
+    },
+    {
+      id: "integration",
+      question: t("faq.items.integration.question"),
+      answer: t("faq.items.integration.answer")
+    },
+    {
+      id: "data-security",
+      question: t("faq.items.dataSecurity.question"),
+      answer: t("faq.items.dataSecurity.answer")
+    },
+    {
+      id: "customization",
+      question: t("faq.items.customization.question"),
+      answer: t("faq.items.customization.answer")
+    },
+    {
+      id: "support",
+      question: t("faq.items.support.question"),
+      answer: t("faq.items.support.answer")
+    },
+    {
+      id: "trial",
+      question: t("faq.items.trial.question"),
+      answer: t("faq.items.trial.answer")
+    }
+  ];
+
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-4xl mx-auto px-4">
-        {/* Section Header */}
+    <section className="py-20 bg-gray-50">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 bg-blue-100 text-blue-700 text-sm font-medium rounded-full mb-6">
-            ❓ FREQUENTLY ASKED QUESTIONS
+          <div className={getAnimationClasses('faq-header', 'inline-flex items-center px-4 py-2 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4')} {...registerElement('faq-header')}>
+            {t("faq.badge")}
           </div>
-          <h2 className="text-4xl font-bold text-gray-900 mb-6">
-            Got Questions? We've Got Answers
+          <h2 className={getAnimationClasses('faq-title', 'text-4xl font-bold text-gray-900 mb-4')} {...registerElement('faq-title')}>
+            {t("faq.title")}
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Everything you need to know about AceKya AI. Can't find what you're looking for? 
-            <span className="text-blue-600 font-semibold"> Chat with us instantly!</span>
+          <p className={getAnimationClasses('faq-subtitle', 'text-xl text-gray-600 max-w-2xl mx-auto')} {...registerElement('faq-subtitle')}>
+            {t("faq.subtitle")}
           </p>
         </div>
 
         {/* FAQ Items */}
         <div className="space-y-4">
-          {faqs.map((faq, index) => (
-            <div key={index} className="border border-gray-200 rounded-2xl overflow-hidden">
+          {faqItems.map((item, index) => (
+            <div
+              key={item.id}
+              className={getStaggeredClasses(index, 'bg-white rounded-lg border border-gray-200 overflow-hidden hover:border-blue-300 transition-colors duration-200')}
+            >
               <button
-                onClick={() => toggleFAQ(index)}
-                className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200"
+                onClick={() => toggleItem(item.id)}
+                className="w-full px-6 py-5 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-inset"
               >
-                <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center`}>
-                    <faq.icon className={`w-5 h-5 ${faq.color}`} />
-                  </div>
-                  <h3 className="text-lg font-semibold text-gray-900">
-                    {faq.question}
-                  </h3>
+                <h3 className="text-lg font-semibold text-gray-900 pr-4">
+                  {item.question}
+                </h3>
+                <div className="flex-shrink-0">
+                  {openItems.has(item.id) ? (
+                    <FaChevronUp className="w-5 h-5 text-blue-600" />
+                  ) : (
+                    <FaChevronDown className="w-5 h-5 text-gray-400" />
+                  )}
                 </div>
-                <FaChevronDown 
-                  className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
-                    openIndex === index ? 'rotate-180' : ''
-                  }`} 
-                />
               </button>
               
-              {openIndex === index && (
-                <div className="px-6 pb-6">
-                  <div className="pl-14">
+              {openItems.has(item.id) && (
+                <div className="px-6 pb-5">
+                  <div className="pt-2 border-t border-gray-100">
                     <p className="text-gray-600 leading-relaxed">
-                      {faq.answer}
+                      {item.answer}
                     </p>
                   </div>
                 </div>
@@ -102,22 +125,23 @@ export default function FAQ() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Still have questions?
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Our team is here to help you get started with AceKya AI
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button className="px-8 py-3 bg-blue-600 text-white rounded-xl font-semibold hover:bg-blue-700 transition-all duration-200">
-                💬 Chat with Us Now
-              </button>
-              <button className="px-8 py-3 bg-white border-2 border-gray-200 text-gray-900 rounded-xl font-semibold hover:border-blue-300 transition-all duration-200">
-                📧 Send Email
-              </button>
-            </div>
+        <div className={getAnimationClasses('faq-cta', 'text-center mt-12')} {...registerElement('faq-cta')}>
+          <p className="text-lg text-gray-600 mb-6">
+            {t("faq.cta.subtitle")}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href={config.DISCORD_COMMUNITY_URL} target="_blank"
+              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors duration-200"
+            >
+              {t("faq.cta.joinDiscord")}
+            </a>
+            <a
+              href="#waitlist" 
+              className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
+            >
+              {t("faq.cta.waitlist")}
+            </a>
           </div>
         </div>
       </div>

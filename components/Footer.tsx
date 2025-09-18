@@ -24,7 +24,7 @@ export default function Footer() {
           <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebook /></a>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
           <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
-        </div>
+        </div> 
       </div>
       <div className="text-center text-gray-400 text-xs mt-4">&copy; {new Date().getFullYear()} {COMPANY_NAME}. {t('footer.allRightsReserved')}.</div>
     </footer>

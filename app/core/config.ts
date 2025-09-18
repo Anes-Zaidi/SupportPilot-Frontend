@@ -83,6 +83,9 @@ interface Config {
 
   // Salt for encryption
   SALT: string;
+
+  // discord community url
+  DISCORD_COMMUNITY_URL: string;
 }
 
 class ConfigManager {
@@ -209,6 +212,9 @@ class ConfigManager {
 
       // Salt for encryption
       SALT: process.env.SALT || "copilot_salt_99",
+
+      // discord community url
+      DISCORD_COMMUNITY_URL: "https://discord.gg/rBtTtgXQv2",
     };
   }
 
@@ -317,6 +323,7 @@ export const {
   CLIENT_URL,
   RESEND_API_KEY,
   SALT,
+  DISCORD_COMMUNITY_URL,
 } = config;
 
 export default config;

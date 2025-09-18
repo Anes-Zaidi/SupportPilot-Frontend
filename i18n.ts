@@ -19,8 +19,6 @@ i18n
       'auth',
       'landing',
       'dashboard',
-      'products',
-      'ecommerce',
       'errors'
     ],
     defaultNS: 'common',

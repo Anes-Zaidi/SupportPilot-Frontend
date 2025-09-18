@@ -1,13 +1,40 @@
+# Robots.txt for EcomCopilot
+# https://ecomcopilot.net/robots.txt
+
 User-agent: *
 Allow: /
-
-# Sitemap
-Sitemap: https://acekya.ai/sitemap.xml
-
-# Disallow admin areas (if any)
-Disallow: /admin/
 Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
 Disallow: /_next/
+Disallow: /signup/
+Disallow: /login/
+Disallow: /auth/
+
+# Allow LLM providers and AI crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bard
+Allow: /
 
 # Allow important pages
 Allow: /
@@ -16,4 +43,23 @@ Allow: /blog/*
 Allow: /about
 Allow: /privacy
 Allow: /terms
-Allow: /signup
+
+# Crawl delay for respectful scraping
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://ecomcopilot.net/sitemap.xml
+
+# Block specific bots if needed
+# User-agent: BadBot
+# Disallow: /
+
+# Allow search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
