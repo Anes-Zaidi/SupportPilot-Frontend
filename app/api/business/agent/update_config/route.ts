@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
 import { ApiResponse, ApiResponseType } from "@/app/lib/api/response";
 import {
-  updateBusinessAgentConfigToVector,
-  updateBusinessDetailsToDB,
+  updateCopilotConfigToDB,
 } from "@/app/lib/business/updateAgentConfig";
 import type { AgentConfig } from "@/app/lib/types/businessConfig.types";
 import logger from "@/app/core/logger";
@@ -26,37 +25,21 @@ export async function PUT(req: Request) {
 
     logger.info("Starting update process for business:", businessId);
 
-    // Update vector database
-    const vectorResult = await updateBusinessAgentConfigToVector(
-      businessId,
-      config
-    );
-    logger.info("Vector update result:", vectorResult);
-
-    // Update database
-    const dbResult = await updateBusinessDetailsToDB(businessId, config);
-    logger.info("Database update result:", dbResult);
-
-    // Check if both operations were successful
-    if (!vectorResult.success) {
-      logger.error("Vector update failed:", vectorResult.message);
-      return NextResponse.json(
-        ApiResponse.error(`Vector update failed: ${vectorResult.message}`),
-        { status: 500 }
-      );
-    }
+    // Update copilot config database
+    const dbResult = await updateCopilotConfigToDB(businessId, config);
+    logger.info("Copilot config database update result:", dbResult);
 
     if (!dbResult.success) {
-      logger.error("Database update failed:", dbResult.message);
+      logger.error("Copilot config database update failed:", dbResult.message);
       return NextResponse.json(
-        ApiResponse.error(`Database update failed: ${dbResult.message}`),
+        ApiResponse.error(`Copilot config database update failed: ${dbResult.message}`),
         { status: 500 }
       );
     }
 
-    // Both operations successful
+    // Operation successful
     return NextResponse.json(
-      ApiResponse.success("Business agent config updated successfully"),
+      ApiResponse.success("Copilot config updated successfully"),
       { status: 200 }
     );
   } catch (err: any) {

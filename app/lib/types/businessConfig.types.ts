@@ -10,13 +10,22 @@ export interface WorkHours {
   
   export interface AgentConfig {
     personality?: string[];
+    communicationStyle?: string;
+    greetingStyle?: string;
+    closingStyle?: string;
+    copilotName?: string;
+    culturalContext?: string;
+    languagePreference?: string;
+    useEmojis?: boolean;
+    isActive?: boolean;
+    rules?: string[];
+  }
+
+  export interface KnowledgeBaseConfig {
     faqs?: FAQ[];
     businessPolicies?: BusinessPolicies;
     businessDetails?: BusinessDetails;
-    rules?: string[];
     sheetUrl?: string;
-    inventorySheetUrl?: string;
-    ordersSheetUrl?: string;
   }
   
   export interface InventoryConfig {

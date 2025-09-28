@@ -75,5 +75,18 @@
   "update": "Update",
   "add": "Add",
   "notSet": "Not Set",
-  "edit": "Edit"
+  "edit": "Edit",
+  "onlineOnlyBusiness": "Online-only Business",
+  "onlineOnlyHelp": "Check this if your business operates entirely online and doesn't have a physical location.",
+  "businessAddress": "Business Address",
+  "streetAddress": "Street Address",
+  "enterStreetAddress": "Enter street address",
+  "city": "City",
+  "enterCity": "Enter city",
+  "state": "State/Province",
+  "enterState": "Enter state or province",
+  "zipCode": "ZIP/Postal Code",
+  "enterZipCode": "Enter ZIP or postal code",
+  "country": "Country",
+  "enterCountry": "Enter country"
 } 

@@ -8,20 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { 
   Store, 
-  ShoppingCart, 
-  MessageCircle, 
-  Camera, 
-  Facebook,
-  Zap,
-  CheckCircle,
-  Clock,
-  AlertCircle,
-  ArrowRight,
-  BookOpen,
-  Settings,
-  Plug,
-  Webhook,
-  Code
+  ShoppingCart
 } from "lucide-react";
 import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { BusinessLayout } from "@/components/business";
@@ -62,7 +49,7 @@ const getIntegrations = (id: string): Integration[] => [
     description: 'Connect your YouCan store for MENA market integration',
     icon: <Store className="w-6 h-6" />,
     color: '#FF6B35',
-    status: 'beta',
+    status: 'coming_soon',
     category: 'ecommerce',
     path: routes.IntegrationsEcommerceYouCan(id),
     features: ['MENA market focus', 'Arabic support', 'Local payment methods'],
@@ -123,22 +110,22 @@ export default function IntegrationsPage() {
     <BusinessLayout
       title="Integrations"
       subtitle="Connect your platforms to enable AI-powered customer service"
-      className="p-4 sm:p-6 lg:p-8"
+      className="p-4 sm:p-6 lg:p-8 bg-slate-950 min-h-screen"
     >
       <div className="max-w-7xl mx-auto space-y-8">
         
 
         {/* Integration Categories */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="ecommerce" className="flex items-center gap-2">
+          <TabsList className="grid w-full grid-cols-1 bg-slate-800 border-slate-700">
+            <TabsTrigger value="ecommerce" className="flex items-center gap-2 data-[state=active]:bg-slate-700 data-[state=active]:text-white text-slate-400">
               <Store className="w-4 h-4" />
               E-commerce
             </TabsTrigger>
-            <TabsTrigger value="other" className="flex items-center gap-2">
+            {/* <TabsTrigger value="other" className="flex items-center gap-2">
               <Zap className="w-4 h-4" />
               Custom Website
-            </TabsTrigger>
+            </TabsTrigger> */}
           </TabsList>
 
           <TabsContent value="overview" className="space-y-6">
@@ -146,8 +133,8 @@ export default function IntegrationsPage() {
 
           <TabsContent value="ecommerce" className="space-y-6">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold mb-2">E-commerce Integrations</h2>
-              <p className="text-gray-600">Connect your online stores to enable AI-powered customer service</p>
+              <h2 className="text-2xl font-bold mb-2 text-white">E-commerce Integrations</h2>
+              <p className="text-slate-400">Connect your online stores to enable AI-powered customer service</p>
             </div>
             <CategoryGrid 
               category="ecommerce" 
@@ -159,8 +146,8 @@ export default function IntegrationsPage() {
 
           <TabsContent value="social" className="space-y-6">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold mb-2">Social Media Integrations</h2>
-              <p className="text-gray-600">Engage with customers across social platforms</p>
+              <h2 className="text-2xl font-bold mb-2 text-white">Social Media Integrations</h2>
+              <p className="text-slate-400">Engage with customers across social platforms</p>
             </div>
             <CategoryGrid 
               category="social" 
@@ -172,8 +159,8 @@ export default function IntegrationsPage() {
 
           <TabsContent value="other" className="space-y-6">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold mb-2">Other Integrations</h2>
-              <p className="text-gray-600">Custom APIs, webhooks, and specialized tools</p>
+              <h2 className="text-2xl font-bold mb-2 text-white">Other Integrations</h2>
+              <p className="text-slate-400">Custom APIs, webhooks, and specialized tools</p>
             </div>
             <CategoryGrid 
               category="other" 

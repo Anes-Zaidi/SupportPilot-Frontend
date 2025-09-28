@@ -70,10 +70,10 @@ export default function BusinessDetails({
     );
   };
   return (
-    <div className="space-y-4 sm:space-y-6">
+    <div className="flex flex-col space-y-4 sm:space-y-6">
       {/* Business Name */}
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-2">
+        <label className="block text-sm font-medium text-white mb-2">
           {t("businessName")} *
         </label>
         <input
@@ -86,7 +86,7 @@ export default function BusinessDetails({
             }
           }}
           placeholder={t("enterBusinessName")}
-          className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+          className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-white focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
             validationErrors.business_name 
               ? 'border-red-300 focus:ring-red-500' 
               : 'border-gray-300 focus:ring-blue-500'
@@ -101,7 +101,7 @@ export default function BusinessDetails({
       {/* Business Identity */}
       <div>
         <div className="flex items-center gap-2 mb-2">
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-white">
             {t("businessIdentity")}
           </label>
           <button 
@@ -127,7 +127,7 @@ export default function BusinessDetails({
         />
         <CharacterCounter current={businessIdentity.length} max={LIMITS.BUSINESS_IDENTITY} className="mt-1" />
         <ValidationError error={validationErrors.business_identity} />
-        <p className="text-xs sm:text-sm text-gray-600 mt-1">
+        <p className="text-xs sm:text-sm text-gray-300 mt-1">
           {t("businessIdentityHelp")}
         </p>
       </div>
@@ -135,7 +135,7 @@ export default function BusinessDetails({
       {/* Contact Information */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
         <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <label className="flex items-center gap-2 text-sm font-medium text-white mb-2">
             <FaPhone className="text-blue-600 w-4 h-4" />
             {t("phoneNumber")}
           </label>
@@ -144,7 +144,7 @@ export default function BusinessDetails({
             value={phone}
             onChange={(e) => onPhoneChange(e.target.value)}
             placeholder={t("enterPhoneNumber")}
-            className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+            className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-white focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
               validationErrors.business_phone 
                 ? 'border-red-300 focus:ring-red-500' 
                 : 'border-gray-300 focus:ring-blue-500'
@@ -153,7 +153,7 @@ export default function BusinessDetails({
           <ValidationError error={validationErrors.business_phone} />
         </div>
         <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-gray-700 mb-2">
+          <label className="flex items-center gap-2 text-sm font-medium text-white mb-2">
             <FaEnvelope className="text-blue-600 w-4 h-4" />
             {t("emailAddress")}
           </label>
@@ -162,7 +162,7 @@ export default function BusinessDetails({
             value={email}
             onChange={(e) => onEmailChange(e.target.value)}
             placeholder={t("enterEmailAddress")}
-            className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+            className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-white focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
               validationErrors.business_email 
                 ? 'border-red-300 focus:ring-red-500' 
                 : 'border-gray-300 focus:ring-blue-500'
@@ -175,7 +175,7 @@ export default function BusinessDetails({
       {/* Business Type */}
       <div className="border-t pt-4 sm:pt-6">
         <div className="flex items-center gap-2 mb-4">
-          <label className="flex items-center gap-3 text-sm font-medium text-gray-700 cursor-pointer">
+          <label className="flex items-center gap-3 text-sm font-medium text-white cursor-pointer">
             <input
               type="checkbox"
               checked={isOnlineOnly}
@@ -186,7 +186,7 @@ export default function BusinessDetails({
             {t("onlineOnlyBusiness")}
           </label>
         </div>
-        <p className="text-xs sm:text-sm text-gray-600 mb-4">
+        <p className="text-xs sm:text-sm text-gray-300 mb-4">
           {t("onlineOnlyHelp")}
         </p>
       </div>
@@ -196,7 +196,7 @@ export default function BusinessDetails({
         <div className="border-t pt-4 sm:pt-6">
           <div className="flex items-center gap-2 mb-4">
             <FaMapMarkerAlt className="text-blue-600 w-4 h-4" />
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="block text-sm font-medium text-white">
               {t("businessAddress")} *
             </label>
           </div>
@@ -204,7 +204,7 @@ export default function BusinessDetails({
           <div className="space-y-4">
             {/* Street Address */}
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-2">
+              <label className="block text-xs font-medium text-gray-300 mb-2">
                 {t("streetAddress")}
               </label>
               <input
@@ -217,21 +217,21 @@ export default function BusinessDetails({
                   }
                 }}
                 placeholder={t("enterStreetAddress")}
-                className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+                className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-300 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
                   validationErrors.address_street 
                     ? 'border-red-300 focus:ring-red-500' 
                     : 'border-gray-300 focus:ring-blue-500'
                 }`}
                 maxLength={LIMITS.ADDRESS_STREET}
               />
-              <CharacterCounter current={address.street.length} max={LIMITS.ADDRESS_STREET} className="mt-1" />
+              <CharacterCounter current={address.street.length} max={LIMITS.ADDRESS_STREET} className="mt-1 " />
               <ValidationError error={validationErrors.address_street} />
             </div>
 
             {/* City, State, ZIP */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-2">
+                <label className="block text-xs font-medium text-gray-300 mb-2">
                   {t("city")}
                 </label>
                 <input
@@ -244,7 +244,7 @@ export default function BusinessDetails({
                     }
                   }}
                   placeholder={t("enterCity")}
-                  className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+                  className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-300 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
                     validationErrors.address_city 
                       ? 'border-red-300 focus:ring-red-500' 
                       : 'border-gray-300 focus:ring-blue-500'
@@ -256,7 +256,7 @@ export default function BusinessDetails({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-2">
+                <label className="block text-xs font-medium text-gray-300 mb-2">
                   {t("state")}
                 </label>
                 <input
@@ -269,7 +269,7 @@ export default function BusinessDetails({
                     }
                   }}
                   placeholder={t("enterState")}
-                  className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+                  className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-300 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
                     validationErrors.address_state 
                       ? 'border-red-300 focus:ring-red-500' 
                       : 'border-gray-300 focus:ring-blue-500'
@@ -281,7 +281,7 @@ export default function BusinessDetails({
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-gray-600 mb-2">
+                <label className="block text-xs font-medium text-gray-300 mb-2">
                   {t("zipCode")}
                 </label>
                 <input
@@ -294,7 +294,7 @@ export default function BusinessDetails({
                     }
                   }}
                   placeholder={t("enterZipCode")}
-                  className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+                  className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-300 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
                     validationErrors.address_zipCode 
                       ? 'border-red-300 focus:ring-red-500' 
                       : 'border-gray-300 focus:ring-blue-500'
@@ -308,7 +308,7 @@ export default function BusinessDetails({
 
             {/* Country */}
             <div>
-              <label className="block text-xs font-medium text-gray-600 mb-2">
+              <label className="block text-xs font-medium text-gray-300 mb-2">
                 {t("country")}
               </label>
               <input
@@ -321,7 +321,7 @@ export default function BusinessDetails({
                   }
                 }}
                 placeholder={t("enterCountry")}
-                className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-800 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
+                className={`w-full border rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-gray-300 focus:outline-none focus:ring-2 focus:border-transparent transition-colors ${
                   validationErrors.address_country 
                     ? 'border-red-300 focus:ring-red-500' 
                     : 'border-gray-300 focus:ring-blue-500'

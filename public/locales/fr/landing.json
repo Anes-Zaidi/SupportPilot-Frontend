@@ -5,6 +5,8 @@
     "title": "Ne manquez plus jamais un client.",
     "subtitle": "Votre copilote IA gère le support 24/7",
     "description": "Créez votre Copilote personnalisé pour automatiser le service client, afin que vous puissiez vous concentrer sur la croissance — pas sur les boîtes de réception.",
+    "startForFree": "Commencer gratuitement",
+    "requestDemo": "Demander une démo",
     "getStarted": "Commencer l'essai gratuit",
     "watchDemo": "Voir la démo",
     "trustedBy": "Approuvé par plus de 500 boutiques e-commerce",
@@ -14,6 +16,11 @@
       "alwaysAvailable": "Toujours disponible",
       "fasterService": "Service client plus rapide"
     }
+  },
+  "badges": {
+    "noCreditCard": "Aucune carte de crédit requise",
+    "noCreditCardCompact": "Aucune carte de crédit requise",
+    "startInstantly": "Commencez instantanément"
   },
   "features": {
     "title": "Tout ce dont vous avez besoin pour",
@@ -32,8 +39,8 @@
           },
           "lightningSpeed": {
             "title": "⚡ Vitesse éclair",
-            "desc": "Des temps de réponse de 0,3 seconde garantissent que les clients n'attendent jamais. Un support rapide mène à une satisfaction plus élevée et plus de ventes.",
-            "highlight": "Temps de réponse de 0,3s",
+            "desc": "Des temps de réponse de 3 seconde garantissent que les clients n'attendent jamais. Un support rapide mène à une satisfaction plus élevée et plus de ventes.",
+            "highlight": "Temps de réponse de 3s",
             "benefit": "Satisfaction 300% meilleure"
           },
           "multiChannel": {
@@ -268,9 +275,79 @@
       }
     },
     "cta": {
-      "subtitle": "Vous avez encore des questions ? Rejoignez notre communauté discord ou demandez l'accès bêta !",
+      "subtitle": "Vous avez encore des questions ? Rejoignez notre communauté discord ou commencer a construisez votre copilote gratuitement !",
       "joinDiscord": "Rejoindre Discord",
-      "waitlist": "Demander l'accès bêta"
+      "signup": "S'inscrire pour commencer gratuitement"
+    }
+  },
+  "demo": {
+    "header": {
+      "badge": "Demander une démo",
+      "title": "Voir EcomCopilot en action",
+      "description": "Planifiez une démo personnalisée pour voir comment notre copilote IA peut transformer votre service client. Obtenez des conseils d'experts et découvrez la plateforme adaptée à vos besoins commerciaux."
+    },
+    "benefits": {
+      "title": "Ce que vous obtiendrez",
+      "liveDemo": {
+        "title": "Démo en direct de la plateforme",
+        "description": "Voyez EcomCopilot en action avec votre cas d'usage spécifique"
+      },
+      "expertConsultation": {
+        "title": "Consultation d'expert",
+        "description": "Obtenez des recommandations personnalisées de notre équipe"
+      },
+      "flexibleScheduling": {
+        "title": "Planification flexible",
+        "description": "Choisissez un moment qui convient le mieux à votre emploi du temps"
+      },
+      "quickSetup": {
+        "title": "Configuration rapide",
+        "description": "Mettez votre copilote IA en marche en seulement 15 minutes"
+      },
+      "noCommitment": {
+        "title": "Aucun engagement requis",
+        "description": "Il s'agit d'une consultation gratuite pour vous aider à comprendre comment EcomCopilot peut bénéficier à votre entreprise. Aucune pression commerciale, juste des informations précieuses."
+      }
+    },
+    "form": {
+      "title": "Planifiez votre démo",
+      "fullName": "Nom complet",
+      "fullNamePlaceholder": "Entrez votre nom complet",
+      "emailAddress": "Adresse e-mail",
+      "emailPlaceholder": "Entrez votre adresse e-mail",
+      "companyName": "Nom de l'entreprise",
+      "companyPlaceholder": "Entrez le nom de votre entreprise",
+      "businessType": "Type d'entreprise",
+      "selectBusinessType": "Sélectionnez votre type d'entreprise",
+      "businessTypes": {
+        "ecommerce": "Boutique e-commerce",
+        "saas": "Entreprise SaaS",
+        "agency": "Agence numérique",
+        "consulting": "Conseil",
+        "retail": "Magasin de détail",
+        "other": "Autre"
+      },
+      "expectedConversations": "Conversations mensuelles attendues",
+      "selectExpectedConversations": "Sélectionnez les conversations attendues",
+      "conversationRanges": {
+        "1-100": "1 - 100 conversations/mois",
+        "100-1000": "100 - 1 000 conversations/mois",
+        "1000-10000": "1 000 - 10 000 conversations/mois",
+        "10000+": "10 000+ conversations/mois"
+      },
+      "preferredTime": "Heure de démo préférée",
+      "selectPreferredTime": "Sélectionnez l'heure préférée",
+      "timeSlots": {
+        "morning": "Matin (9h - 12h)",
+        "afternoon": "Après-midi (12h - 17h)",
+        "evening": "Soirée (17h - 20h)",
+        "flexible": "Flexible - Je m'adapterai à votre emploi du temps"
+      },
+      "additionalInfo": "Informations supplémentaires",
+      "additionalInfoPlaceholder": "Parlez-nous de vos besoins spécifiques ou questions...",
+      "submitButton": "Demander une démo",
+      "submitting": "Soumission de la demande...",
+      "footer": "Nous vous recontacterons dans les 24 heures pour planifier votre démo personnalisée."
     }
   },
   "footer": {

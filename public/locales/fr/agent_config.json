@@ -74,5 +74,18 @@
   "update": "Mettre à jour",
   "add": "Ajouter",
   "notSet": "Non défini",
-  "edit": "Modifier"
+  "edit": "Modifier",
+  "onlineOnlyBusiness": "Entreprise en ligne uniquement",
+  "onlineOnlyHelp": "Cochez cette case si votre entreprise fonctionne entièrement en ligne et n'a pas d'emplacement physique.",
+  "businessAddress": "Adresse de l'entreprise",
+  "streetAddress": "Adresse de rue",
+  "enterStreetAddress": "Entrez l'adresse de rue",
+  "city": "Ville",
+  "enterCity": "Entrez la ville",
+  "state": "État/Province",
+  "enterState": "Entrez l'état ou la province",
+  "zipCode": "Code postal",
+  "enterZipCode": "Entrez le code postal",
+  "country": "Pays",
+  "enterCountry": "Entrez le pays"
 } 

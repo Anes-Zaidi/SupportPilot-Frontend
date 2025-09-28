@@ -6,13 +6,13 @@ import { useTranslation } from "react-i18next";
 import {smoothScrollTo} from "../app/lib/utils/SmoothScrool";
 import { GridBackground } from "./GridBackground";
 import { useImmediateAnimation } from "@/hooks/useImmediateAnimation";
+import NoCreditCardBadge from "./NoCreditCardBadge";
 import { 
-  BUSINESSES_WAITING, 
-  TRUSTED_BY_BUSINESSES, 
   RESPONSE_TIME_DISPLAY, 
   ALWAYS_AVAILABLE, 
   SERVICE_IMPROVEMENT 
 } from "../app/core/constants";
+
 
 export default function Hero() {
   const { t } = useTranslation('landing');
@@ -37,32 +37,39 @@ export default function Hero() {
           >
             {/* Main Headline */}
             <h1 className={`text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight text-center ${getAnimationClasses()}`}>
-              <span className="block">{t('hero.title')}</span>
+              <span className="block">{t('hero.title', 'Never miss a customer again.')}</span>
               <div className="">
-                {t('hero.subtitle')}
+                {t('hero.subtitle', 'Your AI copilot handles support 24/7')}
               </div>
             </h1>
 
             {/* Sub-headline */}
             <p className={`text-md  md:text-xl text-gray-600 mb-12 w-full leading-relaxed text-center ${getAnimationClasses(300)}`}>
-              {t('hero.description')}
+              {t('hero.description', 'Create your Copilot to automate customer service, so you can focus on growth — not inboxes.')}
               <br />
             </p>
 
             {/* Call-to-Action Buttons */}
-            <div className={`flex flex-col sm:flex-row gap-4 mb-15 items-center justify-center ${getAnimationClasses(500)}`}>
-              <button 
-                onClick={() => smoothScrollTo('waitlist')}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                🎯 {t('hero.joinWaitlist', 'Join the Waitlist')}
-              </button>
-              <button 
-                onClick={() => smoothScrollTo('beta-access')}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-white border-2 border-gray-200 text-gray-900 rounded-xl font-semibold text-lg hover:border-blue-300 hover:bg-blue-50 transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1 animate-fade-in"
-              >
-                🔐 {t('hero.requestBeta', 'Request Beta Access')}
-              </button>
+            <div className={`flex flex-col sm:flex-row gap-4 mb-8 items-center justify-center ${getAnimationClasses(500)}`}>
+              <Link href="/signup">
+                <button 
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                >
+                   {t('hero.startForFree', 'Start for Free')}
+                </button>
+              </Link>
+              <Link href="/request-demo">
+                <button 
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-white border-2 border-gray-200 text-gray-900 rounded-xl font-semibold text-lg hover:border-blue-300 hover:bg-blue-50 transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1 animate-fade-in"
+                >
+                   {t('hero.requestDemo', 'Request Demo')}
+                </button>
+              </Link>
+            </div>
+
+            {/* No Credit Card Badge */}
+            <div className={`flex justify-center ${getAnimationClasses(700)}`}>
+              <NoCreditCardBadge />
             </div>
           </GridBackground>
 
@@ -79,15 +86,15 @@ export default function Hero() {
             <div className="grid grid-cols-3 gap-8 w-full">
               <div className="text-center">
                 <div className="text-3xl font-bold text-blue-600 mb-2">{RESPONSE_TIME_DISPLAY}</div>
-                <div className="text-gray-600">{t('hero.stats.responseTime')}</div>
+                <div className="text-gray-600">{t('hero.stats.responseTime', 'Average Response Time')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-blue-600 mb-2">{ALWAYS_AVAILABLE}</div>
-                <div className="text-gray-600">{t('hero.stats.alwaysAvailable')}</div>
+                <div className="text-gray-600">{t('hero.stats.alwaysAvailable', 'Always Available')}</div>
               </div>
               <div className="text-center">
                 <div className="text-3xl font-bold text-blue-600 mb-2">{SERVICE_IMPROVEMENT}</div>
-                <div className="text-gray-600">{t('hero.stats.fasterService')}</div>
+                <div className="text-gray-600">{t('hero.stats.fasterService', 'Faster Customer Service')}</div>
               </div>
             </div>
 

@@ -10,7 +10,7 @@ const routes = {
   KnowledgeBaseFiles(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/files`},
   KnowledgeBaseText(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/text`},
   KnowledgeBaseWebsite(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/website`},
-  KnowledgeBaseQa(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/qa`},
+  KnowledgeBaseFAQ(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/faq`},
   KnowledgeBaseNotion(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/notion`},
   KnowledgeBaseDiscrepancies(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/discrepancies`},
 
@@ -42,6 +42,9 @@ const routes = {
 
   // API Keys
   ApiKeys(id:string): string {return `/my-businesses/dashboard/${id}/api-keys`},
+
+  // Domains
+  Domains(id:string): string {return `/my-businesses/dashboard/${id}/domains`},
 }
 
 export default routes;

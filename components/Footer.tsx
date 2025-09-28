@@ -1,5 +1,5 @@
 "use client";
-import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaWhatsapp, FaLinkedin } from "react-icons/fa";
 import Link from "next/link";
 import AceKyaLogo from "./AceKyaLogo";
 import { useTranslation } from "react-i18next";
@@ -21,9 +21,13 @@ export default function Footer() {
           <Link href="/terms" className="hover:text-blue-600">{t('footer.terms')}</Link>
         </div>
         <div className="flex gap-4 text-blue-600 text-xl">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebook /></a>
+          {/* <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebook /></a>
           <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
-          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a>
+          <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp /></a> */}
+          {/* <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><FaLinkedin /></a> */}
+          <a href=""></a>
+          <a href=""></a>
+          <a href=""></a><a href=""></a><a href=""></a><a href=""></a><a href=""></a>
         </div> 
       </div>
       <div className="text-center text-gray-400 text-xs mt-4">&copy; {new Date().getFullYear()} {COMPANY_NAME}. {t('footer.allRightsReserved')}.</div>

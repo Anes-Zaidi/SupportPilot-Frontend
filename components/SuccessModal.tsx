@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 
-export type SuccessModalType = "beta-access" | "waitlist";
+export type SuccessModalType = "beta-access" | "waitlist" | "demo";
 
 interface SuccessModalProps {
   isOpen: boolean;
@@ -44,6 +44,15 @@ export default function SuccessModal({
           title: t("waitlist.form.success.title", "You're on the list! 🎉"),
           description: t("waitlist.form.success.description", "Thanks for joining our waitlist. We'll notify you as soon as we launch!"),
           emailMessage: t("waitlist.form.success.nextSteps", "Next steps: Check your email for confirmation and keep an eye out for launch updates."),
+          icon: FaRocket,
+          iconColor: "text-blue-600",
+          iconBg: "bg-blue-100"
+        };
+      case "demo":
+        return {
+          title: "Demo Request Received! 🎉",
+          description: "Thank you for requesting a demo. We'll get back to you within 24 hours to schedule your personalized demo.",
+          emailMessage: "Check your email for confirmation and next steps.",
           icon: FaRocket,
           iconColor: "text-blue-600",
           iconBg: "bg-blue-100"

@@ -256,7 +256,7 @@ class Logger {
 
   // Public logging methods
   debug(message: string, data?: any): void {
-    if (this.shouldLog(LogLevel.DEBUG)) {
+    if (this.shouldLog(LogLevel.DEBUG && config.IS_DEVELOPMENT)) {
       this.output(this.formatMessage(LogLevel.DEBUG, message, data));
     }
   }
@@ -274,7 +274,7 @@ class Logger {
   }
 
   error(message: string, error?: Error | any, data?: any): void {
-    if (this.shouldLog(LogLevel.ERROR)) {
+    if (this.shouldLog(config.IS_DEVELOPMENT ? LogLevel.ERROR : LogLevel.INFO)) {
       const errorObj =
         error instanceof Error ? error : new Error(String(error));
       this.output(this.formatMessage(LogLevel.ERROR, message, data, errorObj));
@@ -282,7 +282,7 @@ class Logger {
   }
 
   fatal(message: string, error?: Error | any, data?: any): void {
-    if (this.shouldLog(LogLevel.FATAL)) {
+    if (this.shouldLog(config.IS_DEVELOPMENT ? LogLevel.FATAL : LogLevel.INFO)) {
       const errorObj =
         error instanceof Error ? error : new Error(String(error));
       this.output(this.formatMessage(LogLevel.FATAL, message, data, errorObj));

@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { getBorderStyles } from "@/app/lib/utils";
+import { RESPONSE_TIME_DISPLAY } from "@/app/core/constants";
 
 export default function Features() {
   const { t } = useTranslation('landing');
@@ -87,7 +88,7 @@ export default function Features() {
                         variant="outline" 
                         className={`w-fit text-xs font-medium border-${section.gradient.split(' ')[0].split('-')[1]}-200 text-${section.gradient.split(' ')[0].split('-')[1]}-700`}
                       >
-                        {t(`features.sections.${section.key}.items.${itemKey}.highlight`)}
+                        {t(`features.sections.${section.key}.items.${itemKey}.highlight`, { RESPONSE_TIME_DISPLAY })}
                       </Badge>
                     </CardHeader>
                     <CardContent className="pt-0">
@@ -95,7 +96,7 @@ export default function Features() {
                         {t(`features.sections.${section.key}.items.${itemKey}.title`)}
                       </CardTitle>
                       <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                        {t(`features.sections.${section.key}.items.${itemKey}.desc`)}
+                        {t(`features.sections.${section.key}.items.${itemKey}.desc`, { RESPONSE_TIME_DISPLAY })}
                       </p>
                       <Badge 
                         variant="secondary" 

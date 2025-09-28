@@ -1,11 +1,13 @@
 "use client";
 import React, { useState } from "react";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
-import { FaBolt, FaGoogle } from "react-icons/fa";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { FaGoogle } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import AceKyaLogo from "@/components/AceKyaLogo";
-import { BUSINESSES_WAITING } from "@/app/core/constants";
 import { config } from "@/app/core/config";
 
 export default function SignupPage() {
@@ -33,85 +35,83 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-white px-4 py-12">
-      {/* Language Switcher */}
-      <div className="absolute w-full px-10 flex items-center justify-between  top-4 right-4 z-20">
-        <AceKyaLogo/>
-        <LanguageSwitcher />
-      </div>
-      
-      {/* Subtle Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-blue-50 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-50 rounded-full blur-3xl"></div>
-      </div>
-
-      <div className="max-w-md w-full relative z-10">
-        {/* Welcome Section */}
-        <div className="text-center mb-4 animate-fade-in">
-          <h1 className="text-4xl font-bold text-blue-600 mb-4">
-            {t('googleSignup.title')}
-          </h1>
-
-          <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-            {t('googleSignup.subtitle', { BUSINESSES_WAITING })}
-          </p>
+    <div className="min-h-screen flex">
+      {/* Left Panel - Branding & Testimonial */}
+      <div className="hidden lg:flex lg:w-1/2 bg-slate-950 flex-col justify-between p-12">
+        {/* Logo */}
+        <div className="flex items-center space-x-2">
+          <AceKyaLogo variant="dark"/>
         </div>
 
-        {/* Signup Card */}
-        <div className="bg-white border border-gray-200 p-8 rounded-2xl shadow-xl hover:border-blue-300 hover:shadow-2xl transition-all duration-300">
-          <div className="text-center mb-6">
-            <div className="flex flex-col items-center justify-center">
-              <h2 className="text-2xl flex items-center justify-center font-bold text-gray-900 mb-2">
-                {t('googleSignup.getStarted')}
-              </h2>
-              <h2 className="text-2xl flex items-center justify-center font-bold text-gray-900 mb-2 gap-2">
-                {t('googleSignup.seconds')}
-                <FaBolt className="text-blue-600" size={30} />
-              </h2>
-            </div>
-            <p className="text-gray-600">
-              {t('googleSignup.description')}
+        {/* Testimonial */}
+        <div className="max-w-md">
+          <blockquote className="text-blue-400 text-lg leading-relaxed">
+            "Building my personal AI-Copilot has saved me countless hours of work and helped me deliver exceptional customer service to my clients faster than ever before."
+          </blockquote>
+          <footer className="text-slate-400 mt-4">
+            — Anes Nasrallah ZAIDI
+          </footer>
+        </div>
+      </div>
+
+      {/* Right Panel - Authentication Form */}
+      <div className="w-full lg:w-1/2 bg-slate-900 flex flex-col justify-center p-8 lg:p-12">
+
+        <div className="max-w-md mx-auto w-full space-y-8">
+          {/* Header */}
+          <div className="text-center">
+            <h1 className="text-3xl font-bold text-white">Welcome to EcomCopilot</h1>
+            <p className="text-slate-400 mt-2">
+              Sign up to start building your personal AI-Copilot 
             </p>
           </div>
 
-          {/* Google Signup Button */}
-          <button
-            onClick={handleGoogleSignup}
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-3 bg-white border-2 border-gray-200 rounded-xl py-4 px-6 text-gray-700 font-semibold text-lg hover:border-blue-300 hover:bg-blue-50 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none group"
-          >
-            {loading ? (
-              <div className="flex items-center gap-3">
-                <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-                <span>{t('googleSignup.connecting')}</span>
-              </div>
-            ) : (
-              <>
-                <FaGoogle className="w-6 h-6 text-red-500 group-hover:scale-110 transition-transform duration-200" />
-                <span>{t('googleSignup.continueWithGoogle')}</span>
-              </>
-            )}
-          </button>
+          {/* Main Card */}
+          <Card className="bg-slate-800 border-slate-700">
+            <CardHeader className="space-y-1">
+              <CardTitle className="text-2xl text-center text-white">Create an account</CardTitle>
+              <CardDescription className="text-center text-slate-400">
+                Continue with google below to create your account or sign up 
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {/* Google Sign In Button */}
+              <Button
+                variant="outline"
+                className="w-full bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
+                onClick={handleGoogleSignup}
+                disabled={loading}
+              >
+                {loading ? (
+                  <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span>Connecting...</span>
+                  </div>
+                ) : (
+                  <>
+                    <FaGoogle className="mr-2 h-4 w-4" />
+                    Continue with Google
+                  </>
+                )}
+              </Button>
+
+            </CardContent>
+          </Card>
+
+          {/* Footer */}
+          <div className="text-center text-sm text-slate-400">
+            By clicking continue, you agree to our{" "}
+            <a href="/terms" className="underline underline-offset-4 hover:text-blue-400">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a href="/privacy" className="underline underline-offset-4 hover:text-blue-400">
+              Privacy Policy
+            </a>
+            .
+          </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fade-in {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-fade-in {
-          animation: fade-in 0.6s ease-out;
-        }
-      `}</style>
     </div>
   );
 }

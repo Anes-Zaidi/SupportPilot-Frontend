@@ -12,7 +12,7 @@ const CategoryGrid = ({ category, integrations, connectedIntegrations, businessI
   const categoryIntegrations = integrations.filter((int: Integration) => int.category === category);
   
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       {categoryIntegrations.map((integration: Integration) => (
         <IntegrationCard 
           key={integration.id} 

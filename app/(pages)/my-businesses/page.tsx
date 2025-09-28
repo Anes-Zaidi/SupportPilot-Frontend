@@ -154,14 +154,14 @@ export default function MyBusinessesPage() {
           <>
             {/* Business Overview */}
             <BusinessOverview business={business} />
-
             {/* Quick Actions */}
+{/* 
             <div>
               <h2 className="text-xl font-semibold text-gray-900 mb-6">
                 Quick Actions
               </h2>
               <QuickActions businessId={business.id} />
-            </div>
+            </div> */}
 
             {/* Recent Activity */}
             <Card>

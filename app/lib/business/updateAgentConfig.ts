@@ -5,6 +5,7 @@ import type {
   AgentConfig,
   FAQ,
   BusinessPolicies,
+  KnowledgeBaseConfig,
 } from "../types/businessConfig.types";
 import type { BusinessDetails } from "../types/business.types";
 import { ApiResponse, ApiResponseType } from "../api/response";
@@ -91,7 +92,7 @@ async function embedTexts(
   );
 }
 
-function buildDocs(config: AgentConfig): DocEntry[] {
+function buildDocs(config: KnowledgeBaseConfig): DocEntry[] {
   const docs: DocEntry[] = [];
 
   try {
@@ -125,13 +126,13 @@ function buildDocs(config: AgentConfig): DocEntry[] {
   return docs;
 }
 
-export async function updateBusinessAgentConfigToVector(
+export async function updateBusinessConfigToVector(
   businessId: string,
-  config: AgentConfig
+  config: KnowledgeBaseConfig
 ): Promise<ApiResponseType<string>> {
-  const logger = new Logger("updateBusinessAgentConfig");
+  const logger = new Logger("updateBusinessConfigToVector");
 
-  logger.info("Starting agent config update", {
+  logger.info("Starting business config update", {
     businessId,
     configKeys: Object.keys(config),
   });
@@ -322,9 +323,86 @@ export async function updateBusinessAgentConfigToVector(
   }
 }
 
-export async function updateBusinessDetailsToDB(
+export async function updateCopilotConfigToDB(
   businessId: string,
   config: AgentConfig
+): Promise<ApiResponseType<string>> {
+  const logger = new Logger("updateCopilotConfigToDB");
+  logger.info("Starting copilot config update", {
+    businessId,
+    configKeys: Object.keys(config),
+  });
+
+  const bId = Number(businessId);
+  if (!Number.isFinite(bId) || bId <= 0) {
+    const error = `Invalid businessId: ${businessId}`;
+    logger.error(error, { businessId, parsedId: bId });
+    return ApiResponse.error(error);
+  }
+
+  try {
+    const newCopilotConfig = {
+      business_id: bId,
+      personalities: config.personality || null,
+      rules: config.rules || null,
+      copilot_name: config.copilotName || null,
+      greeting_style: config.greetingStyle || null,
+      closing_style: config.closingStyle || null,
+      cultural_context: config.culturalContext || null,
+      language_preference: config.languagePreference || null,
+      use_emojis: config.useEmojis || null,
+    };
+
+    logger.info("Attempting to upsert copilot config", {
+      businessId: bId,
+      config: newCopilotConfig,
+    });
+
+    const insert_resp = await PrivateSupabaseClient.from(
+      "copilot_config"
+    ).upsert(newCopilotConfig, {
+      onConflict: "business_id",
+      ignoreDuplicates: false,
+    });
+
+    logger.info("Copilot config upsert response", {
+      response: insert_resp,
+      hasError: !!insert_resp.error,
+    });
+
+    if (insert_resp.error) {
+      const errorMsg =
+        insert_resp.error.message ||
+        insert_resp.error.details ||
+        insert_resp.error.hint ||
+        "Unknown database error";
+      logger.error("Failed to upsert copilot config", {
+        error: insert_resp.error,
+        errorObject: JSON.stringify(insert_resp.error),
+        businessId: bId,
+        config: newCopilotConfig,
+      });
+      return ApiResponse.error(`Copilot config upsert failed: ${errorMsg}`);
+    }
+
+    logger.info("Copilot config updated successfully", {
+      businessId: bId,
+    });
+
+    return ApiResponse.success("Copilot config updated successfully.");
+  } catch (error: any) {
+    logger.error("Failed to update copilot config", {
+      error: error.message || error,
+      errorStack: error.stack,
+      businessId: bId,
+    });
+    return ApiResponse.error(`Unexpected error: ${error.message || error}`);
+  }
+}
+
+export async function updateBusinessDetailsToDB(
+  businessId: string,
+  config: KnowledgeBaseConfig
 ): Promise<ApiResponseType<string>> {
   const logger = new Logger("updateBusinessDetailsToDB");
   logger.info("Starting business details update", {
@@ -353,15 +431,9 @@ export async function updateBusinessDetailsToDB(
         : null,
     };
 
-    const newAgentConfig = {
-      business_id: bId,
-      personalities: config.personality,
-      rules: config.rules,
-    };
 
     logger.info("Attempting to insert business details", {
       newBusinessDetails,
-      newAgentConfig,
     });
 
     const insert_resp = await PrivateSupabaseClient.from(
@@ -382,32 +454,6 @@ export async function updateBusinessDetailsToDB(
         details: newBusinessDetails,
       });
       return ApiResponse.error(`Database insert failed: ${errorMsg}`);
-    }
-
-    const insert_agent_config_resp = await PrivateSupabaseClient.from(
-      "copilot_config"
-    ).upsert(newAgentConfig, {
-      onConflict: "business_id",
-      ignoreDuplicates: false,
-    });
-    logger.info("Agent config insert response", {
-      response: insert_agent_config_resp,
-      hasError: !!insert_agent_config_resp.error,
-    });
-
-    if (insert_agent_config_resp.error) {
-      const errorMsg =
-        insert_agent_config_resp.error.message ||
-        insert_agent_config_resp.error.details ||
-        insert_agent_config_resp.error.hint ||
-        "Unknown database error";
-      logger.error("Failed to insert new agent config", {
-        error: insert_agent_config_resp.error,
-        errorObject: JSON.stringify(insert_agent_config_resp.error),
-        businessId: bId,
-        config: newAgentConfig,
-      });
-      return ApiResponse.error(`Agent config insert failed: ${errorMsg}`);
     }
 
     logger.info("New business details inserted successfully", {

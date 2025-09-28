@@ -74,5 +74,18 @@
   "update": "تحديث",
   "add": "إضافة",
   "notSet": "غير محدد",
-  "edit": "تعديل"
+  "edit": "تعديل",
+  "onlineOnlyBusiness": "عمل عبر الإنترنت فقط",
+  "onlineOnlyHelp": "حدد هذا إذا كان عملك يعمل بالكامل عبر الإنترنت ولا يملك موقعًا فعليًا.",
+  "businessAddress": "عنوان العمل",
+  "streetAddress": "عنوان الشارع",
+  "enterStreetAddress": "أدخل عنوان الشارع",
+  "city": "المدينة",
+  "enterCity": "أدخل المدينة",
+  "state": "الولاية/المحافظة",
+  "enterState": "أدخل الولاية أو المحافظة",
+  "zipCode": "الرمز البريدي",
+  "enterZipCode": "أدخل الرمز البريدي",
+  "country": "البلد",
+  "enterCountry": "أدخل البلد"
 } 

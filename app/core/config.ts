@@ -86,6 +86,15 @@ interface Config {
 
   // discord community url
   DISCORD_COMMUNITY_URL: string;
+
+  // Webhook URL
+  MESSAGING_WEBHOOK_URL: string;
+
+  // EcomCopilot API Token
+  COPILOT_API_KEY: string;
+
+  // Maximum storage for uploaded files
+  MAX_FILE_UPLOAD_STORAGE_MB: number;
 }
 
 class ConfigManager {
@@ -116,9 +125,12 @@ class ConfigManager {
 
       // API Configuration
       API_BASE_URL:
-        process.env.NEXT_PUBLIC_API_BASE_URL || "https://ecomcopilot.net",
+        process.env.NEXT_PUBLIC_API_URL || "https://ecomcopilot.net",
       BACKEND_URL:
         process.env.NEXT_PUBLIC_BACKEND_URL || "https://acekya-ai.onrender.com",
+
+      // Webhook URL
+      MESSAGING_WEBHOOK_URL: process.env.NEXT_PUBLIC_MESSAGING_WEBHOOK_URL || "https://acechat.up.railway.app/api/v1/webhook/message/",
 
       // Supabase Configuration
       SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',
@@ -215,6 +227,13 @@ class ConfigManager {
 
       // discord community url
       DISCORD_COMMUNITY_URL: "https://discord.gg/rBtTtgXQv2",
+
+      // EcomCopilot API KEY
+      COPILOT_API_KEY: process.env.COPILOT_API_KEY || "",
+
+      // Maximum storage for uploaded files
+      MAX_FILE_UPLOAD_STORAGE_MB: parseFloat(process.env.MAX_FILE_UPLOAD_STORAGE! || "2"),
+
     };
   }
 
@@ -324,6 +343,7 @@ export const {
   RESEND_API_KEY,
   SALT,
   DISCORD_COMMUNITY_URL,
+  COPILOT_API_KEY,
 } = config;
 
 export default config;

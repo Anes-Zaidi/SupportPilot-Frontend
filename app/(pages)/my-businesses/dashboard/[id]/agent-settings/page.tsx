@@ -4,45 +4,37 @@ import { FaQuestionCircle, FaPlus, FaTrash, FaInfoCircle, FaUser, FaShieldAlt, F
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
 import { useParams, useRouter } from "next/navigation";
-import { saveConfig, getAgentConfig } from "@/app/lib/api";
+import { saveCopilotConfig, getCopilotConfig } from "@/app/lib/api";
 import { 
   LIMITS, 
-  validateBusinessDetails, 
-  validateFaq, 
-  validatePolicy, 
   validateRule 
 } from "@/app/lib/validation/agentConfig.validation";
-import { useDebounce } from "@/app/lib/hooks/useDebounce";
-import { WorkHours } from "@/app/lib/types/businessConfig.types";
 import { 
-  InfoPopup, 
-  AccordionSection, 
-  RichTextEditor, 
+  AccordionSection,  
   PersonalitySection, 
   SaveConfigurationSection,
-  BusinessDetails
 } from "@/components/agent-config";
 import CharacterCounter from "@/components/agent-config/CharacterCounter";
-import { policyTemplates,
-  defaultFaqs,
+import {
   defaultRules,
   personalityOptions,
-  productSheetHeader,
-  productSheetExample,
-  FAQ,
   PersonalityTrait,
-  BusinessPolicies}
+}
 from "@/app/lib/deafualt_values";
-import { User } from "@/app/lib/types/types";
+import {  User } from "@/app/lib/types/types";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import routes from "@/app/lib/routes";
+import { RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { AgentConfig } from "@/app/lib/types/businessConfig.types";
 
 
 
 export default function AgentConfigPage() {
   const { t } = useTranslation('agent_config');
   const { id } = useParams() as { id: string };
-  const router = useRouter();
+
   const [user, setUser] = useState<User | null>(null);
   
   // Responsive state
@@ -77,6 +69,14 @@ export default function AgentConfigPage() {
   const [rulesPopup, setRulesPopup] = useState(false);
   const [selectedRules, setSelectedRules] = useState<number[]>([]);
 
+  // Copilot Configuration state
+  const [copilotName, setCopilotName] = useState("");
+  const [greetingStyle, setGreetingStyle] = useState("");
+  const [closingStyle, setClosingStyle] = useState("");
+  const [culturalContext, setCulturalContext] = useState("");
+  const [languagePreference, setLanguagePreference] = useState("auto");
+  const [useEmojis, setUseEmojis] = useState(true);
+
 
   // Mobile accordion state
   const [openSections, setOpenSections] = useState<string[]>(['personality']);
@@ -94,6 +94,31 @@ export default function AgentConfigPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Auto-detect language function
+  const detectUserLanguage = () => {
+    // Get language from browser
+    const browserLang = navigator.language || navigator.languages?.[0] || 'en';
+    // Extract primary language code (e.g., 'en' from 'en-US')
+    const primaryLang = browserLang.split('-')[0].toLowerCase();
+    
+    // Map common language codes
+    const languageMap: Record<string, string> = {
+      'en': 'en',
+      'es': 'es', 
+      'fr': 'fr',
+      'de': 'de',
+      'it': 'it',
+      'pt': 'pt',
+      'zh': 'zh',
+      'ja': 'ja',
+      'ko': 'ko',
+      'ar': 'ar'
+    };
+    
+    return languageMap[primaryLang] || 'en';
+  };
+
+
   // User effect
   useEffect(() => {
     const fetchUser = async () => {
@@ -105,14 +130,14 @@ export default function AgentConfigPage() {
     });
   }, []);
 
-  // Fetch agent configuration effect
+  // Fetch copilot configuration effect
   useEffect(() => {
-    const fetchAgentConfig = async () => {
+    const fetchCopilotConfig = async () => {
       if (!id) return;
       
       setIsLoading(true);
       try {
-        const result = await getAgentConfig(id as string);
+        const result = await getCopilotConfig(id as string);
         if (result.success && result.data) {
           const config = result.data;
           
@@ -123,11 +148,23 @@ export default function AgentConfigPage() {
           // Set state values
           setSelectedPersonalities(updatedPersonalities);
           setRules(updatedRules);
+          setCopilotName(config.copilotName || "");
+          setGreetingStyle(config.greetingStyle || "");
+          setClosingStyle(config.closingStyle || "");
+          setCulturalContext(config.culturalContext || "");
+          setLanguagePreference(config.languagePreference || "auto");
+          setUseEmojis(config.useEmojis ?? true);
           
           // Store initial config for comparison - use the same values we just set
           initialConfigRef.current = {
-            personality: updatedPersonalities,
+            personalities: updatedPersonalities,
             rules: updatedRules,
+            copilot_name: config.copilotName || "",
+            greeting_style: config.greetingStyle || "",
+            closing_style: config.closingStyle || "",
+            cultural_context: config.culturalContext || "",
+            language_preference: config.languagePreference || "auto",
+            use_emojis: config.useEmojis ?? true,
           };
           
           // Reset unsaved changes after loading with a small delay to ensure all state updates complete
@@ -140,25 +177,39 @@ export default function AgentConfigPage() {
         } else {
           // No config data - set up initial config with defaults
           initialConfigRef.current = {
-            personality: [],
+            personalities: [],
             rules: [...defaultRules],
+            copilot_name: "",
+            greeting_style: "",
+            closing_style: "",
+            cultural_context: "",
+            language_preference: "auto",
+            use_emojis: true,
           };
+          setLanguagePreference("auto");
           setHasUnsavedChanges(false);
         }
       } catch (error) {
         console.error('Error fetching agent configuration:', error);
         // Set up default initial config on error
         initialConfigRef.current = {
-          personality: [],
+          personalities: [],
           rules: [...defaultRules],
+          copilot_name: "",
+          greeting_style: "",
+          closing_style: "",
+          cultural_context: "",
+          language_preference: "auto",
+          use_emojis: true,
         };
+        setLanguagePreference("auto");
         setHasUnsavedChanges(false);
       } finally {
         setIsLoading(false);
       }
     };
 
-    fetchAgentConfig();
+    fetchCopilotConfig();
   }, [id]);
 
 
@@ -168,12 +219,18 @@ export default function AgentConfigPage() {
     if (!initialConfigRef.current) return false;
     
     const currentConfig = {
-      personality: selectedPersonalities,
+      personalities: selectedPersonalities,
       rules,
+      copilot_name: copilotName,
+      greeting_style: greetingStyle,
+      closing_style: closingStyle,
+      cultural_context: culturalContext,
+      language_preference: languagePreference,
+      use_emojis: useEmojis,
     };
 
     return JSON.stringify(currentConfig) !== JSON.stringify(initialConfigRef.current);
-  }, [selectedPersonalities, rules]);
+  }, [selectedPersonalities, rules, copilotName, greetingStyle, closingStyle, culturalContext, languagePreference, useEmojis]);
 
   // Navigation interception - only triggers when user tries to leave
   useEffect(() => {
@@ -308,19 +365,31 @@ export default function AgentConfigPage() {
     }
     
     try {
-      const config = {
+      const config : AgentConfig = {
         personality: selectedPersonalities,
         rules,
+        copilotName: copilotName,
+        closingStyle: closingStyle,
+        culturalContext: culturalContext,
+        languagePreference: languagePreference,
+        useEmojis: useEmojis,
       };
       
-      const response = await saveConfig(id as string, config);
+      const response = await saveCopilotConfig(id as string, config);
       
       if (response.success) {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
         // Update initial config to current state after successful save
         initialConfigRef.current = {
-          personality: selectedPersonalities,
-          rules }
+          personalities: selectedPersonalities,
+          rules,
+          copilot_name: copilotName,
+          greeting_style: greetingStyle,
+          closing_style: closingStyle,
+          cultural_context: culturalContext,
+          language_preference: languagePreference,
+          use_emojis: useEmojis,
+        };
         setHasUnsavedChanges(false);
         // Clear success message after 3 seconds
         setTimeout(() => setSaveMessage(null), 3000);
@@ -332,20 +401,63 @@ export default function AgentConfigPage() {
     } finally {
       setIsSaving(false);
     }
-  }, [selectedPersonalities, rules, id, t]);
-
-  const debouncedSaveSettings = useDebounce(handleSaveSettings, 1000);
+  }, [selectedPersonalities, rules, copilotName, greetingStyle, closingStyle, culturalContext, languagePreference, useEmojis, id, t]);
 
   // Helper component for validation errors
   const ValidationError = ({ error }: { error?: string }) => {
     if (!error) return null;
     return (
-      <div className="flex items-center gap-1 mt-1 text-red-600 text-xs">
+      <div className="flex items-center gap-1 mt-1 text-red-400 text-xs">
         <FaExclamationTriangle className="w-3 h-3" />
         <span>{error}</span>
       </div>
     );
   };
+
+  // Helper component for radio group options
+  const RadioOption = ({ 
+    option, 
+    isSelected, 
+    onSelect 
+  }: { 
+    option: { value: string; label: string; description: string; icon: string };
+    isSelected: boolean;
+    onSelect: (value: string) => void;
+  }) => (
+    <div 
+      className={`relative flex items-start space-x-3 p-4 rounded-lg border-2 cursor-pointer transition-all duration-200 ${
+        isSelected 
+          ? 'border-blue-500 bg-blue-900/20 shadow-sm' 
+          : 'border-slate-600 hover:border-slate-500 hover:bg-slate-700/50'
+      }`}
+      onClick={() => onSelect(option.value)}
+    >
+      <RadioGroupItem 
+        value={option.value} 
+        id={option.value}
+        className="mt-1"
+      />
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-2 mb-1">
+          <span className="text-lg">{option.icon}</span>
+          <Label 
+            htmlFor={option.value}
+            className="text-sm font-medium text-white cursor-pointer"
+          >
+            {option.label}
+          </Label>
+          {isSelected && (
+            <Badge variant="secondary" className="text-xs">
+              Selected
+            </Badge>
+          )}
+        </div>
+        <p className="text-xs text-slate-300 leading-relaxed">
+          {option.description}
+        </p>
+      </div>
+    </div>
+  );
 
   // Keyboard shortcuts
   useEffect(() => {
@@ -375,12 +487,11 @@ export default function AgentConfigPage() {
       breadcrumbs={[
         { label: "My Business", href: routes.myBusinesses },
         {label: "Dashboard", href: routes.DashboardId(id)},
-        {label: "Knowledge Base"},
-        {label: "Text"}
+        {label: "Copilot configuration"}
       ]}
       headerAction={
         hasUnsavedChanges ? (
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-900/30 text-yellow-400">
             <div className="w-2 h-2 bg-yellow-400 rounded-full mr-1 animate-pulse"></div>
             Unsaved Changes
           </span>
@@ -391,12 +502,12 @@ export default function AgentConfigPage() {
       <div className="max-w-5xl mx-auto space-y-3 sm:space-y-6 lg:space-y-8">
           
           {/* Page Title Section */}
-          <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-100">
+          <Card className="bg-gradient-to-r from-slate-800 to-slate-700 border-slate-600">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Configure Your Knowledge Base</h2>
-                <p className="text-base sm:text-lg text-gray-700 leading-relaxed">
-                  Customize your knowledge base to provide detailed information to your customers.
+                <h2 className="text-2xl sm:text-3xl font-bold text-white mb-3">Configure Your Copilot</h2>
+                <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+                  Customize your copilot to match your business.
                 </p>
               </div>
             </div>
@@ -404,10 +515,10 @@ export default function AgentConfigPage() {
 
           {/* Loading Indicator */}
           {isLoading && (
-            <Card className="text-center py-12">
+            <Card className="text-center py-12 bg-slate-800 border-slate-700">
               <div className="flex flex-col items-center gap-4">
-                <div className="w-8 h-8 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin"></div>
-                <p className="text-gray-600 font-medium">Loading your AI assistant configuration...</p>
+                <div className="w-8 h-8 border-4 border-slate-600 border-t-blue-600 rounded-full animate-spin"></div>
+                <p className="text-slate-300 font-medium">Loading your AI assistant configuration...</p>
               </div>
             </Card>
           )}
@@ -417,20 +528,131 @@ export default function AgentConfigPage() {
               {(isMobile || isTablet) ? (
                 // Mobile/Tablet Accordion Layout
               <div className="space-y-4">
+
+                {/* Agent Personality & Basic Settings Section */}
                 <AccordionSection
-                  title={t("agentPersonality")}
+                  title="Agent Personality & Basic Settings"
                   isOpen={openSections.includes('personality')}
                   onToggle={() => toggleSection('personality')}
                   icon={FaUser}
+                  className="bg-slate-700 text-white"
                   >
-                  <div className="py-2">
-                    <PersonalitySection
-                      personalities={personalities}
-                      selectedPersonalities={selectedPersonalities}
-                      onTogglePersonality={togglePersonality}
-                      t={t}
-                      isMobile={true}
-                    />
+                  <div className="py-2 space-y-6">
+                    {/* Basic Settings */}
+                    <div className="space-y-4">
+                      <h3 className="text-lg font-semibold bg-slate-700 text-white border-b border-slate-600 pb-2">Basic Settings</h3>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-slate-300 mb-2">Copilot Name</label>
+                        <input
+                          type="text"
+                          value={copilotName}
+                          onChange={(e) => setCopilotName(e.target.value)}
+                          className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                          placeholder="Enter your AI assistant's name"
+                          maxLength={50}
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-slate-300 mb-2">Language Preference</label>
+                        <select
+                          value={languagePreference}
+                          onChange={(e) => setLanguagePreference(e.target.value)}
+                          className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        >
+                          <option value="auto">Auto-detect (Reply with User Language)</option>
+                          <option value="en">English</option>
+                          <option value="es">Spanish</option>
+                          <option value="fr">French</option>
+                          <option value="de">German</option>
+                          <option value="it">Italian</option>
+                          <option value="pt">Portuguese</option>
+                          <option value="zh">Chinese</option>
+                          <option value="ja">Japanese</option>
+                          <option value="ko">Korean</option>
+                          <option value="ar">Arabic</option>
+                        </select>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <label className="text-sm font-medium text-slate-300">Use Emojis</label>
+                          <p className="text-xs text-slate-400">Allow the AI to use emojis in responses</p>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={useEmojis}
+                            onChange={(e) => setUseEmojis(e.target.checked)}
+                            className="sr-only peer"
+                          />
+                          <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Personality Section */}
+                    <div>
+                      <h3 className="text-lg font-semibold bg-slate-700 text-white border-b border-slate-600 pb-2 mb-4">Personality Traits</h3>
+                      <PersonalitySection
+                        personalities={personalities}
+                        selectedPersonalities={selectedPersonalities}
+                        onTogglePersonality={togglePersonality}
+                        t={t}
+                        isMobile={true}
+                      />
+                    </div>
+                  </div>
+                </AccordionSection>
+
+                {/* Communication Style Section */}
+                <AccordionSection
+                  title="Communication Style"
+                  isOpen={openSections.includes('communication')}
+                  onToggle={() => toggleSection('communication')}
+                  icon={FaFileAlt}
+                >
+                  <div className="py-2 space-y-4 bg-slate-700 text-white">
+
+                    <div>
+                      <label className="block text-sm font-medium text-slate-300 mb-2">Greeting Style</label>
+                      <textarea
+                        value={greetingStyle}
+                        onChange={(e) => setGreetingStyle(e.target.value)}
+                        className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        placeholder="How should the AI greet customers? (e.g., Hello! How can I help you today?)"
+                        rows={2}
+                        maxLength={200}
+                      />
+                      <CharacterCounter current={greetingStyle.length} max={200} className="mt-1" />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-slate-300 mb-2">Closing Style</label>
+                      <textarea
+                        value={closingStyle}
+                        onChange={(e) => setClosingStyle(e.target.value)}
+                        className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        placeholder="How should the AI end conversations? (e.g., Thank you! Have a great day!)"
+                        rows={2}
+                        maxLength={200}
+                      />
+                      <CharacterCounter current={closingStyle.length} max={200} className="mt-1" />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-slate-300 mb-2">Cultural Context</label>
+                      <textarea
+                        value={culturalContext}
+                        onChange={(e) => setCulturalContext(e.target.value)}
+                        className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        placeholder="Any cultural considerations or context (e.g., local customs, regional preferences)"
+                        rows={3}
+                        maxLength={500}
+                      />
+                      <CharacterCounter current={culturalContext.length} max={500} className="mt-1" />
+                    </div>
                   </div>
                 </AccordionSection>
 
@@ -440,7 +662,7 @@ export default function AgentConfigPage() {
                   onToggle={() => toggleSection('rules')}
                   icon={FaInfoCircle}
                 >
-                  <div className="py-2 space-y-4">
+                  <div className="py-2 space-y-4 bg-slate-700 text-white">
                     {selectedRules.length > 0 && (
                       <div className="flex gap-2 mb-4">
                         <button
@@ -451,20 +673,20 @@ export default function AgentConfigPage() {
                         </button>
                       </div>
                     )}
-                    <div className="space-y-3">
+                    <div className="space-y-3 bg-slate-700 text-white">
                       {rules.map((rule, idx) => (
-                        <div key={idx} className="flex items-center gap-3 bg-gray-50 rounded-lg p-4 border border-gray-200">
-                          <span className="flex-1 text-gray-800 text-sm">{rule}</span>
-                          <button onClick={() => removeRule(idx)} className="text-red-500 hover:text-red-700 p-2 hover:bg-red-50 rounded transition-colors">
+                        <div key={idx} className="flex items-center gap-3 bg-slate-700 rounded-lg p-4 border border-slate-600">
+                          <span className="flex-1 text-white text-sm">{rule}</span>
+                          <button onClick={() => removeRule(idx)} className="text-red-500 hover:text-red-300 p-2 hover:bg-red-900/20 rounded transition-colors">
                             <FaTrash className="w-4 h-4" />
                           </button>
                         </div>
                       ))}
                     </div>
-                    <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                    <div className="bg-slate-700 rounded-lg p-4 border border-slate-600">
                       <div className="flex gap-3">
                         <input
-                          className="flex-1 border border-blue-300 rounded-lg px-4 py-3 text-sm text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+                          className="flex-1 border border-slate-600 rounded-lg px-4 py-3 text-sm text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 placeholder-slate-400"
                           placeholder={t("addRulePlaceholder")}
                           value={newRule}
                           onChange={e => {
@@ -481,7 +703,7 @@ export default function AgentConfigPage() {
                           disabled={rules.length >= LIMITS.MAX_RULES}
                           className={`px-6 py-3 rounded-lg transition-colors font-medium ${
                             rules.length >= LIMITS.MAX_RULES 
-                              ? 'bg-gray-300 text-gray-500 cursor-not-allowed' 
+                              ? 'bg-slate-600 text-slate-400 cursor-not-allowed' 
                               : 'bg-blue-600 text-white hover:bg-blue-700'
                           }`}
                         >
@@ -501,7 +723,7 @@ export default function AgentConfigPage() {
 
               {/* Save Settings Section for Mobile */}
               <SaveConfigurationSection
-                onSave={debouncedSaveSettings}
+                onSave={handleSaveSettings}
                 isSaving={isSaving}
                 saveMessage={saveMessage}
                 t={t}
@@ -511,40 +733,163 @@ export default function AgentConfigPage() {
               ) : (
             // Desktop Layout
             <div className="space-y-5">
-              {/* Agent Personality Section */}
-              <Card padding="lg">
+
+
+              {/* Agent Personality & Basic Settings Section */}
+              <Card padding="lg" className="bg-slate-800 border-slate-700">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-blue-100 rounded-xl">
-                    <FaUser className="text-blue-600 text-xl" />
+                  <div className="p-3 bg-blue-900/30 rounded-xl">
+                    <FaUser className="text-blue-400 text-xl" />
                   </div>
                   <div className="flex-1">
-                    <h2 className="text-xl font-bold text-gray-900">{t("agentPersonality")}</h2>
-                    <p className="text-gray-600 text-sm">Choose how your AI agent communicates with customers</p>
+                    <h2 className="text-xl font-bold text-white">Agent Personality & Basic Settings</h2>
+                    <p className="text-slate-300 text-sm">Configure your AI agent's personality and basic settings</p>
                   </div>
-                  <button onClick={() => setPersonalityPopup(true)} className="text-blue-600 hover:text-blue-800 transition-colors p-2 hover:bg-blue-50 rounded-lg" title={t("personalityHelp")}>
+                  <button onClick={() => setPersonalityPopup(true)} className="text-blue-400 hover:text-blue-300 transition-colors p-2 hover:bg-slate-700 rounded-lg" title={t("personalityHelp")}>
                     <FaQuestionCircle className="w-5 h-5" />
                   </button>
                 </div>
-                <PersonalitySection
-                  personalities={personalities}
-                  selectedPersonalities={selectedPersonalities}
-                  onTogglePersonality={togglePersonality}
-                  t={t}
-                  isMobile={false}
-                />
+                
+                <div className="space-y-8">
+                  {/* Basic Settings */}
+                  <div className="">
+                    <h3 className="text-lg font-semibold text-white border-b border-slate-600 pb-2 mb-4">Basic Settings</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <label className="block text-sm font-medium text-slate-300 mb-2">Copilot Name</label>
+                        <input
+                          type="text"
+                          value={copilotName}
+                          onChange={(e) => setCopilotName(e.target.value)}
+                          className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                          placeholder="Enter your AI assistant's name"
+                          maxLength={50}
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-sm font-medium text-slate-300 mb-2">Language Preference</label>
+                        <select
+                          value={languagePreference}
+                          onChange={(e) => setLanguagePreference(e.target.value)}
+                          className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        >
+                          <option value="auto">Auto-detect (Reply with User Language)</option>
+                          <option value="en">English</option>
+                          <option value="es">Spanish</option>
+                          <option value="fr">French</option>
+                          <option value="de">German</option>
+                          <option value="it">Italian</option>
+                          <option value="pt">Portuguese</option>
+                          <option value="zh">Chinese</option>
+                          <option value="ja">Japanese</option>
+                          <option value="ko">Korean</option>
+                          <option value="ar">Arabic</option>
+                        </select>
+                      </div>
+
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <label className="text-sm font-medium text-slate-300">Use Emojis</label>
+                          <p className="text-xs text-slate-400">Allow the AI to use emojis in responses</p>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={useEmojis}
+                            onChange={(e) => setUseEmojis(e.target.checked)}
+                            className="sr-only peer"
+                          />
+                          <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Personality Section */}
+                  <div>
+                    <h3 className="text-lg font-semibold text-white border-b border-slate-600 pb-2 mb-4">Personality Traits</h3>
+                    <PersonalitySection
+                      personalities={personalities}
+                      selectedPersonalities={selectedPersonalities}
+                      onTogglePersonality={togglePersonality}
+                      t={t}
+                      isMobile={false}
+                    />
+                  </div>
+                </div>
+              </Card>
+
+              {/* Communication Style Section */}
+              <Card padding="lg" >
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-3 bg-purple-900/30 rounded-xl">
+                    <FaFileAlt className="text-purple-400 text-xl" />
+                  </div>
+                  <div className="flex-1">
+                    <h2 className="text-xl font-bold text-white">Communication Style</h2>
+                    <p className="text-slate-300 text-sm">Define how your AI assistant communicates</p>
+                  </div>
+                </div>
+                <div className="space-y-6">
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-slate-300 mb-2">Greeting Style</label>
+                      <textarea
+                        value={greetingStyle}
+                        onChange={(e) => setGreetingStyle(e.target.value)}
+                        className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        placeholder="How should the AI greet customers?"
+                        rows={2}
+                        maxLength={200}
+                      />
+                      <CharacterCounter current={greetingStyle.length} max={200} className="mt-1" />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-slate-300 mb-2">Closing Style</label>
+                      <textarea
+                        value={closingStyle}
+                        onChange={(e) => setClosingStyle(e.target.value)}
+                        className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        placeholder="How should the AI end conversations?"
+                        rows={2}
+                        maxLength={200}
+                      />
+                      <CharacterCounter current={closingStyle.length} max={200} className="mt-1" />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    <div>
+                      <label className="block text-sm font-medium text-slate-300 mb-2">Cultural Context</label>
+                      <textarea
+                        value={culturalContext}
+                        onChange={(e) => setCulturalContext(e.target.value)}
+                        className="w-full border border-slate-600 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 text-white placeholder-slate-400"
+                        placeholder="Any cultural considerations or context"
+                        rows={2}
+                        maxLength={200}
+                      />
+                      <CharacterCounter current={culturalContext.length} max={200} className="mt-1" />
+                    </div>
+                  </div>
+                </div>
               </Card>
 
               {/* Rules & Limitations */}
-              <Card padding="lg">
+              <Card padding="lg" className="bg-slate-800 border-slate-700">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-red-100 rounded-xl">
-                    <FaInfoCircle className="text-red-600 text-xl" />
+                  <div className="p-3 bg-red-900/30 rounded-xl">
+                    <FaInfoCircle className="text-red-400 text-xl" />
                   </div>
                   <div className="flex-1">
-                    <h2 className="text-xl font-bold text-gray-900">{t("rulesSection")} ({rules.length}/{LIMITS.MAX_RULES})</h2>
-                    <p className="text-gray-600 text-sm">Set boundaries and guidelines for your AI agent</p>
+                    <h2 className="text-xl font-bold text-white">{t("rulesSection")} ({rules.length}/{LIMITS.MAX_RULES})</h2>
+                    <p className="text-slate-300 text-sm">Set boundaries and guidelines for your AI agent</p>
                   </div>
-                  <button onClick={() => setRulesPopup(true)} className="text-blue-600 hover:text-blue-800 transition-colors p-2 hover:bg-blue-50 rounded-lg" title={t("rulesHelp")}>
+                  <button onClick={() => setRulesPopup(true)} className="text-blue-400 hover:text-blue-300 transition-colors p-2 hover:bg-slate-700 rounded-lg" title={t("rulesHelp")}>
                     <FaQuestionCircle className="w-5 h-5" />
                   </button>
                 </div>
@@ -560,24 +905,24 @@ export default function AgentConfigPage() {
                 )}
                 <div className="space-y-3 mb-6">
                   {rules.map((rule, idx) => (
-                    <div key={idx} className="flex items-center gap-3 bg-gray-50 rounded-lg px-4 py-3 border border-gray-200">
+                    <div key={idx} className="flex items-center gap-3 bg-slate-700 rounded-lg px-4 py-3 border border-slate-600">
                       <input
                         type="checkbox"
                         checked={selectedRules.includes(idx)}
                         onChange={() => toggleRuleSelection(idx)}
-                        className="text-blue-600 rounded"
+                        className="text-blue-400 rounded"
                       />
-                      <span className="flex-1 text-gray-800 text-sm">{rule}</span>
-                      <button onClick={() => removeRule(idx)} className="text-red-500 hover:text-red-700 p-2 hover:bg-red-50 rounded transition-colors" title="Remove">
+                      <span className="flex-1 text-white text-sm">{rule}</span>
+                      <button onClick={() => removeRule(idx)} className="text-red-500 hover:text-red-300 p-2 hover:bg-red-900/20 rounded transition-colors" title="Remove">
                         <FaTrash className="w-4 h-4" />
                       </button>
                     </div>
                   ))}
                 </div>
-                <div className="bg-blue-50 rounded-lg p-6 border border-blue-200">
+                <div className="bg-slate-700 rounded-lg p-6 border border-slate-600">
                   <div className="flex gap-3">
                     <input
-                      className="flex-1 border border-blue-300 rounded-lg px-4 py-3 text-sm text-gray-800 focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white"
+                      className="flex-1 border border-slate-600 rounded-lg px-4 py-3 text-sm text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 placeholder-slate-400"
                       placeholder={t("addRulePlaceholder")}
                       value={newRule}
                       onChange={e => {
@@ -594,7 +939,7 @@ export default function AgentConfigPage() {
                       disabled={rules.length >= LIMITS.MAX_RULES}
                       className={`px-6 py-3 rounded-lg transition-colors font-medium ${
                         rules.length >= LIMITS.MAX_RULES 
-                          ? 'bg-gray-300 text-gray-500 cursor-not-allowed' 
+                          ? 'bg-slate-600 text-slate-400 cursor-not-allowed' 
                           : 'bg-blue-600 text-white hover:bg-blue-700'
                       }`}
                     >
@@ -612,7 +957,7 @@ export default function AgentConfigPage() {
               </Card>
               {/* Save Settings Section */}
               <SaveConfigurationSection
-                onSave={debouncedSaveSettings}
+                onSave={handleSaveSettings}
                 isSaving={isSaving}
                 saveMessage={saveMessage}
                 t={t}
@@ -624,31 +969,18 @@ export default function AgentConfigPage() {
       )}
       </div>
 
-      {/* Popups */}
-      <InfoPopup
-          open={personalityPopup}
-          onClose={() => setPersonalityPopup(false)}
-          title="Agent Personality Guidance"
-          content="Choose and weight personality traits that best represent how you want your AI agent to communicate with customers. Use the sliders to adjust the emphasis on each trait. You can reset to default values anytime."
-        />
-        <InfoPopup
-          open={rulesPopup}
-          onClose={() => setRulesPopup(false)}
-          title={t("rulesGuidance")}
-          content={"Set clear boundaries for the AI. E.g., don't answer medical/legal questions, never give personal info, always be polite, etc. Use bulk selection to manage multiple rules at once."}
-        />
 
         {/* Unsaved Changes Warning Modal */}
         {showUnsavedWarning && (
           <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-            <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6">
+            <div className="bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl max-w-md w-full p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-2 bg-yellow-100 rounded-full">
-                  <FaInfoCircle className="text-yellow-600 text-xl" />
+                <div className="p-2 bg-yellow-900/30 rounded-full">
+                  <FaInfoCircle className="text-yellow-400 text-xl" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900">Unsaved Changes</h3>
+                <h3 className="text-lg font-bold text-white">Unsaved Changes</h3>
               </div>
-              <p className="text-gray-600 mb-6">
+              <p className="text-slate-300 mb-6">
                 You have unsaved changes that will be lost if you leave this page. 
                 Would you like to save your changes first?
               </p>
@@ -658,7 +990,7 @@ export default function AgentConfigPage() {
                     setShowUnsavedWarning(false);
                     setPendingNavigation(null);
                   }}
-                  className="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                  className="px-4 py-2 text-slate-400 hover:text-white transition-colors"
                 >
                   Stay on Page
                 </button>

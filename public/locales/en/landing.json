@@ -3,6 +3,8 @@
     "title": "Never miss a customer again.",
     "subtitle": "Your AI copilot handles support 24/7",
     "description": "Create your Copilot to automate customer service, so you can focus on growth — not inboxes.",
+    "startForFree": "Start for Free",
+    "requestDemo": "Request Demo",
     "getStarted": "Start Free Trial",
     "watchDemo": "See Demo",
     "trustedBy": "Trusted by 500+ ecommerce stores",
@@ -12,6 +14,11 @@
       "alwaysAvailable": "Always Available",
       "fasterService": "Faster Customer Service"
     }
+  },
+  "badges": {
+    "noCreditCard": "No Credit Card Required",
+    "noCreditCardCompact": "No Credit Card Required",
+    "startInstantly": "Start Instantly"
   },
   "features": {
     "title": "Everything you need to",
@@ -30,8 +37,8 @@
           },
           "lightningSpeed": {
             "title": "⚡ Lightning Speed",
-            "desc": "0.3-second response times ensure customers never wait. Fast support leads to higher satisfaction and more sales.",
-            "highlight": "0.3s Response Time",
+            "desc": "3 seconds response times ensure customers never wait. Fast support leads to higher satisfaction and more sales.",
+            "highlight": "3 seconds Response Time",
             "benefit": "300% better satisfaction"
           },
           "multiChannel": {
@@ -266,10 +273,80 @@
       }
     },
     "cta": {
-      "subtitle": "Still have questions? Join our community discord or request beta access!",
-      "joinDiscord": "Join Discord",
-      "waitlist": "Request Beta Access"
+      "subtitle": "Still have questions? Join our community discord or start building your copilot for free!",
+      "joinDiscord": "Join our community discord",
+      "signup": "Sign Up to start for free"
     }   
+  },
+  "demo": {
+    "header": {
+      "badge": "Request Demo",
+      "title": "See EcomCopilot in Action",
+      "description": "Schedule a personalized demo to see how our AI copilot can transform your customer service. Get expert insights and see the platform tailored to your business needs."
+    },
+    "benefits": {
+      "title": "What You'll Get",
+      "liveDemo": {
+        "title": "Live Platform Demo",
+        "description": "See EcomCopilot in action with your specific use case"
+      },
+      "expertConsultation": {
+        "title": "Expert Consultation",
+        "description": "Get personalized recommendations from our team"
+      },
+      "flexibleScheduling": {
+        "title": "Flexible Scheduling",
+        "description": "Choose a time that works best for your schedule"
+      },
+      "quickSetup": {
+        "title": "Quick Setup",
+        "description": "Get your AI copilot running in just 15 minutes"
+      },
+      "noCommitment": {
+        "title": "No Commitment Required",
+        "description": "This is a free consultation to help you understand how EcomCopilot can benefit your business. No sales pressure, just valuable insights."
+      }
+    },
+    "form": {
+      "title": "Schedule Your Demo",
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "emailAddress": "Email Address",
+      "emailPlaceholder": "Enter your email address",
+      "companyName": "Company Name",
+      "companyPlaceholder": "Enter your company name",
+      "businessType": "Business Type",
+      "selectBusinessType": "Select your business type",
+      "businessTypes": {
+        "ecommerce": "E-commerce Store",
+        "saas": "SaaS Company",
+        "agency": "Digital Agency",
+        "consulting": "Consulting",
+        "retail": "Retail Store",
+        "other": "Other"
+      },
+      "expectedConversations": "Expected Monthly Conversations",
+      "selectExpectedConversations": "Select expected conversations",
+      "conversationRanges": {
+        "1-100": "1 - 100 conversations/month",
+        "100-1000": "100 - 1,000 conversations/month",
+        "1000-10000": "1,000 - 10,000 conversations/month",
+        "10000+": "10,000+ conversations/month"
+      },
+      "preferredTime": "Preferred Demo Time",
+      "selectPreferredTime": "Select preferred time",
+      "timeSlots": {
+        "morning": "Morning (9 AM - 12 PM)",
+        "afternoon": "Afternoon (12 PM - 5 PM)",
+        "evening": "Evening (5 PM - 8 PM)",
+        "flexible": "Flexible - I'll work with your schedule"
+      },
+      "additionalInfo": "Additional Information",
+      "additionalInfoPlaceholder": "Tell us about your specific needs or questions...",
+      "submitButton": "Request Demo",
+      "submitting": "Submitting Request...",
+      "footer": "We'll get back to you within 24 hours to schedule your personalized demo."
+    }
   },
   "footer": {
     "about": "About",

@@ -54,6 +54,16 @@ export interface PasswordResetEmailData {
   resetLink: string;
 }
 
+export interface DemoRequestEmailData {
+  name: string;
+  email: string;
+  company: string;
+  businessType?: string;
+  expectedConversations?: string;
+  preferredTime?: string;
+  message?: string;
+}
+
 export interface EmailResult {
   success: boolean;
   messageId?: string;
@@ -176,6 +186,36 @@ class EmailService {
       {
         to: this.supportEmail,
         replyTo: userEmail || this.supportEmail,
+      },
+      template
+    );
+  }
+
+  /**
+   * Send demo request confirmation email to user
+   */
+  async sendDemoRequestConfirmation(data: DemoRequestEmailData): Promise<EmailResult> {
+    const template = this.getDemoRequestConfirmationTemplate(data);
+    
+    return this.sendEmail(
+      {
+        to: data.email,
+        replyTo: this.supportEmail,
+      },
+      template
+    );
+  }
+
+  /**
+   * Send demo request notification email to support team
+   */
+  async sendDemoRequestNotification(data: DemoRequestEmailData): Promise<EmailResult> {
+    const template = this.getDemoRequestNotificationTemplate(data);
+    
+    return this.sendEmail(
+      {
+        to: this.supportEmail,
+        replyTo: data.email,
       },
       template
     );
@@ -477,7 +517,6 @@ class EmailService {
                 </svg>
               </div>
               <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.025em;">${title}</h1>
-              <p style="color: rgba(255, 255, 255, 0.9); margin: 8px 0 0 0; font-size: 14px; font-weight: 500;">Customer Service AI</p>
             </div>
           </div>
           
@@ -523,7 +562,7 @@ class EmailService {
             </div>
             <div style="text-align: center; padding-top: 16px; border-top: 1px solid #e5e7eb;">
               <p style="color: #9ca3af; margin: 0; font-size: 12px;">
-                © 2024 EcomCopilot. All rights reserved.
+                © 2025 EcomCopilot. All rights reserved.
               </p>
               <p style="color: #9ca3af; margin: 4px 0 0 0; font-size: 12px;">
                 You're receiving this email because you're part of the EcomCopilot community.
@@ -536,6 +575,105 @@ class EmailService {
     `;
   }
 
+  private getDemoRequestConfirmationTemplate(data: DemoRequestEmailData): EmailTemplate {
+    return {
+      subject: 'Demo Request Successful! 🎉',
+      html: this.getEmailFrame(
+        'Demo Request Successful! 🎉',
+        'Hi ' + data.name + '!',
+        'Your demo request has been successfully submitted! We\'re excited to show you how our AI copilot can transform your customer service.',
+        [
+          'Your request is being processed',
+          'Our team will contact you within 24 hours',
+          'Get ready for a personalized demo experience',
+          'See EcomCopilot in action with your business needs'
+        ],
+        'What Happens Next?',
+        'Keep Exploring Our Website!',
+        config.CLIENT_URL,
+        `Company: ${data.company}`,
+        data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : '',
+        'success'
+      ),
+      text: `
+        Demo Request Successful! 🎉
+        
+        Hi ${data.name}!
+        
+        Your demo request has been successfully submitted! We're excited to show you how our AI copilot can transform your customer service.
+        
+        What Happens Next?
+        - Your request is being processed
+        - Our team will contact you within 24 hours
+        - Get ready for a personalized demo experience
+        - See EcomCopilot in action with your business needs
+        
+        💬 Join our Discord community to chat with our team and get instant help!
+        Discord: ${config.CLIENT_URL}
+        
+        Company: ${data.company}
+        ${data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : ''}
+        
+        Visit our website: ${config.CLIENT_URL}
+        
+        Questions? Contact us at ${this.supportEmail}
+        
+        © 2025 EcomCopilot. All rights reserved.
+      `,
+    };
+  }
+
+  private getDemoRequestNotificationTemplate(data: DemoRequestEmailData): EmailTemplate {
+    const businessDetails = [
+      data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : '',
+      data.expectedConversations ? `Expected Conversations: ${data.expectedConversations}` : '',
+      data.preferredTime ? `Preferred Time: ${this.formatPreferredTime(data.preferredTime)}` : '',
+      data.message ? `Additional Info: ${data.message}` : ''
+    ].filter(Boolean);
+
+    return {
+      subject: `New Demo Request from ${data.name} at ${data.company}`,
+      html: this.getEmailFrame(
+        'New Demo Request Received',
+        `Demo Request from ${data.name}`,
+        `A new demo request has been submitted through the website. Please follow up within 24 hours.`,
+        [
+          `Company: ${data.company}`,
+          `Email: ${data.email}`,
+          ...businessDetails
+        ],
+        'Contact Details',
+        'Reply to Customer',
+        `mailto:${data.email}?subject=Re: EcomCopilot Demo Request`,
+        `Full Request Details:`,
+        `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company}\n${businessDetails.join('\n')}`,
+        'info'
+      ),
+      text: `
+        New Demo Request Received
+        
+        Demo Request from ${data.name}
+        
+        A new demo request has been submitted through the website. Please follow up within 24 hours.
+        
+        Contact Details:
+        - Company: ${data.company}
+        - Email: ${data.email}
+        ${businessDetails.map(detail => `- ${detail}`).join('\n')}
+        
+        Full Request Details:
+        Name: ${data.name}
+        Email: ${data.email}
+        Company: ${data.company}
+        ${businessDetails.join('\n')}
+        
+        Reply to Customer: mailto:${data.email}?subject=Re: EcomCopilot Demo Request
+        
+        © 2025 EcomCopilot. All rights reserved.
+      `,
+    };
+  }
+
   private formatBusinessType(businessType: string): string {
     const types: Record<string, string> = {
       ecommerce: 'E-commerce Store',
@@ -546,6 +684,16 @@ class EmailService {
       other: 'Other',
     };
     return types[businessType] || businessType;
+  }
+
+  private formatPreferredTime(preferredTime: string): string {
+    const times: Record<string, string> = {
+      morning: 'Morning (9 AM - 12 PM)',
+      afternoon: 'Afternoon (12 PM - 5 PM)',
+      evening: 'Evening (5 PM - 8 PM)',
+      flexible: 'Flexible - I\'ll work with your schedule'
+    };
+    return times[preferredTime] || preferredTime;
   }
 }
 

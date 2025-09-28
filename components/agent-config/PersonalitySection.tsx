@@ -43,27 +43,24 @@ export default function PersonalitySection({
   return (
     <div className="mb-4">
       <div className="flex items-center justify-between mb-3">
-        <label className="block text-sm font-medium text-gray-700">
-          {t("selectPersonalityTraits")}
-        </label>
-        <span className={`text-xs sm:text-sm font-medium ${
+        <p className="text-xs sm:text-sm text-gray-300 mb-3">
+          {t("personalitySelectionLimit")}
+        </p>
+        <span className={`text-xs text-left sm:text-sm font-medium ${
           selectedCount >= maxSelections ? 'text-red-600' : 'text-blue-600'
         }`}>
           {selectedCount}/{maxSelections} {t("selected")}
         </span>
       </div>
-      <p className="text-xs sm:text-sm text-gray-600 mb-3">
-        {t("personalitySelectionLimit")}
-      </p>
-      <div className={isMobile ? "space-y-3" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"}>
+      <div className={isMobile ? "space-y-3" : "grid grid-cols-3 gap-3 sm:gap-4"}>
         {personalities.map((personality) => {
           const isSelected = selectedPersonalities.includes(personality.value);
           const isDisabled = !isSelected && selectedCount >= maxSelections;
           
           return (
             <div key={personality.value} className={`border rounded-lg p-3 sm:p-4 transition-all duration-200 ${
-              isSelected ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'
-            } ${isDisabled ? 'opacity-50 bg-gray-50' : ''}`}>
+              isSelected ? 'border-blue-500 bg-stale-300' : 'border-stale-200 hover:border-gray-300'
+            } ${isDisabled ? 'opacity-50 bg-stale-500' : ''}`}>
               <div className="flex items-start gap-3">
                 <input
                   type="checkbox"
@@ -83,12 +80,12 @@ export default function PersonalitySection({
                     <label 
                       htmlFor={`personality-${personality.value}`} 
                       className={`font-medium cursor-pointer block ${
-                        isDisabled ? 'text-gray-500 cursor-not-allowed' : 'text-gray-900'
+                        isDisabled ? 'text-gray-300 cursor-not-allowed' : 'text-gray-300'
                       }`}
                     >
                       {personality.label}
                     </label>
-                    <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">{personality.description}</p>
+                    <p className="text-xs sm:text-sm text-gray-300 mt-1 leading-relaxed">{personality.description}</p>
                   </div>
                 </div>
               </div>

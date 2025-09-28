@@ -2,8 +2,15 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams } from 'next/navigation';
-import { FaPlay, FaStop, FaTrash, FaDownload, FaUpload, FaCog, FaRobot, FaUser } from 'react-icons/fa';
+import { FaPlay, FaTrash, FaDownload, FaUpload, FaRobot, FaUser } from 'react-icons/fa';
 import { BusinessLayout } from '@/components/business';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { config } from '@/app/core/config';
+import { getLogger } from '@/app/core/logger';
+import { getSession } from '@/app/lib/session';
+import axios from 'axios';
+import routes from '@/app/lib/routes';
 
 interface Message {
   id: string;
@@ -12,30 +19,14 @@ interface Message {
   timestamp: Date;
 }
 
-interface AgentConfig {
-  personality: string;
-  businessContext: string;
-  rules: string[];
-}
+const logger = getLogger('PlaygroundPage');
 
 export default function PlaygroundPage() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [agentConfig, setAgentConfig] = useState<AgentConfig>({
-    personality: 'You are a helpful, professional AI assistant for a business. Be concise, friendly, and helpful.',
-    businessContext: 'This is a general business context. You can help with customer inquiries, product information, and general business questions.',
-    rules: [
-      'Always be polite and professional',
-      'Provide accurate information when possible',
-      'Ask for clarification if needed',
-      'Stay on topic and business-related'
-    ]
-  });
-  const [showConfig, setShowConfig] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -59,31 +50,126 @@ export default function PlaygroundPage() {
     setInputMessage('');
     setIsLoading(true);
 
-    // Simulate AI response (no backend connection)
-    setTimeout(() => {
-      const aiResponse = generateMockResponse(inputMessage, agentConfig);
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        type: 'assistant',
-        content: aiResponse,
-        timestamp: new Date()
-      };
-      setMessages(prev => [...prev, assistantMessage]);
-      setIsLoading(false);
-    }, 1000 + Math.random() * 2000); // Random delay between 1-3 seconds
+    // Get current user session
+    const session = await getSession();
+    if (!session?.user?.id) {
+      throw new Error('Authentication required. Please log in and try again.');
+    }
+
+    // Get API key from the route
+    let apiToken: string;
+    try {
+      const response = await axios.get(`${config.API_BASE_URL}/api/business/${id}/api-keys`, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        // Add user_id for authentication
+        params: {
+          user_id: session.user.id
+        }
+      });
+
+      logger.debug('API Keys Response:', response.data);
+
+      // Check if we have API keys
+      if (!response.data || !Array.isArray(response.data) || response.data.length === 0) {
+        throw new Error('No API keys found for this business. Please create an API key first.');
+      }
+
+      // Get the first active API key
+      const firstApiKey = response.data[0];
+      if (!firstApiKey.key) {
+        throw new Error('API key is not available. Please create a new API key.');
+      }
+
+      apiToken = firstApiKey.key;
+      logger.debug('API Token retrieved successfully:', apiToken.substring(0, 20) + '...');
+
+    } catch (error) {
+      logger.error('Failed to get API key:', error);
+      if (axios.isAxiosError(error)) {
+        if (error.response?.status === 400) {
+          throw new Error('Authentication required. Please log in and try again.');
+        } else if (error.response?.status === 404) {
+          throw new Error('No API keys found for this business. Please create an API key first.');
+        } else {
+          throw new Error(`Failed to retrieve API key: ${error.response?.data?.error || error.message}`);
+        }
+      }
+      throw new Error('Failed to retrieve API key. Please try again.');
+    }
+
+
+
+    try {
+        // Send to the same webhook endpoint as the chat widget
+        const response = await fetch(config.MESSAGING_WEBHOOK_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            user_message: userMessage.content,
+            user_id: `playground_${id}_${new Date().getHours()}`,
+            channel: 'Playground',
+            apiToken: apiToken
+          })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          console.log('API Response:', data); // Debug log
+          
+          // Handle different response structures
+          let responseText = 'Sorry, I couldn\'t process your message.';
+          
+          if (data?.data?.response) {
+            responseText = data.data.response;
+          } else if (data?.response) {
+            responseText = data.response;
+          } else if (data?.message) {
+            responseText = data.message;
+          } else if (typeof data === 'string') {
+            responseText = data;
+          }
+          
+          const assistantMessage: Message = {
+            id: (Date.now() + 1).toString(),
+            type: 'assistant',
+            content: responseText,
+            timestamp: new Date()
+          };
+          setMessages(prev => [...prev, assistantMessage]);
+        } else {
+          const errorData = await response.json().catch(() => ({}));
+          console.error('API Error:', response.status, errorData);
+          throw new Error(`API request failed: ${response.status}`);
+        }
+      } catch (error) {
+        console.error('Playground API error:', error);
+        
+        let errorMessage = 'Sorry, I\'m having trouble connecting to the AI service right now. Please try again later.';
+        
+        if (error instanceof Error) {
+          if (error.message.includes('Failed to fetch')) {
+            errorMessage = 'Unable to connect to the AI service. Please check your internet connection and try again.';
+          } else if (error.message.includes('API request failed')) {
+            errorMessage = 'The AI service returned an error. Please try again or contact support if the issue persists.';
+          }
+        }
+        
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          type: 'assistant',
+          content: errorMessage,
+          timestamp: new Date()
+        };
+        setMessages(prev => [...prev, assistantMessage]);
+      } finally {
+        setIsLoading(false);
+      }
   };
 
-  const generateMockResponse = (userInput: string, config: AgentConfig): string => {
-    const responses = [
-      `Based on your question about "${userInput}", I can help you with that. ${config.personality}`,
-      `Great question! Let me address "${userInput}" for you. ${config.personality}`,
-      `I understand you're asking about "${userInput}". Here's what I can tell you: ${config.personality}`,
-      `Regarding "${userInput}", I'd be happy to help. ${config.personality}`,
-      `That's an interesting question about "${userInput}". Let me provide some information: ${config.personality}`
-    ];
-    
-    return responses[Math.floor(Math.random() * responses.length)];
-  };
 
   const clearChat = () => {
     setMessages([]);
@@ -93,7 +179,6 @@ export default function PlaygroundPage() {
     const chatData = {
       timestamp: new Date().toISOString(),
       messages: messages,
-      agentConfig: agentConfig
     };
     
     const blob = new Blob([JSON.stringify(chatData, null, 2)], { type: 'application/json' });
@@ -115,9 +200,8 @@ export default function PlaygroundPage() {
     reader.onload = (e) => {
       try {
         const chatData = JSON.parse(e.target?.result as string);
-        if (chatData.messages && chatData.agentConfig) {
+        if (chatData.messages) {
           setMessages(chatData.messages);
-          setAgentConfig(chatData.agentConfig);
         }
       } catch (error) {
         console.error('Failed to parse chat file:', error);
@@ -129,231 +213,171 @@ export default function PlaygroundPage() {
 
   return (
     <BusinessLayout
-      title="AI Agent Playground"
-      subtitle="Test and interact with your AI agent configuration"
+      title="Copilot Playground"
+      subtitle="Test and interact with your Copilot configuration"
       breadcrumbs={[
-        { label: "My Business", href: "/my-businesses" },
-        { label: "Dashboard", href: `/my-businesses/dashboard/${id}` },
+        { label: "My Business", href: routes.myBusinesses },
+        { label: "Dashboard", href: routes.DashboardId(id) },
         { label: "Playground" }
       ]}
-      className="p-4 sm:p-6 lg:p-8"
-    >
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Configuration Panel */}
-        {showConfig && (
-          <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">Agent Configuration</h3>
-              <button
-                onClick={() => setShowConfig(false)}
-                className="text-gray-400 hover:text-gray-600"
-              >
-                <FaCog className="w-5 h-5" />
-              </button>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Personality
-                </label>
-                <textarea
-                  value={agentConfig.personality}
-                  onChange={(e) => setAgentConfig(prev => ({ ...prev, personality: e.target.value }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  rows={3}
-                  placeholder="Describe the AI agent's personality..."
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Business Context
-                </label>
-                <textarea
-                  value={agentConfig.businessContext}
-                  onChange={(e) => setAgentConfig(prev => ({ ...prev, businessContext: e.target.value }))}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  rows={3}
-                  placeholder="Describe your business context..."
-                />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Rules
-                </label>
-                <div className="space-y-2">
-                  {agentConfig.rules.map((rule, index) => (
-                    <div key={index} className="flex gap-2">
-                      <input
-                        type="text"
-                        value={rule}
-                        onChange={(e) => {
-                          const newRules = [...agentConfig.rules];
-                          newRules[index] = e.target.value;
-                          setAgentConfig(prev => ({ ...prev, rules: newRules }));
-                        }}
-                        className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        placeholder="Enter a rule..."
-                      />
-                      <button
-                        onClick={() => {
-                          const newRules = agentConfig.rules.filter((_, i) => i !== index);
-                          setAgentConfig(prev => ({ ...prev, rules: newRules }));
-                        }}
-                        className="px-3 py-2 text-red-600 hover:text-red-800 hover:bg-red-50 rounded-md transition-colors"
-                      >
-                        <FaTrash className="w-4 h-4" />
-                      </button>
+    >  
+      <div className="min-h-screen flex">
+        {/* Right Panel - Chat Interface */}
+        <div className="w-full bg-slate-900 flex flex-col p-8 lg:p-12">
+          <div className="max-w-4xl mx-auto w-full space-y-8 flex-1 flex flex-col">
+
+            {/* Chat Interface */}
+            <Card className="bg-slate-800 border-slate-700 flex flex-col h-[600px]">
+              <CardHeader className="space-y-1 flex-shrink-0">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <FaRobot className="w-6 h-6 text-blue-400" />
+                    <div>
+                      <CardTitle className="text-xl text-white">Copilot Chat</CardTitle>
+                      <CardDescription className="text-slate-400">
+                        Test your Copilot with live API calls
+                      </CardDescription>
                     </div>
-                  ))}
-                  <button
-                    onClick={() => setAgentConfig(prev => ({ ...prev, rules: [...prev.rules, ''] }))}
-                    className="px-4 py-2 text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-md transition-colors"
+                  </div>
+                </div>
+              </CardHeader>
+              
+              <CardContent className="flex-1 flex flex-col space-y-4 min-h-0">
+                {/* Action Buttons */}
+                <div className="flex items-center gap-2 pb-4 border-b border-slate-700">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={clearChat}
+                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
                   >
-                    + Add Rule
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Chat Interface */}
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200">
-          {/* Chat Header */}
-          <div className="flex items-center justify-between p-4 border-b border-gray-200">
-            <div className="flex items-center gap-3">
-              <FaRobot className="w-6 h-6 text-blue-600" />
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900">AI Agent Chat</h3>
-                <p className="text-sm text-gray-500">Test your agent configuration</p>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setShowConfig(!showConfig)}
-                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
-                title="Configure Agent"
-              >
-                <FaCog className="w-5 h-5" />
-              </button>
-              
-              <button
-                onClick={clearChat}
-                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
-                title="Clear Chat"
-              >
-                <FaTrash className="w-5 h-5" />
-              </button>
-              
-              <button
-                onClick={exportChat}
-                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
-                title="Export Chat"
-              >
-                <FaDownload className="w-5 h-5" />
-              </button>
-              
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
-                title="Import Chat"
-              >
-                <FaUpload className="w-5 h-5" />
-              </button>
-              
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".json"
-                onChange={importChat}
-                className="hidden"
-              />
-            </div>
-          </div>
-
-          {/* Messages */}
-          <div className="h-96 overflow-y-auto p-4 space-y-4">
-            {messages.length === 0 ? (
-              <div className="text-center text-gray-500 py-12">
-                <FaRobot className="w-16 h-16 mx-auto mb-4 text-gray-300" />
-                <p className="text-lg font-medium mb-2">Start a conversation</p>
-                <p className="text-sm">Send a message to test your AI agent</p>
-              </div>
-            ) : (
-              messages.map((message) => (
-                <div
-                  key={message.id}
-                  className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-xs lg:max-w-md px-4 py-2 rounded-lg ${
-                      message.type === 'user'
-                        ? 'bg-blue-600 text-white'
-                        : 'bg-gray-100 text-gray-900'
-                    }`}
+                    <FaTrash className="w-4 h-4 mr-2" />
+                    Clear
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={exportChat}
+                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
                   >
-                    <div className="flex items-center gap-2 mb-1">
-                      {message.type === 'user' ? (
-                        <FaUser className="w-3 h-3" />
-                      ) : (
-                        <FaRobot className="w-3 h-3" />
-                      )}
-                      <span className="text-xs opacity-75">
-                        {message.type === 'user' ? 'You' : 'AI Agent'}
-                      </span>
-                    </div>
-                    <p className="text-sm">{message.content}</p>
-                    <p className="text-xs opacity-75 mt-1">
-                      {message.timestamp.toLocaleTimeString()}
-                    </p>
-                  </div>
+                    <FaDownload className="w-4 h-4 mr-2" />
+                    Export
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      const input = document.createElement('input');
+                      input.type = 'file';
+                      input.accept = '.json';
+                      input.onchange = (e) => {
+                        const target = e.target as HTMLInputElement;
+                        if (target.files?.[0]) {
+                          importChat({ target } as React.ChangeEvent<HTMLInputElement>);
+                        }
+                      };
+                      input.click();
+                    }}
+                    className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
+                  >
+                    <FaUpload className="w-4 h-4 mr-2" />
+                    Import
+                  </Button>
                 </div>
-              ))
-            )}
-            
-            {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-gray-100 text-gray-900 px-4 py-2 rounded-lg">
-                  <div className="flex items-center gap-2">
-                    <FaRobot className="w-3 h-3" />
-                    <span className="text-xs opacity-75">AI Agent</span>
-                  </div>
-                  <div className="flex items-center gap-1 mt-1">
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                    <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                  </div>
-                </div>
-              </div>
-            )}
-            
-            <div ref={messagesEndRef} />
-          </div>
 
-          {/* Input */}
-          <div className="p-4 border-t border-gray-200">
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={inputMessage}
-                onChange={(e) => setInputMessage(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                placeholder="Type your message..."
-                className="flex-1 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                disabled={isLoading}
-              />
-              <button
-                onClick={handleSendMessage}
-                disabled={!inputMessage.trim() || isLoading}
-                className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-              >
-                <FaPlay className="w-4 h-4" />
-              </button>
-            </div>
+                {/* Messages */}
+                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900 rounded-lg min-h-0">
+                  <div className="space-y-4">
+                    {messages.length === 0 ? (
+                      <div className="text-center text-slate-400 py-12">
+                        <FaRobot className="w-16 h-16 mx-auto mb-4 text-slate-600" />
+                        <p className="text-lg font-medium mb-2">Start a conversation</p>
+                        <p className="text-sm">Send a message to test your Copilot</p>
+                      </div>
+                    ) : (
+                      messages.map((message) => (
+                        <div
+                          key={message.id}
+                          className={`flex ${message.type === 'user' ? 'justify-end' : 'justify-start'}`}
+                        >
+                          <div
+                            className={`max-w-xs lg:max-w-md px-4 py-3 rounded-lg ${
+                              message.type === 'user'
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-slate-700 text-slate-200'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 mb-2">
+                              {message.type === 'user' ? (
+                                <FaUser className="w-3 h-3" />
+                              ) : (
+                                <FaRobot className="w-3 h-3" />
+                              )}
+                              <span className="text-xs opacity-75">
+                                {message.type === 'user' ? 'You' : 'Copilot'}
+                              </span>
+                            </div>
+                            <p className="text-sm leading-relaxed">{message.content}</p>
+                            <p className="text-xs opacity-75 mt-2">
+                              {message.timestamp.toLocaleTimeString()}
+                            </p>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                    
+                    {isLoading && (
+                      <div className="flex justify-start">
+                        <div className="bg-slate-700 text-slate-200 px-4 py-3 rounded-lg">
+                          <div className="flex items-center gap-2 mb-2">
+                            <FaRobot className="w-3 h-3" />
+                            <span className="text-xs opacity-75">Copilot</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"></div>
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                            <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {/* Input */}
+                <div className="flex gap-2 flex-shrink-0">
+                  <input
+                    type="text"
+                    value={inputMessage}
+                    onChange={(e) => setInputMessage(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
+                    placeholder="Type your message..."
+                    className="flex-1 px-4 py-3 bg-slate-700 border border-slate-600 text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-slate-400"
+                    disabled={isLoading}
+                  />
+                  <Button
+                    onClick={handleSendMessage}
+                    disabled={!inputMessage.trim() || isLoading}
+                    className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    {isLoading ? (
+                      <div className="flex items-center gap-2">
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                        <span>Sending...</span>
+                      </div>
+                    ) : (
+                      <>
+                        <FaPlay className="w-4 h-4 mr-2" />
+                        Send
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </div>

@@ -11,12 +11,12 @@ import {
 } from "./types/products.types";
 import { FacebookPage } from "./types/types";
 import { ApiResult, ApiResponseType } from "./api/response";
-import { AgentConfig, SheetValidationResponse } from "./types/businessConfig.types";
+import { AgentConfig, KnowledgeBaseConfig, SheetValidationResponse } from "./types/businessConfig.types";
 import { CreateBusinessRequest } from "./types/business.types";
 import type { Tables } from "./database.types";
 import { PublicSupabaseClient } from "./supabase";
 import { FacebookPageMetadata } from "./types/facebook.types";
-import { InstagramAccountMetadata, InstagramPageMetadata } from "./types/instagram.types";
+import { InstagramAccountMetadata } from "./types/instagram.types";
 
 export type Business = Tables<"business">;
 
@@ -269,7 +269,31 @@ export const disconnectFacebookPage = async (businessId: string, pageId: string,
 };
 
 
-export const saveConfig = async (businessId: string, config: AgentConfig): Promise<ApiResponseType<Business>> => {
+export const saveKnowledgebaseText = async (businessId: string, config: KnowledgeBaseConfig ): Promise<ApiResponseType<Business>> => {
+  try {
+    const response = await api.put<ApiResponseType<Business>>(`/api/business/update`, {
+      business_id: businessId,
+      config: config
+    });
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to save agent configuration"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to save agent configuration"
+    };
+  }
+};
+
+export const saveCopilotConfig = async (businessId: string, config: AgentConfig ): Promise<ApiResponseType<Business>> => {
   try {
     const response = await api.put<ApiResponseType<Business>>(`/api/business/agent/update_config`, {
       business_id: businessId,
@@ -294,7 +318,50 @@ export const saveConfig = async (businessId: string, config: AgentConfig): Promi
 };
 
 
-export const getAgentConfig = async (businessId: string): Promise<ApiResponseType<AgentConfig>> => {
+export const getCopilotConfig = async (businessId: string): Promise<ApiResponseType<AgentConfig>> => {
+  try {
+    // Get copilot config from database
+    const { data: agentConfig, error: configError } = await PublicSupabaseClient
+      .from("copilot_config")
+      .select("*")
+      .eq("business_id", businessId)
+      .single();
+
+    if (configError) {
+      console.error('Failed to fetch copilot config:', configError);
+      return {
+        success: false,
+        error: "Failed to get copilot configuration"
+      };
+    }
+
+    // Construct the AgentConfig structure for copilot settings
+    const config: AgentConfig = {
+      personality: agentConfig?.personalities || [],
+      rules: agentConfig?.rules || [],
+      copilotName: agentConfig?.copilot_name || '',
+      greetingStyle: agentConfig?.greeting_style || '',
+      closingStyle: agentConfig?.closing_style || '',
+      culturalContext: agentConfig?.cultural_context || '',
+      languagePreference: agentConfig?.language_preference || 'auto',
+      useEmojis: agentConfig?.use_emojis ?? true,
+      isActive: agentConfig?.is_active ?? true,
+    };
+
+    return {
+      success: true,
+      data: config
+    };
+  } catch (error: any) {
+    console.error('Unexpected error in getCopilotConfig:', error);
+    return {
+      success: false,
+      error: error.message || "Failed to get copilot configuration"
+    };
+  }
+}
+
+export const getKnowledgeBaseConfig = async (businessId: string): Promise<ApiResponseType<KnowledgeBaseConfig>> => {
   try {
     // Get business details from database
     const { data: businessDetails, error: businessError } = await PublicSupabaseClient
@@ -311,20 +378,6 @@ export const getAgentConfig = async (businessId: string): Promise<ApiResponseTyp
       };
     }
 
-    // Get agent config from database
-    const { data: agentConfig, error: configError } = await PublicSupabaseClient
-      .from("copilot_config")
-      .select("*")
-      .eq("business_id", businessId)
-      .single();
-
-    if (configError) {
-      console.error('Failed to fetch agent config:', configError);
-      return {
-        success: false,
-        error: "Failed to get agent configuration"
-      };
-    }
 
     // Parse work hours if they exist
     let workHours = [];
@@ -337,8 +390,8 @@ export const getAgentConfig = async (businessId: string): Promise<ApiResponseTyp
       }
     }
 
-    // Construct the AgentConfig structure
-    const config: AgentConfig = {
+ 
+    const config: KnowledgeBaseConfig = {
       businessDetails: {
         name: businessDetails?.name || '',
         identity: businessDetails?.identity || '',
@@ -349,8 +402,6 @@ export const getAgentConfig = async (businessId: string): Promise<ApiResponseTyp
       },
       businessPolicies: businessDetails?.policies || {},
       faqs: businessDetails?.faq || [],
-      personality: agentConfig?.personalities || [],
-      rules: agentConfig?.rules || [],
     };
 
     return {
@@ -358,13 +409,14 @@ export const getAgentConfig = async (businessId: string): Promise<ApiResponseTyp
       data: config
     };
   } catch (error: any) {
-    console.error('Unexpected error in getAgentConfig:', error);
+    console.error('Unexpected error in getKnowledgeBaseConfig:', error);
     return {
       success: false,
-      error: error.message || "Failed to get agent configuration"
+      error: error.message || "Failed to get knowledge base configuration"
     };
   }
 }
+
 
 export const validateSheet = async (businessId: string, sheetUrl: string): Promise<SheetValidationResponse> => {
   try {

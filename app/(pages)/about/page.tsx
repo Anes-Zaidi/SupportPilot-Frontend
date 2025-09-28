@@ -4,14 +4,22 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { FaRocket, FaLightbulb, FaUsers, FaHandshake, FaChartLine, FaAward, FaGlobe, FaHeart } from "react-icons/fa";
 import { FaXTwitter, FaLinkedinIn, FaGithub } from "react-icons/fa6";
-import { TRUSTED_BY_BUSINESSES, RESPONSE_TIME_DISPLAY } from "../../core/constants";
+import { 
+  COMPANY_NAME, 
+  BUSINESSES_WAITING, 
+  TRUSTED_BY_BUSINESSES, 
+  RESPONSE_TIME_DISPLAY, 
+  ALWAYS_AVAILABLE, 
+  SERVICE_IMPROVEMENT,
+  CLIENT_CONFIG 
+} from "../../core/constants";
 import PageNavigation from '@/components/PageNavigation';
 
 const teamMembers = [
   {
     name: "Anes Nasrallah ZAIDI",
-    role: "Founder & Full Team",
-    bio: "The visionary behind AceKya AI, handling everything from AI development to business strategy. Passionate about making advanced AI accessible to small businesses worldwide.",
+    role: "Founder & Developer",
+    bio: `The visionary behind ${COMPANY_NAME}, handling everything from AI development to business strategy. Passionate about making advanced AI accessible to small businesses worldwide.`,
     avatar: "AN",
     social: {
       linkedin: "#",
@@ -47,7 +55,7 @@ const milestones = [
   {
     year: "07/2025",
     title: "The Spark",
-    description: "Founded AceKya AI after seeing small businesses lose customers due to slow response times."
+    description: `Founded ${COMPANY_NAME} after seeing small businesses lose customers due to slow response times.`
   },
   {
     year: "08/2025",
@@ -67,9 +75,9 @@ const milestones = [
 ];
 
 const stats = [
-  { number: "Growing", label: "Businesses Served" },
+  { number: `${BUSINESSES_WAITING}+`, label: "Businesses Served" },
   { number: `${TRUSTED_BY_BUSINESSES}+`, label: "Customer Conversations" },
-  { number: "95%", label: "Customer Satisfaction" },
+  { number: SERVICE_IMPROVEMENT, label: "Customer Satisfaction" },
   { number: RESPONSE_TIME_DISPLAY, label: "Average Response Time" }
 ];
 
@@ -77,14 +85,14 @@ export default function AboutPage() {
   return (
     <>
       <Head>
-        <title>About Us - AceKya AI | Our Story & Mission</title>
-        <meta name="description" content="Learn about AceKya AI's mission to democratize AI customer service for small businesses. Meet our founder and discover our story of building the future of AI customer service." />
-        <meta name="keywords" content="about AceKya AI, company story, AI customer service team, small business AI, company mission" />
+        <title>About Us - {COMPANY_NAME} | Our Story & Mission</title>
+        <meta name="description" content={`Learn about ${COMPANY_NAME}'s mission to democratize AI customer service for small businesses. Meet our founder and discover our story of building the future of AI customer service.`} />
+        <meta name="keywords" content={`about ${COMPANY_NAME}, company story, AI customer service team, small business AI, company mission`} />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="About AceKya AI - Our Story & Mission" />
-        <meta property="og:description" content="Meet the founder behind AceKya AI and learn how we're building the future of AI customer service for small businesses." />
+        <meta property="og:title" content={`About ${COMPANY_NAME} - Our Story & Mission`} />
+        <meta property="og:description" content={`Meet the founder behind ${COMPANY_NAME} and learn how we're building the future of AI customer service for small businesses.`} />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://acekya.ai/about" />
+        <link rel="canonical" href={`${CLIENT_CONFIG.WEBSITE_URL}/about`} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -123,7 +131,7 @@ export default function AboutPage() {
           <div className="max-w-6xl mx-auto px-4 text-center relative z-10">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 text-sm font-medium rounded-full mb-8">
               <FaRocket className="w-4 h-4" />
-              ABOUT ACEKYA AI
+              ABOUT {COMPANY_NAME.toUpperCase()}
             </div>
             
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
@@ -163,20 +171,19 @@ export default function AboutPage() {
                     messages manually at 2 AM.
                   </p>
                   <p className="mb-6">
-                    Our founder, Anes Nasrallah ZAIDI, experienced this firsthand while helping friends 
-                    run online stores. He saw talented entrepreneurs losing sales simply because they 
-                    couldn&apos;t be online 24/7. But more importantly, he himself had suffered through 
-                    terrible customer service experiences, waiting hours for responses, getting generic 
+                    We saw talented entrepreneurs losing sales simply because they 
+                    couldn&apos;t be online {ALWAYS_AVAILABLE}. But more importantly, we experienced
+                    terrible customer service experiences ourself, waiting hours for responses, getting generic 
                     automated replies, and feeling like just another number in a queue.
                   </p>
                   <p className="mb-6">
-                    That&apos;s when he decided to build AceKya AI - to give every small business the power 
-                    of enterprise-level AI customer service, without the enterprise price tag. He wanted 
-                    to create the kind of customer service experience he wished he had received.
+                    That&apos;s when we decided to build {COMPANY_NAME} - to give every small business the power 
+                    of enterprise-level AI customer service, without the enterprise price tag. We wanted 
+                    to create the kind of customer service experience we wished we had received.
                   </p>
                   <p>
                     Today, we&apos;re building towards our goal of serving businesses worldwide, helping them provide instant, 
-                    intelligent customer service that never sleeps.
+                    intelligent customer service that&apos;s {ALWAYS_AVAILABLE}.
                   </p>
                 </div>
               </div>
@@ -335,7 +342,7 @@ export default function AboutPage() {
                 Start Your Free Trial
               </Link>
               <a 
-                href="mailto:careers@acekya.ai"
+                href={`mailto:${CLIENT_CONFIG.SUPPORT_EMAIL}`}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-transparent border-2 border-white text-white rounded-xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-colors"
               >
                 <FaUsers className="w-5 h-5" />

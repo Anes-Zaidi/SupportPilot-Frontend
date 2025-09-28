@@ -6,7 +6,8 @@ import { FaHandshake, FaRocket, FaUsers, FaCreditCard, FaShieldAlt, FaGavel, FaE
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
-import { COMPANY_NAME } from '@/app/core/constants';
+import { COMPANY_NAME, ALWAYS_AVAILABLE, RESPONSE_TIME_DISPLAY } from '@/app/core/constants';
+import AceKyaLogo from '@/components/AceKyaLogo';
 
 const termsSections = [
   {
@@ -33,13 +34,13 @@ const termsSections = [
 - Multi-channel conversation management (WhatsApp, Facebook, Instagram, etc.)
 - Order tracking and management integration
 - Analytics and reporting dashboard
-- 24/7 service availability
+- {ALWAYS_AVAILABLE} service availability
 - Customer support from our team
 
 ## Service Levels:
 - 99.9% uptime guarantee (excludes scheduled maintenance)
-- Average response time under 0.5 seconds
-- 24/7 AI service availability
+- Average response time under {RESPONSE_TIME_DISPLAY}
+- {ALWAYS_AVAILABLE} AI service availability
 - Human support during business hours (9 AM - 6 PM EST)`
   },
   {
@@ -144,7 +145,7 @@ const termsSections = [
 - Some features may have usage limits based on your plan
 
 ## Support Availability:
-- AI service operates 24/7/365
+- AI service operates {ALWAYS_AVAILABLE}
 - Human customer support: Monday-Friday, 9 AM - 6 PM EST
 - Emergency support available for critical issues
 - Response time: Within 24 hours for standard issues, 4 hours for urgent issues`
@@ -293,6 +294,31 @@ export default function TermsPage() {
     }
   };
 
+  // Scroll spy effect to update active section based on scroll position
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const sections = termsSections.map(section => ({
+        id: section.id,
+        element: document.getElementById(section.id),
+      }));
+
+      const scrollPosition = window.scrollY + 200; // Offset for better UX
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
+        if (section.element && section.element.offsetTop <= scrollPosition) {
+          setActiveSection(section.id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Call once to set initial state
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <>
       <Head>
@@ -307,181 +333,199 @@ export default function TermsPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-white via-cyan-50 to-blue-50">
-        {/* Header */}
-        <PageNavigation 
-          title="Terms of Service"
-          subtitle="Fair & Transparent Terms"
-          backUrl="/"
-          backText="Back to Home"
-        />
+      <div className="min-h-screen flex">
+        {/* Left Panel - Fixed Navigation */}
+        <div className="hidden lg:flex lg:w-1/3 bg-slate-950 flex-col gap-8 p-8 fixed left-0 top-0 h-screen overflow-y-auto scrollbar-hide ">
+          {/* Logo */}
+          <div className="flex items-center space-x-2">
+            <AceKyaLogo />
+          </div>
 
-        {/* Last Updated Info */}
-        <div className="bg-gray-50 border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 py-3">
-            <div className="flex items-center justify-between text-sm text-gray-500">
-              <nav className="flex items-center space-x-2">
-                <Link href="/" className="hover:text-blue-600 transition-colors">
-                  Home
-                </Link>
-                <span className="text-gray-400">/</span>
-                <span className="text-gray-900 font-medium">Terms of Service</span>
-              </nav>
-              <div>
-                Last updated: December 2024
+          {/* Navigation */}
+          <div className="space-y-4">
+            <h2 className="text-white text-2xl font-bold mb-6">Terms of Service</h2>
+            <nav className="space-y-2">
+              {termsSections.map((section) => (
+                <button
+                  key={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
+                    activeSection === section.id
+                      ? 'bg-blue-600 text-white shadow-lg transform scale-105'
+                      : 'text-slate-400 hover:bg-slate-800 hover:text-white hover:transform hover:scale-102'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <section.icon className="w-4 h-4" />
+                    <span className="font-medium">{section.title}</span>
+                  </div>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Progress Indicator */}
+          <div className="mt-auto">
+            <div className="bg-slate-800 rounded-lg p-4">
+              <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>Progress</span>
+                <span>{Math.round(((termsSections.findIndex(s => s.id === activeSection) + 1) / termsSections.length) * 100)}%</span>
+              </div>
+              <div className="w-full bg-slate-700 rounded-full h-2">
+                <div 
+                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                  style={{
+                    width: `${((termsSections.findIndex(s => s.id === activeSection) + 1) / termsSections.length) * 100}%`
+                  }}
+                ></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-8 lg:py-12">
-          <div className="lg:grid lg:grid-cols-4 lg:gap-8">
+        {/* Right Panel - Terms Content */}
+        <div className="w-full lg:w-2/3 lg:ml-[33.333333%] bg-slate-900 flex flex-col gap-5 p-8 lg:p-12 overflow-y-auto">
+          {/* Header */}
+          <div className="mb-8">
+            <nav className="flex items-center space-x-2 text-sm text-slate-400 mb-6">
+              <Link href="/" className="hover:text-blue-400 transition-colors">
+                Home
+              </Link>
+              <span className="text-slate-600">/</span>
+              <span className="text-white font-medium">Terms of Service</span>
+            </nav>
             
-            {/* Table of Contents - Desktop Sidebar */}
-            <div className="hidden lg:block lg:col-span-1">
-              <div className="sticky top-24">
-                <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-4">Contents</h3>
-                  <nav className="space-y-2">
-                    {termsSections.map((section) => (
-                      <button
-                        key={section.id}
-                        onClick={() => scrollToSection(section.id)}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                          activeSection === section.id
-                            ? 'bg-blue-100 text-blue-700 font-medium'
-                            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <section.icon className="w-4 h-4" />
-                          <span>{section.title}</span>
-                        </div>
-                      </button>
-                    ))}
-                  </nav>
-                </div>
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-full mb-6">
+                <FaHandshake className="w-4 h-4" />
+                TERMS OF SERVICE
+              </div>
+              <h1 className="text-3xl font-bold text-white mb-4">
+                Fair & <span className="text-blue-400">Transparent</span> Terms
+              </h1>
+              <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                We believe in honest, straightforward terms. No hidden fees, no gotchas, 
+                no confusing legal language. Just fair terms that work for everyone.
+              </p>
+              <div className="text-slate-500 text-sm mt-4">
+                Last updated: September 2025
               </div>
             </div>
+          </div>
 
-            {/* Main Content */}
-            <div className="lg:col-span-3">
-              
-              {/* Page Header */}
-              <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 text-green-700 text-sm font-medium rounded-full mb-6">
-                  <FaHandshake className="w-4 h-4" />
-                  TERMS OF SERVICE
-                </div>
-                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                  Fair & <span className="text-blue-600">Transparent</span> Terms
-                </h1>
-                <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                  We believe in honest, straightforward terms. No hidden fees, no gotchas, 
-                  no confusing legal language. Just fair terms that work for everyone.
-                </p>
-              </div>
+          {/* Trust Badges */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaCheckCircle className="w-6 h-6 text-green-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">Cancel</div>
+              <div className="text-xs text-slate-400">Anytime</div>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaClock className="w-6 h-6 text-blue-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">99.9%</div>
+              <div className="text-xs text-slate-400">Uptime</div>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaCreditCard className="w-6 h-6 text-purple-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">30-Day</div>
+              <div className="text-xs text-slate-400">Guarantee</div>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaShieldAlt className="w-6 h-6 text-cyan-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">Your Data</div>
+              <div className="text-xs text-slate-400">Stays Yours</div>
+            </div>
+          </div>          
 
-              {/* Trust Badges */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaCheckCircle className="w-8 h-8 text-green-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">Cancel</div>
-                  <div className="text-xs text-gray-600">Anytime</div>
-                </div>
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaClock className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">99.9%</div>
-                  <div className="text-xs text-gray-600">Uptime</div>
-                </div>
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaCreditCard className="w-8 h-8 text-purple-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">30-Day</div>
-                  <div className="text-xs text-gray-600">Guarantee</div>
-                </div>
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaShieldAlt className="w-8 h-8 text-cyan-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">Your Data</div>
-                  <div className="text-xs text-gray-600">Stays Yours</div>
-                </div>
-              </div>
-
-              {/* Terms Sections */}
-              <div className="space-y-6">
-                {termsSections.map((section) => (
-                  <div key={section.id} id={section.id} className="scroll-mt-24">
-                    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
-                      <button
-                        onClick={() => toggleSection(section.id)}
-                        className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors lg:cursor-default"
-                      >
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                            <section.icon className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
-                            {section.title}
-                          </h2>
-                        </div>
-                        <div className="lg:hidden">
-                          {expandedSections.has(section.id) ? (
-                            <FaChevronUp className="w-5 h-5 text-gray-400" />
-                          ) : (
-                            <FaChevronDown className="w-5 h-5 text-gray-400" />
-                          )}
-                        </div>
-                      </button>
-                      
-                      <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
-                        <div className="pl-16 lg:pl-0">
-                          <div className="prose prose-gray max-w-none text-gray-700 leading-relaxed">
-                            <ReactMarkdown 
-                              remarkPlugins={[remarkGfm]}
-                              components={{
-                                h2: ({children}) => <h2 className="text-lg font-bold text-gray-900 mt-6 mb-3">{children}</h2>,
-                                h3: ({children}) => <h3 className="text-base font-semibold text-gray-900 mt-4 mb-2">{children}</h3>,
-                                p: ({children}) => <p className="mb-3 leading-relaxed">{children}</p>,
-                                ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1">{children}</ul>,
-                                ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1">{children}</ol>,
-                                li: ({children}) => <li className="ml-2">{children}</li>,
-                                strong: ({children}) => <strong className="font-semibold text-gray-900">{children}</strong>,
-                              }}
-                            >
-                              {section.content}
-                            </ReactMarkdown>
-                          </div>
+          {/* Terms Sections */}
+          <div className="space-y-6">
+            {termsSections.map((section, index) => (
+              <div key={section.id} id={section.id} className="scroll-mt-24">
+                <div className={`bg-slate-800 rounded-2xl border overflow-hidden transition-all duration-300 ${
+                  activeSection === section.id 
+                    ? 'border-blue-500 shadow-lg shadow-blue-500/20' 
+                    : 'border-slate-700'
+                }`}>
+                  <button
+                    onClick={() => toggleSection(section.id)}
+                    className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-slate-700 transition-colors lg:cursor-default"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                        activeSection === section.id 
+                          ? 'bg-blue-500 shadow-lg' 
+                          : 'bg-blue-600'
+                      }`}>
+                        <section.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className={`text-xl lg:text-2xl font-bold transition-colors duration-300 ${
+                          activeSection === section.id ? 'text-blue-400' : 'text-white'
+                        }`}>
+                          {section.title}
+                        </h2>
+                        <div className="text-xs text-slate-400 mt-1">
+                          Section {index + 1} of {termsSections.length}
                         </div>
                       </div>
                     </div>
+                    <div className="lg:hidden">
+                      {expandedSections.has(section.id) ? (
+                        <FaChevronUp className="w-5 h-5 text-slate-400" />
+                      ) : (
+                        <FaChevronDown className="w-5 h-5 text-slate-400" />
+                      )}
+                    </div>
+                  </button>
+                  
+                  <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
+                    <div className="pl-16 lg:pl-0">
+                      <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed">
+                        <ReactMarkdown 
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            h2: ({children}) => <h2 className="text-lg font-bold text-white mt-6 mb-3">{children}</h2>,
+                            h3: ({children}) => <h3 className="text-base font-semibold text-white mt-4 mb-2">{children}</h3>,
+                            p: ({children}) => <p className="mb-3 leading-relaxed text-slate-300">{children}</p>,
+                            ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1 text-slate-300">{children}</ul>,
+                            ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1 text-slate-300">{children}</ol>,
+                            li: ({children}) => <li className="ml-2">{children}</li>,
+                            strong: ({children}) => <strong className="font-semibold text-white">{children}</strong>,
+                          }}
+                        >
+                          {section.content}
+                        </ReactMarkdown>
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
-
-              {/* Bottom CTA */}
-              <div className="mt-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 text-center text-white">
-                <h3 className="text-2xl font-bold mb-4">
-                  Questions About Our Terms?
-                </h3>
-                <p className="text-green-100 mb-6 max-w-2xl mx-auto">
-                  We're here to help clarify anything. Our team responds to all inquiries within 24 hours.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a 
-                    href="mailto:legal@acekya.ai"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-white text-green-600 rounded-xl font-semibold hover:bg-green-50 transition-colors"
-                  >
-                    <FaEnvelope className="w-4 h-4" />
-                    Ask Legal Team
-                  </a>
-                  <Link 
-                    href="/signup"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors"
-                  >
-                    <FaRocket className="w-4 h-4" />
-                    Get Started Now
-                  </Link>
                 </div>
               </div>
+            ))}
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="mt-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 text-center text-white">
+            <h3 className="text-2xl font-bold mb-4">
+              Questions About Our Terms?
+            </h3>
+            <p className="text-green-100 mb-6 max-w-2xl mx-auto">
+              We're here to help clarify anything. Our team responds to all inquiries within 24 hours.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="mailto:support@ecomcopilot.net"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-green-600 rounded-xl font-semibold hover:bg-green-50 transition-colors"
+              >
+                <FaEnvelope className="w-4 h-4" />
+                Ask Legal Team
+              </a>
+              <Link 
+                href="/signup"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors"
+              >
+                <FaRocket className="w-4 h-4" />
+                Get Started Now
+              </Link>
             </div>
           </div>
         </div>

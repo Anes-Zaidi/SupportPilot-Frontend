@@ -61,7 +61,7 @@ export default function RichTextEditor({
 
   return (
     <div className="border border-gray-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent transition-all">
-      <div className="flex flex-wrap border-b bg-gray-50">
+      <div className="flex flex-wrap border-b bg-gray-300">
         <div className="flex flex-wrap">
           <button
             onClick={() => formatText('bold')}
@@ -111,7 +111,7 @@ export default function RichTextEditor({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           rows={rows}
-          className={`w-full p-3 text-sm text-gray-800 focus:outline-none resize-y min-h-[120px] ${hasError ? 'border-red-500' : ''}`}
+          className={`w-full p-3 text-sm text-white focus:outline-none resize-y min-h-[120px] ${hasError ? 'border-red-500' : ''}`}
           maxLength={maxLength}
           
         />

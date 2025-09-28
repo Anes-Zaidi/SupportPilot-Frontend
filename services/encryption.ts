@@ -9,7 +9,7 @@ export class EncryptionService {
   private encryptionKey: string;
 
   constructor() {
-    this.encryptionKey = config.ENCRYPTION_KEY!;
+    this.encryptionKey = config.ENCRYPTION_KEY;
   }
 
   /**
@@ -122,6 +122,11 @@ export class EncryptionService {
    */
   doubleEncryptApiKey(apiKey: string): string {
     try {
+      // Validate input
+      if (!apiKey || typeof apiKey !== 'string') {
+        throw new Error('Invalid API key: must be a non-empty string');
+      }
+
       const key = this.generateKey();
       const iv = crypto.randomBytes(16);
       
@@ -145,8 +150,18 @@ export class EncryptionService {
    */
   doubleDecryptApiKey(encryptedApiKey: string): string {
     try {
+      // Validate input
+      if (!encryptedApiKey || typeof encryptedApiKey !== 'string') {
+        throw new Error('Invalid encrypted API key: must be a non-empty string');
+      }
+
       // Decode the combined data (IV + encrypted)
       const combined = Buffer.from(encryptedApiKey, 'base64');
+      
+      // Validate buffer size (should be at least 16 bytes for IV)
+      if (combined.length < 16) {
+        throw new Error(`Invalid encrypted data: too short (${combined.length} bytes, need at least 16)`);
+      }
       
       // Extract IV (first 16 bytes) and encrypted data (rest)
       const iv = combined.slice(0, 16);

@@ -17,11 +17,11 @@ export default function SaveConfigurationSection({
 }: SaveConfigurationSectionProps) {
   if (isMobile) {
     return (
-      <section className="bg-white rounded-xl shadow-sm p-4 sm:p-6 border border-gray-100">
+      <section className="bg-slate-700 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-100">
         <div className="space-y-4">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-black">{t("saveConfiguration")}</h2>
-            <p className="text-xs sm:text-sm text-gray-600 mt-1">{t("saveConfigurationDescription")}</p>
+            <h2 className="text-base sm:text-lg font-bold text-white">{t("saveConfiguration")}</h2>
+            <p className="text-xs sm:text-sm text-gray-300 mt-1">{t("saveConfigurationDescription")}</p>
           </div>
           <button
             onClick={onSave}
@@ -61,11 +61,11 @@ export default function SaveConfigurationSection({
   }
 
   return (
-    <section className="bg-white rounded-xl shadow-sm p-4 sm:p-6 border border-gray-100">
+    <section className="bg-slate-700 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-100">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base sm:text-lg font-bold text-black">{t("saveConfiguration")}</h2>
-          <p className="text-xs sm:text-sm text-gray-600 mt-1">{t("saveConfigurationDescription")}</p>
+          <h2 className="text-base sm:text-lg font-bold text-white">{t("saveConfiguration")}</h2>
+          <p className="text-xs sm:text-sm text-gray-300 mt-1">{t("saveConfigurationDescription")}</p>
         </div>
         <button
           onClick={onSave}

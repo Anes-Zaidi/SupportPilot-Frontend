@@ -37,7 +37,7 @@ export default function AceKyaLogo({
     default: {
       container: 'bg-gradient-to-br from-blue-600 to-cyan-600',
       icon: 'text-white',
-      text: 'text-gray-900',
+      text: 'text-gray-700',
       subtitle: 'text-gray-500'
     },
     white: {
@@ -47,10 +47,10 @@ export default function AceKyaLogo({
       subtitle: 'text-gray-200'
     },
     dark: {
-      container: 'bg-gray-800',
-      icon: 'text-blue-400',
-      text: 'text-gray-900',
-      subtitle: 'text-gray-600'
+      container: 'bg-gradient-to-br from-blue-600 to-cyan-600',
+      icon: 'text-white',
+      text: 'text-white',
+      subtitle: 'text-gray-300'
     }
   };
 

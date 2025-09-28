@@ -53,7 +53,7 @@ export const businessDetailsSchema = z.object({
     .email("Please enter a valid email address")
     .optional()
     .or(z.literal("")),
-  isOnlineOnly: z.boolean(),
+  isOnlineOnly: z.boolean().optional(),
   address: addressSchema.optional(),
 }).refine((data) => {
   // If not online only, address is required
@@ -88,14 +88,6 @@ export const validateBusinessDetails = (data: {
   identity: string;
   phone?: string;
   email?: string;
-  isOnlineOnly: boolean;
-  address?: {
-    street: string;
-    city: string;
-    state: string;
-    zipCode: string;
-    country: string;
-  };
 }) => {
   const errors: Record<string, string> = {};
   
@@ -105,8 +97,6 @@ export const validateBusinessDetails = (data: {
       identity: data.identity,
       phone: data.phone || undefined,
       email: data.email || undefined,
-      isOnlineOnly: data.isOnlineOnly,
-      address: data.address,
     });
   } catch (error) {
     if (error instanceof z.ZodError) {

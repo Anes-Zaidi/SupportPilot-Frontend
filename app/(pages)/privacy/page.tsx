@@ -2,11 +2,11 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaChevronDown, FaChevronUp, FaShieldAlt } from 'react-icons/fa';
+import { FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaChevronDown, FaChevronUp, FaShieldAlt, FaCheckCircle, FaClock, FaCreditCard } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
+import AceKyaLogo from '@/components/AceKyaLogo';
 
 const privacySections = [
   {
@@ -154,6 +154,31 @@ export default function PrivacyPage() {
     }
   };
 
+  // Scroll spy effect to update active section based on scroll position
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const sections = privacySections.map(section => ({
+        id: section.id,
+        element: document.getElementById(section.id),
+      }));
+
+      const scrollPosition = window.scrollY + 200; // Offset for better UX
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = sections[i];
+        if (section.element && section.element.offsetTop <= scrollPosition) {
+          setActiveSection(section.id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Call once to set initial state
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <>
       <Head>
@@ -168,180 +193,198 @@ export default function PrivacyPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-white via-cyan-50 to-blue-50">
-        {/* Header */}
-        <PageNavigation 
-          title="Privacy Policy"
-          subtitle="Your Privacy, Our Promise"
-          backUrl="/"
-          backText="Back to Home"
-        />
+      <div className="min-h-screen flex">
+        {/* Left Panel - Fixed Navigation */}
+        <div className="hidden lg:flex lg:w-1/3 bg-slate-950 flex-col gap-8 p-8 fixed left-0 top-0 h-screen overflow-y-auto scrollbar-hide ">
+          {/* Logo */}
+          <div className="flex items-center space-x-2">
+            <AceKyaLogo />
+          </div>
 
-        {/* Last Updated Info */}
-        <div className="bg-gray-50 border-b border-gray-200">
-          <div className="max-w-7xl mx-auto px-4 py-3">
-            <div className="flex items-center justify-between text-sm text-gray-500">
-              <nav className="flex items-center space-x-2">
-                <Link href="/" className="hover:text-blue-600 transition-colors">
-                  Home
-                </Link>
-                <span className="text-gray-400">/</span>
-                <span className="text-gray-900 font-medium">Privacy Policy</span>
-              </nav>
-              <div>
-                Last updated: December 2024
+          {/* Navigation */}
+          <div className="space-y-4">
+            <h2 className="text-white text-2xl font-bold mb-6">Privacy Policy</h2>
+            <nav className="space-y-2">
+              {privacySections.map((section) => (
+                <button
+                  key={section.id}
+                  onClick={() => scrollToSection(section.id)}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
+                    activeSection === section.id
+                      ? 'bg-blue-600 text-white shadow-lg transform scale-105'
+                      : 'text-slate-400 hover:bg-slate-800 hover:text-white hover:transform hover:scale-102'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <section.icon className="w-4 h-4" />
+                    <span className="font-medium">{section.title}</span>
+                  </div>
+                </button>
+              ))}
+            </nav>
+          </div>
+
+          {/* Progress Indicator */}
+          <div className="mt-auto">
+            <div className="bg-slate-800 rounded-lg p-4">
+              <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+                <span>Progress</span>
+                <span>{Math.round(((privacySections.findIndex(s => s.id === activeSection) + 1) / privacySections.length) * 100)}%</span>
+              </div>
+              <div className="w-full bg-slate-700 rounded-full h-2">
+                <div 
+                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                  style={{
+                    width: `${((privacySections.findIndex(s => s.id === activeSection) + 1) / privacySections.length) * 100}%`
+                  }}
+                ></div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 py-8 lg:py-12">
-          <div className="lg:grid lg:grid-cols-4 lg:gap-8">
+        {/* Right Panel - Privacy Content */}
+        <div className="w-full lg:w-2/3 lg:ml-[33.333333%] bg-slate-900 flex flex-col gap-5 p-8 lg:p-12 overflow-y-auto">
+          {/* Header */}
+          <div className="mb-8">
+            <nav className="flex items-center space-x-2 text-sm text-slate-400 mb-6">
+              <Link href="/" className="hover:text-blue-400 transition-colors">
+                Home
+              </Link>
+              <span className="text-slate-600">/</span>
+              <span className="text-white font-medium">Privacy Policy</span>
+            </nav>
             
-            {/* Table of Contents - Desktop Sidebar */}
-            <div className="hidden lg:block lg:col-span-1">
-              <div className="sticky top-24">
-                <div className="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
-                  <h3 className="text-lg font-bold text-gray-900 mb-4">Contents</h3>
-                  <nav className="space-y-2">
-                    {privacySections.map((section) => (
-                      <button
-                        key={section.id}
-                        onClick={() => scrollToSection(section.id)}
-                        className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                          activeSection === section.id
-                            ? 'bg-blue-100 text-blue-700 font-medium'
-                            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <section.icon className="w-4 h-4" />
-                          <span>{section.title}</span>
-                        </div>
-                      </button>
-                    ))}
-                  </nav>
-                </div>
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-full mb-6">
+                <FaShieldAlt className="w-4 h-4" />
+                PRIVACY POLICY
+              </div>
+              <h1 className="text-3xl font-bold text-white mb-4">
+                Your Privacy, <span className="text-blue-400">Our Promise</span>
+              </h1>
+              <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                We believe privacy should be simple and transparent. Here's exactly how we protect your data, 
+                what we do with it, and what we'll never do.
+              </p>
+              <div className="text-slate-500 text-sm mt-4">
+                Last updated: December 2024
               </div>
             </div>
+          </div>
 
-            {/* Main Content */}
-            <div className="lg:col-span-3">
-              
-              {/* Page Header */}
-              <div className="text-center mb-12">
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-700 text-sm font-medium rounded-full mb-6">
-                  <FaShieldAlt className="w-4 h-4" />
-                  PRIVACY POLICY
-                </div>
-                <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                  Your Privacy, <span className="text-blue-600">Our Promise</span>
-                </h1>
-                <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                  We believe privacy should be simple and transparent. Here's exactly how we protect your data, 
-                  what we do with it, and what we'll never do.
-                </p>
-              </div>
+          {/* Trust Badges */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaLock className="w-6 h-6 text-green-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">Bank-Level</div>
+              <div className="text-xs text-slate-400">Encryption</div>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaUserShield className="w-6 h-6 text-blue-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">GDPR</div>
+              <div className="text-xs text-slate-400">Compliant</div>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaDatabase className="w-6 h-6 text-purple-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">No Data</div>
+              <div className="text-xs text-slate-400">Selling</div>
+            </div>
+            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
+              <FaShieldAlt className="w-6 h-6 text-cyan-400 mx-auto mb-1" />
+              <div className="text-xs font-semibold text-white">SOC 2</div>
+              <div className="text-xs text-slate-400">Certified</div>
+            </div>
+          </div>          
 
-              {/* Trust Badges */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaLock className="w-8 h-8 text-green-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">Bank-Level</div>
-                  <div className="text-xs text-gray-600">Encryption</div>
-                </div>
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaUserShield className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">GDPR</div>
-                  <div className="text-xs text-gray-600">Compliant</div>
-                </div>
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaDatabase className="w-8 h-8 text-purple-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">No Data</div>
-                  <div className="text-xs text-gray-600">Selling</div>
-                </div>
-                <div className="bg-white rounded-xl p-4 text-center border border-gray-200 shadow-sm">
-                  <FaShieldAlt className="w-8 h-8 text-cyan-500 mx-auto mb-2" />
-                  <div className="text-sm font-semibold text-gray-900">SOC 2</div>
-                  <div className="text-xs text-gray-600">Certified</div>
-                </div>
-              </div>
-
-              {/* Privacy Sections */}
-              <div className="space-y-6">
-                {privacySections.map((section) => (
-                  <div key={section.id} id={section.id} className="scroll-mt-24">
-                    <div className="bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden">
-                      <button
-                        onClick={() => toggleSection(section.id)}
-                        className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-gray-50 transition-colors lg:cursor-default"
-                      >
-                        <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                            <section.icon className="w-6 h-6 text-blue-600" />
-                          </div>
-                          <h2 className="text-xl lg:text-2xl font-bold text-gray-900">
-                            {section.title}
-                          </h2>
-                        </div>
-                        <div className="lg:hidden">
-                          {expandedSections.has(section.id) ? (
-                            <FaChevronUp className="w-5 h-5 text-gray-400" />
-                          ) : (
-                            <FaChevronDown className="w-5 h-5 text-gray-400" />
-                          )}
-                        </div>
-                      </button>
-                      
-                      <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
-                        <div className="pl-16 lg:pl-0">
-                          <div className="prose prose-gray max-w-none text-gray-700 leading-relaxed">
-                            <ReactMarkdown 
-                              remarkPlugins={[remarkGfm]}
-                              components={{
-                                h2: ({children}) => <h2 className="text-lg font-bold text-gray-900 mt-6 mb-3">{children}</h2>,
-                                h3: ({children}) => <h3 className="text-base font-semibold text-gray-900 mt-4 mb-2">{children}</h3>,
-                                p: ({children}) => <p className="mb-3 leading-relaxed">{children}</p>,
-                                ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1">{children}</ul>,
-                                ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1">{children}</ol>,
-                                li: ({children}) => <li className="ml-2">{children}</li>,
-                                strong: ({children}) => <strong className="font-semibold text-gray-900">{children}</strong>,
-                              }}
-                            >
-                              {section.content}
-                            </ReactMarkdown>
-                          </div>
+          {/* Privacy Sections */}
+          <div className="space-y-6">
+            {privacySections.map((section, index) => (
+              <div key={section.id} id={section.id} className="scroll-mt-24">
+                <div className={`bg-slate-800 rounded-2xl border overflow-hidden transition-all duration-300 ${
+                  activeSection === section.id 
+                    ? 'border-blue-500 shadow-lg shadow-blue-500/20' 
+                    : 'border-slate-700'
+                }`}>
+                  <button
+                    onClick={() => toggleSection(section.id)}
+                    className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-slate-700 transition-colors lg:cursor-default"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
+                        activeSection === section.id 
+                          ? 'bg-blue-500 shadow-lg' 
+                          : 'bg-blue-600'
+                      }`}>
+                        <section.icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <h2 className={`text-xl lg:text-2xl font-bold transition-colors duration-300 ${
+                          activeSection === section.id ? 'text-blue-400' : 'text-white'
+                        }`}>
+                          {section.title}
+                        </h2>
+                        <div className="text-xs text-slate-400 mt-1">
+                          Section {index + 1} of {privacySections.length}
                         </div>
                       </div>
                     </div>
+                    <div className="lg:hidden">
+                      {expandedSections.has(section.id) ? (
+                        <FaChevronUp className="w-5 h-5 text-slate-400" />
+                      ) : (
+                        <FaChevronDown className="w-5 h-5 text-slate-400" />
+                      )}
+                    </div>
+                  </button>
+                  
+                  <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
+                    <div className="pl-16 lg:pl-0">
+                      <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed">
+                        <ReactMarkdown 
+                          remarkPlugins={[remarkGfm]}
+                          components={{
+                            h2: ({children}) => <h2 className="text-lg font-bold text-white mt-6 mb-3">{children}</h2>,
+                            h3: ({children}) => <h3 className="text-base font-semibold text-white mt-4 mb-2">{children}</h3>,
+                            p: ({children}) => <p className="mb-3 leading-relaxed text-slate-300">{children}</p>,
+                            ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1 text-slate-300">{children}</ul>,
+                            ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1 text-slate-300">{children}</ol>,
+                            li: ({children}) => <li className="ml-2">{children}</li>,
+                            strong: ({children}) => <strong className="font-semibold text-white">{children}</strong>,
+                          }}
+                        >
+                          {section.content}
+                        </ReactMarkdown>
+                      </div>
+                    </div>
                   </div>
-                ))}
-              </div>
-
-              {/* Bottom CTA */}
-              <div className="mt-16 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-8 text-center text-white">
-                <h3 className="text-2xl font-bold mb-4">
-                  Questions About Your Privacy?
-                </h3>
-                <p className="text-blue-100 mb-6 max-w-2xl mx-auto">
-                  Our privacy team is here to help. We respond to all privacy inquiries within 48 hours.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <a 
-                    href="mailto:privacy@acekya.ai"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-white text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-colors"
-                  >
-                    <FaEnvelope className="w-4 h-4" />
-                    Email Privacy Team
-                  </a>
-                  <Link 
-                    href="/"
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-blue-600 transition-colors"
-                  >
-                    Return to Home
-                  </Link>
                 </div>
               </div>
+            ))}
+          </div>
+
+          {/* Bottom CTA */}
+          <div className="mt-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 text-center text-white">
+            <h3 className="text-2xl font-bold mb-4">
+              Questions About Your Privacy?
+            </h3>
+            <p className="text-green-100 mb-6 max-w-2xl mx-auto">
+              Our privacy team is here to help. We respond to all privacy inquiries within 48 hours.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a 
+                href="mailto:privacy@acekya.ai"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-green-600 rounded-xl font-semibold hover:bg-green-50 transition-colors"
+              >
+                <FaEnvelope className="w-4 h-4" />
+                Email Privacy Team
+              </a>
+              <Link 
+                href="/"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors"
+              >
+                Return to Home
+              </Link>
             </div>
           </div>
         </div>

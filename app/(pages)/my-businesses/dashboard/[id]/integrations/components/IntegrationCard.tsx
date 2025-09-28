@@ -15,14 +15,14 @@ function getStatusBadge(status: string, isConnected: boolean) {
   switch (status) {
     case "available":
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 border border-blue-300">
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500 text-white border border-white">
           <Plug className="w-3 h-3 mr-1" />
           Available
         </span>
       );
     case "coming_soon":
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600 border border-gray-300">
+        <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-500 text-white border border-gray-300">
           <Clock className="w-3 h-3 mr-1" />
           Coming Soon
         </span>
@@ -53,7 +53,7 @@ export default function IntegrationCard({
 
   return (
     <Card
-      className={`transition-all duration-200 hover:shadow-lg ${
+      className={`bg-slate-700 transition-all duration-200 hover:shadow-lg ${
         isConnected ? "ring-2 ring-green-500 ring-opacity-20" : ""
       }`}
     >
@@ -70,8 +70,8 @@ export default function IntegrationCard({
               {integration.icon}
             </div>
             <div>
-              <CardTitle className="text-lg">{integration.name}</CardTitle>
-              <p className="text-sm text-gray-600 mt-1">
+              <CardTitle className="text-lg text-white">{integration.name}</CardTitle>
+              <p className="text-sm text-gray-300 mt-1">
                 {integration.description}
               </p>
             </div>
@@ -87,7 +87,7 @@ export default function IntegrationCard({
             </h4>
             <ul className="text-xs text-gray-600 space-y-1">
               {integration.features.map((feature, index) => (
-                <li key={index} className="flex items-center gap-2">
+                <li key={index} className="flex items-center gap-2 text-gray-300">
                   <CheckCircle className="w-3 h-3 text-green-500" />
                   {feature}
                 </li>
@@ -96,7 +96,7 @@ export default function IntegrationCard({
           </div>
 
           <div className="flex items-center justify-between pt-2 border-t">
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-gray-300">
               Setup time: {integration.setupTime}
             </span>
             <Button

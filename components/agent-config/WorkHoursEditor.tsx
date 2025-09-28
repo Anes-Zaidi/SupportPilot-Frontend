@@ -78,7 +78,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h3 className="text-base sm:text-lg font-semibold text-gray-900 flex items-center gap-2">
+        <h3 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
           <FaClock className="text-blue-600 w-4 h-4 sm:w-5 sm:h-5" />
           {t("workHours")}
         </h3>
@@ -93,10 +93,10 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
 
       {/* Add/Edit Form */}
       {showAddForm && (
-        <div className="bg-gray-50 rounded-lg p-3 sm:p-4 space-y-3">
+        <div className="bg-slate-700 rounded-lg p-3 sm:p-4 space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-white mb-1">
                 {t("day")}
               </label>
               <select
@@ -112,7 +112,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-white mb-1">
                 {t("openTime")}
               </label>
               <select
@@ -128,7 +128,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="block text-sm font-medium text-white mb-1">
                 {t("closeTime")}
               </label>
               <select
@@ -151,7 +151,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
                   onChange={(e) => setNewHours({ ...newHours, isOpen: e.target.checked })}
                   className="text-blue-600 focus:ring-blue-500"
                 />
-                <span className="text-sm text-gray-700">{t("open")}</span>
+                <span className="text-sm text-white">{t("open")}</span>
               </label>
             </div>
           </div>
@@ -177,19 +177,19 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
         {DAYS_OF_WEEK.map(day => {
           const workHour = workHours.find(wh => wh.day === day.value);
           return (
-            <div key={day.value} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-white border border-gray-200 rounded-lg gap-3">
+            <div key={day.value} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-slate-700 border border-slate-600 rounded-lg gap-3">
               <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <span className="font-medium text-gray-900 min-w-[80px] text-sm sm:text-base">{day.label}</span>
+                <span className="font-medium text-white min-w-[80px] text-sm sm:text-base">{day.label}</span>
                 {workHour ? (
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <span className={`text-xs sm:text-sm ${workHour.isOpen ? 'text-green-600' : 'text-red-600'}`}>
+                    <span className={`text-xs sm:text-sm ${workHour.isOpen ? 'text-green-500' : 'text-red-500'}`}>
                       {workHour.isOpen ? `${workHour.open} - ${workHour.close}` : t("closed")}
                     </span>
                     <button
                       onClick={() => toggleDayStatus(day.value)}
                       className={`px-2 py-1 text-xs rounded transition-colors ${
                         workHour.isOpen 
-                          ? 'bg-green-100 text-green-700 hover:bg-green-200' 
+                          ? 'bg-green-100 text-green-500 hover:bg-green-200' 
                           : 'bg-red-100 text-red-700 hover:bg-red-200'
                       }`}
                     >
@@ -197,7 +197,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
                     </button>
                   </div>
                 ) : (
-                  <span className="text-xs sm:text-sm text-gray-500">{t("notSet")}</span>
+                  <span className="text-xs sm:text-sm text-gray-300">{t("notSet")}</span>
                 )}
               </div>
               <div className="flex items-center gap-2 self-end sm:self-auto">

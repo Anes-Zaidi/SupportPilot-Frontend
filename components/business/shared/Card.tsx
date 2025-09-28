@@ -26,7 +26,7 @@ export default function Card({
     lg: "p-8"
   };
 
-  const baseClasses = "bg-white rounded-xl border border-gray-200 shadow-sm";
+  const baseClasses = "bg-slate-800 rounded-xl border border-slate-700 shadow-sm ";
   const hoverClasses = hover ? "hover:shadow-md transition-shadow duration-200" : "";
   const clickableClasses = onClick ? "cursor-pointer" : "";
   const disabledClasses = disabled ? "opacity-50 cursor-not-allowed" : "";

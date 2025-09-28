@@ -10,7 +10,9 @@ import {
   FaChartLine, 
   FaDollarSign,
   FaRobot,
-  FaClock
+  FaClock,
+  FaArrowUp,
+  FaArrowDown
 } from "react-icons/fa";
 import { Business, getBusinessById } from "@/app/lib/api";
 import { 
@@ -19,6 +21,7 @@ import {
   LoadingSpinner,
   StatsGrid
 } from "@/components/business";
+import ConversationsChart from "@/components/ConversationsChart";
 
 // Mock data generation functions
 function randomInt(min: number, max: number) {
@@ -58,58 +61,66 @@ export default function BusinessDashboard() {
   const stats = useMemo(() => [
     {
       title: "Total Conversations",
-      value: randomInt(1000, 5000).toLocaleString(),
+      value: "N/A",
       icon: <FaComments />,
-      trend: { value: randomFloat(5, 25), isPositive: true },
-      description: "This month"
+      trend: { value: 0, isPositive: true },
+      description: "No data currently"
     },
     {
       title: "Active Users",
-      value: randomInt(100, 500).toLocaleString(),
+      value: "N/A",
       icon: <FaUsers />,
-      trend: { value: randomFloat(2, 15), isPositive: true },
-      description: "Last 30 days"
+      trend: { value: 0, isPositive: true },
+      description: "No data currently"
     },
     {
       title: "Response Time",
-      value: `${randomFloat(1, 4)}s`,
+      value: "N/A",
       icon: <FaClock />,
-      trend: { value: randomFloat(5, 20), isPositive: false },
-      description: "Average"
+      trend: { value: 0, isPositive: true },
+      description: "No data currently"
     },
     {
       title: "AI Accuracy",
-      value: `${randomFloat(85, 98)}%`,
+      value: "N/A",
       icon: <FaRobot />,
-      trend: { value: randomFloat(2, 8), isPositive: true },
-      description: "Success rate"
+      trend: { value: 0, isPositive: true },
+      description: "No data currently"
     }
   ], []);
 
   const conversationStats = useMemo(() => [
     {
-      title: "New Today",
-      value: randomInt(10, 50),
-      icon: <FaComments />,
-      description: "Conversations started today"
-    },
-    {
-      title: "This Week",
-      value: randomInt(100, 300),
-      icon: <FaChartLine />,
-      description: "7-day total"
-    },
-    {
-      title: "This Month",
-      value: randomInt(400, 1200),
-      icon: <FaBusinessTime />,
-      description: "30-day total"
-    },
-    {
-      title: "Total Spend",
-      value: `$${randomFloat(100, 500)}`,
+      title: "Total Revenue",
+      value: "N/A",
       icon: <FaDollarSign />,
-      description: "This billing period"
+      trend: { value: 0, isPositive: true },
+      description: "No data currently",
+      subDescription: "No revenue data available"
+    },
+    {
+      title: "New Customers",
+      value: "N/A",
+      icon: <FaUsers />,
+      trend: { value: 0, isPositive: true },
+      description: "No data currently",
+      subDescription: "No customer data available"
+    },
+    {
+      title: "Active Accounts",
+      value: "N/A",
+      icon: <FaBusinessTime />,
+      trend: { value: 0, isPositive: true },
+      description: "No data currently",
+      subDescription: "No account data available"
+    },
+    {
+      title: "Growth Rate",
+      value: "N/A",
+      icon: <FaChartLine />,
+      trend: { value: 0, isPositive: true },
+      description: "No data currently",
+      subDescription: "No growth data available"
     }
   ], []);
 
@@ -141,12 +152,12 @@ export default function BusinessDashboard() {
         { label: "My Business", href: "/my-businesses" },
         { label: "Dashboard" }
       ]}
-      className="p-4 sm:p-6 lg:p-8"
+      className="p-4 sm:p-6 lg:p-8 bg-slate-950 min-h-screen"
     >
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Overview Stats */}
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">
+          <h2 className="text-xl font-semibold text-white mb-6">
             Performance Overview
           </h2>
           <StatsGrid stats={stats} />
@@ -154,95 +165,147 @@ export default function BusinessDashboard() {
 
         {/* Conversation Metrics */}
         <div>
-          <h2 className="text-xl font-semibold text-gray-900 mb-6">
+          <h2 className="text-xl font-semibold text-white mb-6">
             Conversation Metrics
           </h2>
-          <StatsGrid stats={conversationStats} />
-        </div>
-
-        {/* Charts Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Conversation Trends */}
-          <Card>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Conversation Trends
-            </h3>
-            <div className="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
-              <div className="text-center text-gray-500">
-                <FaChartLine className="w-8 h-8 mx-auto mb-2" />
-                <p className="text-sm">Chart visualization coming soon</p>
-              </div>
-            </div>
-          </Card>
-
-          {/* Top Intents */}
-          <Card>
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">
-              Popular Topics
-            </h3>
-            <div className="space-y-3">
-              {[
-                { label: "Pricing Questions", count: randomInt(50, 200), color: "bg-blue-500" },
-                { label: "Order Status", count: randomInt(40, 180), color: "bg-green-500" },
-                { label: "Product Info", count: randomInt(30, 120), color: "bg-purple-500" },
-                { label: "Support", count: randomInt(20, 100), color: "bg-orange-500" },
-                { label: "Returns", count: randomInt(10, 80), color: "bg-red-500" }
-              ].map((intent, index) => (
-                <div key={index} className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-3 h-3 rounded-full ${intent.color}`} />
-                    <span className="text-sm text-gray-900">{intent.label}</span>
-                  </div>
-                  <span className="text-sm font-medium text-gray-600">{intent.count}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {conversationStats.map((stat, index) => (
+              <div key={index} className="bg-slate-800 border border-slate-700 rounded-2xl p-6 relative">
+                {/* Trend Badge */}
+                <div className={`absolute top-4 right-4 flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
+                  stat.trend.isPositive 
+                    ? 'bg-green-600 text-white' 
+                    : 'bg-red-600 text-white'
+                }`}>
+                  {stat.trend.isPositive ? (
+                    <FaArrowUp className="w-2 h-2" />
+                  ) : (
+                    <FaArrowDown className="w-2 h-2" />
+                  )}
+                  {stat.trend.value.toFixed(1)}%
                 </div>
-              ))}
-            </div>
-          </Card>
-        </div>
-
-        {/* Recent Activity */}
-        <Card>
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">
-            Recent Activity
-          </h3>
-          <div className="space-y-3">
-            {[
-              { 
-                action: "New conversation started", 
-                time: "2 minutes ago", 
-                type: "conversation" 
-              },
-              { 
-                action: "AI response generated", 
-                time: "5 minutes ago", 
-                type: "ai" 
-              },
-              { 
-                action: "Customer inquiry resolved", 
-                time: "12 minutes ago", 
-                type: "success" 
-              },
-              { 
-                action: "Integration sync completed", 
-                time: "1 hour ago", 
-                type: "system" 
-              }
-            ].map((activity, index) => (
-              <div key={index} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
-                <div className={`w-2 h-2 rounded-full ${
-                  activity.type === 'conversation' ? 'bg-blue-500' :
-                  activity.type === 'ai' ? 'bg-purple-500' :
-                  activity.type === 'success' ? 'bg-green-500' :
-                  'bg-gray-500'
-                }`} />
-                <div className="flex-1">
-                  <p className="text-sm text-gray-900">{activity.action}</p>
-                  <p className="text-xs text-gray-500">{activity.time}</p>
+                
+                {/* Content */}
+                <div className="mb-4">
+                  <h3 className="text-white text-sm font-medium mb-1">{stat.title}</h3>
+                  <div className="text-2xl font-bold text-white">{stat.value}</div>
+                </div>
+                
+                {/* Description */}
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-sm">
+                    {stat.trend.isPositive ? (
+                      <FaArrowUp className="w-3 h-3 text-green-400" />
+                    ) : (
+                      <FaArrowDown className="w-3 h-3 text-red-400" />
+                    )}
+                    <span className="text-slate-400">{stat.description}</span>
+                  </div>
+                  <div className="text-slate-400 text-sm">{stat.subDescription}</div>
                 </div>
               </div>
             ))}
           </div>
-        </Card>
+        </div>
+
+        {/* Conversations Chart */}
+        <div>
+          <ConversationsChart />
+        </div>
+
+        {/* Charts Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          {/* Popular Topics */}
+          <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+            <h3 className="text-lg font-semibold text-white mb-6">
+              Popular Topics
+            </h3>
+            <div className="space-y-4">
+              {[
+                { label: "Pricing Questions", count: 0, color: "bg-blue-500" },
+                { label: "Order Status", count: 0, color: "bg-green-500" },
+                { label: "Product Info", count: 0, color: "bg-purple-500" },
+                { label: "Support", count: 0, color: "bg-orange-500" },
+                { label: "Returns", count: 0, color: "bg-red-500" }
+              ].map((intent, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-slate-700 rounded-lg">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-3 h-3 rounded-full ${intent.color}`} />
+                    <span className="text-sm text-white font-medium">{intent.label}</span>
+                  </div>
+                  <span className="text-sm font-bold text-slate-300">{intent.count}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Performance Insights */}
+          <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+            <h3 className="text-lg font-semibold text-white mb-6">
+              Performance Insights
+            </h3>
+            <div className="space-y-4">
+              {[
+                { 
+                  metric: "Response Time", 
+                  value: "N/A", 
+                  trend: "0%", 
+                  isPositive: true,
+                  description: "No data currently"
+                },
+                { 
+                  metric: "Resolution Rate", 
+                  value: "N/A", 
+                  trend: "0%", 
+                  isPositive: true,
+                  description: "No data currently"
+                },
+                { 
+                  metric: "Customer Satisfaction", 
+                  value: "N/A", 
+                  trend: "0%", 
+                  isPositive: true,
+                  description: "No data currently"
+                },
+                { 
+                  metric: "Escalation Rate", 
+                  value: "N/A", 
+                  trend: "0%", 
+                  isPositive: true,
+                  description: "No data currently"
+                }
+              ].map((insight, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-slate-700 rounded-lg">
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm text-white font-medium">{insight.metric}</span>
+                      <span className={`text-xs px-2 py-1 rounded-full ${
+                        insight.isPositive ? 'bg-green-600 text-white' : 'bg-red-600 text-white'
+                      }`}>
+                        {insight.trend}
+                      </span>
+                    </div>
+                    <div className="text-lg font-bold text-white">{insight.value}</div>
+                    <div className="text-xs text-slate-400">{insight.description}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Recent Activity */}
+        <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6">
+          <h3 className="text-lg font-semibold text-white mb-6">
+            Recent Activity
+          </h3>
+          <div className="space-y-3">
+            <div className="text-center py-8">
+              <p className="text-slate-400">No recent activity</p>
+              <p className="text-sm text-slate-500 mt-1">Activity will appear here once your AI assistant starts receiving conversations</p>
+            </div>
+          </div>
+        </div>
       </div>
     </BusinessLayout>
   );
