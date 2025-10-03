@@ -38,7 +38,7 @@ function LandingPageContent() {
       primaryColor: '#3b82f6',
       welcomeText: 'Hello! How can I help you?',
       suggestedQuestions: ['Why is having a copilot important for my business?', 'What is ecomcopilot?'],
-      apiToken: config.COPILOT_API_KEY,
+      apiToken: config.COPILOT_ANON_KEY,
       showPopups: true,
       popupMessages: ['Hello! How can I help you?', 'Are you curious to know how ecomcopilot works?', 'Let\'s see how you can build your own AI-Copilot - just like me 😎'],
       popupDelay: 40000,
@@ -55,7 +55,7 @@ function LandingPageContent() {
         
         </Head>
       <div className="flex flex-col min-h-screen bg-white">
-        <Header />
+        <Header variant="light" />
         <main className="flex-1">
           <Hero />
           <Features />

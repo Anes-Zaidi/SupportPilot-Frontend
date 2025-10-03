@@ -91,7 +91,7 @@ interface Config {
   MESSAGING_WEBHOOK_URL: string;
 
   // EcomCopilot API Token
-  COPILOT_API_KEY: string;
+  COPILOT_ANON_KEY: string;
 
   // Maximum storage for uploaded files
   MAX_FILE_UPLOAD_STORAGE_MB: number;
@@ -229,7 +229,7 @@ class ConfigManager {
       DISCORD_COMMUNITY_URL: "https://discord.gg/rBtTtgXQv2",
 
       // EcomCopilot API KEY
-      COPILOT_API_KEY: process.env.COPILOT_API_KEY || "",
+      COPILOT_ANON_KEY: process.env.NEXT_PUBLIC_COPILOT_ANON_KEY || "",
 
       // Maximum storage for uploaded files
       MAX_FILE_UPLOAD_STORAGE_MB: parseFloat(process.env.MAX_FILE_UPLOAD_STORAGE! || "2"),
@@ -343,7 +343,7 @@ export const {
   RESEND_API_KEY,
   SALT,
   DISCORD_COMMUNITY_URL,
-  COPILOT_API_KEY,
+  COPILOT_ANON_KEY,
 } = config;
 
 export default config;

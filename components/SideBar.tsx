@@ -270,7 +270,7 @@ export default function Sidebar({ onClose }: SidebarProps = {}) {
 
       {/* Footer */}
       <div className="sticky bottom-4 border-t border-slate-700">
-        <User />
+        <User  variant="dark"/>
       </div>
     </aside>
   );

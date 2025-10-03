@@ -2,9 +2,10 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaSearch, FaCalendar, FaClock, FaUser, FaArrowRight, FaTags } from 'react-icons/fa';
+import { FaSearch, FaCalendar, FaClock, FaUser, FaArrowRight, FaTags, FaRocket, FaEnvelope, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
+import AceKyaLogo from '@/components/AceKyaLogo';
 
 const blogCategories = [
   "All",
@@ -137,48 +138,49 @@ export default function BlogPage() {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-slate-950">
         {/* Header */}
         <PageNavigation 
           title="Blog"
           subtitle="AI Customer Service Insights"
           backUrl="/"
           backText="Back to Home"
+          variant="dark"
         />
 
         {/* Breadcrumb Navigation */}
-        <div className="bg-gray-50 border-b border-gray-200">
+        <div className="bg-slate-900 border-b border-slate-700">
           <div className="max-w-7xl mx-auto px-4 py-3">
-            <nav className="flex items-center space-x-2 text-sm text-gray-600">
-              <Link href="/" className="hover:text-blue-600 transition-colors">
+            <nav className="flex items-center space-x-2 text-sm text-slate-400">
+              <Link href="/" className="hover:text-blue-400 transition-colors">
                 Home
               </Link>
-              <span className="text-gray-400">/</span>
-              <span className="text-gray-900 font-medium">Blog</span>
+              <span className="text-slate-600">/</span>
+              <span className="text-white font-medium">Blog</span>
             </nav>
           </div>
         </div>
 
         {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
+        <section className="py-16 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900">
           <div className="max-w-6xl mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              AI Customer Service <span className="text-blue-600">Insights</span>
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
+              AI Customer Service <span className="text-blue-400">Insights</span>
             </h1>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+            <p className="text-xl text-slate-400 max-w-3xl mx-auto mb-8">
               Expert tips, strategies, and insights to help you leverage AI for better customer service 
               and accelerated business growth.
             </p>
 
             {/* Search Bar */}
             <div className="max-w-md mx-auto relative">
-              <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
               <input
                 type="text"
                 placeholder="Search articles..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full pl-12 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-slate-400"
               />
             </div>
           </div>
@@ -186,16 +188,16 @@ export default function BlogPage() {
 
         {/* Featured Posts */}
         {featuredPosts.length > 0 && (
-          <section className="py-16 bg-white">
+          <section className="py-16 bg-slate-900">
             <div className="max-w-6xl mx-auto px-4">
-              <h2 className="text-3xl font-bold text-gray-900 mb-12 text-center">
+              <h2 className="text-3xl font-bold text-white mb-12 text-center">
                 Featured Articles
               </h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {featuredPosts.map((post) => (
                   <Link key={post.id} href={`/blog/${post.id}`}>
-                    <article className="group bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                      <div className="aspect-video bg-gray-200 overflow-hidden relative">
+                    <article className="group bg-slate-800 rounded-2xl shadow-lg border border-slate-700 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+                      <div className="aspect-video bg-slate-700 overflow-hidden relative">
                         <img
                           src={post.image}
                           alt={post.imageAlt || post.title}
@@ -207,31 +209,31 @@ export default function BlogPage() {
                         />
                         {/* Image overlay with category */}
                         <div className="absolute top-3 left-3">
-                          <span className="px-2 py-1 bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 rounded-full">
+                          <span className="px-2 py-1 bg-blue-600 text-white text-xs font-medium rounded-full">
                             {post.category}
                           </span>
                         </div>
-                        {/* Image overlay with category */}
-                        <div className="absolute top-3 left-3">
-                          <span className="px-2 py-1 bg-white/90 backdrop-blur-sm text-xs font-medium text-gray-700 rounded-full">
-                            {post.category}
+                        {/* Featured badge */}
+                        <div className="absolute top-3 right-3">
+                          <span className="px-2 py-1 bg-green-600 text-white text-xs font-medium rounded-full">
+                            Featured
                           </span>
                         </div>
                       </div>
                       <div className="p-6">
                         <div className="flex items-center gap-2 mb-3">
-                          <span className="px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full">
+                          <span className="px-3 py-1 bg-blue-600 text-white text-sm font-medium rounded-full">
                             {post.category}
                           </span>
-                          <span className="text-sm text-gray-500">Featured</span>
+                          <span className="text-sm text-slate-400">Featured</span>
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
+                        <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
                           {post.title}
                         </h3>
-                        <p className="text-gray-600 mb-4 line-clamp-2">
+                        <p className="text-slate-400 mb-4 line-clamp-2">
                           {post.excerpt}
                         </p>
-                        <div className="flex items-center justify-between text-sm text-gray-500">
+                        <div className="flex items-center justify-between text-sm text-slate-500">
                           <div className="flex items-center gap-4">
                             <div className="flex items-center gap-1">
                               <FaUser className="w-3 h-3" />
@@ -257,7 +259,7 @@ export default function BlogPage() {
         )}
 
         {/* Categories Filter */}
-        <section className="py-8 bg-gray-50">
+        <section className="py-8 bg-slate-900">
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex flex-wrap gap-3 justify-center">
               {blogCategories.map((category) => (
@@ -267,7 +269,7 @@ export default function BlogPage() {
                   className={`px-4 py-2 rounded-full font-medium transition-colors ${
                     selectedCategory === category
                       ? 'bg-blue-600 text-white'
-                      : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600'
+                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
                   }`}
                 >
                   {category}
@@ -278,13 +280,13 @@ export default function BlogPage() {
         </section>
 
         {/* All Posts */}
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-slate-950">
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex items-center justify-between mb-12">
-              <h2 className="text-3xl font-bold text-gray-900">
+              <h2 className="text-3xl font-bold text-white">
                 {selectedCategory === "All" ? "All Articles" : selectedCategory}
               </h2>
-              <span className="text-gray-600">
+              <span className="text-slate-400">
                 {filteredPosts.length} article{filteredPosts.length !== 1 ? 's' : ''}
               </span>
             </div>
@@ -292,8 +294,8 @@ export default function BlogPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredPosts.map((post) => (
                 <Link key={post.id} href={`/blog/${post.id}`}>
-                  <article className="group bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                    <div className="aspect-video bg-gray-200 overflow-hidden relative">
+                  <article className="group bg-slate-800 rounded-2xl shadow-lg border border-slate-700 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+                    <div className="aspect-video bg-slate-700 overflow-hidden relative">
                       <img
                         src={post.image}
                         alt={post.imageAlt || post.title}
@@ -303,30 +305,35 @@ export default function BlogPage() {
                           target.src = `https://via.placeholder.com/600x300/3B82F6/FFFFFF?text=${encodeURIComponent(post.title)}`;
                         }}
                       />
-                    </div>
-                    <div className="p-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
+                      <div className="absolute top-3 left-3">
+                        <span className="px-2 py-1 bg-slate-800/90 backdrop-blur-sm text-white text-xs font-medium rounded-full">
                           {post.category}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
+                    </div>
+                    <div className="p-6">
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className="px-3 py-1 bg-slate-700 text-slate-300 text-sm font-medium rounded-full">
+                          {post.category}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-white mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">
                         {post.title}
                       </h3>
-                      <p className="text-gray-600 mb-4 text-sm line-clamp-3">
+                      <p className="text-slate-400 mb-4 text-sm line-clamp-3">
                         {post.excerpt}
                       </p>
                       <div className="flex items-center gap-2 mb-3">
-                        <FaTags className="w-3 h-3 text-gray-400" />
+                        <FaTags className="w-3 h-3 text-slate-500" />
                         <div className="flex flex-wrap gap-1">
                           {post.tags.slice(0, 2).map((tag) => (
-                            <span key={tag} className="px-2 py-1 bg-blue-50 text-blue-600 text-xs rounded">
+                            <span key={tag} className="px-2 py-1 bg-blue-600/20 text-blue-400 text-xs rounded">
                               {tag}
                             </span>
                           ))}
                         </div>
                       </div>
-                      <div className="flex items-center justify-between text-sm text-gray-500">
+                      <div className="flex items-center justify-between text-sm text-slate-500">
                         <div className="flex items-center gap-1">
                           <FaClock className="w-3 h-3" />
                           <span>{post.readTime}</span>
@@ -345,8 +352,8 @@ export default function BlogPage() {
             {filteredPosts.length === 0 && (
               <div className="text-center py-12">
                 <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No articles found</h3>
-                <p className="text-gray-600">Try adjusting your search or category filter.</p>
+                <h3 className="text-xl font-semibold text-white mb-2">No articles found</h3>
+                <p className="text-slate-400">Try adjusting your search or category filter.</p>
               </div>
             )}
           </div>

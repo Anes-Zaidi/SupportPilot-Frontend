@@ -184,7 +184,7 @@ export default function RequestDemoPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
-      <Header />
+      <Header variant="light" />
       <main className="flex-1">
         <section className="w-full py-20 bg-gradient-to-br from-cyan-50 via-blue-50 to-cyan-50">
           <div className="max-w-7xl mx-auto px-4">

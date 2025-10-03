@@ -133,7 +133,6 @@ export default function HowItWorks() {
       features: [
         t('howItWorks.steps.2.features.0'),
         t('howItWorks.steps.2.features.1'),
-        t('howItWorks.steps.2.features.2'),
         t('howItWorks.steps.2.features.3')
       ],
       icon: <Plug />,

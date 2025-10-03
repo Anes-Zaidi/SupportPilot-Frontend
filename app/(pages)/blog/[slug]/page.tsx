@@ -1,14 +1,15 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { FaCalendar, FaClock, FaUser, FaShare, FaTags, FaTwitter, FaLinkedin, FaFacebook } from 'react-icons/fa';
+import { FaCalendar, FaClock, FaUser, FaShare, FaTags, FaTwitter, FaLinkedin, FaFacebook, FaRocket, FaEnvelope, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
 import config from '@/app/core/config';
+import AceKyaLogo from '@/components/AceKyaLogo';
 
 // Define blog post type
 interface BlogPost {
@@ -387,14 +388,29 @@ export default function BlogPost({ params }: BlogPostPageProps) {
   const shareTitle = encodeURIComponent(post.title);
 
   return (
+    <>
+      <Head>
+        <title>{post.title} - {COMPANY_NAME} Blog</title>
+        <meta name="description" content={post.excerpt} />
+        <meta name="keywords" content={post.tags.join(', ')} />
+        <meta name="robots" content="index, follow" />
+        <meta property="og:title" content={post.title} />
+        <meta property="og:description" content={post.excerpt} />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content={shareUrl} />
+        {post.image && <meta property="og:image" content={post.image} />}
+        <link rel="canonical" href={shareUrl} />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+      </Head>
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-slate-950">
         {/* Header */}
         <PageNavigation 
           title="Blog Post"
           subtitle={post.title}
           backUrl="/blog"
           backText="Back to Blog"
+          variant="dark"
         />
 
         {/* Article */}
@@ -402,24 +418,24 @@ export default function BlogPost({ params }: BlogPostPageProps) {
           {/* Article Header */}
           <header className="mb-12">
             <div className="mb-6">
-              <span className="inline-flex items-center px-3 py-1 bg-blue-100 text-blue-700 text-sm font-medium rounded-full">
+              <span className="inline-flex items-center px-3 py-1 bg-blue-600 text-white text-sm font-medium rounded-full">
                 {post.category}
               </span>
             </div>
             
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
               {post.title}
             </h1>
             
-            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+            <p className="text-xl text-slate-400 mb-8 leading-relaxed">
               {post.excerpt}
             </p>
 
             {/* Article Meta */}
-            <div className="flex flex-wrap items-center gap-6 text-sm text-gray-500 mb-8">
+            <div className="flex flex-wrap items-center gap-6 text-sm text-slate-500 mb-8">
               <div className="flex items-center gap-2">
                 <FaUser className="w-4 h-4" />
-                <span className="font-medium">{post.author}</span>
+                <span className="font-medium text-white">{post.author}</span>
               </div>
               <div className="flex items-center gap-2">
                 <FaCalendar className="w-4 h-4" />
@@ -437,10 +453,10 @@ export default function BlogPost({ params }: BlogPostPageProps) {
 
             {/* Tags */}
             <div className="flex items-center gap-2 mb-8">
-              <FaTags className="w-4 h-4 text-gray-400" />
+              <FaTags className="w-4 h-4 text-slate-500" />
               <div className="flex flex-wrap gap-2">
                 {post.tags.map((tag: string) => (
-                  <span key={tag} className="px-3 py-1 bg-gray-100 text-gray-700 text-sm rounded-full">
+                  <span key={tag} className="px-3 py-1 bg-slate-800 text-slate-300 text-sm rounded-full border border-slate-700">
                     {tag}
                   </span>
                 ))}
@@ -448,8 +464,8 @@ export default function BlogPost({ params }: BlogPostPageProps) {
             </div>
 
             {/* Share Buttons */}
-            <div className="flex items-center gap-4 pt-6 border-t border-gray-200">
-              <span className="text-sm font-medium text-gray-700 flex items-center gap-2">
+            <div className="flex items-center gap-4 pt-6 border-t border-slate-700">
+              <span className="text-sm font-medium text-slate-300 flex items-center gap-2">
                 <FaShare className="w-4 h-4" />
                 Share:
               </span>
@@ -458,7 +474,7 @@ export default function BlogPost({ params }: BlogPostPageProps) {
                   href={`https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors"
+                  className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 >
                   <FaTwitter className="w-4 h-4" />
                 </a>
@@ -466,7 +482,7 @@ export default function BlogPost({ params }: BlogPostPageProps) {
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors"
+                  className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 >
                   <FaLinkedin className="w-4 h-4" />
                 </a>
@@ -474,7 +490,7 @@ export default function BlogPost({ params }: BlogPostPageProps) {
                   href={`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 transition-colors"
+                  className="p-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
                 >
                   <FaFacebook className="w-4 h-4" />
                 </a>
@@ -485,7 +501,7 @@ export default function BlogPost({ params }: BlogPostPageProps) {
           {/* Hero Image */}
           {post.image && (
             <div className="mb-12">
-              <div className="relative w-full h-64 md:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-lg">
+              <div className="relative w-full h-64 md:h-80 lg:h-96 rounded-2xl overflow-hidden shadow-lg border border-slate-700">
                 <img
                   src={post.image}
                   alt={post.imageAlt || post.title}
@@ -502,23 +518,23 @@ export default function BlogPost({ params }: BlogPostPageProps) {
           )}
 
           {/* Article Content */}
-          <div className="prose prose-lg max-w-none">
+          <div className="prose prose-invert max-w-none">
             <ReactMarkdown 
               remarkPlugins={[remarkGfm]}
               components={{
-                h1: ({children}) => <h1 className="text-3xl font-bold text-gray-900 mt-8 mb-4">{children}</h1>,
-                h2: ({children}) => <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">{children}</h2>,
-                h3: ({children}) => <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">{children}</h3>,
-                h4: ({children}) => <h4 className="text-lg font-semibold text-gray-900 mt-4 mb-2">{children}</h4>,
-                p: ({children}) => <p className="mb-4 leading-relaxed">{children}</p>,
-                ul: ({children}) => <ul className="list-disc list-inside mb-4 space-y-1">{children}</ul>,
-                ol: ({children}) => <ol className="list-decimal list-inside mb-4 space-y-1">{children}</ol>,
+                h1: ({children}) => <h1 className="text-3xl font-bold text-white mt-8 mb-4">{children}</h1>,
+                h2: ({children}) => <h2 className="text-2xl font-bold text-white mt-8 mb-4">{children}</h2>,
+                h3: ({children}) => <h3 className="text-xl font-bold text-white mt-6 mb-3">{children}</h3>,
+                h4: ({children}) => <h4 className="text-lg font-semibold text-white mt-4 mb-2">{children}</h4>,
+                p: ({children}) => <p className="mb-4 leading-relaxed text-slate-300">{children}</p>,
+                ul: ({children}) => <ul className="list-disc list-inside mb-4 space-y-1 text-slate-300">{children}</ul>,
+                ol: ({children}) => <ol className="list-decimal list-inside mb-4 space-y-1 text-slate-300">{children}</ol>,
                 li: ({children}) => <li className="ml-4">{children}</li>,
-                strong: ({children}) => <strong className="font-semibold text-gray-900">{children}</strong>,
-                em: ({children}) => <em className="italic">{children}</em>,
-                blockquote: ({children}) => <blockquote className="border-l-4 border-blue-500 pl-4 italic text-gray-600 mb-4">{children}</blockquote>,
-                code: ({children}) => <code className="bg-gray-100 px-2 py-1 rounded text-sm font-mono">{children}</code>,
-                pre: ({children}) => <pre className="bg-gray-100 p-4 rounded-lg overflow-x-auto mb-4">{children}</pre>,
+                strong: ({children}) => <strong className="font-semibold text-white">{children}</strong>,
+                em: ({children}) => <em className="italic text-slate-200">{children}</em>,
+                blockquote: ({children}) => <blockquote className="border-l-4 border-blue-500 pl-4 italic text-slate-300 mb-4 bg-slate-800 py-2 rounded-r-lg">{children}</blockquote>,
+                code: ({children}) => <code className="bg-slate-800 px-2 py-1 rounded text-sm font-mono text-blue-400">{children}</code>,
+                pre: ({children}) => <pre className="bg-slate-800 p-4 rounded-lg overflow-x-auto mb-4 text-slate-300">{children}</pre>,
               }}
             >
               {post.content}
@@ -552,5 +568,6 @@ export default function BlogPost({ params }: BlogPostPageProps) {
           </div>
         </section>
       </div>
+    </>
   );
 }

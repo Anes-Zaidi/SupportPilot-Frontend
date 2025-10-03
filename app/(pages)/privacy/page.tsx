@@ -2,11 +2,12 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaChevronDown, FaChevronUp, FaShieldAlt, FaCheckCircle, FaClock, FaCreditCard } from 'react-icons/fa';
+import { FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaRocket, FaChevronDown, FaChevronUp, FaShieldAlt, FaCheckCircle, FaClock, FaCreditCard } from 'react-icons/fa';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COMPANY_NAME } from '@/app/core/constants';
 import AceKyaLogo from '@/components/AceKyaLogo';
+import BottomCTA from '@/components/BottomCTA';
 
 const privacySections = [
   {
@@ -189,7 +190,7 @@ export default function PrivacyPage() {
         <meta property="og:title" content="Privacy Policy - {COMPANY_NAME}" />
         <meta property="og:description" content="Transparent privacy practices. We protect your data with bank-level security and never sell your information." />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://acekya.ai/privacy" />
+        <link rel="canonical" href="https://ecomcopilot.net/privacy" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -198,7 +199,7 @@ export default function PrivacyPage() {
         <div className="hidden lg:flex lg:w-1/3 bg-slate-950 flex-col gap-8 p-8 fixed left-0 top-0 h-screen overflow-y-auto scrollbar-hide ">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <AceKyaLogo />
+            <AceKyaLogo variant='dark'/>
           </div>
 
           {/* Navigation */}
@@ -364,29 +365,21 @@ export default function PrivacyPage() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 text-center text-white">
-            <h3 className="text-2xl font-bold mb-4">
-              Questions About Your Privacy?
-            </h3>
-            <p className="text-green-100 mb-6 max-w-2xl mx-auto">
-              Our privacy team is here to help. We respond to all privacy inquiries within 48 hours.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="mailto:privacy@acekya.ai"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-green-600 rounded-xl font-semibold hover:bg-green-50 transition-colors"
-              >
-                <FaEnvelope className="w-4 h-4" />
-                Email Privacy Team
-              </a>
-              <Link 
-                href="/"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors"
-              >
-                Return to Home
-              </Link>
-            </div>
-          </div>
+          <BottomCTA
+            title="Questions About Your Privacy?"
+            description="Our privacy team is here to help. We respond to all privacy inquiries within 48 hours."
+            primaryButton={{
+              text: "Ask Our Support Team",
+              href: "mailto:support@ecomcopilot.net",
+              icon: <FaEnvelope className="w-4 h-4" />,
+              variant: "email"
+            }}
+            secondaryButton={{
+              text: "Get Started Now",
+              href: "/signup",
+              icon: <FaRocket className="w-4 h-4" />
+            }}
+          />
         </div>
       </div>
     </>

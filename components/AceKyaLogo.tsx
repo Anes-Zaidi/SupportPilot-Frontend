@@ -4,7 +4,7 @@ import { COMPANY_NAME } from '@/app/core/constants';
 interface AceKyaLogoProps {
   size?: 'sm' | 'md' | 'lg';
   showText?: boolean;
-  variant?: 'default' | 'white' | 'dark';
+  variant?: 'default' | 'light' | 'dark';
 }
 
 export default function AceKyaLogo({ 
@@ -40,7 +40,7 @@ export default function AceKyaLogo({
       text: 'text-gray-700',
       subtitle: 'text-gray-500'
     },
-    white: {
+    light: {
       container: 'bg-white shadow-lg',
       icon: 'text-blue-600',
       text: 'text-white',

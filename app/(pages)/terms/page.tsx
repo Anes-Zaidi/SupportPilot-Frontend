@@ -6,8 +6,9 @@ import { FaHandshake, FaRocket, FaUsers, FaCreditCard, FaShieldAlt, FaGavel, FaE
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import PageNavigation from '@/components/PageNavigation';
-import { COMPANY_NAME, ALWAYS_AVAILABLE, RESPONSE_TIME_DISPLAY } from '@/app/core/constants';
+import { COMPANY_NAME } from '@/app/core/constants';
 import AceKyaLogo from '@/components/AceKyaLogo';
+import BottomCTA from '@/components/BottomCTA';
 
 const termsSections = [
   {
@@ -34,13 +35,13 @@ const termsSections = [
 - Multi-channel conversation management (WhatsApp, Facebook, Instagram, etc.)
 - Order tracking and management integration
 - Analytics and reporting dashboard
-- {ALWAYS_AVAILABLE} service availability
+- 24/7 service availability
 - Customer support from our team
 
 ## Service Levels:
 - 99.9% uptime guarantee (excludes scheduled maintenance)
-- Average response time under {RESPONSE_TIME_DISPLAY}
-- {ALWAYS_AVAILABLE} AI service availability
+- Average response time under 3 seconds
+- 24/7 AI service availability
 - Human support during business hours (9 AM - 6 PM EST)`
   },
   {
@@ -145,7 +146,7 @@ const termsSections = [
 - Some features may have usage limits based on your plan
 
 ## Support Availability:
-- AI service operates {ALWAYS_AVAILABLE}
+- AI service operates 24/7
 - Human customer support: Monday-Friday, 9 AM - 6 PM EST
 - Emergency support available for critical issues
 - Response time: Within 24 hours for standard issues, 4 hours for urgent issues`
@@ -252,21 +253,9 @@ const termsSections = [
 - You can update your communication preferences anytime
 
 ## How to Contact Us:
-**General Support:** support@acekya.ai  
-**Legal/Terms Questions:** legal@acekya.ai  
-**Privacy Concerns:** privacy@acekya.ai  
-**Billing Issues:** billing@acekya.ai
+**E-mail:** support@ecomcopilot.net,
+**WhatsApp:** +213550133725
 
-## Mailing Address:
-${COMPANY_NAME} Legal Department  
-[Your Business Address]  
-[City, State, ZIP Code]
-
-## Response Times:
-- General inquiries: Within 24 hours
-- Billing issues: Within 12 hours
-- Legal matters: Within 48 hours
-- Emergency issues: Within 4 hours
 
 We're here to help and want to make sure you have a great experience with ${COMPANY_NAME}!`
   }
@@ -329,7 +318,7 @@ export default function TermsPage() {
         <meta property="og:title" content="Terms of Service - {COMPANY_NAME}" />
         <meta property="og:description" content="Fair and transparent terms for our AI customer service platform. Cancel anytime with 30 days notice." />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://acekya.ai/terms" />
+        <link rel="canonical" href="https://ecomcopilot.net/terms" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -338,7 +327,7 @@ export default function TermsPage() {
         <div className="hidden lg:flex lg:w-1/3 bg-slate-950 flex-col gap-8 p-8 fixed left-0 top-0 h-screen overflow-y-auto scrollbar-hide ">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <AceKyaLogo />
+            <AceKyaLogo variant="dark" />
           </div>
 
           {/* Navigation */}
@@ -504,30 +493,21 @@ export default function TermsPage() {
           </div>
 
           {/* Bottom CTA */}
-          <div className="mt-16 bg-gradient-to-r from-green-600 to-blue-600 rounded-2xl p-8 text-center text-white">
-            <h3 className="text-2xl font-bold mb-4">
-              Questions About Our Terms?
-            </h3>
-            <p className="text-green-100 mb-6 max-w-2xl mx-auto">
-              We're here to help clarify anything. Our team responds to all inquiries within 24 hours.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a 
-                href="mailto:support@ecomcopilot.net"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-white text-green-600 rounded-xl font-semibold hover:bg-green-50 transition-colors"
-              >
-                <FaEnvelope className="w-4 h-4" />
-                Ask Legal Team
-              </a>
-              <Link 
-                href="/signup"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-transparent border-2 border-white text-white rounded-xl font-semibold hover:bg-white hover:text-green-600 transition-colors"
-              >
-                <FaRocket className="w-4 h-4" />
-                Get Started Now
-              </Link>
-            </div>
-          </div>
+          <BottomCTA
+            title="You need further assistance?"
+            description="Our team is here to help clarify anything. We respond to all inquiries within 24 hours."
+            primaryButton={{
+              text: "Ask Our Support Team",
+              href: "mailto:support@ecomcopilot.net",
+              icon: <FaEnvelope className="w-4 h-4" />,
+              variant: "email"
+            }}
+            secondaryButton={{
+              text: "Get Started Now",
+              href: "/signup",
+              icon: <FaRocket className="w-4 h-4" />
+            }}
+          />
         </div>
       </div>
     </>
