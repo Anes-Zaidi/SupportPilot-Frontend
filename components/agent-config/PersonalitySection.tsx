@@ -17,7 +17,7 @@ export default function PersonalitySection({
   isMobile = false 
 }: PersonalitySectionProps) {
   const selectedCount = selectedPersonalities.length;
-  const maxSelections = 3;
+  const maxSelections = 1;
 
   const renderPersonalityIcon = (iconName: string) => {
     const iconClasses = "w-4 h-4 sm:w-5 sm:h-5";

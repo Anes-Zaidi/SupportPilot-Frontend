@@ -3,48 +3,38 @@ const routes = {
   login: '/signup',
   signup: '/signup',
   myBusinesses: '/my-businesses',
-  DashboardId(id:string): string {return `/my-businesses/dashboard/${id}`},
+  DashboardId(business_id:string): string {return `/dashboard/${business_id}/copilots`},
 
   // Knowledge Base
-  KnowledgeBase(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base`},
-  KnowledgeBaseFiles(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/files`},
-  KnowledgeBaseText(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/text`},
-  KnowledgeBaseWebsite(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/website`},
-  KnowledgeBaseFAQ(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/faq`},
-  KnowledgeBaseNotion(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/notion`},
-  KnowledgeBaseDiscrepancies(id:string): string {return `/my-businesses/dashboard/${id}/knowledge-base/discrepancies`},
+  KnowledgeBase(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base`},
+  KnowledgeBaseFiles(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base/files`},
+  KnowledgeBaseText(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base/text`},
+  KnowledgeBaseWebsite(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base/website`},
+  KnowledgeBaseFAQ(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base/faq`},
+  KnowledgeBaseNotion(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base/notion`},
+  KnowledgeBaseDiscrepancies(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/knowledge-base/discrepancies`},
 
   // Ecommerce Integrations
-  Integrations(id:string): string {return `/my-businesses/dashboard/${id}/integrations`},
-  IntegrationsEcommerce(id:string): string {return `/my-businesses/dashboard/${id}/integrations/ecommerce`},
-  IntegrationsEcommerceShopify(id:string): string {return `/my-businesses/dashboard/${id}/integrations/ecommerce/shopify`},
-  IntegrationsEcommerceWooCommerce(id:string): string {return `/my-businesses/dashboard/${id}/integrations/ecommerce/woocommerce`},
-  IntegrationsEcommerceYouCan(id:string): string {return `/my-businesses/dashboard/${id}/integrations/ecommerce/youcan`},
-
-  // Social Integrations
-  IntegrationsSocial(id:string): string {return `/my-businesses/dashboard/${id}/integrations/social`},
-  IntegrationsSocialFacebook(id:string): string {return `/my-businesses/dashboard/${id}/integrations/social/facebook`},
-  IntegrationsSocialInstagram(id:string): string {return `/my-businesses/dashboard/${id}/integrations/social/instagram`},
-  IntegrationsSocialWhatsapp(id:string): string {return `/my-businesses/dashboard/${id}/integrations/social/whatsapp`},
-
-  // Actions
-  ActionsWebhooks(id:string): string {return `/my-businesses/dashboard/${id}/actions/webhooks`},
-  ActionsApi(id:string): string {return `/my-businesses/dashboard/${id}/actions/api`},
+  Integrations(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/integrations`},
+  IntegrationsEcommerce(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/integrations/ecommerce`},
+  IntegrationsEcommerceShopify(business_id:string, copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/integrations/ecommerce/shopify`},
+  IntegrationsEcommerceWooCommerce(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/integrations/ecommerce/woocommerce`},
+  IntegrationsEcommerceYouCan(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/integrations/ecommerce/youcan`},
 
   // Deploy
-  Deploy(id:string): string {return `/my-businesses/dashboard/${id}/deploy`},
+  Deploy(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/deploy`},
 
   // Platforms
-  Platforms(id:string): string {return `/my-businesses/dashboard/${id}/platforms`},
+  Platforms(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/platforms`},
 
   // Agent Settings
-  AgentSettings(id:string): string {return `/my-businesses/dashboard/${id}/agent-settings`},
+  AgentSettings(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/agent-settings`},
 
   // API Keys
-  ApiKeys(id:string): string {return `/my-businesses/dashboard/${id}/api-keys`},
+  ApiKeys(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/api-keys`},
 
   // Domains
-  Domains(id:string): string {return `/my-businesses/dashboard/${id}/domains`},
+  Domains(business_id:string , copilot_id:string): string {return `/dashboard/${business_id}/copilots/${copilot_id}/domains`},
 }
 
 export default routes;

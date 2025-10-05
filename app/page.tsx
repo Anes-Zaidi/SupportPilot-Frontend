@@ -20,6 +20,7 @@ declare global {
       primaryColor: string;
       welcomeText: string;
       suggestedQuestions: string[];
+      copilotId: string;
       apiToken: string;
       showPopups: boolean;
       popupMessages: string[];
@@ -37,6 +38,7 @@ function LandingPageContent() {
     window.ecomCopilotConfig = {
       primaryColor: '#3b82f6',
       welcomeText: 'Hello! How can I help you?',
+      copilotId: '9',	
       suggestedQuestions: ['Why is having a copilot important for my business?', 'What is ecomcopilot?'],
       apiToken: config.COPILOT_ANON_KEY,
       showPopups: true,

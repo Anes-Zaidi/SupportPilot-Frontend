@@ -7,14 +7,12 @@ import { useEffect, useState, useCallback } from "react";
 import { Session } from "@supabase/supabase-js";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { 
-  FaUser, 
   FaChartLine, 
-  FaCog, 
   FaSignOutAlt, 
   FaUserCircle, 
-  FaBuilding,
   FaQuestionCircle,
-  FaChevronDown
+  FaChevronDown,
+  FaShieldAlt
 } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -26,6 +24,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import routes from "@/app/lib/routes";
 
 interface UserMenuProps {
   variant?: 'light' | 'dark';
@@ -33,16 +32,15 @@ interface UserMenuProps {
 
 function User({ variant = 'light' }: UserMenuProps) {
   const [session, setSession] = useState<Session | null>(null);
-  const [hasBetaAccess, setHasBetaAccess] = useState(false);
-  const [isLoadingBetaAccess, setIsLoadingBetaAccess] = useState(true);
   const [businessID, setBusinessID] = useState<string | null>(null);
+  const [copilotID, setCopilotID] = useState<string | null>(null);
   const { t } = useTranslation('user_menu');
 
   useEffect(() => {
     const fetchSession = async () => {
       const session = await getSession();
       setSession(session);
-      
+
       if (session?.user?.id) {
         const { data: business, error } = await PublicSupabaseClient
           .from('business')
@@ -50,25 +48,8 @@ function User({ variant = 'light' }: UserMenuProps) {
           .eq('author_id', session.user.id)
           .single();
         setBusinessID(business?.id || null);
-        // Check beta access status
-        try {
-          const { data: profile, error } = await PublicSupabaseClient
-            .from('profile')
-            .select('beta_access_granted')
-            .eq('id', session.user.id)
-            .single();
-          
-          if (!error && profile) {
-            setHasBetaAccess(profile.beta_access_granted || false);
-          }
-        } catch (error) {
-          console.error('Error checking beta access:', error);
-        } finally {
-          setIsLoadingBetaAccess(false);
-        }
-      } else {
-        setIsLoadingBetaAccess(false);
       }
+      
     };
     fetchSession();
   }, []);
@@ -160,7 +141,7 @@ function User({ variant = 'light' }: UserMenuProps) {
                 <>
                   <DropdownMenuItem asChild>
                     <Link 
-                      href={`/my-businesses/dashboard/${businessID}`} 
+                      href={routes.DashboardId(businessID || '')} 
                       className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
                         variant === 'dark'
                           ? 'text-slate-300 hover:bg-slate-700 hover:text-green-400'
@@ -184,7 +165,7 @@ function User({ variant = 'light' }: UserMenuProps) {
 
                   <DropdownMenuItem asChild>
                     <Link 
-                      href="/help" 
+                      href="/about" 
                       className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
                         variant === 'dark'
                           ? 'text-slate-300 hover:bg-slate-700 hover:text-cyan-400'
@@ -197,13 +178,37 @@ function User({ variant = 'light' }: UserMenuProps) {
                         }`} />
                       </div>
                       <div>
-                        <div className="font-medium">Help & Support</div>
+                        <div className="font-medium">About</div>
                         <div className={`text-xs ${
                           variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                        }`}>Get assistance</div>
+                        }`}>Learn more about us</div>
                       </div>
                     </Link>
                   </DropdownMenuItem>
+
+
+                  <DropdownMenuItem asChild>
+                    <Link 
+                      href="/privacy" 
+                      className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
+                        variant === 'dark'
+                          ? 'text-slate-300 hover:bg-slate-700 hover:text-cyan-400'
+                          : 'text-gray-700 hover:bg-cyan-50 hover:text-cyan-700'
+                      }`}
+                    >
+                      <div className="w-5 h-5  flex items-center justify-center transition-colors">
+                        <FaShieldAlt className={`w-4 h-4 ${
+                          variant === 'dark' ? 'text-cyan-400' : 'text-cyan-600'
+                        }`} />
+                      </div>  
+                      <div>
+                        <div className="font-medium">Privacy</div>
+                        <div className={`text-xs ${
+                          variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
+                        }`}>Learn more about our privacy policy</div>
+                      </div>
+                    </Link>
+                  </DropdownMenuItem>                  
 
                   {/* Divider - Only show if there are beta menu items */}
                   <DropdownMenuSeparator />

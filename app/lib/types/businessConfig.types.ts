@@ -10,12 +10,9 @@ export interface WorkHours {
   
   export interface AgentConfig {
     personality?: string[];
-    communicationStyle?: string;
-    greetingStyle?: string;
-    closingStyle?: string;
     copilotName?: string;
-    culturalContext?: string;
     languagePreference?: string;
+    taskDescription?: string;
     useEmojis?: boolean;
     isActive?: boolean;
     rules?: string[];

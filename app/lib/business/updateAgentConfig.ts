@@ -345,10 +345,7 @@ export async function updateCopilotConfigToDB(
       business_id: bId,
       personalities: config.personality || null,
       rules: config.rules || null,
-      copilot_name: config.copilotName || null,
-      greeting_style: config.greetingStyle || null,
-      closing_style: config.closingStyle || null,
-      cultural_context: config.culturalContext || null,
+      name: config.copilotName || null,
       language_preference: config.languagePreference || null,
       use_emojis: config.useEmojis || null,
     };
