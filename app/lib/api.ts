@@ -328,7 +328,7 @@ export const getCopilotConfig = async (copilotId: string): Promise<ApiResponseTy
       .from("copilot_config")
       .select("*")
       .eq("id", parseInt(copilotId))
-      .single();
+      .maybeSingle();
 
     if (configError) {
       console.error('Failed to fetch copilot config:', configError);

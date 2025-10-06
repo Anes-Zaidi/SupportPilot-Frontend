@@ -18,6 +18,7 @@ export interface ApiKey {
   key_hash: string;
   permissions: string[];
   status: 'active' | 'inactive' | 'deleted';
+  type: 'anon' | 'private';
   created_at: string;
   last_used?: string;
 }
@@ -25,6 +26,7 @@ export interface ApiKey {
 export interface CreateApiKeyRequest {
   name: string;
   permissions: string[];
+  type: 'anon' | 'private';
 }
 
 // POST - Generate a new API key
@@ -59,15 +61,17 @@ async function createApiKey(
     businessLogger.info('Creating new API key', { businessId, userId: userId });
     businessLogger.debug('Request body received', { name: body.name, permissionsCount: body.permissions?.length });
 
-    if (!body.name || !body.permissions || body.permissions.length === 0 || !businessId) {
+    if (!body.name || !body.permissions || body.permissions.length === 0 || !businessId || !body.type) {
       businessLogger.warn('Invalid request parameters', { 
         hasName: !!body.name, 
         hasPermissions: !!body.permissions, 
         permissionsLength: body.permissions?.length,
-        hasBusinessId: !!businessId 
+        hasBusinessId: !!businessId,
+        hasType: !!body.type,
+        type: body.type
       });
       return NextResponse.json(
-        { error: 'Name and permissions are required' },
+        { error: 'Name, permissions, and type are required' },
         { status: 400 }
       );
     }
@@ -99,6 +103,7 @@ async function createApiKey(
       encrypted_key: encryptedKey, // Store double-encrypted key
       business_id: businessId,
       permissions: body.permissions,
+      type: body.type,
       status: 'active',
       created_by: userId,
       created_at: new Date().toISOString(),
@@ -152,6 +157,7 @@ async function createApiKey(
       key_preview: `ecom_${'•'.repeat(20)}...${keyHash.substring(0, 4)}`,
       key_hash: keyHash,
       permissions: body.permissions,
+      type: body.type,
       status: 'active',
       created_at: data.created_at,
     };
@@ -257,6 +263,7 @@ async function getApiKeys(
         key_preview: `ecom_${'•'.repeat(20)}...${row.key_hash.substring(0, 4)}`,
         key_hash: row.key_hash,
         permissions: row.permissions || [],
+        type: row.type || 'private', // Default to private if type is not specified
         status: row.status,
         created_at: row.created_at,
         last_used: row.last_used,

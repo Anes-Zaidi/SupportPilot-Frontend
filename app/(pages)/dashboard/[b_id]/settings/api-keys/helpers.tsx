@@ -10,6 +10,7 @@ export interface ApiKey {
     lastUsed?: string;
     permissions: string[];
     status: 'active' | 'inactive' | 'expired';
+    type: 'anon' | 'private';
   }
 
 export const fetchApiKeys = async (business_id: string, user_id : string, setApiKeys: (keys: ApiKey[]) => void, setIsLoading: (loading: boolean) => void) => {
@@ -32,7 +33,8 @@ export const fetchApiKeys = async (business_id: string, user_id : string, setApi
         createdAt: key.created_at,
         lastUsed: key.last_used,
         permissions: key.permissions,
-        status: key.status
+        status: key.status,
+        type: key.type 
       }));
       
       setApiKeys(transformedKeys);
@@ -100,15 +102,32 @@ export const fetchApiKeys = async (business_id: string, user_id : string, setApi
     }
   };
 
+  export const getTypeColor = (type: string) => {
+    switch (type) {
+      case 'anon': return 'text-blue-600 bg-blue-100';
+      case 'private': return 'text-purple-600 bg-purple-100';
+      default: return 'text-gray-600 bg-gray-100';
+    }
+  };
 
-  export const handleCreateKey = async (business_id: string, user_id: string, setApiKeys: (keys: ApiKey[]) => void, setIsLoading: (loading: boolean) => void, setIsCreating: (creating: boolean) => void, isCreating: boolean) => {
+  export const getTypeLabel = (type: string) => {
+    switch (type) {
+      case 'anon': return 'Anonymous';
+      case 'private': return 'Private';
+      default: return 'Unknown';
+    }
+  };
+
+
+  export const handleCreateKey = async (business_id: string, user_id: string, setApiKeys: (keys: ApiKey[]) => void, setIsLoading: (loading: boolean) => void, setIsCreating: (creating: boolean) => void, isCreating: boolean, type: 'anon' | 'private' = 'private') => {
     
     if (isCreating) return;
     
     try {
       setIsCreating(true);
-      // Generate a default name based on timestamp
-      const defaultName = `API Key ${new Date().toLocaleDateString()}`;
+      // Generate a default name based on timestamp and type
+      const typeLabel = type === 'anon' ? 'Anonymous' : 'Private';
+      const defaultName = `${typeLabel} API Key ${new Date().toLocaleDateString()}`;
       
       const response = await fetch(`/api/business/${business_id}/api-keys`, {
         method: 'POST',
@@ -118,7 +137,8 @@ export const fetchApiKeys = async (business_id: string, user_id : string, setApi
         body: JSON.stringify({
           name: defaultName,
           permissions: ["read" , "write"],
-          user_id: user_id
+          user_id: user_id,
+          type: type
         }),
       });
       
