@@ -94,15 +94,20 @@ export async function POST(request: NextRequest) {
 
             // TODO: save transaction info
 
-            // 2) The redirection of the client to the link
-            return NextResponse.redirect(data.checkout_url, { status: 308 });
+            return NextResponse.json(
+                {
+                    success: true,
+                    checkout_url: data.checkout_url,
+                },
+                { status: 200 },
+            );
         } catch {
             return NextResponse.json(
                 {
                     success: false,
                     error: "failed to create transaction checkout object.",
                 },
-                { status: 500 },
+                { status: 400 },
             );
         }
     } catch (error) {
