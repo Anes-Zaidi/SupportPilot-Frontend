@@ -324,25 +324,24 @@ export async function updateBusinessConfigToVector(
 }
 
 export async function updateCopilotConfigToDB(
-  businessId: string,
+  copilotId: string,
   config: AgentConfig
 ): Promise<ApiResponseType<string>> {
   const logger = new Logger("updateCopilotConfigToDB");
   logger.info("Starting copilot config update", {
-    businessId,
+    copilotId,
     configKeys: Object.keys(config),
   });
 
-  const bId = Number(businessId);
-  if (!Number.isFinite(bId) || bId <= 0) {
-    const error = `Invalid businessId: ${businessId}`;
-    logger.error(error, { businessId, parsedId: bId });
+  const cId = Number(copilotId);
+  if (!Number.isFinite(cId) || cId <= 0) {
+    const error = `Invalid copilotId: ${copilotId}`;
+    logger.error(error, { copilotId, parsedId: cId });
     return ApiResponse.error(error);
   }
 
   try {
-    const newCopilotConfig = {
-      business_id: bId,
+    const updateData = {
       personalities: config.personality || null,
       rules: config.rules || null,
       name: config.copilotName || null,
@@ -350,40 +349,37 @@ export async function updateCopilotConfigToDB(
       use_emojis: config.useEmojis || null,
     };
 
-    logger.info("Attempting to upsert copilot config", {
-      businessId: bId,
-      config: newCopilotConfig,
+    logger.info("Attempting to update copilot config", {
+      copilotId: cId,
+      updateData: updateData,
     });
 
-    const insert_resp = await PrivateSupabaseClient.from(
-      "copilot_config"
-    ).upsert(newCopilotConfig, {
-      onConflict: "business_id",
-      ignoreDuplicates: false,
+    const update_resp = await PrivateSupabaseClient.from("copilot_config")
+      .update(updateData)
+      .eq("id", cId);
+
+    logger.info("Copilot config update response", {
+      response: update_resp,
+      hasError: !!update_resp.error,
     });
 
-    logger.info("Copilot config upsert response", {
-      response: insert_resp,
-      hasError: !!insert_resp.error,
-    });
-
-    if (insert_resp.error) {
+    if (update_resp.error) {
       const errorMsg =
-        insert_resp.error.message ||
-        insert_resp.error.details ||
-        insert_resp.error.hint ||
+        update_resp.error.message ||
+        update_resp.error.details ||
+        update_resp.error.hint ||
         "Unknown database error";
-      logger.error("Failed to upsert copilot config", {
-        error: insert_resp.error,
-        errorObject: JSON.stringify(insert_resp.error),
-        businessId: bId,
-        config: newCopilotConfig,
+      logger.error("Failed to update copilot config", {
+        error: update_resp.error,
+        errorObject: JSON.stringify(update_resp.error),
+        copilotId: cId,
+        updateData: updateData,
       });
-      return ApiResponse.error(`Copilot config upsert failed: ${errorMsg}`);
+      return ApiResponse.error(`Copilot config update failed: ${errorMsg}`);
     }
 
     logger.info("Copilot config updated successfully", {
-      businessId: bId,
+      copilotId: cId,
     });
 
     return ApiResponse.success("Copilot config updated successfully.");
@@ -391,7 +387,7 @@ export async function updateCopilotConfigToDB(
     logger.error("Failed to update copilot config", {
       error: error.message || error,
       errorStack: error.stack,
-      businessId: bId,
+      copilotId: cId,
     });
     return ApiResponse.error(`Unexpected error: ${error.message || error}`);
   }

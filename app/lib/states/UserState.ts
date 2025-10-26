@@ -4,13 +4,13 @@ import {create} from "zustand"
 type Plan = 'free' | 'pro' | 'business' | 'enterprise'
 
 interface UserState {
-  userId: string | null
-  plan: Plan
-  businessId :string, 
-  copilotsId: string[],
-  setUser: (userId: string, plan: Plan) => void
-  updatePlan: (plan: Plan) => void
-  reset: () => void
+  userId: string | null;
+  plan: Plan;
+  businessId: string; 
+  copilotsId: string[];
+  setUser: (userId: string, plan: Plan) => void;
+  updatePlan: (plan: Plan) => void;
+  reset: () => void;
 }
 
 export const useUserStore = create<UserState>()(
@@ -28,4 +28,4 @@ export const useUserStore = create<UserState>()(
       name: 'user-storage', // localStorage key
     }
   )
-)   
+);

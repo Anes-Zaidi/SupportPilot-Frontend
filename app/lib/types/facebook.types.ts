@@ -1,5 +1,6 @@
 export type FacebookPageSelectionRequest = {
   business_id: string;
+  copilot_id: string;
   page_id: string;
   retrival_key: string;
   page_name: string;

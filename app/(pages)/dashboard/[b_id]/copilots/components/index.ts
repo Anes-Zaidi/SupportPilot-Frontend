@@ -1,6 +1,7 @@
 export { default as CopilotCard } from './CopilotCard';
 export { default as CreateCopilotModal } from './CreateCopilotModal';
 export { default as EmptyState } from './EmptyState';
+export { default as UpgradeModal } from './UpgradeModal';
 
 // Step components
 export { default as StepProgress } from './StepProgress';

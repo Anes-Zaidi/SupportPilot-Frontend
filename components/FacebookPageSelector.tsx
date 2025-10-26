@@ -14,6 +14,7 @@ interface FacebookPageSelectorProps {
   retrival_key: string;
   user_id: string;
   business_id: string;
+  copilot_id: string;
   type?: "facebook" | "instagram";
 }
 
@@ -24,6 +25,7 @@ export default function FacebookPageSelector({
   retrival_key,
   user_id,
   business_id,
+  copilot_id,
   type = "facebook"
 }: FacebookPageSelectorProps) {
   const { t } = useTranslation();
@@ -80,9 +82,9 @@ export default function FacebookPageSelector({
       if (selectedPageObject) {
         let success;
         if (type === "instagram") {
-          success = await connectInstagramAccountToBusiness(selectedPageObject, business_id, retrival_key, user_id, setError);
+          success = await connectInstagramAccountToBusiness(selectedPageObject, business_id, copilot_id, retrival_key, user_id, setError);
         } else {
-          success = await connectPageToBusiness(selectedPageObject as FacebookPage, business_id, retrival_key, user_id, setError);
+          success = await connectPageToBusiness(selectedPageObject as FacebookPage, business_id, copilot_id, retrival_key, user_id, setError);
         }
         if (success) {
           onPageSelected(selectedPageObject);
@@ -93,7 +95,7 @@ export default function FacebookPageSelector({
     } finally {
       setLoading(false);
     }
-  }, [selectedPage, pages, business_id, retrival_key, user_id, onPageSelected, t, type]);
+  }, [selectedPage, pages, business_id, copilot_id, retrival_key, user_id, onPageSelected, t, type]);
 
   const debouncedHandleConnectPage = useDebounce(handleConnectPage, 1000);
 

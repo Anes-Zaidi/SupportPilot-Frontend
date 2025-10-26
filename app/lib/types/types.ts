@@ -23,6 +23,7 @@ export type InstagramAccount = {
 
 export type ChannelRow = {
   business_id: string;
+  copilot_id: string;
   type: string;
   token: string;
   token_expires_at: string;

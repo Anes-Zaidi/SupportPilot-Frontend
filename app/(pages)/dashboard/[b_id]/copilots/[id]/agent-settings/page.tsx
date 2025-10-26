@@ -411,7 +411,7 @@ export default function AgentConfigPage() {
       subtitle="Customize your knowledge base"
       breadcrumbs={[
         { label: "My Business", href: routes.myBusinesses },
-        {label: "Dashboard", href: routes.DashboardId(id)},
+        {label: "Dashboard", href: routes.DashboardId(b_id)},
         {label: "Copilot configuration"}
       ]}
       headerAction={

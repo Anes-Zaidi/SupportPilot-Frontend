@@ -5,10 +5,10 @@ import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { BusinessLayout } from "@/components/business";
-import { getCopilotConfig, saveCopilotConfig } from "@/app/lib/api";
+import { createCopilot, getAllCopilots, saveCopilotConfig, deleteCopilot, getWorkspaceUsage } from "@/app/lib/api";
 import { AgentConfig } from "@/app/lib/types/businessConfig.types";
 import { ApiResponseType } from "@/app/lib/api/response";
-import { CopilotCard, CreateCopilotModal, EmptyState } from "./components";
+import { CopilotCard, CreateCopilotModal, EmptyState, UpgradeModal } from "./components";
 
 interface CopilotData {
   id: string;
@@ -18,10 +18,16 @@ interface CopilotData {
   lastUpdated: string;
   config: AgentConfig;
   stats: {
-    conversations: number;
-    users: number;
-    satisfaction: number;
+    messages: number; // Only message count
   };
+}
+
+interface UserUsage {
+  copilots_number: number;
+  copilots_limit: number;
+  messages: number;
+  messages_limit: number;
+  plan_name: string;
 }
 
 export default function CopilotsPage() {
@@ -31,38 +37,26 @@ export default function CopilotsPage() {
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
-
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  const [userUsage, setUserUsage] = useState<UserUsage | null>(null);
+  const [deletingCopilot, setDeletingCopilot] = useState<string | null>(null);
 
   useEffect(() => {
     fetchCopilots();
+    fetchUserUsage();
   }, [b_id]);
 
   const fetchCopilots = async () => {
     try {
       setLoading(true);
       
-      // Fetch existing copilot configuration
-      const response: ApiResponseType<AgentConfig> = await getCopilotConfig(b_id);
+      // Fetch all copilots for this business
+      const response: ApiResponseType<CopilotData[]> = await getAllCopilots(b_id);
       
       if (response.success && response.data) {
-        // Convert existing config to copilot data
-        const existingCopilot: CopilotData = {
-          id: b_id,
-          name: response.data.copilotName || 'My Copilot',
-          description: 'AI-powered customer service assistant',
-          status: response.data.isActive ? 'active' : 'inactive',
-          lastUpdated: new Date().toISOString(),
-          config: response.data,
-          stats: {
-            conversations: Math.floor(Math.random() * 1000),
-            users: Math.floor(Math.random() * 500),
-            satisfaction: Math.floor(Math.random() * 20) + 80
-          }
-        };
-        
-        setCopilots([existingCopilot]);
+        setCopilots(response.data);
       } else {
-        // No existing copilot, show empty state
+        // No copilots found, show empty state
         setCopilots([]);
       }
     } catch (error) {
@@ -73,9 +67,32 @@ export default function CopilotsPage() {
     }
   };
 
+  const fetchUserUsage = async () => {
+    try {
+      // Get user ID from business
+      const response = await fetch(`/api/business/user/${b_id}`);
+      const data = await response.json();
+      
+      if (data.success && data.data) {
+        const usageResponse = await getWorkspaceUsage(b_id);
+        if (usageResponse.success && usageResponse.data) {
+          setUserUsage(usageResponse.data);
+        }
+      }
+    } catch (error) {
+      console.error('Failed to fetch user usage:', error);
+    }
+  };
+
   const handleCreateCopilot = async (copilotData: any) => {
     try {
       setCreating(true);
+      
+      // Check if user has reached copilot limit
+      if (userUsage && userUsage.copilots_number >= userUsage.copilots_limit) {
+        setShowUpgradeModal(true);
+        return;
+      }
       
       const config: AgentConfig = {
         copilotName: copilotData.name,
@@ -87,11 +104,12 @@ export default function CopilotsPage() {
         rules: copilotData.rules
       };
 
-      const response: ApiResponseType<any> = await saveCopilotConfig(b_id, config);
+      const response: ApiResponseType<any> = await createCopilot(b_id, config);
       
       if (response.success) {
-        // Refresh the copilots list
+        // Refresh the copilots list and user usage
         await fetchCopilots();
+        await fetchUserUsage();
         setShowCreateForm(false);
       }
     } catch (error) {
@@ -111,7 +129,7 @@ export default function CopilotsPage() {
         isActive: currentStatus === 'inactive'
       };
 
-      const response = await saveCopilotConfig(b_id, updatedConfig);
+      const response = await saveCopilotConfig(copilotId, updatedConfig);
       
       if (response.success) {
         await fetchCopilots();
@@ -125,15 +143,43 @@ export default function CopilotsPage() {
     router.push(`/dashboard/${b_id}/copilots/${copilotId}/agent-settings`);
   };
 
-  const handleDeleteCopilot = (copilotId: string) => {
-    // TODO: Implement delete functionality
-    console.log('Delete copilot:', copilotId);
+  const handleDeleteCopilot = async (copilotId: string) => {
+    if (!confirm('Are you sure you want to delete this copilot? This action cannot be undone.')) {
+      return;
+    }
+
+    try {
+      setDeletingCopilot(copilotId);
+      
+      const response = await deleteCopilot(copilotId);
+      
+      if (response.success) {
+        // Refresh the copilots list and user usage
+        await fetchCopilots();
+        await fetchUserUsage();
+      } else {
+        alert('Failed to delete copilot: ' + response.error);
+      }
+    } catch (error) {
+      console.error('Failed to delete copilot:', error);
+      alert('Failed to delete copilot. Please try again.');
+    } finally {
+      setDeletingCopilot(null);
+    }
   };
 
   const handleViewAnalytics = (copilotId: string) => {
     router.push(`/dashboard/${b_id}/copilots/${copilotId}/analytics`);
   };
 
+  const handleCreateClick = () => {
+    // Check if user has reached copilot limit
+    if (userUsage && userUsage.copilots_number >= userUsage.copilots_limit) {
+      setShowUpgradeModal(true);
+    } else {
+      setShowCreateForm(true);
+    }
+  };
 
   if (loading) {
     return (
@@ -166,10 +212,16 @@ export default function CopilotsPage() {
           <div>
             <h1 className="text-2xl font-bold text-white">AI Copilots</h1>
             <p className="text-slate-400">Create and manage your AI customer service assistants</p>
+            {userUsage && (
+              <p className="text-sm text-slate-500 mt-1">
+                {userUsage.copilots_number}/{userUsage.copilots_limit} copilots used on {userUsage.plan_name} plan
+              </p>
+            )}
           </div>
           <Button
-            onClick={() => setShowCreateForm(true)}
+            onClick={handleCreateClick}
             className="bg-blue-600 hover:bg-blue-700 text-white"
+            disabled={creating}
           >
             <Plus className="w-4 h-4 mr-2" />
             Create Copilot
@@ -178,7 +230,7 @@ export default function CopilotsPage() {
 
         {/* Copilots Grid */}
         {copilots.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {copilots.map((copilot) => (
               <CopilotCard
                 key={copilot.id}
@@ -187,11 +239,12 @@ export default function CopilotsPage() {
                 onEdit={handleEditCopilot}
                 onDelete={handleDeleteCopilot}
                 onViewAnalytics={handleViewAnalytics}
+                isDeleting={deletingCopilot === copilot.id}
               />
             ))}
           </div>
         ) : (
-          <EmptyState onCreateCopilot={() => setShowCreateForm(true)} />
+          <EmptyState onCreateCopilot={handleCreateClick} />
         )}
 
         {/* Create Copilot Modal */}
@@ -201,6 +254,17 @@ export default function CopilotsPage() {
           onCreate={handleCreateCopilot}
           loading={creating}
         />
+
+        {/* Upgrade Modal */}
+        {userUsage && (
+          <UpgradeModal
+            isOpen={showUpgradeModal}
+            onClose={() => setShowUpgradeModal(false)}
+            currentPlan={userUsage.plan_name}
+            currentLimit={userUsage.copilots_limit}
+            currentUsage={userUsage.copilots_number}
+          />
+        )}
       </div>
     </BusinessLayout>
   );

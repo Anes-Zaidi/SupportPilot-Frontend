@@ -3,12 +3,12 @@ import { ChannelRow, ChannelType, FacebookPage } from "../types/types";
 
 
 
-export async function createFacebookChannel(page: FacebookPage, businessId: string, userId: string) {
+export async function createFacebookChannel(page: FacebookPage, businessId: string, copilotId: string, userId: string) {
   // Check existing channel with same external_id
   const { data: existing, error: existingError } = await PrivateSupabaseClient
     .from("channels")
     .select("external_id")
-    .match({ business_id: businessId, type: "Facebook" as ChannelType });
+    .match({ business_id: businessId, type: "Facebook" as ChannelType, copilot_id: copilotId });
 
   if (existingError) throw new Error(existingError.message);
   if (Array.isArray(existing) && existing.some((r) => r.external_id === page.id)) {
@@ -19,6 +19,7 @@ export async function createFacebookChannel(page: FacebookPage, businessId: stri
 
   const row: ChannelRow = {
     business_id: businessId,
+    copilot_id: copilotId,
     type: "Facebook" as ChannelType,
     token: page.access_token,
     token_expires_at: expiresAt,

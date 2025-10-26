@@ -23,7 +23,7 @@ function AuthCallbackPageContent() {
   const [user_id, setUserId] = useState<string>("");
   const [business_id, setBusinessId] = useState<string>("");
   const [type, setType] = useState<PlatformType>("facebook");
-
+  const [copilot_id, setCopilotId] = useState<string>("");
   useEffect(() => {
     const fetchData = async () => {
       const user = await getCurrentSupabaseUser();
@@ -56,6 +56,11 @@ function AuthCallbackPageContent() {
       const typeParam = searchParams?.get("type") as PlatformType;
       if (typeParam) {
         setType(typeParam);
+      }
+
+      const copilotId = searchParams?.get("copilot_id");
+      if (copilotId) {
+        setCopilotId(copilotId);
       }
 
       // Try to detect type from URL or default to facebook
@@ -136,6 +141,7 @@ function AuthCallbackPageContent() {
         onCancel={handleCancelSelection}
         retrival_key={r_key}
         user_id={user_id}
+        copilot_id={copilot_id}
         business_id={business_id}
         type={type as "facebook" | "instagram"}
       />

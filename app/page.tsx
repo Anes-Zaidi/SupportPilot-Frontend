@@ -9,6 +9,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
+import BetaAccess from "@/components/BetaAccess";
 import FAQ from "@/components/FAQ";
 
 import { config } from "./core/config";
@@ -38,7 +39,7 @@ function LandingPageContent() {
     window.ecomCopilotConfig = {
       primaryColor: '#3b82f6',
       welcomeText: 'Hello! How can I help you?',
-      copilotId: '9',	
+      copilotId: '193',	
       suggestedQuestions: ['Why is having a copilot important for my business?', 'What is ecomcopilot?'],
       apiToken: config.COPILOT_ANON_KEY,
       showPopups: true,
@@ -62,6 +63,7 @@ function LandingPageContent() {
           <Hero />
           <Features />
           <HowItWorks />
+          <BetaAccess />
           <FAQ />
         </main>
         <Footer />

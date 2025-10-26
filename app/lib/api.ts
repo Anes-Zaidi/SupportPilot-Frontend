@@ -152,13 +152,14 @@ export const fetchPages = async (key: string, type: string): Promise<{
   }
 }
 
-export const connectPageToBusiness = async (page: FacebookPage, business_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
+export const connectPageToBusiness = async (page: FacebookPage, business_id: string, copilot_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
   const response = await api.post(`/api/channels/facebook/connect-page`, {
     page_id: page.id,
     retrival_key: retrival_key,
     page_name: page.name,
     user_id: user_id,
     business_id: business_id,
+    copilot_id: copilot_id,
     page_picture: page.picture
   });
 
@@ -185,12 +186,13 @@ export const connectPageToBusiness = async (page: FacebookPage, business_id: str
   return response.data.success;
 };
 
-export const connectInstagramAccountToBusiness = async (account: any, business_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
+export const connectInstagramAccountToBusiness = async (account: any, business_id: string, copilot_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
   const response = await api.post(`/api/channels/instagram/connect-account`, {
     account_id: account.id,
     retrival_key: retrival_key,
     account_name: account.name,
     user_id: user_id,
+    copilot_id: copilot_id,
     business_id: business_id,
     account_picture: account.picture
   });
@@ -294,10 +296,33 @@ export const saveKnowledgebaseText = async (businessId: string, config: Knowledg
   }
 };
 
-export const saveCopilotConfig = async (businessId: string, config: AgentConfig ): Promise<ApiResponseType<Business>> => {
+export const createCopilot = async (businessId: string, config: AgentConfig ): Promise<ApiResponseType<Business>> => {
+  try {
+    const response = await api.post<ApiResponseType<string>>(`/api/business/agent/create`, {
+      business_id: businessId,
+      config: config
+    });
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+      };
+    }
+    return {
+      success: false,
+      error: response.data.error || "Failed to create copilot"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to create copilot"
+    };
+  }
+};
+
+export const saveCopilotConfig = async (copilotId: string, config: AgentConfig ): Promise<ApiResponseType<Business>> => {
   try {
     const response = await api.put<ApiResponseType<Business>>(`/api/business/agent/update_config`, {
-      business_id: businessId,
+      copilot_id: copilotId,
       config: config
     });
     if (response.data.success && response.data.data) {
@@ -321,8 +346,6 @@ export const saveCopilotConfig = async (businessId: string, config: AgentConfig 
 
 export const getCopilotConfig = async (copilotId: string): Promise<ApiResponseType<AgentConfig>> => {
   try {
-    // Get copilot config from database
-
 
     const { data: agentConfig, error: configError } = await PublicSupabaseClient
       .from("copilot_config")
@@ -358,6 +381,87 @@ export const getCopilotConfig = async (copilotId: string): Promise<ApiResponseTy
     return {
       success: false,
       error: error.message || "Failed to get copilot configuration"
+    };
+  }
+}
+
+export const getAllCopilots = async (businessId: string): Promise<ApiResponseType<any[]>> => {
+  try {
+    const response = await fetch(`/api/business/${businessId}/copilots`);
+    const data = await response.json();
+    
+    if (!response.ok) {
+      console.error('Failed to fetch copilots:', data.error);
+      return {
+        success: false,
+        error: data.error || "Failed to get copilots"
+      };
+    }
+
+    return {
+      success: true,
+      data: data.data
+    };
+  } catch (error: any) {
+    console.error('Unexpected error in getAllCopilots:', error);
+    return {
+      success: false,
+      error: error.message || "Failed to get copilots"
+    };
+  }
+}
+
+
+export const deleteCopilot = async (copilotId: string): Promise<ApiResponseType<{ message: string }>> => {
+  try {
+    const response = await fetch(`/api/copilots/${copilotId}`, {
+      method: 'DELETE'
+    });
+    const data = await response.json();
+    
+    if (!response.ok) {
+      console.error('Failed to delete copilot:', data.error);
+      return {
+        success: false,
+        error: data.error || "Failed to delete copilot"
+      };
+    }
+
+    return {
+      success: true,
+      data: data.data
+    };
+  } catch (error: any) {
+    console.error('Unexpected error in deleteCopilot:', error);
+    return {
+      success: false,
+      error: error.message || "Failed to delete copilot"
+    };
+  }
+}
+
+export const getCopilotAnalytics = async (copilotId: string): Promise<ApiResponseType<{ messages_number: number }>> => {
+  try {
+    const response = await fetch(`/api/copilots/${copilotId}/analytics`);
+    const data = await response.json();
+    
+    if (!response.ok) {
+      console.error('Failed to fetch copilot analytics:', data.error);
+      return {
+        success: false,
+        error: data.error || "Failed to get analytics"
+      };
+    }
+
+    return {
+      success: true,
+      data: data.data
+    };
+  } catch (error: any) {
+    console.error('Unexpected error in getCopilotAnalytics:', error);
+    return {
+      success: false,
+      error: error.message || "Failed to get analytics"
     };
   }
 }
@@ -417,3 +521,81 @@ export const getKnowledgeBaseConfig = async (copilotId: string): Promise<ApiResp
     };
   }
 }
+
+// Beta Access API
+export const requestBetaAccess = async (userId: string): Promise<ApiResponseType<boolean>> => {
+  try {
+    const { error } = await PublicSupabaseClient
+      .from("profile")
+      .update({ requested_beta_access: true })
+      .eq("id", userId);
+
+    if (error) {
+      return {
+        success: false,
+        error: "Failed to request beta access"
+      };
+    }
+
+    return {
+      success: true,
+      data: true
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.message || "Failed to request beta access"
+    };
+  }
+};
+
+export const getBetaAccessStatus = async (userId: string): Promise<ApiResponseType<{ requestedBetaAccess: boolean }>> => {
+  try {
+    const { data: profile, error } = await PublicSupabaseClient
+      .from("profile")
+      .select("requested_beta_access")
+      .eq("id", userId)
+      .single();
+
+    if (error) {
+      return {
+        success: false,
+        error: "Failed to get beta access status"
+      };
+    }
+
+    return {
+      success: true,
+      data: { requestedBetaAccess: profile?.requested_beta_access || false }
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.message || "Failed to get beta access status"
+    };
+  }
+};
+
+// User Usage API
+export const getWorkspaceUsage = async (workspaceId: string): Promise<ApiResponseType<any>> => {
+  try {
+    const response = await api.get<ApiResponseType<any>>(`/api/usage?workspaceId=${encodeURIComponent(workspaceId)}`);
+
+    if (response.data.success && response.data.data) {
+      return {
+        success: true,
+        data: response.data.data
+      };
+    }
+
+    return {
+      success: false,
+      error: response.data.error || "Failed to fetch usage data"
+    };
+  } catch (error: any) {
+    return {
+      success: false,
+      error: error.response?.data?.error || "Failed to fetch usage data"
+    };
+  }
+};

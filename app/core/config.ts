@@ -49,6 +49,7 @@ interface Config {
   CACHE_TTL_PRODUCT_DETAIL: number;
   CACHE_TTL_INTEGRATIONS: number;
   CACHE_TTL_SEARCH_HISTORY: number;
+  CACHE_TTL_INVENTORY: number;
 
   // UI Configuration
   TOAST_DURATION: number;
@@ -186,6 +187,9 @@ class ConfigManager {
       CACHE_TTL_SEARCH_HISTORY: parseInt(
         process.env.NEXT_PUBLIC_CACHE_TTL_SEARCH_HISTORY || "86400"
       ), // 24 hours
+      CACHE_TTL_INVENTORY: parseInt(
+        process.env.NEXT_PUBLIC_CACHE_TTL_INVENTORY || "300"
+      ), // 5 minutes
 
       // UI Configuration (in milliseconds)
       TOAST_DURATION: parseInt(
@@ -328,6 +332,7 @@ export const {
   CACHE_TTL_PRODUCT_DETAIL,
   CACHE_TTL_INTEGRATIONS,
   CACHE_TTL_SEARCH_HISTORY,
+  CACHE_TTL_INVENTORY,
   TOAST_DURATION,
   DEBOUNCE_DELAY,
   DEFAULT_PAGE_SIZE,

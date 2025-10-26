@@ -18,6 +18,7 @@ export async function POST(req: Request) {
       page_name,
       user_id,
       page_picture,
+      copilot_id,
     } = body;
 
     if (!business_id || !page_id || !retrival_key || !page_name || !user_id) {
@@ -70,7 +71,7 @@ export async function POST(req: Request) {
     };
 
     // Create the channel
-    await createFacebookChannel(facebookPage, business_id, user_id);
+    await createFacebookChannel(facebookPage, business_id, copilot_id, user_id);
 
     // Subscribe to the page
     const subscribeResponse = await subscribeToFacebook(

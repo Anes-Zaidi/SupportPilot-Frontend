@@ -80,11 +80,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
       href: `/dashboard/${businessId}/copilots/${copilotId}/agent-settings`,
       icon: Settings,
     },
-    {
-      title: "API Keys",
-      href: `/dashboard/${businessId}/copilots/${copilotId}/api-keys`,
-      icon: Key,
-    },
+
     {
       title: "Domains",
       href: `/dashboard/${businessId}/copilots/${copilotId}/domains`,
@@ -98,8 +94,8 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
   ];
 
   return (
-    <Sidebar variant="inset" className="border-r border-slate-700">
-      <SidebarHeader className="border-b border-slate-700">
+    <Sidebar variant="inset" className="border-r border-slate-700 bg-slate-950">
+      <SidebarHeader className="border-b border-slate-700 bg-slate-950">
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-3">
             <Link 
@@ -128,9 +124,9 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
         </div>
       </SidebarHeader>
 
-      <SidebarContent>
+      <SidebarContent className="bg-slate-950">
         <SidebarGroup>
-          <SidebarGroupLabel>Configuration</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-white">Configuration</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navigationItems.map((item) => (
@@ -139,7 +135,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
                     <Collapsible open={item.isExpanded} onOpenChange={item.onToggle}>
                       <CollapsibleTrigger asChild>
                         <SidebarMenuButton
-                          className="text-slate-400 hover:text-white hover:bg-slate-800 data-[active=true]:bg-blue-600 data-[active=true]:text-white"
+                          className={`text-slate-400 hover:text-white hover:bg-slate-800 data-[active=true]:bg-slate-800 data-[active=true]:text-white transition-colors hover:[&_span]:text-white hover:[&_svg]:text-white`}
                         >
                           <item.icon className="w-4 h-4" />
                           <span>{item.title}</span>
@@ -157,7 +153,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
                               <SidebarMenuSubButton
                                 asChild
                                 isActive={isActive(subItem.href)}
-                                className="text-slate-400 hover:text-white hover:bg-slate-800 data-[active=true]:bg-slate-700 data-[active=true]:text-white"
+                                className="text-slate-400 hover:text-white hover:bg-slate-800 data-[active=true]:bg-slate-800 data-[active=true]:text-white transition-colors"
                               >
                                 <Link href={subItem.href}>
                                   <span>{subItem.title}</span>
@@ -172,7 +168,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
                     <SidebarMenuButton
                       asChild
                       isActive={isActive(item.href!)}
-                      className="text-slate-400 hover:text-white hover:bg-slate-800 data-[active=true]:bg-blue-600 data-[active=true]:text-white"
+                      className="text-slate-400 hover:text-white hover:bg-slate-800 data-[active=true]:bg-slate-800 data-[active=true]:text-white transition-colors"
                     >
                       <Link href={item.href!}>
                         <item.icon className="w-4 h-4" />
@@ -187,7 +183,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
         </SidebarGroup>
       </SidebarContent>
 
-      <SidebarFooter className="border-t border-slate-700">
+      <SidebarFooter className="border-t border-slate-700 bg-slate-950">
         <div className="p-4">
           <Link
             href={`/dashboard/${businessId}/copilots`}
