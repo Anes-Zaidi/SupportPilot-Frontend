@@ -46,7 +46,7 @@ export default function DomainsPage() {
       const { data, error } = await PublicSupabaseClient
         .from('business_details')
         .select('domain')
-        .eq('business_id', id)
+        .eq('copilot_id', id)
         .single();
 
       if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned

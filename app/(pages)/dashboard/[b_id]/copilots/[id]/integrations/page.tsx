@@ -20,7 +20,7 @@ const socialPlatforms = [
     description: 'Connect Facebook pages for Messenger customer support',
     icon: <FaFacebook className="w-6 h-6" />,
     color: '#1877F3',
-    status: 'available for testers only',
+    status: 'available',
     features: ['Messenger integration', 'Page management', 'Auto-responses'],
     setupTime: '3 minutes',
     requirements: ['Facebook Business Page', 'Admin access to page']
@@ -63,7 +63,7 @@ const webWidget = {
 
 export default function IntegrationsPage() {
   const { id } = useParams() as { id: string };
-  const { t } = useTranslation('integrations');
+  const { b_id } = useParams() as { b_id: string };
   const [showWidgetCode, setShowWidgetCode] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -193,7 +193,7 @@ export default function IntegrationsPage() {
                 <Alert className="bg-red-900/20 border-red-600">
                   <AlertCircle className="w-4 h-4 text-orange-500" />
                   <AlertDescription className="text-blue-200">
-                    <strong className="text-red-600/90">Important:</strong> Before using the chat widget, you must set up your domain in the <a href={routes.Domains(id)}><strong> <u>Domain section.</u></strong></a> The chat widget needs to know which domain it's being used on to function properly. Make sure to add your website's domain (e.g., "example.com") before embedding the widget code.
+                    <strong className="text-red-600/90">Important:</strong> Before using the chat widget, you must set up your domain in the <a href={routes.Domains(b_id, id)}><strong> <u>Domain section.</u></strong></a> The chat widget needs to know which domain it's being used on to function properly. Make sure to add your website's domain (e.g., "example.com") before embedding the widget code.
                   </AlertDescription>
                 </Alert>
 
@@ -233,7 +233,7 @@ export default function IntegrationsPage() {
                   <div className="mt-4 p-4 bg-slate-700 rounded-lg border border-slate-600">
                     <h5 className="text-sm font-medium text-white mb-2">How to install:</h5>
                     <ol className="text-sm text-slate-300 space-y-1 list-decimal list-inside">
-                      <li>Set up your domain in the <a href={routes.Domains(id)} className="text-blue-400 hover:text-blue-300 underline">Domain section</a> (e.g., "example.com")</li>
+                      <li>Set up your domain in the <a href={routes.Domains(b_id, id)} className="text-blue-400 hover:text-blue-300 underline">Domain section</a> (e.g., "example.com")</li>
                       <li>Copy the integration code above</li>
                       <li>Replace <code className="bg-slate-800 px-1 rounded">YOUR_API_TOKEN_HERE</code> with your actual API token</li>
                       <li>Paste the code before the closing <code className="bg-slate-800 px-1 rounded">&lt;/head&gt;</code> tag on your website</li>
@@ -314,11 +314,11 @@ export default function IntegrationsPage() {
                         <span className="text-slate-400">Setup time: {platform.setupTime}</span>
                         <Button 
                           size="sm" 
-                          disabled={true}
+                          disabled={platform.status === 'coming soon'}
                           className="bg-blue-600 hover:bg-blue-700 text-white"
                           onClick={() => {
                             if (platform.id === 'facebook') {
-                              window.location.href = `${process.env.NEXT_PUBLIC_AI_API_URL}/api/v1/auth/facebook/login?business_id=${id}&type=facebook`;
+                              window.location.href = `${process.env.NEXT_PUBLIC_AI_API_URL}api/v1/auth/facebook/login?business_id=${id}&type=facebook`;
                             }
                           }}
                         >
