@@ -11,7 +11,8 @@ import {
   Key,
   Unplug,
   Globe,
-  ArrowLeft
+  ArrowLeft,
+  Play
 } from "lucide-react";
 import {
   Sidebar,
@@ -55,6 +56,11 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
 
   const navigationItems = [
     {
+      title: "Playground",
+      href: `/dashboard/${businessId}/copilots/${copilotId}/playground`,
+      icon: Play,
+    },
+    {
       title: "Knowledge Base",
       icon: Database,
       isCollapsible: true,
@@ -76,7 +82,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
       ],
     },
     {
-      title: "Agent Settings",
+      title: "Copilot	 Settings",
       href: `/dashboard/${businessId}/copilots/${copilotId}/agent-settings`,
       icon: Settings,
     },

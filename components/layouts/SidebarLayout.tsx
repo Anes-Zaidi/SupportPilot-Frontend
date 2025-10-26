@@ -38,9 +38,6 @@ export default function SidebarLayout({ children }: SidebarLayoutProps) {
         </Sidebar>
       )}
       <main className="flex flex-1 flex-col">
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b border-slate-700 bg-slate-950 px-4">
-          <div className="flex-1" />
-        </header>
         <div className="flex flex-1 flex-col gap-4 p-4">
           {children}
         </div>

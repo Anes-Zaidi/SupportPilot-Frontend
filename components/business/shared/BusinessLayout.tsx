@@ -57,7 +57,7 @@ export default function BusinessLayout({
         <header className="sticky top-0 z-20 bg-slate-800 shadow-sm">
           <div className="flex items-center justify-between h-16 px-4 sm:px-6">
             {/* Left side - Logo and Business Info */}
-            <div className="flex items-center gap-4 min-w-0 flex-1">
+            <div className="flex items-center">
               <button
                 onClick={() => setSidebarOpen(!sidebarOpen)}
                 className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors flex-shrink-0"
@@ -69,7 +69,7 @@ export default function BusinessLayout({
             
             {/* Center - Title */}
             {title && (
-              <div className="hidden md:block text-center flex-1">
+              <div className="hidden md:block text-center flex-1 w-full">
                 <h1 className="text-lg font-semibold text-white">
                   {title}
                 </h1>
