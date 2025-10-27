@@ -39,7 +39,7 @@ function LandingPageContent() {
     window.ecomCopilotConfig = {
       primaryColor: '#3b82f6',
       welcomeText: 'Hello! How can I help you?',
-      copilotId: '193',	
+      copilotId: '9',	
       suggestedQuestions: ['Why is having a copilot important for my business?', 'What is ecomcopilot?'],
       apiToken: config.COPILOT_ANON_KEY,
       showPopups: true,
