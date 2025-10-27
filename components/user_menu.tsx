@@ -34,6 +34,7 @@ function User({ variant = 'light' }: UserMenuProps) {
   const [session, setSession] = useState<Session | null>(null);
   const [businessID, setBusinessID] = useState<string | null>(null);
   const [copilotID, setCopilotID] = useState<string | null>(null);
+  const [betaAccessGranted, setBetaAccessGranted] = useState<boolean>(false);
   const { t } = useTranslation('user_menu');
 
   useEffect(() => {
@@ -48,6 +49,14 @@ function User({ variant = 'light' }: UserMenuProps) {
           .eq('author_id', session.user.id)
           .single();
         setBusinessID(business?.id || null);
+
+        // Fetch beta access status
+        const { data: profile } = await PublicSupabaseClient
+          .from('profile')
+          .select('beta_access_granted')
+          .eq('id', session.user.id)
+          .single();
+        setBetaAccessGranted(profile?.beta_access_granted || false);
       }
       
     };
@@ -139,28 +148,50 @@ function User({ variant = 'light' }: UserMenuProps) {
               {/* Beta Access Menu Items - Only show for users with beta access */}
               { (
                 <>
-                  <DropdownMenuItem asChild>
-                    <Link 
-                      href={routes.DashboardId(businessID || '')} 
-                      className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
-                        variant === 'dark'
-                          ? 'text-slate-300 hover:bg-slate-700 hover:text-green-400'
-                          : 'text-gray-700 hover:bg-green-50 hover:text-green-700'
-                      }`}
-                    >
-                      <div className="w-5 h-5  flex items-center justify-center transition-colors">
-                        <FaChartLine className={`w-4 h-4 ${
-                          variant === 'dark' ? 'text-green-400' : 'text-green-600'
-                        }`} />
+                  {betaAccessGranted ? (
+                    <DropdownMenuItem asChild>
+                      <Link 
+                        href={routes.DashboardId(businessID || '')} 
+                        className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
+                          variant === 'dark'
+                            ? 'text-slate-300 hover:bg-slate-700 hover:text-green-400'
+                            : 'text-gray-700 hover:bg-green-50 hover:text-green-700'
+                        }`}
+                      >
+                        <div className="w-5 h-5  flex items-center justify-center transition-colors">
+                          <FaChartLine className={`w-4 h-4 ${
+                            variant === 'dark' ? 'text-green-400' : 'text-green-600'
+                          }`} />
+                        </div>
+                        <div>
+                          <div className="font-medium">Dashboard</div>
+                          <div className={`text-xs ${
+                            variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
+                          }`}>View dashboard</div>
+                        </div>
+                      </Link>
+                    </DropdownMenuItem>
+                  ) : (
+                    <DropdownMenuItem disabled className="flex flex-col items-start gap-1 px-4 py-3">
+                      <div className="flex items-center gap-3 w-full">
+                        <div className="w-5 h-5 flex items-center justify-center">
+                          <FaChartLine className={`w-4 h-4 ${
+                            variant === 'dark' ? 'text-slate-600' : 'text-gray-400'
+                          }`} />
+                        </div>
+                        <div className="flex-1">
+                          <div className={`font-medium ${
+                            variant === 'dark' ? 'text-slate-400' : 'text-gray-400'
+                          }`}>Dashboard</div>
+                        </div>
                       </div>
-                      <div>
-                        <div className="font-medium">Dashboard</div>
-                        <div className={`text-xs ${
-                          variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                        }`}>View dashboard</div>
+                      <div className={`text-xs pl-8 italic ${
+                        variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
+                      }`}>
+                        You'll access the dashboard as soon as your beta access is granted
                       </div>
-                    </Link>
-                  </DropdownMenuItem>
+                    </DropdownMenuItem>
+                  )}
 
 
                   <DropdownMenuItem asChild>

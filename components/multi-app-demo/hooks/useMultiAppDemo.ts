@@ -48,8 +48,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
   const startDemo = () => {
     if (isPlaying) return;
 
-    console.log('[MultiAppDemo] ▶️ Starting demo');
-
     // reset processing lock
     isProcessingRef.current = false;
 
@@ -68,16 +66,11 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
 
     // Start with AI typing in Facebook conversation
     const t1 = setTimeout(() => {
-      console.log('[MultiAppDemo] ⌨️ AI typing in facebook...');
       setIsTyping(true);
       const t2 = setTimeout(() => {
         setIsTyping(false);
         // Add AI response to Facebook conversation
         const firstResponse = "I can see your order #12345 is currently being processed and will ship tomorrow. You'll receive a tracking number via email.";
-        console.log('[MultiAppDemo] 💬 facebook response →', {
-          customer: initialScreens[0]?.customerName,
-          response: firstResponse
-        });
         setScreens(prev => prev.map(screen => 
           screen.app === 'facebook' 
             ? {
@@ -94,7 +87,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
 
         // Start showing notifications after Facebook response
         const t3 = setTimeout(() => {
-          console.log('[MultiAppDemo] 🔔 Showing first notification...');
           showNextNotification();
         }, 1200);
         timeoutRefs.current.push(t3);
@@ -107,7 +99,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
   const showNextNotification = () => {
     // prevent overlapping notifications
     if (isProcessingRef.current) {
-      console.log('[MultiAppDemo] ⏸️ Skipping notification: processing in progress');
       return;
     }
     isProcessingRef.current = true;
@@ -115,7 +106,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
     if (currentIndexRef.current >= notificationQueue.length) {
       // All notifications processed, restart demo
       const t = setTimeout(() => {
-        console.log('[MultiAppDemo] 🔁 Reached end of queue. Restarting demo...');
         setIsPlaying(false);
         const tRestart = setTimeout(() => startDemo(), 800);
         timeoutRefs.current.push(tRestart);
@@ -131,14 +121,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
       id: `notif-${currentIndexRef.current}`
     };
 
-    console.log('[MultiAppDemo] 🔔 Notification', {
-      index: currentIndexRef.current,
-      app: nextNotification.app,
-      customer: nextNotification.title,
-      message: nextNotification.message,
-      time: nextNotification.time
-    });
-
     setCurrentNotification(newNotification);
     setShowNotification(true);
 
@@ -153,11 +135,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
   const switchToApp = (appName: string) => {
     // Get the current conversation from the queue
     const currentConversation = conversationQueue[currentIndexRef.current];
-    console.log('[MultiAppDemo] 📲 Switching app', {
-      to: appName,
-      customer: currentConversation.customerName,
-      customerMessage: currentConversation.message
-    });
     
     // Update the screen content BEFORE switching to the app
     setScreens(prev => prev.map(screen => 
@@ -182,19 +159,12 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
     
     // Simulate AI typing and responding
     const t1 = setTimeout(() => {
-      console.log('[MultiAppDemo] ⌨️ AI typing in', appName);
       setIsTyping(true);
       
       const t2 = setTimeout(() => {
         setIsTyping(false);
         
         // Add AI response to the conversation (replace messages completely)
-        console.log('[MultiAppDemo] 🤖 AI response', {
-          app: appName,
-          customer: currentConversation.customerName,
-          messageIn: currentConversation.message,
-          messageOut: currentConversation.response
-        });
         setScreens(prev => prev.map(screen => 
           screen.app === appName 
             ? {
@@ -222,7 +192,6 @@ export const useMultiAppDemo = (autoStart: boolean = true) => {
           // Increment notification index and show next notification
           currentIndexRef.current += 1;
           setNotificationIndex(currentIndexRef.current);
-          console.log('[MultiAppDemo] ➡️ Next conversation index', currentIndexRef.current);
 
           // release processing lock right before scheduling next step
           isProcessingRef.current = false;

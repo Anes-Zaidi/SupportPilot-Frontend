@@ -466,7 +466,7 @@ export type Database = {
           email?: string | null
           id: string
           name?: string | null
-          plan_id: number
+          plan_id?: number
           requested_beta_access?: boolean
           updated_at?: string | null
         }

@@ -7,10 +7,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Unplug, ArrowRight, CheckCircle, AlertCircle, Info, Globe, Code, Copy, MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle, AlertCircle, Info, Globe, Code, Copy, MessageCircle } from "lucide-react";
 import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { BusinessLayout } from "@/components/business";
-import { useTranslation } from "react-i18next";
 import routes from "@/app/lib/routes";
 
 const socialPlatforms = [
