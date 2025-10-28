@@ -77,8 +77,8 @@ function LandingPageContent() {
                 <main className="flex-1">
                     <Hero />
                     <Features />
-                    <HowItWorks />
                     <PricingPlans />
+                    <HowItWorks />
                     <FAQ />
                 </main>
                 <Footer />
