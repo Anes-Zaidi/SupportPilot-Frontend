@@ -384,7 +384,6 @@ export async function uploadFiles(workspaceId: number  , files : File[]) : Promi
     const successMessage = resultData 
       ? `Successfully processed ${resultData.processedFiles?.length || 0} files (${(resultData.totalCharacters / 1000).toFixed(1)}K characters) and indexed ${resultData.totalChunks} chunks`
       : result.message;
-z
     
       return{
           success : true,
