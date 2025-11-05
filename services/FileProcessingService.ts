@@ -83,13 +83,13 @@ export class FileProcessingService {
     }
   }
 
-  // Validate business ID
-  private validateBusinessId(businessId: string): number {
-    const bId = Number(businessId);
-    if (!Number.isFinite(bId) || bId <= 0) {
-      throw new Error(`Invalid businessId: ${businessId}`);
+  // Validate workspace ID
+  private validateWorkspaceId(workspaceId: string): number {
+    const wId = Number(workspaceId);
+    if (!Number.isFinite(wId) || wId <= 0) {
+      throw new Error(`Invalid workspaceId: ${workspaceId}`);
     }
-    return bId;
+    return wId;
   }
 
   // Validate files
@@ -385,25 +385,29 @@ export class FileProcessingService {
 
   // Main method to process uploaded files
   async processUploadedFiles(
-    businessId: string,
+    workspaceId: string,
+    copilotId: string,
     files: File[]
   ): Promise<ApiResponseType<FileProcessingResult>> {
     try {
       this.logger.info("Starting file processing", {
-        businessId,
+        workspaceId,
+        copilotId,
         fileCount: files.length,
         fileNames: files.map(f => f.name),
       });
 
       // Validate inputs
       this.validateEnvironment();
-      const bId = this.validateBusinessId(businessId);
+      const wId = this.validateWorkspaceId(workspaceId);
+      const cId = this.validateWorkspaceId(copilotId);
+
       this.validateFiles(files);
 
-      this.logger.info("Validation passed", { businessId: bId });
+      this.logger.info("Validation passed", { workspaceId: wId });
 
       // Process files and extract text
-      const docs = this.buildFileDocs(files, businessId);
+      const docs = this.buildFileDocs(files, workspaceId);
       const processedDocs: FileDocEntry[] = [];
       const failedFiles: string[] = [];
       const fileMetadata: FileMetadata[] = [];
@@ -539,10 +543,11 @@ export class FileProcessingService {
               chunks[idx] = JSON.stringify(chunks[idx]);
             }
             vectors.push({
-              id: `${bId}-${doc.id}-${idx}`,
+              id: `${wId}-${cId}-${doc.id}-${idx}`,
               vector,
               metadata: {
-                business_id: bId,
+                workspace_id: wId,
+                copilot_id : cId,
                 type: this.FILE_TYPE,
                 file_name: doc.fileName,
                 file_type: doc.fileType,
@@ -585,18 +590,19 @@ export class FileProcessingService {
       this.logger.info("Text processing completed", { totalVectors: vectors.length });
 
       if (vectors.length === 0) {
-        this.logger.warn("No vectors produced; nothing to index", { businessId: bId });
+        this.logger.warn("No vectors produced; nothing to index", { workspaceId: wId, copilotId: cId });
         return ApiResponse.error("No chunks produced; nothing to index.");
       }
 
       // Save file metadata to database
       if (fileMetadata.length > 0) {
         try {
-          await this.saveFileMetadata(bId, fileMetadata);
+          await this.saveFileMetadata(wId, fileMetadata);
         } catch (error) {
           this.logger.warn("Failed to save file metadata, but continuing with vector processing", {
             error: error instanceof Error ? error.message : String(error),
-            businessId: bId,
+            workspaceId: wId,
+            copilotId: cId,
           });
         }
       }
@@ -605,13 +611,15 @@ export class FileProcessingService {
       try {
         this.logger.info("Starting vector upsert", {
           vectorCount: vectors.length,
-          businessId: bId,
+          workspaceId: wId,
+          copilotId: cId,
         });
 
         const upsertResult = await this.index.upsert(vectors as any);
         this.logger.info("Vector upsert completed successfully", {
           upsertResult,
-          businessId: bId,
+          workspaceId: wId,
+          copilotId: cId,
         });
 
         const totalCharacters = processedFiles.reduce((sum, file) => sum + file.textLength, 0);
@@ -635,7 +643,8 @@ export class FileProcessingService {
         const errorMessage = `Upstash upsert failed: ${e?.message || e}`;
         this.logger.error(errorMessage, {
           error: e,
-          businessId: bId,
+          workspaceId: wId,
+          copilotId: cId, 
           vectorCount: vectors.length,
         });
         return ApiResponse.error(errorMessage);
@@ -661,12 +670,12 @@ export class FileProcessingService {
 
   // Save file metadata to business_details table
   private async saveFileMetadata(
-    businessId: number,
+    workspaceId: number,
     fileMetadata: FileMetadata[]
   ): Promise<void> {
     try {
       this.logger.info("Saving file metadata to database", {
-        businessId,
+        workspaceId,
         fileCount: fileMetadata.length,
       });
 
@@ -674,7 +683,7 @@ export class FileProcessingService {
       const { data: existingData, error: fetchError } = await PrivateSupabaseClient
         .from("business_details")
         .select("uploaded_files")
-        .eq("business_id", businessId)
+        .eq("business_id", workspaceId)
         .single();
 
       if (fetchError && fetchError.code !== 'PGRST116') { // PGRST116 is "not found"
@@ -689,20 +698,20 @@ export class FileProcessingService {
       const { error: updateError } = await PrivateSupabaseClient
         .from("business_details")
         .update({ uploaded_files: updatedFiles })
-        .eq("business_id", businessId);
+        .eq("business_id", workspaceId);
 
       if (updateError) {
         throw new Error(`Failed to update file metadata: ${updateError.message}`);
       }
 
       this.logger.info("File metadata saved successfully", {
-        businessId,
+        workspaceId,
         totalFiles: updatedFiles.length,
       });
     } catch (error) {
       this.logger.error("Failed to save file metadata", {
         error: error instanceof Error ? error.message : String(error),
-        businessId,
+        workspaceId,
       });
       throw error;
     }

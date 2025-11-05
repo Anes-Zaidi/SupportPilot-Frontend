@@ -36,22 +36,24 @@ type FileMetadata = {
  * @returns {
  * success : boolean,
  * message : str
+ * content ?: any
  * }
  */
 
 
-export async function deleteFileVectors(workspaceId: number, fileName: string): Promise<ActionsResult> {
+export async function deleteFileVectors(workspaceId: number, copilotId: number, fileName: string): Promise<ActionsResult> {
     if (!workspaceId || !fileName) {
       return {
         success : false,
         message : `Missing ${!workspaceId || ! fileName}`
       } as ActionsResult;
     }   
-    const bId = Number(workspaceId);
-    if (!Number.isFinite(bId) || bId <= 0) {
+    const wId = Number(workspaceId);
+    const cId = Number(copilotId);
+    if (!Number.isFinite(wId) || wId <= 0 || !Number.isFinite(cId) || cId <= 0) {
       return {
         success : false,
-        message : `Unvalid workspaceId`
+        message : `Unvalid workspaceId or copilotId`
       } as ActionsResult;
     }
   try {
@@ -61,7 +63,7 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
     // Try with business_id as number first
     try {
       const deleteResult = await index.delete({
-        filter: `business_id = ${workspaceId} AND type = "uploaded_file" AND file_name = "${fileName}"`
+        filter: `workspace_id = ${workspaceId} AND type = "uploaded_file" AND file_name = "${fileName} AND copilot_id = ${copilotId}"`
       });
       
       logger.info('Successfully deleted vectors from Upstash', { 
@@ -69,10 +71,6 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
         fileName,
         deleteResult
       });
-      return {
-        success : true,
-        message : `File vectors deleted succesfully`
-      } as ActionsResult;
     } catch (error) {
       logger.debug('Delete with number business_id failed, trying with string', {
         error: error instanceof Error ? error.message : String(error)
@@ -82,18 +80,15 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
     // If that fails, try with business_id as string
     try {
       const deleteResult = await index.delete({
-        filter: `business_id = "${workspaceId}" AND type = "uploaded_file" AND file_name = "${fileName}"`
+        filter: `workspace_id = "${workspaceId}" AND type = "uploaded_file" AND file_name = "${fileName}" AND copilot_id = "${copilotId}"`
       });
-      
-      logger.info('Successfully deleted vectors from Upstash (with string business_id)', { 
-        workspaceId, 
+
+      logger.info('Successfully deleted vectors from Upstash (with string workspace_id)', {
+        workspaceId,
+        copilotId,
         fileName,
         deleteResult
       });
-      return {
-        success : true,
-        message : `File vectors deleted succesfully`
-      } as ActionsResult;
     } catch (error) {
       logger.warn('Both delete attempts failed', {
         workspaceId,
@@ -105,7 +100,8 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
     // If both attempts fail, log a warning but don't throw - metadata deletion can still proceed
     logger.warn('Could not delete vectors from Upstash, but continuing with metadata deletion', {
       workspaceId,
-      fileName
+      fileName,
+      copilotId
     });
 
   } catch (error) {
@@ -122,16 +118,17 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
   }
 
   // Fetch current file metadata
+  logger.info('Fetching current file metadata for deletion', { workspaceId: wId , copilotId: cId, fileName });
       const { data, error: fetchError } = await PrivateSupabaseClient
         .from('business_details')
         .select('uploaded_files')
-        .eq('business_id', bId)
+        .eq('copilot_id', cId)
         .single();
   
       if (fetchError) {
-        logger.error('Database error fetching file metadata for deletion', { 
+        logger.info('Database error fetching file metadata for deletion', { 
           error: fetchError.message, 
-          workspaceId: bId 
+          workspaceId: wId 
         });
         
       return {
@@ -142,17 +139,23 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
   
       const currentFiles: FileMetadata[] = data?.uploaded_files || [];
       const updatedFiles = currentFiles.filter(file => file.fileName !== fileName);
+
+      logger.info('Filtered file metadata to remove deleted file', { 
+        workspaceId: wId, 
+        fileName,
+        remainingFiles: updatedFiles.length 
+      });
   
       // Update the database with the filtered list
       const { error: updateError } = await PrivateSupabaseClient
         .from('business_details')
         .update({ uploaded_files: updatedFiles })
-        .eq('business_id', bId);
+        .eq('copilot_id', cId);
   
       if (updateError) {
         logger.error('Database error updating file metadata', { 
           error: updateError.message, 
-          workspaceId: bId 
+          workspaceId: wId 
         });
 
         return {
@@ -162,7 +165,7 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
       }
   
       logger.info('File metadata and vectors deleted successfully', { 
-        workspaceId: bId, 
+        workspaceId: wId, 
         fileName,
         remainingFiles: updatedFiles.length 
       });
@@ -178,39 +181,42 @@ export async function deleteFileVectors(workspaceId: number, fileName: string): 
 /**
  * Fetch files from db 
  * @param workspaceId 
- * @returns 
+ * @returns {
+ * success : boolean,
+ * message ?: str,
+ * content ?: FileMetadata[]
+ * }
  */
-export async function fetchFilesMetadata(workspaceId : number ) : Promise<ActionsResult>{
-   if (!workspaceId) {
+export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsResult>{
+   if (!copilotId) {
         return{
           success : false,
-          message : 'Business ID required'
+          message : 'Copilot ID required'
         } as ActionsResult
       }
-  
-      const bId = Number(workspaceId);
-      if (!Number.isFinite(bId) || bId <= 0) {
+
+      const cId = Number(copilotId);
+      if (!Number.isFinite(cId) || cId <= 0) {
         return{
           success : false,
-          message : 'Business ID required'
+          message : 'Copilot ID required'
           
         } as ActionsResult
       }
-  
-      logger.info('Fetching file metadata', { workspaceId: bId });
+
+      logger.info('Fetching file metadata', { workspaceId: cId });
 
     try {
-
       // Fetch file metadata from business_details table
       const { data, error } = await PrivateSupabaseClient
         .from('business_details')
         .select('uploaded_files')
-        .eq('business_id', bId)
+        .eq('copilot_id', cId)
         .single();
   
       if (error) {
         if (error.code === 'PGRST116') { // Not found
-          logger.info('No business details found', { workspaceId: bId });
+          logger.info('No business details found', { coplilotId: cId });
           return{
           success : false,
           message : 'No data found'
@@ -219,7 +225,7 @@ export async function fetchFilesMetadata(workspaceId : number ) : Promise<Action
         
         logger.error('Database error fetching file metadata', { 
           error: error.message, 
-          workspaceId: bId 
+          workspaceId: cId 
         });
         return{
           success : false,
@@ -230,8 +236,9 @@ export async function fetchFilesMetadata(workspaceId : number ) : Promise<Action
       const uploadedFiles: FileMetadata[] = data?.uploaded_files || [];
       
       logger.info('File metadata retrieved successfully', { 
-        workspaceId: bId, 
-        fileCount: uploadedFiles.length 
+        copilotId: cId, 
+        fileCount: uploadedFiles.length,
+        fileNames : uploadedFiles.map(f => f.fileName)
       });
   
       return{
@@ -257,9 +264,12 @@ export async function fetchFilesMetadata(workspaceId : number ) : Promise<Action
  * Uploads files to vector db, and the file metadata to the main db 
  * @param workspaceId  
  * @param files
- * @returns 
+ * @returns {
+ * success : boolean,
+ * message ?: str
+ * }
  */
-export async function uploadFiles(workspaceId: number  , files : File[]) : Promise<ActionsResult> {
+export async function uploadFiles(workspaceId: number  , copilotId: number , files : File[]) : Promise<ActionsResult> {
   try {
 
     // Validate workspace ID
@@ -295,11 +305,29 @@ export async function uploadFiles(workspaceId: number  , files : File[]) : Promi
       fileSizes: validFiles.map(f => f.size),
     });
 
-    // Initialize the file processing service
-    const fileProcessingService = new FileProcessingService();
+    let fileProcessingService: FileProcessingService;
+
+    try{
+      // Initialize the file processing service
+      fileProcessingService = new FileProcessingService();
+
+    }catch(error){
+      logger.info("Failed to initialize the file processing service", {
+        workspaceId,
+        error: error instanceof Error ? error.message : String(error)
+      });
+
+      return {
+        success : false,
+        message : 'Failed to initialize the file processing service'
+      } as ActionsResult
+    }
+
+    logger.info("File processing service initialized Successfully", { workspaceId });
 
 
     // Get the current knowldge base size limit of workspaceId
+    logger.info("Fetching knowledge base size limit", { workspaceId });
     const {data : sizes , error} = await PrivateSupabaseClient.from("workspace_usage").select("knowledge_base_size_limit , knowledge_base_size").eq("id", workspaceId).single()
     
     if(!sizes || error) {
@@ -312,27 +340,27 @@ export async function uploadFiles(workspaceId: number  , files : File[]) : Promi
         success : false,
         message : `Failed to fetch the size limit for workspace_id :${workspaceId},
         error : ${JSON.stringify(error)}`
-      }
+      }  
     }
     
-    const sizeLimit = sizes.knowledge_base_size_limit
-    const actualSize = sizes.knowledge_base_size
-    
-    
     // Update the knowledge base size in DB
-    
-    const maxSizeMB =  parseInt(sizeLimit.knowledge_base_size_limit[0])
-    const UsedSpaceSize = parseInt(actualSize.knowledge_base_size[0])
-    
+    const maxSizeMB =  parseInt(sizes.knowledge_base_size_limit)
+    const usedSpaceSize = parseInt(sizes.knowledge_base_size)
+
+    logger.info("Knowledge base size limit fetched successfully", { 
+      workspaceId,
+      maxSizeMB,
+      usedSpaceSize
+    });
     
     const totalSize = files.reduce((sum, file) => sum + file.size, 0);
-    const totalSizeMB = totalSize / (1024 * 1024) + UsedSpaceSize;
+    const totalSizeMB = totalSize / (1024 * 1024) + usedSpaceSize;
     
     logger.info(`total size in MB :${totalSizeMB}, `)
     
     logger.info("Size limit fetched succesfully" , {
       maxSizeMB ,
-      UsedSpaceSize
+      usedSpaceSize
     })
 
     if (totalSizeMB > maxSizeMB) {
@@ -343,21 +371,10 @@ export async function uploadFiles(workspaceId: number  , files : File[]) : Promi
       } as ActionsResult
     }
 
-    // Update the new file sizes 
-    const {data : upldateResponse} = await PrivateSupabaseClient.from("workspace_usage").update({"knowledge_base_size" : totalSizeMB}).eq("workspace_id", workspaceId).select()
-
-
-    if(!upldateResponse){
-      logger.info(`Failed to update the knowledge base size for ${workspaceId}`)
-      return{
-        success : false,
-        message : "Failed to update the knowledgebase size"
-      }
-    }
     
     // Process the uploaded files
-    const result = await fileProcessingService.processUploadedFiles(String(workspaceId), validFiles);
-
+    const result = await fileProcessingService.processUploadedFiles(String(workspaceId), String(copilotId), validFiles);
+    
     if (!result.success) {
       const errorMessage = result.message || 'Unknown error occurred during file processing';
       
@@ -367,16 +384,36 @@ export async function uploadFiles(workspaceId: number  , files : File[]) : Promi
       });
       
       return{
-          success : false,
-          message : errorMessage
+        success : false,
+        message : errorMessage
       } as ActionsResult
     }
-
+    
     logger.info("File upload process completed successfully", {
       workspaceId,
       processedFiles: validFiles.length,
       message: result.message,
       result: result.data,
+    });
+
+    // Update the new file sizes
+    try{
+      const {data , error} = await PrivateSupabaseClient.from("workspace_usage").update({"knowledge_base_size" : totalSizeMB}).eq("workspace_id", workspaceId).select()
+      if(data && !error){
+        logger.info("Knowledge base size updated in DB", { workspaceId, newSize: totalSizeMB });
+      }
+
+    } catch(error){ 
+      logger.info("Failed to update the knowledge base size", { error: JSON.stringify(error) });
+      return{
+        success : false,
+        message : "Failed to update the knowledgebase size"
+      } as ActionsResult
+    }
+
+    logger.info("Knowledge base size updated successfully", { 
+      workspaceId,
+      newKnowledgeBaseSize: totalSizeMB
     });
 
     // Format success message with detailed information

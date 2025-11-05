@@ -6,6 +6,7 @@ import { BusinessLayout } from '@/components/business';
 import { useParams } from 'next/navigation';
 import config from '@/app/core/config';
 import {deleteFileVectors, fetchFilesMetadata, uploadFiles} from './actions'
+import { logger } from '@/app/core';
 
 export default function FilesPage() {
   const { id } = useParams() as { id: string };
@@ -65,15 +66,16 @@ export default function FilesPage() {
   // Fetch file metadata from database
   const fetchFileMetadataWrapper = async () => {
     try {
+      // use copilot id to fetch files
       const result = await fetchFilesMetadata(parseInt(id))
       
       if (result.success) {
         setUploadedFiles(result.content || []);
       } else {
-        console.error('Failed to fetch file metadata:', result.message);
+        console.error('Failed to fetch file metadata:');
       }
     } catch (error) {
-      console.error('Error fetching file metadata:', error);
+      console.error('Error fetching file metadata');
     }
   };
 
@@ -91,7 +93,7 @@ export default function FilesPage() {
     try {
       setUploadMessage(`Deleting ${fileName}...`); 
 
-      const result  = await deleteFileVectors(parseInt(b_id),encodeURIComponent(fileName) )
+      const result  = await deleteFileVectors(parseInt(b_id), parseInt(id), encodeURIComponent(fileName) )
       
       if (result.success) {
         setUploadMessage(`✅ Successfully deleted ${fileName} from knowledge base`);
@@ -130,7 +132,10 @@ export default function FilesPage() {
 
       setUploadProgress(25);
 
-      const result = await uploadFiles(parseInt(b_id) , files as File[])
+      logger.info(`Uploading ${fileArray.length} files for business_id: ${b_id}`);
+      logger.info(`Files: ${fileArray.map(f => f.name).join(', ')}`);
+
+      const result = await uploadFiles(parseInt(b_id) , parseInt(id), fileArray)
 
       setUploadProgress(75);
 
