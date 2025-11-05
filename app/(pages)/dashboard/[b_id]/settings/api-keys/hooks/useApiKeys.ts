@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { User } from '@/app/lib/types/types';
-import { ApiKey, fetchApiKeys, handleCreateKey, handleDeleteKey } from '../helpers';
+import { ApiKey} from '../actions';
+import {fetchApiKeys, handleCreateKey, handleDeleteKey  } from "../actions"
+import { Info } from 'lucide-react';
 
 export const useApiKeys = (businessId: string, user: User | null) => {
   const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);
@@ -10,17 +12,58 @@ export const useApiKeys = (businessId: string, user: User | null) => {
   // Fetch API keys when user is available
   useEffect(() => {
     if (!user) return;
-    fetchApiKeys(businessId, user.id, setApiKeys, setIsLoading);
+    
+    const loadApiKeys = async () => {
+      setIsLoading(true);
+      try {
+        const keys = await fetchApiKeys(businessId, user.id);
+        setApiKeys(keys);
+      } catch (error) {
+        console.error('Error fetching API keys:', error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    loadApiKeys();
   }, [businessId, user]);
+
+  const refreshKeys = async () => {
+    if (!user) return;
+    setIsLoading(true);
+    try {
+      const keys = await fetchApiKeys(businessId, user.id);
+      setApiKeys(keys);
+    } catch (error) {
+      console.error('Error fetching API keys:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const createKey = async (type: 'anon' | 'private') => {
     if (!user) return;
-    await handleCreateKey(businessId, user.id, setApiKeys, setIsLoading, setIsCreating, isCreating, type);
+    setIsCreating(true)
+    try {
+      await handleCreateKey(businessId, user.id, type);
+    }catch(error){
+      alert("An expected error happended, please try again")
+    } finally{
+      setIsCreating(false)
+      refreshKeys()
+    }
   };
 
   const deleteKey = async (keyId: string) => {
     if (!user) return;
-    await handleDeleteKey(businessId, user.id, setApiKeys, setIsLoading, setIsCreating, keyId);
+    if(!confirm("Are you sure you want to delete your API key?")) return
+    try{
+      await handleDeleteKey(businessId, user.id, refreshKeys, keyId);
+    }catch(error){
+      alert("Unexpected Error : Failed to delete API key, please try again")
+    }finally{
+      refreshKeys()
+    }
   };
 
   const getKeyByType = (type: 'anon' | 'private') => {

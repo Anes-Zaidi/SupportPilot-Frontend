@@ -20,47 +20,11 @@ export class EncryptionService {
     return crypto.pbkdf2Sync(this.encryptionKey, salt, 100000, 32, 'sha256');
   }
 
-  /**
-   * Encrypt business ID to create an API key
-   */
-  encryptBusinessId(businessId: string): string {
-    try {
-      const key = this.generateKey();
-      const iv = crypto.randomBytes(16);
-      
-      // Add timestamp and random suffix for uniqueness
-      const timestamp = Date.now().toString();
-      const randomSuffix = crypto.randomBytes(4).toString('hex');
-      const data = `${businessId}:${timestamp}:${randomSuffix}`;
-      
-      // Encrypt the data
-      const cipher = crypto.createCipheriv('aes-256-cbc', key, iv);
-      let encrypted = cipher.update(data, 'utf8');
-      encrypted = Buffer.concat([encrypted, cipher.final()]);
-      
-      // Combine IV + encrypted data
-      const combined = Buffer.concat([iv, encrypted]);
-      
-      // Create API key with prefix and URL-safe base64
-      const apiKey = `ecom_${combined.toString('base64').replace(/[+/=]/g, (char) => {
-        switch (char) {
-          case '+': return '-';
-          case '/': return '_';
-          case '=': return '';
-          default: return char;
-        }
-      })}`;
-      
-      return apiKey;
-    } catch (error) {
-      throw new Error(`Failed to encrypt business ID: ${error}`);
-    }
-  }
 
   /**
-   * Decrypt API key to get business ID
+   * Decrypt API key to get business ID and type
    */
-  decryptApiKey(apiKey: string): string {
+  decryptApiKey(apiKey: string): { businessId: string; type: 'anon' | 'private' } {
     try {
       // Remove prefix and validate format
       if (!apiKey.startsWith('ecom_')) {
@@ -96,14 +60,42 @@ export class EncryptionService {
       let decrypted = decipher.update(encryptedData, undefined, 'utf8');
       decrypted += decipher.final('utf8');
       
-      // Extract business ID (before the first colon)
-      const businessId = decrypted.split(':')[0];
+      // Parse decrypted data
+      // Format: businessId:type:timestamp:randomSuffix (new format)
+      // Format: businessId:timestamp:randomSuffix (old format for backward compatibility)
+      const parts = decrypted.split(':');
+      
+      let businessId: string;
+      let keyType: 'anon' | 'private';
+      
+      if (parts.length >= 4) {
+        // New format with type
+        businessId = parts[0];
+        const type = parts[1];
+        // Validate type
+        if (type === 'anon' || type === 'private') {
+          keyType = type;
+        } else {
+          // If invalid type, treat as old format
+          businessId = parts[0];
+          keyType = 'private'; // Default for backward compatibility
+        }
+      } else if (parts.length >= 3) {
+        // Old format without type (backward compatibility)
+        businessId = parts[0];
+        keyType = 'private'; // Default for old keys
+      } else {
+        throw new Error('Invalid decrypted data format');
+      }
       
       if (!businessId) {
         throw new Error('Invalid decrypted data');
       }
       
-      return businessId;
+      return {
+        businessId,
+        type: keyType
+      };
     } catch (error) {
       throw new Error(`Invalid API key: ${error}`);
     }

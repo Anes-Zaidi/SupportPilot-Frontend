@@ -98,18 +98,6 @@ export class FileProcessingService {
       throw new Error("No files provided");
     }
 
-    // Check total file size limit
-    const maxTotalSizeBytes = this.getMaxFileSizeBytes();
-    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
-    const totalSizeMB = totalSize / (1024 * 1024);
-    const maxSizeMB = maxTotalSizeBytes / (1024 * 1024);
-    
-    if (totalSize > maxTotalSizeBytes) {
-      throw new Error(
-        `Total file size (${totalSizeMB.toFixed(2)}MB) exceeds maximum storage limit of ${maxSizeMB}MB. Please reduce the number of files or their sizes.`
-      );
-    }
-
     // Check file types
     const invalidFiles = files.filter(file => {
       const extension = path.extname(file.name).toLowerCase();
@@ -122,12 +110,6 @@ export class FileProcessingService {
         `Supported types: ${this.SUPPORTED_TYPES.join(', ')}`
       );
     }
-  }
-
-  // Get maximum file size from config
-  private getMaxFileSizeBytes(): number {
-    const maxSizeMB = Number(config.MAX_FILE_UPLOAD_STORAGE_MB) || 3; // Default to 3MB
-    return maxSizeMB * 1024 * 1024; // Convert MB to bytes
   }
 
 

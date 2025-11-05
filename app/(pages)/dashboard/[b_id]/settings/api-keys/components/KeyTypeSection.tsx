@@ -107,9 +107,9 @@ export const KeyTypeSection = ({
                 </div>
 
                 <div className="text-sm text-slate-400 space-y-1">
-                  <p>Created: {formatDate(apiKey.createdAt)}</p>
-                  {apiKey.lastUsed && (
-                    <p>Last used: {formatDate(apiKey.lastUsed)}</p>
+                  <p>Created: {formatDate(apiKey.created_at)}</p>
+                  {apiKey.last_used && (
+                    <p>Last used: {formatDate(apiKey.last_used)}</p>
                   )}
                 </div>
               </div>

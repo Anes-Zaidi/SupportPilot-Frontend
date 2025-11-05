@@ -196,10 +196,6 @@ export default function UsagePage() {
               <div className="flex items-center space-x-3">
                 <Crown className="h-6 w-6 text-yellow-500" />
                 <div>
-                  {/* <CardTitle className="text-white">{workspaceUsage.plan.name} Plan</CardTitle> */}
-                  <CardDescription className="text-slate-400">
-                    {workspaceUsage.profile.name} • {workspaceUsage.profile.email}
-                  </CardDescription>
                 </div>
               </div>
               <Badge 

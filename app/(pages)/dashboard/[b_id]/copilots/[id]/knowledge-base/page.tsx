@@ -18,9 +18,6 @@ import {
 import CharacterCounter from "@/components/agent-config/CharacterCounter";
 import { policyTemplates,
   defaultFaqs,
-  personalityOptions,
-  FAQ,
-  PersonalityTrait,
   BusinessPolicies}
 from "@/app/lib/deafualt_values";
 import { User } from "@/app/lib/types/types";

@@ -1,13 +1,15 @@
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { FaFileAlt, FaUpload, FaFolder, FaSearch, FaTrash, FaDownload, FaSpinner } from 'react-icons/fa';
 import { BusinessLayout } from '@/components/business';
 import { useParams } from 'next/navigation';
 import config from '@/app/core/config';
+import {deleteFileVectors, fetchFilesMetadata, uploadFiles} from './actions'
 
 export default function FilesPage() {
   const { id } = useParams() as { id: string };
+  const {b_id} = useParams() as {b_id : string} 
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [uploadedFiles, setUploadedFiles] = useState<Array<{
@@ -61,13 +63,12 @@ export default function FilesPage() {
   };
 
   // Fetch file metadata from database
-  const fetchFileMetadata = async () => {
+  const fetchFileMetadataWrapper = async () => {
     try {
-      const response = await fetch(`/api/business/files/metadata?business_id=${id}`);
-      const result = await response.json();
+      const result = await fetchFilesMetadata(parseInt(id))
       
       if (result.success) {
-        setUploadedFiles(result.data || []);
+        setUploadedFiles(result.content || []);
       } else {
         console.error('Failed to fetch file metadata:', result.message);
       }
@@ -77,8 +78,8 @@ export default function FilesPage() {
   };
 
   // Load file metadata on component mount
-  React.useEffect(() => {
-    fetchFileMetadata();
+  useEffect(() => {
+    fetchFileMetadataWrapper();
   }, [id]);
 
   // Delete file metadata and vectors
@@ -88,18 +89,14 @@ export default function FilesPage() {
     }
 
     try {
-      setUploadMessage(`Deleting ${fileName}...`);
-      
-      const response = await fetch(`/api/business/files/metadata?business_id=${id}&file_name=${encodeURIComponent(fileName)}`, {
-        method: 'DELETE',
-      });
-      
-      const result = await response.json();
+      setUploadMessage(`Deleting ${fileName}...`); 
+
+      const result  = await deleteFileVectors(parseInt(b_id),encodeURIComponent(fileName) )
       
       if (result.success) {
         setUploadMessage(`✅ Successfully deleted ${fileName} from knowledge base`);
         // Refresh file metadata from database
-        await fetchFileMetadata();
+        await fetchFileMetadataWrapper();
       } else {
         setUploadMessage(`❌ Error deleting file: ${result.message}`);
       }
@@ -130,30 +127,19 @@ export default function FilesPage() {
     setUploadMessage('');
 
     try {
-      const formData = new FormData();
-      formData.append('business_id', id);
-      
-      fileArray.forEach(file => {
-        formData.append('files', file);
-      });
 
       setUploadProgress(25);
 
-      const response = await fetch('/api/business/files/upload', {
-        method: 'POST',
-        body: formData,
-      });
+      const result = await uploadFiles(parseInt(b_id) , files as File[])
 
       setUploadProgress(75);
-
-      const result = await response.json();
 
       if (result.success) {
         setUploadMessage(`Success: ${result.message}`);
         setUploadProgress(100);
         
         // Refresh file metadata from database
-        await fetchFileMetadata();
+        await fetchFileMetadataWrapper();
       } else {
         setUploadMessage(`Error: ${result.message}`);
       }
@@ -203,8 +189,7 @@ export default function FilesPage() {
       title="Files"
       subtitle="Upload and manage files to build your knowledge base"
       breadcrumbs={[
-        { label: "My Business", href: "/my-businesses" },
-        { label: "Dashboard", href: `/my-businesses/dashboard/${id}` },
+        { label: "My Copilots", href: `/my-businesses/dashboard/${b_id}/copilots/` },
         { label: "Knowledge Base" },
         { label: "Files" }
       ]}

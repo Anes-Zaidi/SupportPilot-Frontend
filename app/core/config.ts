@@ -96,6 +96,8 @@ interface Config {
 
   // Maximum storage for uploaded files
   MAX_FILE_UPLOAD_STORAGE_MB: number;
+
+  ENCRYPTION_AUTH_TOKEN : string
 }
 
 class ConfigManager {
@@ -170,6 +172,9 @@ class ConfigManager {
       CACHE_TTL_LONG: parseInt(
         process.env.NEXT_PUBLIC_CACHE_TTL_LONG || "3600"
       ), // 1 hour
+
+      // Encryption TOKEN
+      ENCRYPTION_AUTH_TOKEN : process.env.ENCRYPTION_AUTH_TOKEN!,
 
       // Specific cache TTLs for different operations
       CACHE_TTL_PRODUCTS_LIST: parseInt(
@@ -308,6 +313,7 @@ export const configManager = ConfigManager.getInstance();
 
 // Export individual config values for convenience
 export const {
+  ENCRYPTION_AUTH_TOKEN,
   BASE_URL,
   API_BASE_URL,
   BACKEND_URL,
