@@ -62,6 +62,7 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
     try {
         // TODO: retreive plan info
+        // TODO: validate the user's session existence
 
         // 1) The creation of a Checkout
         const payload = {
