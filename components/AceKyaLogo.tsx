@@ -8,7 +8,7 @@ interface AceKyaLogoProps {
 }
 
 export default function AceKyaLogo({ 
-  size = 'md', 
+  size = 'lg', 
   showText = true, 
   variant = 'default' 
 }: AceKyaLogoProps) {
@@ -26,9 +26,9 @@ export default function AceKyaLogo({
       subtitle: 'text-xs'
     },
     lg: {
-      icon: 'w-8 h-8',
-      container: 'w-12 h-12',
-      text: 'text-2xl',
+      icon: 'w-12 h-12',
+      container: 'w-10 h-10',
+      text: 'text-xl',
       subtitle: 'text-sm'
     }
   };
@@ -59,13 +59,10 @@ export default function AceKyaLogo({
 
   return (
     <Link href="/">
-      <div className="flex items-center space-x-3">
+      <div className="flex items-center space-x-2 cursor-pointer">
         {/* Logo Icon */}
-        <div className={`${currentSize.container} ${currentVariant.container} rounded-xl flex items-center justify-center shadow-lg`}>
-          <svg className={`${currentSize.icon} ${currentVariant.icon}`} fill="currentColor" viewBox="0 0 20 20">
-            <path d="M10 2L3 7v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V7l-7-5z"/>
-          </svg>
-        </div>
+        <img src="/EcomCopilot_logo.png" alt="EcomCopilot Logo" className={`${currentSize.icon} ${currentVariant.icon}`} />
+        
         
         {/* Brand Text */}
         {showText && (
@@ -73,9 +70,9 @@ export default function AceKyaLogo({
             <h1 className={`${currentSize.text} font-bold ${currentVariant.text}`}>
               {COMPANY_NAME}
             </h1>
-            <p className={`${currentSize.subtitle} ${currentVariant.subtitle}`}>
+            {/* <p className={`${currentSize.subtitle} ${currentVariant.subtitle}`}>
               Customer Service AI
-            </p>
+            </p> */}
           </div>
         )}
       </div>

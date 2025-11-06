@@ -3,6 +3,8 @@ import  {getLogger}  from "@/app/core";
 import { Index } from "@upstash/vector";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
 import { FileProcessingService } from "@/services/FileProcessingService";
+import { FileMetadata } from "./page";
+import { randomUUID } from "crypto";
 
 const logger = getLogger("FileMetadataAPI");
 
@@ -18,15 +20,14 @@ interface ActionsResult {
     content ?: any
 } 
 
-type FileMetadata = {
-  fileName: string;
-  fileType: string;
-  fileSize: number;
-  uploadDate: string;
-  textLength: number;
-  chunks: number;
-  status: 'processed' | 'failed';
-};
+
+function getFilesSize(files : any[]):number{
+    // Check total size of all files combined
+    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+    const totalSizeMB = totalSize / (1024 * 1024);
+
+    return totalSizeMB;
+}
 
 
 /**
@@ -39,13 +40,12 @@ type FileMetadata = {
  * content ?: any
  * }
  */
-
-
-export async function deleteFileVectors(workspaceId: number, copilotId: number, fileName: string): Promise<ActionsResult> {
-    if (!workspaceId || !fileName) {
+   
+export async function deleteFileVectors(workspaceId: number, copilotId: number, fileId: string , files: FileMetadata[]): Promise<ActionsResult> {
+    if (!workspaceId || !fileId) {
       return {
         success : false,
-        message : `Missing ${!workspaceId || ! fileName}`
+        message : `Missing ${!workspaceId || ! fileId}`
       } as ActionsResult;
     }   
     const wId = Number(workspaceId);
@@ -57,104 +57,87 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
       } as ActionsResult;
     }
   try {
-    logger.info('Deleting vectors from Upstash by metadata filter', { workspaceId, fileName });
+    logger.info('Deleting vectors from Upstash by metadata filter', { workspaceId, fileId });
 
     // Delete vectors directly by metadata filter - much more efficient!
     // Try with business_id as number first
     try {
       const deleteResult = await index.delete({
-        filter: `workspace_id = ${workspaceId} AND type = "uploaded_file" AND file_name = "${fileName} AND copilot_id = ${copilotId}"`
+        filter: `workspace_id = ${workspaceId} AND type = "uploaded_file" AND file_id = "${fileId}" AND copilot_id = ${copilotId}`
       });
       
       logger.info('Successfully deleted vectors from Upstash', { 
         workspaceId, 
-        fileName,
+        fileId,
         deleteResult
       });
+
+      if(!deleteResult){
+        // If both attempts fail, log a warning but don't throw 
+        logger.error('Could not delete vectors from Upstash', {
+          workspaceId,
+          fileId,
+          copilotId,
+          deleteResult
+        });
+        return {
+          success : false,
+          message : `Failed to delete vectors from Upstash`
+        } as ActionsResult;
+    }
     } catch (error) {
       logger.debug('Delete with number business_id failed, trying with string', {
         error: error instanceof Error ? error.message : String(error)
       });
     }
 
-    // If that fails, try with business_id as string
-    try {
-      const deleteResult = await index.delete({
-        filter: `workspace_id = "${workspaceId}" AND type = "uploaded_file" AND file_name = "${fileName}" AND copilot_id = "${copilotId}"`
+    } catch (error) {
+      logger.error('Unexpected error deleting vectors from Upstash', { 
+        error: error instanceof Error ? error.message : String(error),
+        workspaceId, 
+        fileId 
       });
 
-      logger.info('Successfully deleted vectors from Upstash (with string workspace_id)', {
-        workspaceId,
-        copilotId,
-        fileName,
-        deleteResult
-      });
-    } catch (error) {
-      logger.warn('Both delete attempts failed', {
-        workspaceId,
-        fileName,
-        error: error instanceof Error ? error.message : String(error)
-      });
+      return {
+          success : false,
+          message : `An unexpected error happened : ${error}`
+      } as ActionsResult;
     }
 
-    // If both attempts fail, log a warning but don't throw - metadata deletion can still proceed
-    logger.warn('Could not delete vectors from Upstash, but continuing with metadata deletion', {
-      workspaceId,
-      fileName,
-      copilotId
-    });
+    /* Exclude the deleted file from the metadata list
+      and update the database size accordingly
+    */
+   logger.info('Fetching current file metadata from database', { workspaceId: wId });
 
-  } catch (error) {
-    logger.error('Unexpected error deleting vectors from Upstash', { 
-      error: error instanceof Error ? error.message : String(error),
-      workspaceId, 
-      fileName 
-    });
-
-    return {
-        success : false,
-        message : `An unexpected error happened : ${error}`
-    } as ActionsResult;
-  }
-
-  // Fetch current file metadata
-  logger.info('Fetching current file metadata for deletion', { workspaceId: wId , copilotId: cId, fileName });
-      const { data, error: fetchError } = await PrivateSupabaseClient
-        .from('business_details')
-        .select('uploaded_files')
-        .eq('copilot_id', cId)
-        .single();
-  
-      if (fetchError) {
-        logger.info('Database error fetching file metadata for deletion', { 
-          error: fetchError.message, 
-          workspaceId: wId 
-        });
-        
-      return {
-        success : false,
-        message : `Database error`
-      } as ActionsResult;
-      }
-  
-      const currentFiles: FileMetadata[] = data?.uploaded_files || [];
-      const updatedFiles = currentFiles.filter(file => file.fileName !== fileName);
+    // Filter out the deleted file from the metadata list
+    const updatedFiles = files.filter(file => file.id !== fileId);
+    
+    const allFilesSize  =  getFilesSize(updatedFiles);
 
       logger.info('Filtered file metadata to remove deleted file', { 
         workspaceId: wId, 
-        fileName,
+        fileId,
         remainingFiles: updatedFiles.length 
       });
   
-      // Update the database with the filtered list
+      // Update the copilot config with the filtered list
+      logger.info('Updating file metadata in database', { workspaceId: wId });
       const { error: updateError } = await PrivateSupabaseClient
         .from('business_details')
         .update({ uploaded_files: updatedFiles })
         .eq('copilot_id', cId);
-  
-      if (updateError) {
+
+      // Update the knowledge base size in workspace_usage table
+      logger.info('Updating knowledge base size in database', { workspaceId: wId , newSize : allFilesSize});
+      const {error : sizeUpdateError} = await PrivateSupabaseClient
+      .from("workspace_usage")
+      .update({"knowledge_base_size" : allFilesSize})
+      .eq("id", wId)
+      .select()
+
+      if (updateError || sizeUpdateError) {
         logger.error('Database error updating file metadata', { 
-          error: updateError.message, 
+          error: updateError?.message ? updateError.message : sizeUpdateError?.message, 
           workspaceId: wId 
         });
 
@@ -163,10 +146,14 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
           message : `Database error`
         } as ActionsResult;
       }
+      logger.info('Knowledge base size updated successfully', { 
+        workspaceId: wId,
+        newKnowledgeBaseSize: allFilesSize
+      });
   
       logger.info('File metadata and vectors deleted successfully', { 
         workspaceId: wId, 
-        fileName,
+        fileId,
         remainingFiles: updatedFiles.length 
       });
 
@@ -352,10 +339,9 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       maxSizeMB,
       usedSpaceSize
     });
-    
-    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
-    const totalSizeMB = totalSize / (1024 * 1024) + usedSpaceSize;
-    
+
+    const totalSizeMB = getFilesSize(files) + usedSpaceSize;
+
     logger.info(`total size in MB :${totalSizeMB}, `)
     
     logger.info("Size limit fetched succesfully" , {

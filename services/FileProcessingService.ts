@@ -6,6 +6,8 @@ import * as path from 'path';
 import { getLogger } from "@/app/core/logger";
 import { PrivateSupabaseClient } from "../app/lib/api/privateSupabaseClient";
 import config from "../app/core/config";
+import { randomUUID } from "crypto";
+import { FileMetadata } from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/knowledge-base/files/page";
 
 // Types
 type FileDocEntry = {
@@ -21,16 +23,6 @@ type ProcessedFile = {
   fileType: string;
   textLength: number;
   chunks: number;
-};
-
-type FileMetadata = {
-  fileName: string;
-  fileType: string;
-  fileSize: number;
-  uploadDate: string;
-  textLength: number;
-  chunks: number;
-  status: 'processed' | 'failed';
 };
 
 type FileProcessingResult = {
@@ -363,13 +355,13 @@ export class FileProcessingService {
   }
 
   // Build documents from uploaded files
-  private buildFileDocs(files: File[], businessId: string): FileDocEntry[] {
+  private buildFileDocs(files: File[], workspaceId: string): FileDocEntry[] {
     const docs: FileDocEntry[] = [];
 
     files.forEach((file, index) => {
       const fileExtension = path.extname(file.name).toLowerCase();
       const fileName = path.basename(file.name, fileExtension);
-      const id = `file_${businessId}_${index}_${Date.now()}`;
+      const id = `file_${workspaceId}_${index}_${Date.now()}`;
       
       docs.push({
         name: this.FILE_TYPE,
@@ -413,9 +405,9 @@ export class FileProcessingService {
       const fileMetadata: FileMetadata[] = [];
       
       for (let i = 0; i < files.length; i++) {
+        const doc = docs[i];
         try {
           const file = files[i];
-          const doc = docs[i];
           
           const extractedText = await this.processFile(file);
           
@@ -427,6 +419,7 @@ export class FileProcessingService {
             
             // Add failed file to metadata
             fileMetadata.push({
+              id: doc.id,
               fileName: file.name,
               fileType: path.extname(file.name).toLowerCase(),
               fileSize: file.size,
@@ -459,6 +452,7 @@ export class FileProcessingService {
           
           // Add failed file to metadata
           fileMetadata.push({
+            id: doc.id,
             fileName,
             fileType: fileExtension,
             fileSize: files[i].size,
@@ -549,7 +543,7 @@ export class FileProcessingService {
                 workspace_id: wId,
                 copilot_id : cId,
                 type: this.FILE_TYPE,
-                file_name: doc.fileName,
+                file_id: doc.id,
                 file_type: doc.fileType,
                 text: chunks[idx],
                 source: "file_upload",
@@ -569,6 +563,7 @@ export class FileProcessingService {
 
           // Add successful file to metadata
           fileMetadata.push({
+            id : doc.id,
             fileName: doc.fileName,
             fileType: doc.fileType,
             fileSize: originalFile?.size || 0,

@@ -52,7 +52,7 @@ export default function PageNavigation({
       <div className="max-w-7xl mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          {showLogo && <AceKyaLogo size="md" variant={variant} />}
+          {showLogo && <AceKyaLogo variant={variant} />}
           
           {/* Page Info */}
           {title && (

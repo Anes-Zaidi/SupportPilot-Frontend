@@ -15,7 +15,7 @@ type WorkspaceUsageData = SupabaseDatabase["public"]["Tables"]["workspace_usage"
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  currentUsage: WorkspaceUsageData;
+  currentUsage: Partial<WorkspaceUsageData>;
 }
 
 

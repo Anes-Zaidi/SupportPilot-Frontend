@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { FaSearch, FaCalendar, FaClock, FaUser, FaArrowRight, FaTags, FaRocket, FaEnvelope, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
-import AceKyaLogo from '@/components/AceKyaLogo';
 
 const blogCategories = [
   "All",

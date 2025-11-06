@@ -88,7 +88,7 @@ export default function BusinessSidebar({ onClose }: BusinessSidebarProps = {}) 
     <Sidebar variant="inset" className="border-r border-slate-700 bg-slate-950">
       <SidebarHeader className="border-b border-slate-700 bg-slate-950">
         <div className="flex items-center justify-between p-4">
-          <AceKyaLogo size="md" showText={true} variant="dark" />
+          <AceKyaLogo showText={true} variant="dark" />
           {onClose && (
             <button
               onClick={onClose}

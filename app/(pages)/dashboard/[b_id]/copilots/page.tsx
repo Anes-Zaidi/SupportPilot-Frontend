@@ -260,9 +260,7 @@ export default function CopilotsPage() {
           <UpgradeModal
             isOpen={showUpgradeModal}
             onClose={() => setShowUpgradeModal(false)}
-            currentPlan={userUsage.plan_name}
-            currentLimit={userUsage.copilots_limit}
-            currentUsage={userUsage.copilots_number}
+            currentUsage={userUsage}
           />
         )}
       </div>

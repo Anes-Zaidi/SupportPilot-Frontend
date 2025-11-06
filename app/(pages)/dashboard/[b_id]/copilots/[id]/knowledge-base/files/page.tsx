@@ -8,20 +8,23 @@ import config from '@/app/core/config';
 import {deleteFileVectors, fetchFilesMetadata, uploadFiles} from './actions'
 import { logger } from '@/app/core';
 
+export type FileMetadata = {
+  id : string;
+  fileName: string;
+  fileType: string;
+  fileSize: number;
+  uploadDate: string;
+  textLength: number;
+  chunks: number;
+  status: 'processed' | 'failed';
+};
+
 export default function FilesPage() {
   const { id } = useParams() as { id: string };
   const {b_id} = useParams() as {b_id : string} 
   const [isUploading, setIsUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
-  const [uploadedFiles, setUploadedFiles] = useState<Array<{
-    fileName: string;
-    fileType: string;
-    fileSize: number;
-    uploadDate: string;
-    textLength: number;
-    chunks: number;
-    status: 'processed' | 'failed';
-  }>>([]);
+  const [uploadedFiles, setUploadedFiles] = useState<FileMetadata[]>([]);
   const [uploadMessage, setUploadMessage] = useState('');
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -85,7 +88,7 @@ export default function FilesPage() {
   }, [id]);
 
   // Delete file metadata and vectors
-  const handleDeleteFile = async (fileName: string) => {
+  const handleDeleteFile = async (fileName: string , files : FileMetadata[]) => {
     if (!confirm(`Are you sure you want to delete "${fileName}"? This will remove the file from your knowledge base permanently.`)) {
       return;
     }
@@ -93,8 +96,7 @@ export default function FilesPage() {
     try {
       setUploadMessage(`Deleting ${fileName}...`); 
 
-      const result  = await deleteFileVectors(parseInt(b_id), parseInt(id), encodeURIComponent(fileName) )
-      
+      const result  = await deleteFileVectors(parseInt(b_id), parseInt(id), encodeURIComponent(fileName) , files);       
       if (result.success) {
         setUploadMessage(`✅ Successfully deleted ${fileName} from knowledge base`);
         // Refresh file metadata from database
@@ -341,7 +343,7 @@ export default function FilesPage() {
                               <FaDownload className="w-4 h-4" />
                             </button>
                             <button 
-                              onClick={() => handleDeleteFile(file.fileName)}
+                              onClick={() => handleDeleteFile(file.id, uploadedFiles as FileMetadata[])}
                               className="p-2 text-red-400 hover:text-red-300 hover:bg-red-900/20 rounded-md transition-colors"
                             >
                               <FaTrash className="w-4 h-4" />
