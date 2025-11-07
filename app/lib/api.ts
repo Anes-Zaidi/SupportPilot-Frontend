@@ -19,7 +19,7 @@ const ai_services_api = axios.create({
     withCredentials: true,
 });
 
-const api = axios.create({
+export const api = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_URL,
     withCredentials: true,
 });
@@ -269,126 +269,6 @@ export const createCopilot = async (businessId: string, config: AgentConfig ): P
     };
   }
 };
-
-export const saveCopilotConfig = async (copilotId: string, config: AgentConfig ): Promise<ApiResponseType<Business>> => {
-  try {
-    const response = await api.put<ApiResponseType<Business>>(`/api/business/agent/update_config`, {
-      copilot_id: copilotId,
-      config: config
-    });
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        data: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to save copilot configuration"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.response?.data?.error || "Failed to save copilot configuration"
-    };
-  }
-}
-
-
-export const getCopilotConfig = async (copilotId: string): Promise<ApiResponseType<AgentConfig>> => {
-  try {
-
-    const { data: agentConfig, error: configError } = await PublicSupabaseClient
-      .from("copilot_config")
-      .select("*")
-      .eq("id", parseInt(copilotId))
-      .maybeSingle();
-
-    if (configError) {
-      console.error('Failed to fetch copilot config:', configError);
-      return {
-        success: false,
-        error: "Failed to get copilot configuration"
-      };
-    }
-    return {
-      success: false,
-      error: "Failed to get copilot configuration"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.message || "Failed to get copilot configuration"
-    };
-  }
-}
-
-
-export const getAllCopilots = async (businessId: string): Promise<ApiResponseType<any[]>> => {
-  try {
-    const response = await api.get<ApiResponseType<any[]>>(`/api/business/${businessId}/copilots`);
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        data: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to get copilots"
-    };
-  } catch (error: any) {
-    console.error('Unexpected error in getAllCopilots:', error);
-    return {
-      success: false,
-      error: error.message || "Failed to get copilots"
-    };
-  }
-}
-
-
-export const deleteCopilot = async (copilotId: string): Promise<ApiResponseType<{ message: string }>> => {
-  try {
-    const response = await api.delete<ApiResponseType<{ message: string }>>(`/api/copilots/${copilotId}`);
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        data: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to delete copilot"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.response?.data?.error || "Failed to delete copilot"
-    };
-  }
-}
-
-export const getCopilotAnalytics = async (copilotId: string): Promise<ApiResponseType<{ messages_number: number }>> => {
-  try {
-    const response = await api.get<ApiResponseType<{ messages_number: number }>>(`/api/copilots/${copilotId}/analytics`);
-    if (response.data.success && response.data.data) {
-      return {
-        success: true,
-        data: response.data.data
-      };
-    }
-    return {
-      success: false,
-      error: response.data.error || "Failed to get analytics"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.response?.data?.error || "Failed to get analytics"
-    };
-  }
-}
-
 export const getKnowledgeBaseConfig = async (copilotId: string): Promise<ApiResponseType<KnowledgeBaseConfig>> => {
   try {
     // Get business details from database

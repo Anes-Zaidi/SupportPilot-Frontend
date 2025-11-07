@@ -59,7 +59,7 @@ export default function AceKyaLogo({
 
   return (
     <Link href="/">
-      <div className="flex items-center space-x-2 cursor-pointer">
+      <div className="flex items-center space-x-1 cursor-pointer">
         {/* Logo Icon */}
         <img src="/EcomCopilot_logo.png" alt="EcomCopilot Logo" className={`${currentSize.icon} ${currentVariant.icon}`} />
         

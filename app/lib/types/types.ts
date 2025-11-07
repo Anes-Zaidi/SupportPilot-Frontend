@@ -7,6 +7,12 @@ export type User = SupabaseUser;
 export type ChannelType = Database["public"]["Enums"]["ChannelType"];
 export type ChannelStatus = Database["public"]["Enums"]["ChannelStatus"];
 
+export interface ActionResult {
+    success : boolean
+    message ?: string
+    content ?: any
+} 
+
 export type FacebookPage = {
   id: string;
   name: string;

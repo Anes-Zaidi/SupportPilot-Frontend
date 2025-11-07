@@ -4,7 +4,7 @@ import { Index } from "@upstash/vector";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
 import { FileProcessingService } from "@/services/FileProcessingService";
 import { FileMetadata } from "./page";
-import { randomUUID } from "crypto";
+import { ActionResult } from "@/app/lib/types/types";
 
 const logger = getLogger("FileMetadataAPI");
 
@@ -14,11 +14,6 @@ const index = new Index({
   token: process.env.UPSTASH_VECTOR_REST_TOKEN!,
 });
 
-interface ActionsResult {
-    success : boolean
-    message ?: string
-    content ?: any
-} 
 
 
 function getFilesSize(files : any[]):number{
@@ -41,12 +36,12 @@ function getFilesSize(files : any[]):number{
  * }
  */
    
-export async function deleteFileVectors(workspaceId: number, copilotId: number, fileId: string , files: FileMetadata[]): Promise<ActionsResult> {
+export async function deleteFileVectors(workspaceId: number, copilotId: number, fileId: string , files: FileMetadata[]): Promise<ActionResult> {
     if (!workspaceId || !fileId) {
       return {
         success : false,
         message : `Missing ${!workspaceId || ! fileId}`
-      } as ActionsResult;
+      } as ActionResult;
     }   
     const wId = Number(workspaceId);
     const cId = Number(copilotId);
@@ -54,7 +49,7 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
       return {
         success : false,
         message : `Unvalid workspaceId or copilotId`
-      } as ActionsResult;
+      } as ActionResult;
     }
   try {
     logger.info('Deleting vectors from Upstash by metadata filter', { workspaceId, fileId });
@@ -83,7 +78,7 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
         return {
           success : false,
           message : `Failed to delete vectors from Upstash`
-        } as ActionsResult;
+        } as ActionResult;
     }
     } catch (error) {
       logger.debug('Delete with number business_id failed, trying with string', {
@@ -101,7 +96,7 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
       return {
           success : false,
           message : `An unexpected error happened : ${error}`
-      } as ActionsResult;
+      } as ActionResult;
     }
 
     /* Exclude the deleted file from the metadata list
@@ -144,7 +139,7 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
         return {
           success : false,
           message : `Database error`
-        } as ActionsResult;
+        } as ActionResult;
       }
       logger.info('Knowledge base size updated successfully', { 
         workspaceId: wId,
@@ -161,7 +156,7 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
     return {
         success : true,
         message : `Deleted file from vectorDB and main DB succesfully`
-    } as ActionsResult;
+    } as ActionResult;
   
 }
 
@@ -174,12 +169,12 @@ export async function deleteFileVectors(workspaceId: number, copilotId: number, 
  * content ?: FileMetadata[]
  * }
  */
-export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsResult>{
+export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionResult>{
    if (!copilotId) {
         return{
           success : false,
           message : 'Copilot ID required'
-        } as ActionsResult
+        } as ActionResult
       }
 
       const cId = Number(copilotId);
@@ -188,7 +183,7 @@ export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsR
           success : false,
           message : 'Copilot ID required'
           
-        } as ActionsResult
+        } as ActionResult
       }
 
       logger.info('Fetching file metadata', { workspaceId: cId });
@@ -207,7 +202,7 @@ export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsR
           return{
           success : false,
           message : 'No data found'
-        } as ActionsResult
+        } as ActionResult
         }
         
         logger.error('Database error fetching file metadata', { 
@@ -217,7 +212,7 @@ export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsR
         return{
           success : false,
           message : 'DB error'
-        } as ActionsResult
+        } as ActionResult
       }
   
       const uploadedFiles: FileMetadata[] = data?.uploaded_files || [];
@@ -232,7 +227,7 @@ export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsR
           success : true,
           message : 'Success',
           content : uploadedFiles
-        } as ActionsResult
+        } as ActionResult
   
     } catch (error) {
       logger.error('Unexpected error fetching file metadata', { 
@@ -242,7 +237,7 @@ export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsR
       return{
           success : false,
           message : 'Internal server error'
-      } as ActionsResult
+      } as ActionResult
     }
 }
 
@@ -256,7 +251,7 @@ export async function fetchFilesMetadata(copilotId : number ) : Promise<ActionsR
  * message ?: str
  * }
  */
-export async function uploadFiles(workspaceId: number  , copilotId: number , files : File[]) : Promise<ActionsResult> {
+export async function uploadFiles(workspaceId: number  , copilotId: number , files : File[]) : Promise<ActionResult> {
   try {
 
     // Validate workspace ID
@@ -264,7 +259,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return{
           success : false,
           message : 'WorkspaceId required'
-      } as ActionsResult
+      } as ActionResult
     }
 
     // Validate files
@@ -272,17 +267,18 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return{
           success : false,
           message : 'There is no files to proccess'
-      } as ActionsResult
+      } as ActionResult
     }
 
     // Filter out empty files
     const validFiles = files.filter(file => file.size > 0);
     
     if (validFiles.length === 0) {
+      logger.info("No valid files to upload (all files are empty)", { workspaceId , validFiles });
       return{
           success : false,
           message : 'Uploaded files are empty'
-      } as ActionsResult
+      } as ActionResult
     }
 
     logger.info("Starting file upload process", {
@@ -307,7 +303,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return {
         success : false,
         message : 'Failed to initialize the file processing service'
-      } as ActionsResult
+      } as ActionResult
     }
 
     logger.info("File processing service initialized Successfully", { workspaceId });
@@ -354,7 +350,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return {
         success : false,
         message : "Max storage space exceded"
-      } as ActionsResult
+      } as ActionResult
     }
 
     
@@ -372,7 +368,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return{
         success : false,
         message : errorMessage
-      } as ActionsResult
+      } as ActionResult
     }
     
     logger.info("File upload process completed successfully", {
@@ -384,7 +380,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
 
     // Update the new file sizes
     try{
-      const {data , error} = await PrivateSupabaseClient.from("workspace_usage").update({"knowledge_base_size" : totalSizeMB}).eq("workspace_id", workspaceId).select()
+      const {data , error} = await PrivateSupabaseClient.from("workspace_usage").update({"knowledge_base_size" : totalSizeMB}).eq("id", workspaceId).select()
       if(data && !error){
         logger.info("Knowledge base size updated in DB", { workspaceId, newSize: totalSizeMB });
       }
@@ -394,7 +390,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return{
         success : false,
         message : "Failed to update the knowledgebase size"
-      } as ActionsResult
+      } as ActionResult
     }
 
     logger.info("Knowledge base size updated successfully", { 
@@ -411,7 +407,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
       return{
           success : true,
           message : successMessage
-      } as ActionsResult
+      } as ActionResult
 
   } catch (err: any) {
     logger.info("Unexpected error in file upload route:", err);
@@ -419,7 +415,7 @@ export async function uploadFiles(workspaceId: number  , copilotId: number , fil
     return{
         success : false,
         message : 'Internal server error'
-    } as ActionsResult
+    } as ActionResult
   }
 }
 

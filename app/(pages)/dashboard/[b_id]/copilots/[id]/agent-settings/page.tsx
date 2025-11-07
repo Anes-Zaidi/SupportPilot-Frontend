@@ -1,10 +1,10 @@
 "use client";
 import { useState, useCallback, useEffect, useRef } from "react";
-import { FaQuestionCircle, FaPlus, FaTrash, FaInfoCircle, FaUser, FaShieldAlt, FaFileAlt, FaBuilding, FaExclamationTriangle } from "react-icons/fa";
+import { FaQuestionCircle, FaPlus, FaTrash, FaInfoCircle, FaUser, FaExclamationTriangle } from "react-icons/fa";
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
-import { useParams, useRouter } from "next/navigation";
-import { saveCopilotConfig, getCopilotConfig } from "@/app/lib/api";
+import { useParams } from "next/navigation";
+import { saveCopilotConfig, getCopilotConfig } from "./actions";
 import { 
   LIMITS, 
   validateRule 
@@ -24,9 +24,6 @@ from "@/app/lib/deafualt_values";
 import {  User } from "@/app/lib/types/types";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import routes from "@/app/lib/routes";
-import { RadioGroupItem } from "@/components/ui/radio-group";
-import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
 import { AgentConfig } from "@/app/lib/types/businessConfig.types";
 
 
@@ -34,8 +31,6 @@ import { AgentConfig } from "@/app/lib/types/businessConfig.types";
 export default function AgentConfigPage() {
   const { t } = useTranslation('agent_config');
   const { b_id, id } = useParams() as { b_id: string, id: string };
-
-  const [user, setUser] = useState<User | null>(null);
   
   // Responsive state
   const [isMobile, setIsMobile] = useState(false);
@@ -118,18 +113,6 @@ export default function AgentConfigPage() {
     return languageMap[primaryLang] || 'en';
   };
 
-
-  // User effect
-  useEffect(() => {
-    const fetchUser = async () => {
-      const { data } = await PublicSupabaseClient.auth.getUser();
-      setUser(data.user);
-    };
-    fetchUser().catch((error) => {
-      console.error("Error fetching user:", error);
-    });
-  }, []);
-
   // Fetch copilot configuration effect
   useEffect(() => {
     const fetchCopilotConfig = async () => {
@@ -138,9 +121,9 @@ export default function AgentConfigPage() {
       setIsLoading(true);
       try {
         const result = await getCopilotConfig(id as string);
-        if (result.success && result.data) {
-          const config = result.data;
-          
+        if (result.success && result.content) {
+          const config = result.content;
+
           // Update all state first
           const updatedPersonalities = config.personality && config.personality.length > 0 ? config.personality : [];
           const updatedRules = config.rules && config.rules.length > 0 ? config.rules : [...defaultRules];
@@ -169,16 +152,7 @@ export default function AgentConfigPage() {
             }
           }, 100);
         } else {
-          // No config data - set up initial config with defaults
-          initialConfigRef.current = {
-            personalities: [],
-            rules: [...defaultRules],
-            name: "",
-            language_preference: "auto",
-            use_emojis: true,
-          };
-          setLanguagePreference("auto");
-          setHasUnsavedChanges(false);
+          window.alert("An Unexpected Error Occurred While Fetching The Agent Configuration, Please Try Again.");
         }
       } catch (error) {
         console.error('Error fetching agent configuration:', error);
@@ -374,7 +348,7 @@ export default function AgentConfigPage() {
         // Clear success message after 3 seconds
         setTimeout(() => setSaveMessage(null), 3000);
       } else {
-        setSaveMessage({ type: 'error', text: response.error || t("failedToSaveSettings") });
+        setSaveMessage({ type: 'error', text: response.message || t("failedToSaveSettings") });
       }
     } catch (error) {
       setSaveMessage({ type: 'error', text: t("errorOccurredWhileSaving") });

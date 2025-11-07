@@ -1,6 +1,6 @@
 "use client";
 import { useState, useCallback, useEffect, useRef } from "react";
-import { FaInfoCircle, FaUser, FaShieldAlt, FaFileAlt, FaBuilding, FaExclamationTriangle } from "react-icons/fa";
+import { FaInfoCircle,  FaShieldAlt,  FaBuilding} from "react-icons/fa";
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
 import { useParams, useRouter } from "next/navigation";

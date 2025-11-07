@@ -33,7 +33,7 @@ interface LoggerOptions {
   requestId?: string;
 }
 
-class Logger {
+export class Logger {
   private context: string;
   private minLevel: LogLevel;
   private userId?: string;

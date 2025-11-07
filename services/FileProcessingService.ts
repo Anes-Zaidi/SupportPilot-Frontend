@@ -403,7 +403,23 @@ export class FileProcessingService {
       const processedDocs: FileDocEntry[] = [];
       const failedFiles: string[] = [];
       const fileMetadata: FileMetadata[] = [];
+
       
+      // Get existing file metadata
+      const {data : existingMetadata, error: metadataError} = await PrivateSupabaseClient
+        .from("business_details")
+        .select("uploaded_files")
+        .eq("business_id", wId) // TODO: will be changed to workspace_id when we change the table and column names 
+        .eq("copilot_id", cId);
+
+      if(metadataError){
+        this.logger.error("Failed to fetch existing file metadata", { workspaceId: wId, copilotId: cId, error: metadataError.message });
+      } else if(existingMetadata && existingMetadata.length > 0){
+        this.logger.info("Existing file metadata fetched", { workspaceId: wId, copilotId: cId, existingFileCount: (existingMetadata[0].uploaded_files as FileMetadata[] || []).length });
+        const existingFiles = existingMetadata[0].uploaded_files as FileMetadata[] || [];
+        fileMetadata.push(...existingFiles);
+      }
+   
       for (let i = 0; i < files.length; i++) {
         const doc = docs[i];
         try {
