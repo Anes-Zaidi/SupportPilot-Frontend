@@ -3,7 +3,7 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { FaInfoCircle,  FaShieldAlt,  FaBuilding} from "react-icons/fa";
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
-import { useParams, useRouter } from "next/navigation";
+import { useParams} from "next/navigation";
 import { saveKnowledgebaseText, getKnowledgeBaseConfig } from "@/app/lib/api";
 import { 
   LIMITS, 
@@ -20,8 +20,6 @@ import { policyTemplates,
   defaultFaqs,
   BusinessPolicies}
 from "@/app/lib/deafualt_values";
-import { User } from "@/app/lib/types/types";
-import { PublicSupabaseClient } from "@/app/lib/supabase";
 import routes from "@/app/lib/routes";
 
 

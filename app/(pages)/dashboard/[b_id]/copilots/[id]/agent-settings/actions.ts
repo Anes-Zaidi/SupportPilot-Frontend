@@ -47,24 +47,22 @@ export const saveCopilotConfig = async (copilotId: string, config: AgentConfig )
 export const getCopilotConfig = async (copilotId: string): Promise<ActionResult> => {
   try {
     logger.info(`Fetching config for copilot ${copilotId}`);
-    const { data: agentConfig, error: configError } = await PublicSupabaseClient
-      .from("copilot_config")
-      .select("*")
-      .eq("id", parseInt(copilotId))
-      .single();
+    const response = await api.get<ApiResponseType<any[]>>(`/api/copilots/${copilotId}/config`);
 
-    if (configError || !agentConfig) {
-      logger.error(`Failed to fetch config for copilot ${copilotId}: ${configError}`);
+    if (!response.data.success || !response.data.data) {
+      logger.error(`Failed to fetch config for copilot ${copilotId}: ${response.data.error}`);
       return {
         success: false,
         message: "Failed to get copilot configuration"
       } as ActionResult;
     }
-    logger.info(`Successfully fetched config for copilot ${copilotId}`);
+
+    const config = response.data.data;
+    logger.info(`Successfully fetched config for copilot ${copilotId}` , config );
     return {
-      success: false,
-      message: "Failed to get copilot configuration",
-      content: agentConfig.data[0] as AgentConfig
+      success: true,
+      message: "Successfully fetched copilot configuration",
+      content: config
     };
   } catch (error: any) {
     logger.error(`Unexpected error while fetching config for copilot ${copilotId}: ${error.message || error}`);

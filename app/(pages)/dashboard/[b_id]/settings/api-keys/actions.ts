@@ -102,7 +102,6 @@ export const handleCreateKey = async (business_id: string, user_id: string, type
     const defaultName = `${typeLabel} API Key ${new Date().toLocaleDateString()}`;
     
     const response = await fetch(`${config.BACKEND_URL}/api/v1/encryption/generate-api-key`, {
-    // const response = await fetch(`https://bdd04e5dca08.ngrok-free.app/api/v1/encryption/generate-api-key`, { 
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -120,15 +119,8 @@ export const handleCreateKey = async (business_id: string, user_id: string, type
       throw new Error('Failed to create API key');
     }
     
-    const body = await response.json();
-    
-    // Show the full API key in a modal or alert (only shown once)
-    if (body.content.api_key) {
-      alert(`API Key created successfully!\n\nKey: ${body.content.api_key}\n\nIMPORTANT: This is the only time you'll see the full key. Please save it securely.`);
-    }
-    
   } catch (error) {
-    logger.error('Error creating API key:', error);
+    logger.error('Error creating API key:', JSON.stringify(error));
   }
 };
 export const handleDeleteKey = async (business_id: string, user_id: string, refreshKeys: () => Promise<void>, keyId: string) => {

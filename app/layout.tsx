@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Poppins } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
+import { AuthLayout } from './layouts/AuthLayout'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import I18nProvider from '@/components/I18nProvider'
 import './globals.css'
@@ -148,7 +149,9 @@ export default function RootLayout({
       </head>
       <body className={poppins.className}>
         <I18nProvider>
-          {children}
+          <AuthLayout>
+            {children}
+          </AuthLayout>
         </I18nProvider>
         <Analytics />
         <SpeedInsights />

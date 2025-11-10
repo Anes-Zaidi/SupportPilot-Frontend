@@ -1,3 +1,6 @@
+import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs';
+
+
 /**
  * Authentication utilities for API routes
  */
@@ -83,3 +86,33 @@ export async function withBusinessAuth<T extends any[]>(
 
   return handler(userId, ...args);
 }
+
+
+
+export const CheckAuth = async (
+    request: NextRequest,
+    response: NextResponse,
+) : Promise<boolean>  => {
+  // Throws an error
+    const supabase = createMiddlewareClient({
+        req: request,
+        res: response,
+    },{
+        supabaseKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+        supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    });
+
+    logger.info("Authenticating request in CopilotMiddleware");
+
+    const { 
+        data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {    
+        logger.error("Unauthorized access attempt - no user found");
+        return false
+    }
+    return true;
+};
+
+

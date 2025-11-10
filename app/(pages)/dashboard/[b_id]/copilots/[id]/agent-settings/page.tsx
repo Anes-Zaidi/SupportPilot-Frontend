@@ -121,9 +121,18 @@ export default function AgentConfigPage() {
       setIsLoading(true);
       try {
         const result = await getCopilotConfig(id as string);
-        if (result.success && result.content) {
-          const config = result.content;
+     
+        const config : AgentConfig = {
+          copilotName: result.content.name,
+          personality: result.content.personalities,
+          languagePreference: result.content.language_preference,
+          useEmojis: result.content.use_emojis,
+          taskDescription: result.content.task_description,
+          isActive: result.content.is_active,
+          rules: result.content.rules
+        }
 
+        if (result.success && result.content) {
           // Update all state first
           const updatedPersonalities = config.personality && config.personality.length > 0 ? config.personality : [];
           const updatedRules = config.rules && config.rules.length > 0 ? config.rules : [...defaultRules];
