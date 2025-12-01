@@ -51,19 +51,19 @@ export default function Hero() {
 
             {/* Call-to-Action Buttons */}
             <div className={`flex flex-col sm:flex-row gap-4 mb-8 items-center justify-center ${getAnimationClasses(500)}`}>
-              {/* <Link href="/signup">
+              <Link href="/signup">
                 <button 
                   className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
                 >
                    {t('hero.startForFree', 'Start for Free')}
                 </button>
-              </Link> */}
-              <button 
+              </Link>
+              {/* <button 
                 onClick={() => smoothScrollTo('beta-access')}
                 className="inline-flex items-center gap-3 px-8 py-4 bg-blue-600 text-white rounded-xl font-semibold text-lg hover:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               >
                  {t('betaAccess.title', 'Get Beta Access')}
-              </button>
+              </button> */}
               <Link href="/request-demo">
                 <button 
                   className="inline-flex items-center gap-3 px-8 py-4 bg-white border-2 border-gray-200 text-gray-900 rounded-xl font-semibold text-lg hover:border-blue-300 hover:bg-blue-50 transition-all duration-300 hover:shadow-lg transform hover:-translate-y-1 animate-fade-in"

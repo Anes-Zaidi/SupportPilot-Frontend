@@ -57,6 +57,13 @@ export default function Header({ variant = 'light' }: HeaderProps) {
             {t("navigation.features", "Features")}
             <span className={underlineStyles}></span>
           </button>
+          <Link 
+            href="/request-demo" 
+            className={navLinkStylesLink}
+          >
+            {t("navigation.requestDemo", "Request Demo")}
+            <span className={underlineStyles}></span>
+          </Link>
           <button 
             onClick={() => smoothScrollTo('how-it-works')}
             className={navLinkStyles}
@@ -164,24 +171,6 @@ export default function Header({ variant = 'light' }: HeaderProps) {
                   }`}></span>
                 </span>
               </button>
-              <button 
-                onClick={() => {
-                  smoothScrollTo('waitlist');
-                  setMenuOpen(false);
-                }}
-                className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:scale-[1.02] transform hover:shadow-sm cursor-pointer ${
-                  variant === 'dark'
-                    ? 'text-slate-300 hover:bg-slate-800 hover:text-blue-400'
-                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
-                }`}
-              >
-                <span className="relative">
-                  {t("navigation.waitlist", "Waitlist")}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
-                    variant === 'dark' ? 'bg-blue-400' : 'bg-blue-600'
-                  }`}></span>
-                </span>
-              </button>
               <Link 
                 href="/blog" 
                 className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:scale-[1.02] transform hover:shadow-sm ${
@@ -216,12 +205,10 @@ export default function Header({ variant = 'light' }: HeaderProps) {
               </Link>
             </nav>
 
-                {/* Mobile User Menu */}
-                <div className={`mt-auto p-6 ${
-                  variant === 'dark' ? 'border-t border-slate-700' : 'border-t border-gray-200'
-                }`}>
-                  <UserMenu variant={variant} />
-                </div>
+            {/* Mobile User Menu */}
+            <div className={`mt-auto p-4`}>
+              <UserMenu variant={variant}/>
+            </div>
           </div>
           <style jsx global>{`
             @keyframes slide-in {

@@ -1,32 +1,25 @@
 "use client";
 import { useState, useCallback, useEffect, useRef } from "react";
-import { FaQuestionCircle, FaPlus, FaTrash, FaInfoCircle, FaUser, FaExclamationTriangle } from "react-icons/fa";
+import { FaQuestionCircle, FaInfoCircle, FaUser } from "react-icons/fa";
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
 import { useParams } from "next/navigation";
 import { saveCopilotConfig, getCopilotConfig } from "./actions";
 import { 
-  LIMITS, 
-  validateRule 
+  LIMITS
 } from "@/app/lib/validation/agentConfig.validation";
 import { 
   AccordionSection,  
-  PersonalitySection, 
   SaveConfigurationSection,
 } from "@/components/agent-config";
 import CharacterCounter from "@/components/agent-config/CharacterCounter";
-import {
-  defaultRules,
-  personalityOptions,
-  PersonalityTrait,
-}
-from "@/app/lib/deafualt_values";
-import {  User } from "@/app/lib/types/types";
-import { PublicSupabaseClient } from "@/app/lib/supabase";
 import routes from "@/app/lib/routes";
 import { AgentConfig } from "@/app/lib/types/businessConfig.types";
-
-
+import InputSectionHeader from "../../components/InputSectionHeader";
+import RichTextEditor from "@/components/agent-config/RichTextEditor";
+import { SectionHeader } from "@/components/agent-config/BusinessDetails";
+import { ValidationError } from "@/components/agent-config/BusinessDetails";
+import { User } from "lucide-react";
 
 export default function AgentConfigPage() {
   const { t } = useTranslation('agent_config');
@@ -51,26 +44,12 @@ export default function AgentConfigPage() {
   
   // Validation errors
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
-  
-
-  // Agent Personality state
-  const [personalities, setPersonalities] = useState<PersonalityTrait[]>([...personalityOptions]);
-  const [personalityPopup, setPersonalityPopup] = useState(false);
-  const [selectedPersonalities, setSelectedPersonalities] = useState<string[]>([]);
-
-  // Rules state
-  const [rules, setRules] = useState([...defaultRules]);
-  const [newRule, setNewRule] = useState("");
-  const [rulesPopup, setRulesPopup] = useState(false);
-  const [selectedRules, setSelectedRules] = useState<number[]>([]);
 
   // Copilot Configuration state
   const [copilotName, setCopilotName] = useState("");
-  const [greetingStyle, setGreetingStyle] = useState("");
-  const [closingStyle, setClosingStyle] = useState("");
-  const [culturalContext, setCulturalContext] = useState("");
   const [languagePreference, setLanguagePreference] = useState("auto");
   const [useEmojis, setUseEmojis] = useState(true);
+  const [prompt, setPrompt] = useState<string>("")
 
 
   // Mobile accordion state
@@ -89,29 +68,6 @@ export default function AgentConfigPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Auto-detect language function
-  const detectUserLanguage = () => {
-    // Get language from browser
-    const browserLang = navigator.language || navigator.languages?.[0] || 'en';
-    // Extract primary language code (e.g., 'en' from 'en-US')
-    const primaryLang = browserLang.split('-')[0].toLowerCase();
-    
-    // Map common language codes
-    const languageMap: Record<string, string> = {
-      'en': 'en',
-      'es': 'es', 
-      'fr': 'fr',
-      'de': 'de',
-      'it': 'it',
-      'pt': 'pt',
-      'zh': 'zh',
-      'ja': 'ja',
-      'ko': 'ko',
-      'ar': 'ar'
-    };
-    
-    return languageMap[primaryLang] || 'en';
-  };
 
   // Fetch copilot configuration effect
   useEffect(() => {
@@ -124,30 +80,24 @@ export default function AgentConfigPage() {
      
         const config : AgentConfig = {
           copilotName: result.content.name,
-          personality: result.content.personalities,
           languagePreference: result.content.language_preference,
           useEmojis: result.content.use_emojis,
-          taskDescription: result.content.task_description,
+          prompt: result.content.prompt,
           isActive: result.content.is_active,
-          rules: result.content.rules
         }
 
         if (result.success && result.content) {
           // Update all state first
-          const updatedPersonalities = config.personality && config.personality.length > 0 ? config.personality : [];
-          const updatedRules = config.rules && config.rules.length > 0 ? config.rules : [...defaultRules];
           
           // Set state values
-          setSelectedPersonalities(updatedPersonalities);
-          setRules(updatedRules);
+          setPrompt(config.prompt || "");
           setCopilotName(config.copilotName || "");
           setLanguagePreference(config.languagePreference || "auto");
           setUseEmojis(config.useEmojis ?? true);
           
           // Store initial config for comparison - use the same values we just set
           initialConfigRef.current = {
-            personalities: updatedPersonalities,
-            rules: updatedRules,
+            prompt: config.prompt || "",
             name: config.copilotName || "",
             language_preference: config.languagePreference || "auto",
             use_emojis: config.useEmojis ?? true,
@@ -167,8 +117,7 @@ export default function AgentConfigPage() {
         console.error('Error fetching agent configuration:', error);
         // Set up default initial config on error
         initialConfigRef.current = {
-          personalities: [],
-          rules: [...defaultRules],
+          prompt: "",
           name: "",
           language_preference: "auto",
           use_emojis: true,
@@ -190,15 +139,14 @@ export default function AgentConfigPage() {
     if (!initialConfigRef.current) return false;
     
     const currentConfig = {
-      personalities: selectedPersonalities,
-      rules,
+      prompt: prompt,
       name: copilotName,
       language_preference: languagePreference,
       use_emojis: useEmojis,
     };
 
     return JSON.stringify(currentConfig) !== JSON.stringify(initialConfigRef.current);
-  }, [selectedPersonalities, rules, copilotName, languagePreference, useEmojis]);
+  }, [prompt, copilotName, languagePreference, useEmojis]);
 
   // Navigation interception - only triggers when user tries to leave
   useEffect(() => {
@@ -264,53 +212,14 @@ export default function AgentConfigPage() {
     let allErrors: Record<string, string> = {};
 
     
-    // Validate rules
-    rules.forEach((rule, index) => {
-      const ruleErrors = validateRule(rule, index);
-      allErrors = { ...allErrors, ...ruleErrors };
-    });
+    // // Validate rules
+    // rules.forEach((rule, index) => {
+    //   const ruleErrors = validateRule(rule, index);
+    //   allErrors = { ...allErrors, ...ruleErrors };
+    // });
     
-    setValidationErrors(allErrors);
+    // setValidationErrors(allErrors);
     return Object.keys(allErrors).length === 0;
-  };
-
-
-  const togglePersonality = (value: string) => {
-    setSelectedPersonalities(prev => {
-      // If trying to select and already have 3 selected, don't allow
-      if (!prev.includes(value) && prev.length >= 1) {
-        return prev;
-      }
-      
-      // Toggle the selected personality
-      return prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value];
-    });
-  };
-
-  const addRule = () => {
-    if (newRule.trim()) {
-      // Check if within limits (validation will be done on save)
-      if (rules.length >= LIMITS.MAX_RULES) {
-        return; // Don't add if at max limit
-      }
-      if (newRule.trim().length <= LIMITS.RULE) {
-        setRules([...rules, newRule.trim()]);
-        setNewRule("");
-      }
-    }
-  };
-  
-  const removeRule = (idx: number) => setRules(rules.filter((_, i) => i !== idx));
-  
-  const toggleRuleSelection = (idx: number) => {
-    setSelectedRules(prev => 
-      prev.includes(idx) ? prev.filter(i => i !== idx) : [...prev, idx]
-    );
-  };
-  
-  const bulkDeleteRules = () => {
-    setRules(rules.filter((_, idx) => !selectedRules.includes(idx)));
-    setSelectedRules([]);
   };
 
   const toggleSection = (section: string) => {
@@ -334,8 +243,7 @@ export default function AgentConfigPage() {
     
     try {
       const config : AgentConfig = {
-        personality: selectedPersonalities,
-        rules,
+        prompt : prompt,
         copilotName: copilotName,
         languagePreference: languagePreference,
         useEmojis: useEmojis,
@@ -347,8 +255,7 @@ export default function AgentConfigPage() {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
         // Update initial config to current state after successful save
         initialConfigRef.current = {
-          personalities: selectedPersonalities,
-          rules,
+          prompt,
           name: copilotName,
           language_preference: languagePreference,
           use_emojis: useEmojis,
@@ -364,7 +271,7 @@ export default function AgentConfigPage() {
     } finally {
       setIsSaving(false);
     }
-  }, [selectedPersonalities, rules, copilotName, languagePreference, useEmojis, id, t]);
+  }, [prompt , copilotName, languagePreference, useEmojis, id, t]);
 
 
   // Keyboard shortcuts
@@ -390,10 +297,9 @@ export default function AgentConfigPage() {
 
   return (
     <BusinessLayout
-      title="Knowledge Base"
-      subtitle="Customize your knowledge base"
+      title="Copilot Settings"
+      subtitle="Customize your copilot"
       breadcrumbs={[
-        { label: "My Business", href: routes.myBusinesses },
         {label: "Dashboard", href: routes.DashboardId(b_id)},
         {label: "Copilot configuration"}
       ]}
@@ -437,21 +343,20 @@ export default function AgentConfigPage() {
                 // Mobile/Tablet Accordion Layout
               <div className="space-y-4">
 
-                {/* Agent Personality & Basic Settings Section */}
+                {/* Copilot Settings & Prompt Section */}
                 <AccordionSection
-                  title="Agent Personality & Basic Settings"
+                  title="Copilot Settings & Prompt"
                   isOpen={openSections.includes('personality')}
                   onToggle={() => toggleSection('personality')}
-                  icon={FaUser}
-                  className="bg-slate-700 text-white"
+                  icon={<User/>}
+                  className="bg-slate-800 text-white"
                   >
                   <div className="py-2 space-y-6">
                     {/* Basic Settings */}
                     <div className="space-y-4">
-                      <h3 className="text-lg font-semibold bg-slate-700 text-white border-b border-slate-600 pb-2">Basic Settings</h3>
                       
                       <div>
-                        <label className="block text-sm font-medium text-slate-300 mb-2">Copilot Name</label>
+                        <label className="block text-sm font-medium text-slate-800 mb-2">Copilot Name</label>
                         <input
                           type="text"
                           value={copilotName}
@@ -500,84 +405,35 @@ export default function AgentConfigPage() {
                       </div>
                     </div>
 
-                    {/* Personality Section */}
-                    <div>
-                      <h3 className="text-lg font-semibold bg-slate-700 text-white border-b border-slate-600 pb-2 mb-4">Personality Traits</h3>
-                      <PersonalitySection
-                        personalities={personalities}
-                        selectedPersonalities={selectedPersonalities}
-                        onTogglePersonality={togglePersonality}
-                        t={t}
-                        isMobile={true}
+                    <div className="space-y-2">
+                      <SectionHeader
+                        title={"Copilot prompt"}
+                        icon={<FaInfoCircle className="text-blue-600 w-4 h-4" />}
+                        subtitle={"Enter a prompt for your copilot"}
                       />
-                    </div>
+                        <RichTextEditor
+                          value={prompt}
+                          onChange={(value) => {
+                            if (value.length <= LIMITS.BUSINESS_IDENTITY) {
+                              setPrompt(value);
+                            }
+                          }}
+                          placeholder={("Enter your prompt")}
+                          rows={4}
+                          t={t}
+                          maxLength={LIMITS.BUSINESS_IDENTITY}
+                          hasError={!!validationErrors.business_identity}
+                        />
+                        <CharacterCounter current={prompt.length} max={LIMITS.BUSINESS_IDENTITY} className="mt-1" />
+                        <ValidationError error={validationErrors.business_identity} />
+                        <p className="text-xs sm:text-sm text-gray-300 mt-1">
+                          {t("businessIdentityHelp")}
+                        </p>
+                    </div>     
+
                   </div>
                 </AccordionSection>
 
-                <AccordionSection
-                  title={`${t("rulesSection")} (${rules.length}/${LIMITS.MAX_RULES})`}
-                  isOpen={openSections.includes('rules')}
-                  onToggle={() => toggleSection('rules')}
-                  icon={FaInfoCircle}
-                >
-                  <div className="py-2 space-y-4 bg-slate-700 text-white">
-                    {selectedRules.length > 0 && (
-                      <div className="flex gap-2 mb-4">
-                        <button
-                          onClick={bulkDeleteRules}
-                          className="px-4 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors font-medium"
-                        >
-                          {t("deleteSelected")} ({selectedRules.length})
-                        </button>
-                      </div>
-                    )}
-                    <div className="space-y-3 bg-slate-700 text-white">
-                      {rules.map((rule, idx) => (
-                        <div key={idx} className="flex items-center gap-3 bg-slate-700 rounded-lg p-4 border border-slate-600">
-                          <span className="flex-1 text-white text-sm">{rule}</span>
-                          <button onClick={() => removeRule(idx)} className="text-red-500 hover:text-red-300 p-2 hover:bg-red-900/20 rounded transition-colors">
-                            <FaTrash className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="bg-slate-700 rounded-lg p-4 border border-slate-600">
-                      <div className="flex gap-3">
-                        <input
-                          className="flex-1 border border-slate-600 rounded-lg px-4 py-3 text-sm text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 placeholder-slate-400"
-                          placeholder={t("addRulePlaceholder")}
-                          value={newRule}
-                          onChange={e => {
-                            const value = e.target.value;
-                            if (value.length <= LIMITS.RULE) {
-                              setNewRule(value);
-                            }
-                          }}
-                          onKeyDown={e => e.key === 'Enter' && addRule()}
-                          maxLength={LIMITS.RULE}
-                        />
-                        <button 
-                          onClick={addRule} 
-                          disabled={rules.length >= LIMITS.MAX_RULES}
-                          className={`px-6 py-3 rounded-lg transition-colors font-medium ${
-                            rules.length >= LIMITS.MAX_RULES 
-                              ? 'bg-slate-600 text-slate-400 cursor-not-allowed' 
-                              : 'bg-blue-600 text-white hover:bg-blue-700'
-                          }`}
-                        >
-                          <FaPlus />
-                        </button>
-                      </div>
-                      <CharacterCounter current={newRule.length} max={LIMITS.RULE} className="mt-2" />
-                      {rules.length >= LIMITS.MAX_RULES && (
-                        <p className="text-sm text-amber-600 mt-2 flex items-center gap-1">
-                          <FaExclamationTriangle className="w-4 h-4" />
-                          Maximum {LIMITS.MAX_RULES} rules reached
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </AccordionSection>
 
               {/* Save Settings Section for Mobile */}
               <SaveConfigurationSection
@@ -593,17 +449,11 @@ export default function AgentConfigPage() {
             <div className="space-y-5">
 
 
-              {/* Agent Personality & Basic Settings Section */}
+              {/* Copilot Settings & Prompt Section */}
               <Card padding="lg" className="bg-slate-800 border-slate-700">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-blue-900/30 rounded-xl">
-                    <FaUser className="text-blue-400 text-xl" />
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-xl font-bold text-white">Agent Personality & Basic Settings</h2>
-                    <p className="text-slate-300 text-sm">Configure your AI agent's personality and basic settings</p>
-                  </div>
-                  <button onClick={() => setPersonalityPopup(true)} className="text-blue-400 hover:text-blue-300 transition-colors p-2 hover:bg-slate-700 rounded-lg" title={t("personalityHelp")}>
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <InputSectionHeader title="Copilot Settings & Prompt" description="Configure your AI agent's personality and basic settings" icon={<FaUser className="text-blue-400" />} color="blue " />
+                  <button className="text-blue-400 hover:text-blue-300 transition-colors p-2 hover:bg-slate-700 rounded-lg" title={t("personalityHelp")}>
                     <FaQuestionCircle className="w-5 h-5" />
                   </button>
                 </div>
@@ -663,98 +513,35 @@ export default function AgentConfigPage() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Personality Section */}
-                  <div>
-                    <h3 className="text-lg font-semibold text-white border-b border-slate-600 pb-2 mb-4">Personality Traits</h3>
-                    <PersonalitySection
-                      personalities={personalities}
-                      selectedPersonalities={selectedPersonalities}
-                      onTogglePersonality={togglePersonality}
-                      t={t}
-                      isMobile={false}
-                    />
-                  </div>
-                </div>
-              </Card>
-
-
-              {/* Rules & Limitations */}
-              <Card padding="lg" className="bg-slate-800 border-slate-700">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-red-900/30 rounded-xl">
-                    <FaInfoCircle className="text-red-400 text-xl" />
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-xl font-bold text-white">{t("rulesSection")} ({rules.length}/{LIMITS.MAX_RULES})</h2>
-                    <p className="text-slate-300 text-sm">Set boundaries and guidelines for your AI agent</p>
-                  </div>
-                  <button onClick={() => setRulesPopup(true)} className="text-blue-400 hover:text-blue-300 transition-colors p-2 hover:bg-slate-700 rounded-lg" title={t("rulesHelp")}>
-                    <FaQuestionCircle className="w-5 h-5" />
-                  </button>
-                </div>
-                {selectedRules.length > 0 && (
-                  <div className="flex gap-3 mb-6">
-                    <button
-                      onClick={bulkDeleteRules}
-                      className="px-4 py-2 bg-red-600 text-white text-sm rounded-lg hover:bg-red-700 transition-colors font-medium"
-                    >
-                      {t("deleteSelected")} ({selectedRules.length})
-                    </button>
-                  </div>
-                )}
-                <div className="space-y-3 mb-6">
-                  {rules.map((rule, idx) => (
-                    <div key={idx} className="flex items-center gap-3 bg-slate-700 rounded-lg px-4 py-3 border border-slate-600">
-                      <input
-                        type="checkbox"
-                        checked={selectedRules.includes(idx)}
-                        onChange={() => toggleRuleSelection(idx)}
-                        className="text-blue-400 rounded"
+                    <div className="space-y-2">
+                      <SectionHeader
+                        title={"Copilot prompt"}
+                        icon={<FaInfoCircle className="text-blue-600 w-4 h-4" />}
+                        subtitle={"Enter a prompt for your copilot"}
                       />
-                      <span className="flex-1 text-white text-sm">{rule}</span>
-                      <button onClick={() => removeRule(idx)} className="text-red-500 hover:text-red-300 p-2 hover:bg-red-900/20 rounded transition-colors" title="Remove">
-                        <FaTrash className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-                <div className="bg-slate-700 rounded-lg p-6 border border-slate-600">
-                  <div className="flex gap-3">
-                    <input
-                      className="flex-1 border border-slate-600 rounded-lg px-4 py-3 text-sm text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-700 placeholder-slate-400"
-                      placeholder={t("addRulePlaceholder")}
-                      value={newRule}
-                      onChange={e => {
-                        const value = e.target.value;
-                        if (value.length <= LIMITS.RULE) {
-                          setNewRule(value);
-                        }
-                      }}
-                      onKeyDown={e => e.key === 'Enter' && addRule()}
-                      maxLength={LIMITS.RULE}
-                    />
-                    <button 
-                      onClick={addRule} 
-                      disabled={rules.length >= LIMITS.MAX_RULES}
-                      className={`px-6 py-3 rounded-lg transition-colors font-medium ${
-                        rules.length >= LIMITS.MAX_RULES 
-                          ? 'bg-slate-600 text-slate-400 cursor-not-allowed' 
-                          : 'bg-blue-600 text-white hover:bg-blue-700'
-                      }`}
-                    >
-                      <FaPlus />
-                    </button>
-                  </div>
-                  <CharacterCounter current={newRule.length} max={LIMITS.RULE} className="mt-2" />
-                  {rules.length >= LIMITS.MAX_RULES && (
-                    <p className="text-sm text-amber-600 mt-2 flex items-center gap-1">
-                      <FaExclamationTriangle className="w-4 h-4" />
-                      Maximum {LIMITS.MAX_RULES} rules reached
-                    </p>
-                  )}
+                        <RichTextEditor
+                          value={prompt}
+                          onChange={(value) => {
+                            if (value.length <= LIMITS.BUSINESS_IDENTITY) {
+                              setPrompt(value);
+                            }
+                          }}
+                          placeholder={("Enter your prompt")}
+                          rows={4}
+                          t={t}
+                          maxLength={LIMITS.BUSINESS_IDENTITY}
+                          hasError={!!validationErrors.business_identity}
+                        />
+                        <CharacterCounter current={prompt.length} max={LIMITS.BUSINESS_IDENTITY} className="mt-1" />
+                        <ValidationError error={validationErrors.business_identity} />
+                        <p className="text-xs sm:text-sm text-gray-300 mt-1">
+                          {t("businessIdentityHelp")}
+                        </p>
+                    </div>                       
                 </div>
               </Card>
+
+
               {/* Save Settings Section */}
               <SaveConfigurationSection
                 onSave={handleSaveSettings}

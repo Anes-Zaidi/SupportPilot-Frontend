@@ -1,5 +1,19 @@
 import { BusinessDetails } from "./business.types";
 
+export interface WorkspaceUsageType {
+    id: string;
+    messages: number;
+    messages_limit: number;
+    copilots_number: number;
+    copilots_limit: number;
+    knowledge_base_size: number;
+    knowledge_base_size_limit: number;
+    channels: string[];
+    plan_expiration: string;
+    plan_id: number;
+    plan_name: string;
+}
+
 export interface WorkHours {
     day: string;
     open: string;
@@ -9,13 +23,11 @@ export interface WorkHours {
   
   
   export interface AgentConfig {
-    personality?: string[];
-    copilotName?: string;
+    copilotName : string;
     languagePreference?: string;
-    taskDescription?: string;
+    prompt ?: string;
     useEmojis?: boolean;
     isActive?: boolean;
-    rules?: string[];
   }
 
   export interface KnowledgeBaseConfig {

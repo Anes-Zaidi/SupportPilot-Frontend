@@ -25,12 +25,6 @@ export default function OverviewStep({ formData }: StepProps) {
               <span className="text-slate-400 font-medium">Name:</span>
               <span className="text-white text-right">{formData.name || 'Not set'}</span>
             </div>
-            <div className="flex justify-between items-start">
-              <span className="text-slate-400 font-medium">Task Description:</span>
-              <span className="text-white text-right max-w-md">
-                {formData.task_description || 'No task description provided'}
-              </span>
-            </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400 font-medium">Language Preference:</span>
               <span className="text-white">
@@ -62,20 +56,6 @@ export default function OverviewStep({ formData }: StepProps) {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex justify-between items-start">
-              <span className="text-slate-400 font-medium">Personality Traits:</span>
-              <div className="flex flex-wrap gap-2 max-w-md justify-end">
-                {formData.personality.length > 0 ? (
-                  formData.personality.map((trait) => (
-                    <Badge key={trait} variant="secondary" className="bg-blue-600 text-white">
-                      {trait}
-                    </Badge>
-                  ))
-                ) : (
-                  <span className="text-slate-500 text-sm">No traits selected</span>
-                )}
-              </div>
-            </div>
             <div className="flex justify-between items-center">
               <span className="text-slate-400 font-medium">Use Emojis:</span>
               <div className="flex items-center">
@@ -89,33 +69,6 @@ export default function OverviewStep({ formData }: StepProps) {
           </CardContent>
         </Card>
 
-        {/* Rules & Configuration */}
-        <Card className="bg-slate-700 border-slate-600">
-          <CardHeader className="pb-4">
-            <CardTitle className="text-white flex items-center">
-              <Settings className="w-5 h-5 mr-2" />
-              Rules & Configuration
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex justify-between items-start">
-              <span className="text-slate-400 font-medium">Behavioral Rules:</span>
-              <div className="text-right">
-                {formData.rules.length > 0 ? (
-                  <div className="space-y-2">
-                    {formData.rules.map((rule, index) => (
-                      <div key={index} className="text-white text-sm bg-slate-600 p-2 rounded">
-                        {rule}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <span className="text-slate-500 text-sm">No rules defined</span>
-                )}
-              </div>
-            </div>
-          </CardContent>
-        </Card>
 
         {/* Next Steps Info */}
         <Card className="bg-blue-900/20 border-blue-500/30">

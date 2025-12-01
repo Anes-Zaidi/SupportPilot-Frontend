@@ -6,6 +6,7 @@
 
 import { getLogger } from '@/app/core';
 import { config } from '@/app/core/config';
+import { EmbeddedDocumentMetadata } from '@/app/lib/types/types';
 
 const logger = getLogger('EmbeddingService');
 
@@ -170,7 +171,7 @@ class EmbeddingService {
 
       if (!response.ok) {
         throw new Error(`Cohere API error: ${response.status} ${response.statusText}`);
-      }
+      } 
 
       const data: EmbedResponse = await response.json();
       
@@ -295,40 +296,17 @@ class EmbeddingService {
     }
   }
 
-  /**
-   * Extract numeric ID from Shopify GID format
-   * Handles both GID format (gid://shopify/Product/123) and plain numeric IDs
-   */
-  private extractNumericId(id: string | number): string {
-    if (typeof id === 'number') {
-      return id.toString();
-    }
-    
-    // If it's already a numeric string, return as is
-    if (/^\d+$/.test(id)) {
-      return id;
-    }
-    
-    // Extract numeric ID from GID format: gid://shopify/Product/123
-    const match = id.match(/gid:\/\/shopify\/Product\/(\d+)/);
-    if (match) {
-      return match[1];
-    }
-    
-    // If no match, return the original ID but sanitize it
-    return id.replace(/[^a-zA-Z0-9_-]/g, '_');
-  }
 
   /**
    * Store business data (text + metadata) in vector database
    */
   async storeBusinessData(
-    businessId: number,
+    copilotId: number,
     text: string,
-    metadata: Record<string, any>,
+    metadata: EmbeddedDocumentMetadata,
     options: ChunkingOptions = {}
   ): Promise<void> {
-    logger.info(`Storing business data for business ${businessId}`);
+    logger.info(`Storing business data for copilot ${copilotId}`);
 
     try {
       // 1. Chunk the text
@@ -339,11 +317,11 @@ class EmbeddingService {
       
       // 3. Prepare upsert data
       const upsertData: UpsertData[] = chunks.map((chunk, index) => ({
-        id: `business_${businessId}_${metadata.type}_${metadata.product_id}_${index}`,
+        id: `copilot_${copilotId}_${metadata.type}_${metadata.workspace_id}_${index}`,
         vector: embeddings[index],
         metadata: {
           ...metadata,
-          business_id: businessId,
+          copilot_id: copilotId,
           text: chunk,
           chunk_index: index,
           total_chunks: chunks.length,
@@ -361,72 +339,15 @@ class EmbeddingService {
     }
   }
 
-  /**
-   * Store product data specifically
-   */
-  async storeProductData(
-    businessId: number,
-    product: {
-      id: string;
-      name: string;
-      description: string;
-      category?: string;
-      price?: number;
-      currency?: string;
-      [key: string]: any;
-    }
-  ): Promise<void> {
-    const productText = `${product.name}\n${product.description}\nCategory: ${product.category || 'N/A'}\nPrice: ${product.price || 'N/A'} ${product.currency || ''}`;
-    
-    // Extract numeric ID for metadata
-    const numericId = this.extractNumericId(product.id);
-    
-    const metadata = {
-      type: 'product',
-      product_id: numericId,
-      shopify_gid: product.id, // Keep the original GID for reference
-      product_name: product.name,
-    };
-
-    await this.storeBusinessData(businessId, productText, metadata);
-  }
 
   /**
-   * Store FAQ data
+   * Delete vectors by workspace ID
    */
-  async storeFAQData(
-    businessId: number,
-    faq: {
-      id: string;
-      question: string;
-      answer: string;
-      category?: string;
-    }
-  ): Promise<void> {
-    const faqText = `Q: ${faq.question}\nA: ${faq.answer}`;
-    
-    const metadata = {
-      type: 'faq',
-      faq_id: faq.id,
-      question: faq.question,
-      answer: faq.answer,
-      category: faq.category,
-    };
-
-    await this.storeBusinessData(businessId, faqText, metadata, {
-      chunkSize: 500, // FAQs can be longer
-      chunkOverlap: 50,
-    });
-  }
-
-  /**
-   * Delete vectors by business ID
-   */
-  async deleteBusinessData(businessId: number, type?: string): Promise<void> {
-    logger.info(`Deleting data for business ${businessId}${type ? ` of type ${type}` : ''}`);
+  async deleteBusinessData(workspaceId: number, type?: string): Promise<void> {
+    logger.info(`Deleting data for business ${workspaceId}${type ? ` of type ${type}` : ''}`);
 
     try {
-      let filter = `business_id = ${businessId}`;
+      let filter = `workspace_id = ${workspaceId}`;
       if (type) {
         filter += ` and type = '${type}'`;
       }
@@ -441,7 +362,7 @@ class EmbeddingService {
         throw new Error(`Upstash Vector API error: ${response.status} ${response.statusText}`);
       }
 
-      logger.info(`Successfully deleted data for business ${businessId}`);
+      logger.info(`Successfully deleted data for business ${workspaceId}`);
     } catch (error) {
       logger.error('Error deleting business data', error);
       throw error;
@@ -473,4 +394,5 @@ class EmbeddingService {
 
 // Export singleton instance
 export const embeddingService = new EmbeddingService();
+
 export default embeddingService;

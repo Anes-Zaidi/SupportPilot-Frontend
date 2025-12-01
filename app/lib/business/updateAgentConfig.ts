@@ -342,8 +342,7 @@ export async function updateCopilotConfigToDB(
 
   try {
     const updateData = {
-      personalities: config.personality || null,
-      rules: config.rules || null,
+      prompt: config.prompt || null,
       name: config.copilotName || null,
       language_preference: config.languagePreference || null,
       use_emojis: config.useEmojis || null,

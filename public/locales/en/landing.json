@@ -117,7 +117,8 @@
     "beta_access": "Beta Access",
     "waitlist": "Waitlist",
     "blog": "Blog",
-    "about": "About"
+    "about": "About",
+    "requestDemo": "Request Demo"
   },
   "waitlist": {
     "title": "Join the Waitlist",
@@ -237,15 +238,15 @@
   "faq": {
     "badge": "FREQUENTLY ASKED QUESTIONS",
     "title": "Got Questions? We've Got Answers",
-    "subtitle": "Everything you need to know about EcomCopilot and how it can transform your customer service.",
+    "subtitle": "Everything you need to know about SupportPilot and how it can transform your customer service.",
     "items": {
       "whatIsEcomCopilot": {
-        "question": "What is EcomCopilot?",
-        "answer": "EcomCopilot is an AI-powered platform that enables businesses to create and launch their own customer service copilot. It can handle customer inquiries around the clock, deliver instant responses, and seamlessly escalate complex issues to human agents—all without requiring any coding or technical skills."
+        "question": "What is SupportPilot?",
+        "answer": "SupportPilot is an AI-powered platform that enables businesses to create and launch their own customer service copilot. It can handle customer inquiries around the clock, deliver instant responses, and seamlessly escalate complex issues to human agents—all without requiring any coding or technical skills."
       },
       "howDoesItWork": {
-        "question": "How does EcomCopilot work?",
-        "answer": "EcomCopilot uses advanced AI to understand customer questions and provide accurate responses. You simply train it with your business information, connect it to your platforms (website, social media, etc.), and it starts handling customer inquiries automatically while learning from each interaction."
+        "question": "How does SupportPilot work?",
+        "answer": "SupportPilot uses advanced AI to understand customer questions and provide accurate responses. You simply train it with your business information, connect it to your platforms (website, social media, etc.), and it starts handling customer inquiries automatically while learning from each interaction."
       },
       "pricing": {
         "question": "What are the pricing options?",
@@ -253,7 +254,7 @@
       },
       "integration": {
         "question": "How easy is it to integrate with my existing systems?",
-        "answer": "Very easy! EcomCopilot offers simple integration options including APIs, webhooks, and ready-to-use widgets. You can connect it to your website, social media platforms, CRM systems, and other business tools in just a few minutes with our step-by-step setup guide."
+        "answer": "Very easy! SupportPilot offers simple integration options including APIs, webhooks, and ready-to-use widgets. You can connect it to your website, social media platforms (Facebook, Instagram, WhatsApp), CRM systems, and other business tools in just a few minutes with our step-by-step setup guide."
       },
       "dataSecurity": {
         "question": "Is my data secure?",
@@ -268,8 +269,8 @@
         "answer": "We provide comprehensive support including documentation, video tutorials, email support, and priority support for premium users. Our team is also available through our Discord community for quick help and feature discussions."
       },
       "trial": {
-        "question": "Can I try EcomCopilot before purchasing?",
-        "answer": "Yes! We offer a free trial so you can test all features and see how EcomCopilot works with your business. No credit card required to start. You can also join our waitlist for early access and special launch pricing."
+        "question": "Can I try SupportPilot before purchasing?",
+        "answer": "Yes! We offer a free trial so you can test all features and see how SupportPilot works with your business. No credit card required to start. The free trial includes API & Webwidget integration, Facebook, Instagram & WhatsApp support, 2,000 messages/month, 5MB storage, and 2 Copilots."
       }
     },
     "cta": {
@@ -281,14 +282,14 @@
   "demo": {
     "header": {
       "badge": "Request Demo",
-      "title": "See EcomCopilot in Action",
+      "title": "See SupportPilot in Action",
       "description": "Schedule a personalized demo to see how our AI copilot can transform your customer service. Get expert insights and see the platform tailored to your business needs."
     },
     "benefits": {
       "title": "What You'll Get",
       "liveDemo": {
         "title": "Live Platform Demo",
-        "description": "See EcomCopilot in action with your specific use case"
+        "description": "See SupportPilot in action with your specific use case"
       },
       "expertConsultation": {
         "title": "Expert Consultation",
@@ -304,7 +305,7 @@
       },
       "noCommitment": {
         "title": "No Commitment Required",
-        "description": "This is a free consultation to help you understand how EcomCopilot can benefit your business. No sales pressure, just valuable insights."
+        "description": "This is a free consultation to help you understand how SupportPilot can benefit your business."
       }
     },
     "form": {

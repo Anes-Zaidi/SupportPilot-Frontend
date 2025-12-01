@@ -50,6 +50,7 @@ export async function GET(request: NextRequest) {
       channels: workspaceUsage?.channels,
       plan_expiration: workspaceUsage?.plan_expiration,
       plan_id: workspaceUsage?.plan_id,
+      plan_name: workspaceUsage?.plan_name,
     };
 
     logger.info('Successfully fetched usage data', { workspaceId });

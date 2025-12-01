@@ -4,41 +4,21 @@ import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import routes from "@/app/lib/routes";
+import { useUserStore } from "@/app/lib/states/UserState";
 
 const plans = [
     {
-        name: "Starter",
-        price: "$0",
-        period: "/month",
+        name: "Free Trial",
+        price: "Free",
+        period: "",
         description:
-            "Perfect for exploring and learning the basics of our platform.",
+            "Perfect for exploring and learning the basics of our platform. Start your free trial today!",
         features: [
-            "Up to 5 projects",
-            "1 GB storage",
-            "Community support",
-            "Basic analytics",
-            "Standard templates",
-        ],
-        buttonText: "Get Started",
-        buttonVariant: "outline" as const,
-        highlighted: false,
-        bgColor: "bg-slate-900",
-        borderColor: "border-slate-700",
-        textColor: "text-white",
-    },
-    {
-        name: "Professional",
-        price: "$29",
-        period: "/month",
-        description: "Ideal for growing teams and professional projects.",
-        features: [
-            "Unlimited projects",
-            "100 GB storage",
-            "Priority email support",
-            "Advanced analytics",
-            "Custom templates",
-            "Team collaboration",
-            "API access",
+            "API & Webwidget integration",
+            "Facebook, Instagram & WhatsApp",
+            "2,000 messages/month",
+            "5MB Knowledge Base size",
+            "2 Copilots",
         ],
         buttonText: "Start Free Trial",
         buttonVariant: "default" as const,
@@ -47,92 +27,73 @@ const plans = [
         borderColor: "border-cyan-400",
         textColor: "text-white",
     },
-    {
-        name: "Enterprise",
-        price: "$99",
-        period: "/month",
-        description:
-            "For large organizations requiring advanced features and dedicated support.",
-        features: [
-            "Everything in Professional",
-            "Unlimited storage",
-            "24/7 phone support",
-            "Custom integrations",
-            "White-label options",
-            "Dedicated account manager",
-            "SLA guarantee",
-            "Advanced security",
-        ],
-        buttonText: "Contact Sales",
-        buttonVariant: "secondary" as const,
-        highlighted: false,
-        bgColor: "bg-slate-800",
-        borderColor: "border-slate-600",
-        textColor: "text-white",
-    },
-    {
-        name: "Premium",
-        price: "$199",
-        period: "/month",
-        description:
-            "Maximum power and flexibility for mission-critical applications.",
-        features: [
-            "Everything in Enterprise",
-            "Custom infrastructure",
-            "Real-time collaboration",
-            "Advanced AI features",
-            "Custom workflows",
-            "Priority feature requests",
-            "Quarterly business reviews",
-            "Custom training",
-        ],
-        buttonText: "Upgrade Now",
-        buttonVariant: "default" as const,
-        highlighted: false,
-        bgColor: "bg-gradient-to-br from-purple-600 to-pink-600",
-        borderColor: "border-purple-400",
-        textColor: "text-white",
-    },
 ];
 
-async function handleSubmit() {
-    // TODO: send plan info
-    const response = await fetch(routes.PaymentAPI, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-    });
-    const body = await response.json();
-    if (!body.checkout_url) {
-        // TOOD: handle error className
-        return;
-    }
-    window.open(body.checkout_url);
-}
+
 
 export function PricingPlans() {
+    const router = useRouter();
+    const initializeAuth = useUserStore((state) => state.initializeAuth);
+
+    async function handleSubmit() {
+        // Ensure auth state is initialized
+        await initializeAuth();
+        
+        // Get the current state after initialization
+        const currentState = useUserStore.getState();
+        
+        // Check if user is authenticated from store
+        if (!currentState.isAuthenticated) {
+            // User is not signed in, redirect to signup
+            router.push(routes.signup);
+            return;
+        }
+
+        // User is signed in, redirect to dashboard
+        // If businessId exists, go to that business dashboard, otherwise go to home
+        if (currentState.businessId) {
+            router.push(routes.DashboardId(currentState.businessId));
+        } else {
+            router.push(routes.home);
+        }
+    
+        // TODO: send plan info
+        // const response = await fetch(routes.PaymentAPI, {
+        //     method: "POST",
+        //     headers: {
+        //         "Content-Type": "application/json",
+        //     },
+        // });
+        // const body = await response.json();
+        // if (!body.checkout_url) {
+        //     // TODO: handle error
+        //     return;
+        // }
+        // window.open(body.checkout_url);
+    }
+    
     return (
-        <main className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 py-12 px-4 sm:px-6 lg:px-8">
+        <main className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">
-                    <div className="inline-block mb-4 px-3 py-1 bg-cyan-500/10 border border-cyan-500/30 rounded-full">
-                        <span className="text-cyan-400 text-sm font-medium">
-                            New Pricing Model
+                    <div className="inline-block mb-4 px-3 py-1 bg-blue-100 border border-blue-200 rounded-full">
+                        <span className="text-blue-700 text-sm font-medium">
+                            🚀 Just Launched
                         </span>
                     </div>
-                    <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4 text-balance">
-                        Simple, Transparent Pricing
+                    <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 text-balance">
+                        Start Your Free Trial Today
                     </h1>
-                    <p className="text-lg text-slate-400 max-w-2xl mx-auto text-balance">
-                        Choose the perfect plan for your needs. Scale up or down
-                        anytime with no hidden fees.
+                    <p className="text-lg text-gray-600 max-w-2xl mx-auto text-balance">
+                        Get started with our free trial. No credit card required.
+                        Explore all features and see what we can do for you.
                     </p>
                 </div>
 
                 {/* Pricing Cards Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <div className="flex justify-center mb-12">
+                    <div className="w-full max-w-md">
                     {plans.map((plan, index) => (
                         <div
                             key={index}
@@ -184,13 +145,7 @@ export function PricingPlans() {
 
                                 {/* Button */}
                                 <Button
-                                    className={`w-full mb-8 font-semibold ${
-                                        plan.highlighted
-                                            ? "bg-white text-slate-900 hover:bg-slate-100"
-                                            : plan.buttonVariant === "outline"
-                                              ? "border-white text-white hover:bg-white/10"
-                                              : "bg-cyan-500 text-white hover:bg-cyan-600"
-                                    }`}
+                                    className="w-full mb-8 font-semibold bg-white text-slate-900 hover:bg-slate-100"
                                     variant={plan.buttonVariant}
                                     onClick={handleSubmit}
                                 >
@@ -220,34 +175,32 @@ export function PricingPlans() {
                             </div>
                         </div>
                     ))}
+                    </div>
                 </div>
 
                 {/* FAQ Section */}
                 <div className="max-w-3xl mx-auto text-center">
-                    <h2 className="text-2xl font-bold text-white mb-4">
-                        Frequently Asked Questions
-                    </h2>
-                    <p className="text-slate-400 mb-8">
-                        All plans include a 14-day free trial. No credit card
-                        required. Cancel anytime.
+                    <p className="text-gray-600 mb-8">
+                        Start your free trial today. No credit card required.
+                        Cancel anytime.
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6 text-left">
-                            <h3 className="font-semibold text-white mb-2">
-                                Can I change plans?
+                        <div className="bg-white border border-gray-200 rounded-lg p-6 text-left hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
+                            <h3 className="font-semibold text-gray-900 mb-2">
+                                How long is the free trial?
                             </h3>
-                            <p className="text-slate-400 text-sm">
-                                Yes, upgrade or downgrade your plan at any time.
-                                Changes take effect immediately.
+                            <p className="text-gray-600 text-sm">
+                                The free trial gives you full access to all features for a month.
+                                with the ability to renew it for free!. Start exploring today!
                             </p>
                         </div>
-                        <div className="bg-slate-800/50 border border-slate-700 rounded-lg p-6 text-left">
-                            <h3 className="font-semibold text-white mb-2">
-                                What about refunds?
+                        <div className="bg-white border border-gray-200 rounded-lg p-6 text-left hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
+                            <h3 className="font-semibold text-gray-900 mb-2">
+                                Do I need a credit card?
                             </h3>
-                            <p className="text-slate-400 text-sm">
-                                We offer a 30-day money-back guarantee if you're
-                                not satisfied.
+                            <p className="text-gray-600 text-sm">
+                                No credit card required to start your free trial.
+                                Sign up and get started immediately.
                             </p>
                         </div>
                     </div>

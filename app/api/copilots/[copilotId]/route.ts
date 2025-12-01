@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurrentSupabaseUser } from '@/app/lib/session';
 import { PrivateSupabaseClient } from '@/app/lib/api/privateSupabaseClient';
 import { createSuccessResponse, createErrorResponse } from '@/app/lib/api/response';
 import { getLogger } from '@/app/core/logger';
@@ -8,10 +7,10 @@ const logger = getLogger('delete-copilot-api');
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ copilotId: string }> }
+  { params }: { params: { copilotId: string } }
 ) {
   try {
-    const { copilotId } = await params;
+    const { copilotId } = params;
     
     if (!copilotId) {
       return NextResponse.json(
@@ -74,17 +73,25 @@ export async function DELETE(
     }
 
 
-      // Decrement copilot count
+    const { data: usageRow, error: usageFetchError } = await PrivateSupabaseClient
+      .from("workspace_usage")
+      .select("copilots_number")
+      .eq("id", copilot.business_id)
+      .single();
+
+    if (usageFetchError) {
+      logger.warn('Error fetching workspace usage row:', usageFetchError);
+    } else {
+      const nextCopilotCount = Math.max(0, (usageRow?.copilots_number ?? 0) - 1);
       const { error: usageError } = await PrivateSupabaseClient
         .from("workspace_usage")
-        .update({ //@ts-ignore
-          copilots_number: PrivateSupabaseClient.raw('copilots_number - 1')
-        })
+        .update({ copilots_number: nextCopilotCount })
         .eq("id", copilot.business_id);
 
       if (usageError) {
-        logger.warn('Error updating user copilot count:', usageError);
+        logger.warn('Error updating workspace copilot count:', usageError);
       }
+    }
 
     logger.info('Successfully deleted copilot', { copilotId });
 

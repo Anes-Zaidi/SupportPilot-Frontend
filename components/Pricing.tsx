@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { FaCheck, FaRocket, FaStar, FaCrown, FaBolt } from "react-icons/fa";
+import { FaCheck, FaRocket, FaBolt } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
 
 const plans = [
@@ -10,11 +9,11 @@ const plans = [
     description: "Perfect for small businesses getting started",
     monthlyInteractions: "1,000",
     prices: {
-      USD: 19,
-      EUR: 17,
-      DZD: 2550
+      USD: 0,
+      EUR: 0,
+      DZD: 0
     },
-    originalCost: 13.70, // Our cost for 1k interactions
+    originalCost: 0,
     features: [
       "1,000 customer interactions/month",
       "1 business profile",
@@ -24,102 +23,16 @@ const plans = [
       "Email support",
       "Basic analytics dashboard"
     ],
-    cta: "Start Free Trial",
-    highlight: false,
-    icon: FaRocket,
-    badge: "Most Popular",
-    savings: "Save 30%"
-  },
-  {
-    name: "Professional", 
-    description: "Ideal for growing businesses with higher volume",
-    monthlyInteractions: "5,000",
-    prices: {
-      USD: 79,
-      EUR: 69,
-      DZD: 10650
-    },
-    originalCost: 68.50, // Our cost for 5k interactions
-    features: [
-      "5,000 customer interactions/month",
-      "3 business profiles",
-      "Unlimited communication channels",
-      "Advanced AI personality & workflows",
-      "Product catalog integration",
-      "Order management automation",
-      "Google Sheets sync",
-      "Priority support",
-      "Advanced analytics & insights",
-      "Custom branding"
-    ],
-    cta: "Upgrade to Pro",
+    cta: "Get Started Free",
     highlight: true,
-    icon: FaStar,
-    badge: "Best Value",
-    savings: "Save 40%"
-  },
-  {
-    name: "Enterprise",
-    description: "For large businesses with custom requirements",
-    monthlyInteractions: "25,000+",
-    prices: {
-      USD: 299,
-      EUR: 259,
-      DZD: 40350
-    },
-    originalCost: 342.50, // Our cost for 25k interactions
-    features: [
-      "25,000+ customer interactions/month",
-      "Unlimited business profiles",
-      "White-label solution",
-      "Custom AI training & fine-tuning",
-      "Advanced workflow automation",
-      "API access & integrations",
-      "Dedicated account manager",
-      "24/7 priority support",
-      "Custom reporting & analytics",
-      "Multi-language support",
-      "Advanced security & compliance",
-      "Custom deployment options"
-    ],
-    cta: "Contact Sales",
-    highlight: false,
-    icon: FaCrown,
-    badge: "Enterprise",
-    savings: "Custom pricing"
+    icon: FaRocket,
+    badge: "Free Forever",
+    savings: "Launch Offer"
   }
-];
-
-type Currency = {
-  code: string;
-  symbol: string;
-  name: string;
-}
-
-const currencies : Currency[] = [
-  { code: 'USD', symbol: '$', name: 'US Dollar' },
-  { code: 'EUR', symbol: '€', name: 'Euro' },
-  { code: 'DZD', symbol: 'د.ج', name: 'Algerian Dinar' }
 ];
 
 export default function Pricing() {
   const { t } = useTranslation('landing');
-  const [selectedCurrency, setSelectedCurrency] = useState('USD');
-  const [isAnnual, setIsAnnual] = useState(false);
-
-  const currentCurrency = currencies.find(c => c.code === selectedCurrency);
-
-  const getPrice = (plan: any) => {
-    const basePrice = plan.prices[selectedCurrency];
-    return isAnnual ? Math.round(basePrice * 12 * 0.85) : basePrice; // 15% discount for annual
-  };
-
-  const formatPrice = (price: number) => {
-    if (selectedCurrency === 'DZD') {
-      return price.toLocaleString('ar-DZ');
-    }
-    return price.toLocaleString();
-  };
 
   return (
     <section className="w-full py-20 bg-gradient-to-br from-gray-50 via-blue-50/30 to-cyan-50/30" id="pricing">
@@ -136,67 +49,21 @@ export default function Pricing() {
           <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
             {t('pricing.subtitle')}
           </p>
-
-          {/* Currency Selector */}
-          <div className="flex items-center justify-center gap-4 mb-8">
-            <span className="text-sm font-medium text-gray-700">{t('pricing.currency')}:</span>
-            <div className="flex bg-white rounded-lg border border-gray-200 overflow-hidden">
-              {currencies.map((currency : Currency) => (
-                <button
-                  key={currency.code}
-                  onClick={() => setSelectedCurrency(currency.code)}
-                  className={`px-4 py-2 text-sm font-medium transition-colors ${
-                    selectedCurrency === currency.code
-                      ? 'bg-blue-600 text-white'
-                      : 'text-gray-600 hover:bg-gray-50'
-                  }`}
-                >
-                  {currency.symbol} {currency.code}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Billing Toggle */}
-          <div className="flex items-center justify-center gap-4">
-            <span className={`text-sm font-medium ${!isAnnual ? 'text-gray-900' : 'text-gray-500'}`}>
-              {t('pricing.monthly')}
-            </span>
-            <button
-              onClick={() => setIsAnnual(!isAnnual)}
-              className={`relative w-12 h-6 rounded-full transition-colors ${
-                isAnnual ? 'bg-blue-600' : 'bg-gray-300'
-              }`}
-            >
-              <div className={`absolute w-5 h-5 bg-white rounded-full top-0.5 transition-transform ${
-                isAnnual ? 'translate-x-6' : 'translate-x-0.5'
-              }`} />
-            </button>
-            <span className={`text-sm font-medium ${isAnnual ? 'text-gray-900' : 'text-gray-500'}`}>
-              {t('pricing.yearly')}
-            </span>
-            {isAnnual && (
-              <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full font-medium">
-                {t('pricing.save')}
-              </span>
-            )}
-          </div>
         </div>
 
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-8 max-w-2xl mx-auto">
           {plans.map((plan, index) => {
             const IconComponent = plan.icon;
-            const price = getPrice(plan);
             
             return (
               <div
                 key={plan.name}
                 className={`relative rounded-2xl p-8 border-2 transition-all duration-300 hover:shadow-2xl ${
                   plan.highlight
-                    ? 'border-blue-500 bg-white shadow-xl scale-105 z-10'
+                    ? 'border-blue-500 bg-white shadow-xl z-10'
                     : 'border-gray-200 bg-white shadow-lg hover:border-blue-300'
-                } ${index === 1 ? 'lg:-mt-4' : ''}`}
+                }`}
               >
                 {/* Badge */}
                 {plan.badge && (
@@ -224,18 +91,13 @@ export default function Pricing() {
                   {/* Price */}
                   <div className="mb-4">
                     <div className="flex items-baseline justify-center gap-1">
-                      <span className="text-4xl font-bold text-gray-900">
-                        {currentCurrency?.symbol}{formatPrice(price)}
-                      </span>
-                      <span className="text-gray-500">
-                        /{isAnnual ? 'year' : 'month'}
+                      <span className="text-5xl font-bold text-gray-900">
+                        Free
                       </span>
                     </div>
-                    {isAnnual && (
-                      <div className="text-sm text-gray-500 mt-1">
-                        {currentCurrency?.symbol}{formatPrice(Math.round(plan.prices[selectedCurrency as keyof typeof plan.prices]))} billed monthly
-                      </div>
-                    )}
+                    <div className="text-sm text-gray-500 mt-2">
+                      No credit card required
+                    </div>
                   </div>
 
                   {/* Interactions */}
@@ -256,21 +118,17 @@ export default function Pricing() {
 
                 {/* CTA Button */}
                 <Link
-                  href={plan.name === 'Enterprise' ? '/contact' : '/signup'}
-                  className={`w-full py-4 px-6 rounded-xl font-semibold text-center transition-all duration-200 block ${
-                    plan.highlight
-                      ? 'bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:from-blue-700 hover:to-cyan-700 shadow-lg hover:shadow-xl'
-                      : 'bg-gray-900 text-white hover:bg-gray-800'
-                  }`}
+                  href="/signup"
+                  className="w-full py-4 px-6 rounded-xl font-semibold text-center transition-all duration-200 block bg-gradient-to-r from-blue-600 to-cyan-600 text-white hover:from-blue-700 hover:to-cyan-700 shadow-lg hover:shadow-xl"
                 >
                   {plan.cta}
                 </Link>
 
-                {/* Savings indicator */}
+                {/* Launch Offer indicator */}
                 {plan.savings && (
                   <div className="text-center mt-4">
-                    <span className="text-xs text-green-600 font-medium bg-green-50 px-2 py-1 rounded-full">
-                      {plan.savings}
+                    <span className="text-sm text-blue-600 font-medium bg-blue-50 px-3 py-1.5 rounded-full">
+                      🚀 {plan.savings}
                     </span>
                   </div>
                 )}

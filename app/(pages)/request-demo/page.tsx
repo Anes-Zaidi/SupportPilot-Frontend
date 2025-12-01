@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { FaCalendarAlt, FaClock, FaUsers, FaVideo, FaCheckCircle, FaArrowRight, FaExclamationTriangle } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
-import Link from "next/link";
 import { z } from "zod";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -163,7 +162,7 @@ export default function RequestDemoPage() {
     {
       icon: FaVideo,
       title: t('demo.benefits.liveDemo.title', 'Live Platform Demo'),
-      description: t('demo.benefits.liveDemo.description', 'See EcomCopilot in action with your specific use case')
+      description: t('demo.benefits.liveDemo.description', 'See SupportPilot in action with your specific use case')
     },
     {
       icon: FaUsers,
@@ -195,7 +194,7 @@ export default function RequestDemoPage() {
                 {t('demo.header.badge', 'Request Demo')}
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                {t('demo.header.title', 'See EcomCopilot in Action')}
+                {t('demo.header.title', 'See SupportPilot in Action')}
               </h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
                 {t('demo.header.description', 'Schedule a personalized demo to see how our AI copilot can transform your customer service. Get expert insights and see the platform tailored to your business needs.')}
@@ -232,7 +231,7 @@ export default function RequestDemoPage() {
                     </h3>
                   </div>
                   <p className="text-blue-800">
-                    {t('demo.benefits.noCommitment.description', 'This is a free consultation to help you understand how EcomCopilot can benefit your business. No sales pressure, just valuable insights.')}
+                    {t('demo.benefits.noCommitment.description', 'This is a free consultation to help you understand how SupportPilot can benefit your business. No sales pressure, just valuable insights.')}
                   </p>
                 </div>
               </div>

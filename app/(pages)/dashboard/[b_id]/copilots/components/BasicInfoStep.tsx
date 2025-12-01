@@ -1,21 +1,21 @@
-import { User } from "lucide-react";
+import { User, Smile } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { StepProps } from "./types";
 
 export default function BasicInfoStep({ formData, setFormData }: StepProps) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="text-center mb-8">
         <div className="flex items-center justify-center">
           <h3 className="text-xl font-semibold text-white mb-2 text-right">Basic Information</h3>
         </div>
-        <p className="text-slate-400">Let's start with the basics. Give your copilot a name and description.</p>
+        <p className="text-slate-400">Let's start with the basics. Give your copilot a name and configure its settings.</p>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="name" className="text-slate-300 text-sm font-medium">Copilot Name *</Label>
           <Input
@@ -24,18 +24,6 @@ export default function BasicInfoStep({ formData, setFormData }: StepProps) {
             onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
             placeholder="e.g., Customer Support Bot"
             className="bg-slate-700 border-slate-600 text-white h-11"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="task_description" className="text-slate-300 text-sm font-medium">Task Description *</Label>
-          <Textarea
-            id="task_description"
-            value={formData.task_description}
-            onChange={(e) => setFormData(prev => ({ ...prev, task_description: e.target.value }))}
-            placeholder="Describe the specific purpose and tasks this copilot is designed for..."
-            className="bg-slate-700 border-slate-600 text-white min-h-[100px]"
-            rows={3}
           />
         </div>
 
@@ -66,6 +54,28 @@ export default function BasicInfoStep({ formData, setFormData }: StepProps) {
           </Select>
         </div>
 
+        {/* Emoji Toggle */}
+        <div className="flex items-center justify-between p-4 bg-slate-700/50 rounded-lg border border-slate-600">
+          <div className="flex items-center space-x-3">
+            <div className="p-2 bg-amber-500/20 rounded-lg">
+              <Smile className="w-5 h-5 text-amber-400" />
+            </div>
+            <div>
+              <Label htmlFor="useEmojis" className="text-slate-200 text-sm font-medium cursor-pointer">
+                Use Emojis in Responses
+              </Label>
+              <p className="text-slate-400 text-xs mt-0.5">
+                Allow your copilot to use emojis for a friendlier tone 😊
+              </p>
+            </div>
+          </div>
+          <Switch
+            id="useEmojis"
+            checked={formData.useEmojis}
+            onCheckedChange={(checked) => setFormData(prev => ({ ...prev, useEmojis: checked }))}
+            className="data-[state=checked]:bg-blue-600"
+          />
+        </div>
       </div>
     </div>
   );

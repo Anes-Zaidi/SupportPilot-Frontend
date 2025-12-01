@@ -4,8 +4,7 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { FaQuestionCircle, FaPlus, FaTrash, FaInfoCircle, FaExclamationTriangle } from "react-icons/fa";
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
-import { useParams, useRouter } from "next/navigation";
-import { saveKnowledgebaseText, getKnowledgeBaseConfig } from "@/app/lib/api";
+import { useParams } from "next/navigation";
 import { 
   LIMITS, 
   validateFaq
@@ -16,16 +15,16 @@ import {
   SaveConfigurationSection,
 } from "@/components/agent-config";
 import CharacterCounter from "@/components/agent-config/CharacterCounter";
-import { defaultFaqs, FAQ } from "@/app/lib/deafualt_values";
+import { defaultFaqs, FAQType } from "@/app/lib/deafualt_values";
 import { User } from "@/app/lib/types/types";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import routes from "@/app/lib/routes";
+import { saveFAQsToKnowledgebase , getCopilotFAQS } from "../actions";
 
 export default function FAQPage() {
   const { t } = useTranslation('agent_config');
   const { id } = useParams() as { id: string };
-  const router = useRouter();
-  const [user, setUser] = useState<User | null>(null);
+  const {b_id} = useParams() as {b_id : string } 
   
   // Responsive state
   const [isMobile, setIsMobile] = useState(false);
@@ -48,8 +47,8 @@ export default function FAQPage() {
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
   
   // FAQ state
-  const [faqs, setFaqs] = useState<FAQ[]>([...defaultFaqs]);
-  const [newFaq, setNewFaq] = useState<FAQ>({ id: "", question: "", answer: "" });
+  const [faqs, setFaqs] = useState<FAQType[]>([...defaultFaqs]);
+  const [newFaq, setNewFaq] = useState<FAQType>({ id: "", question: "", answer: "" });
   const [faqPopup, setFaqPopup] = useState(false);
   const [selectedFaqs, setSelectedFaqs] = useState<string[]>([]);
 
@@ -69,16 +68,6 @@ export default function FAQPage() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // User effect
-  useEffect(() => {
-    const fetchUser = async () => {
-      const { data } = await PublicSupabaseClient.auth.getUser();
-      setUser(data.user);
-    };
-    fetchUser().catch((error) => {
-      console.error("Error fetching user:", error);
-    });
-  }, []);
 
   // Fetch knowledge base configuration effect
   useEffect(() => {
@@ -87,12 +76,12 @@ export default function FAQPage() {
       
       setIsLoading(true);
       try {
-        const result = await getKnowledgeBaseConfig(id as string);
-        if (result.success && result.data) {
-          const config = result.data;
+        const result = await getCopilotFAQS(parseInt(id));
+        if (result.success ) {
+          const config = result.content;
           
           // Update FAQs from config
-          const updatedFaqs = config.faqs && config.faqs.length > 0 ? config.faqs : [...defaultFaqs];
+          const updatedFaqs = config && config.length > 0 ? config : [...defaultFaqs];
           setFaqs(updatedFaqs);
 
           // Store initial config for comparison
@@ -262,11 +251,8 @@ export default function FAQPage() {
     }
     
     try {
-      const config = {
-        faqs,
-      };
-      
-      const response = await saveKnowledgebaseText(id as string, config);
+
+      const response = await saveFAQsToKnowledgebase(faqs , parseInt(id));
       
       if (response.success) {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
@@ -278,7 +264,7 @@ export default function FAQPage() {
         // Clear success message after 3 seconds
         setTimeout(() => setSaveMessage(null), 3000);
       } else {
-        setSaveMessage({ type: 'error', text: response.error || t("failedToSaveSettings") });
+        setSaveMessage({ type: 'error', text: response.message || t("failedToSaveSettings") });
       }
     } catch (error) {
       setSaveMessage({ type: 'error', text: t("errorOccurredWhileSaving") });
@@ -325,9 +311,8 @@ export default function FAQPage() {
       title="FAQ Management"
       subtitle="Manage frequently asked questions for your Copilot"
       breadcrumbs={[
-        { label: "My Business", href: routes.myBusinesses },
-        { label: "Dashboard", href: routes.DashboardId(id) },
-        { label: "Knowledge Base", href: routes.KnowledgeBase(id) },
+        { label: "Dashboard", href: routes.DashboardId(b_id) },
+        { label: "Knowledge Base" },
         { label: "FAQ" }
       ]}
       headerAction={

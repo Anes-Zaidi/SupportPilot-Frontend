@@ -12,7 +12,9 @@ import {
   Unplug,
   Globe,
   ArrowLeft,
-  Play
+  Zap,
+  Play,
+  Inbox
 } from "lucide-react";
 import {
   Sidebar,
@@ -33,9 +35,10 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 
 interface CopilotSidebarProps {
   onClose?: () => void;
+  collapsible?: "offcanvas" | "icon" | "none";
 }
 
-export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
+export default function CopilotSidebar({ onClose, collapsible = "offcanvas" }: CopilotSidebarProps) {
   const pathname = usePathname();
   const params = useParams();
   const businessId = params?.b_id as string;
@@ -61,6 +64,11 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
       icon: Play,
     },
     {
+      title: "Inbox",
+      href: `/dashboard/${businessId}/copilots/${copilotId}/inbox`,
+      icon: Inbox,
+    },
+    {
       title: "Knowledge Base",
       icon: Database,
       isCollapsible: true,
@@ -72,8 +80,8 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
           href: `/dashboard/${businessId}/copilots/${copilotId}/knowledge-base/files`,
         },
         {
-          title: "Text",
-          href: `/dashboard/${businessId}/copilots/${copilotId}/knowledge-base/text`,
+          title: "Business Details",
+          href: `/dashboard/${businessId}/copilots/${copilotId}/knowledge-base/business-details`,
         },
         {
           title: "FAQs",
@@ -86,7 +94,11 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
       href: `/dashboard/${businessId}/copilots/${copilotId}/agent-settings`,
       icon: Settings,
     },
-
+    {
+      title: "Copilot Actions (Coming Soon)",
+      href: "#",
+      icon: Zap,
+    },
     {
       title: "Domains",
       href: `/dashboard/${businessId}/copilots/${copilotId}/domains`,
@@ -100,7 +112,7 @@ export default function CopilotSidebar({ onClose }: CopilotSidebarProps = {}) {
   ];
 
   return (
-    <Sidebar variant="inset" className="border-r border-slate-700 bg-slate-950">
+    <Sidebar variant="inset" collapsible={collapsible} className="border-r border-slate-700 bg-slate-950">
       <SidebarHeader className="border-b border-slate-700 bg-slate-950">
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-3">

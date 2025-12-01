@@ -12,7 +12,7 @@ import HowItWorks from "@/components/HowItWorks";
 import BetaAccess from "@/components/BetaAccess";
 import FAQ from "@/components/FAQ";
 
-import { config } from "./core/config";
+import { COMPANY_NAME, config } from "./core/config";
 import { PricingPlans } from "@/components/PricingPlans";
 
 // Extend Window interface
@@ -40,17 +40,19 @@ function LandingPageContent() {
         window.ecomCopilotConfig = {
             primaryColor: "#3b82f6",
             welcomeText: "Hello! How can I help you?",
-            copilotId: "9",
+            copilotId: "203",
             suggestedQuestions: [
-                "Why is having a copilot important for my business?",
-                "What is ecomcopilot?",
+                "Why is having a professional customer support Copilot important for my business?",
+                "How does SupportPilot work?",
+                "How can I build my own professional customer support Copilot?",
+                "What is SupportPilot?",
             ],
             apiToken: config.COPILOT_ANON_KEY,
             showPopups: true,
             popupMessages: [
                 "Hello! How can I help you?",
-                "Are you curious to know how ecomcopilot works?",
-                "Let's see how you can build your own AI-Copilot - just like me 😎",
+                "Are you curious to know how SupportPilot works?",
+                "Do you want to know how you can build your own professional customer support Copilot?",
             ],
             popupDelay: 40000,
             popupInterval: 45000,
@@ -60,12 +62,12 @@ function LandingPageContent() {
     return (
         <>
             <Head>
-                <title>{t("metaTitle", "EcomCopilot")}</title>
+                <title>{t("metaTitle", "SupportPilot")}</title>
                 <meta
                     name="description"
                     content={t(
                         "metaDescription",
-                        "EcomCopilot is an AI-powered platform that enables businesses to create and launch their own customer service copilot. It can handle customer inquiries around the clock, deliver instant responses, and seamlessly escalate complex issues to human agents—all without requiring any coding or technical skills.",
+                        `Build your profesional customer support copilot with ${COMPANY_NAME}. It can handle customer inquiries around the clock, deliver instant responses, and seamlessly escalate complex issues to human agents—all without requiring any coding or technical skills.`,
                     )}
                 />
                 <meta
@@ -78,9 +80,8 @@ function LandingPageContent() {
                 <main className="flex-1">
                     <Hero />
                     <Features />
-                    {/* <PricingPlans /> */}
                     <HowItWorks />
-                    <BetaAccess />
+                    <PricingPlans />
                     <FAQ />
                 </main>
                 <Footer />

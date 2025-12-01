@@ -1,16 +1,10 @@
 import { useState } from "react";
 import { FaClock, FaPlus, FaTrash } from "react-icons/fa";
-
-interface WorkHours {
-  day: string;
-  open: string;
-  close: string;
-  isOpen: boolean;
-}
+import { WorkHoursType } from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/knowledge-base/localTypes";
 
 interface WorkHoursEditorProps {
-  workHours: WorkHours[];
-  onChange: (workHours: WorkHours[]) => void;
+  workHours: WorkHoursType[];
+  onChange: (workHours: WorkHoursType[]) => void;
   t: (key: string) => string;
 }
 
@@ -35,7 +29,7 @@ const TIME_OPTIONS = [
 
 export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEditorProps) {
   const [showAddForm, setShowAddForm] = useState(false);
-  const [newHours, setNewHours] = useState<Partial<WorkHours>>({
+  const [newHours, setNewHours] = useState<Partial<WorkHoursType>>({
     day: "monday",
     open: "09:00",
     close: "17:00",
@@ -54,7 +48,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
         ));
       } else {
         // Add new day
-        onChange([...workHours, newHours as WorkHours]);
+        onChange([...workHours, newHours as WorkHoursType]);
       }
       setNewHours({ day: "monday", open: "09:00", close: "17:00", isOpen: true });
       setShowAddForm(false);
@@ -78,10 +72,7 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h3 className="text-base sm:text-lg font-semibold text-white flex items-center gap-2">
-          <FaClock className="text-blue-600 w-4 h-4 sm:w-5 sm:h-5" />
-          {t("workHours")}
-        </h3>
+
         <button
           onClick={() => setShowAddForm(!showAddForm)}
           className="flex items-center gap-2 px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors w-full sm:w-auto justify-center"

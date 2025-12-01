@@ -82,32 +82,41 @@ export type Database = {
       business: {
         Row: {
           author_id: string
-          avatar: string | null
           created_at: string
-          google_sheet_id: string | null
-          google_sheet_url: string | null
           id: number
           name: string | null
+          plan_id: number
         }
         Insert: {
           author_id: string
-          avatar?: string | null
           created_at?: string
-          google_sheet_id?: string | null
-          google_sheet_url?: string | null
           id?: number
           name?: string | null
+          plan_id?: number
         }
         Update: {
           author_id?: string
-          avatar?: string | null
           created_at?: string
-          google_sheet_id?: string | null
-          google_sheet_url?: string | null
           id?: number
           name?: string | null
+          plan_id?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "business_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: true
+            referencedRelation: "profile"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fk_business_plan"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       business_details: {
         Row: {
@@ -242,6 +251,66 @@ export type Database = {
           },
         ]
       }
+      conversations: {
+        Row: {
+          channel: Database["public"]["Enums"]["ChannelType"]
+          copilot_id: number | null
+          id: number
+          last_message: string
+          last_message_author_type:
+            | Database["public"]["Enums"]["MessageAuthorType"]
+            | null
+          last_message_sent_at: string
+          sender_id: string
+          sender_name: string | null
+          sender_profile_picture: string | null
+          workspace_id: number | null
+        }
+        Insert: {
+          channel: Database["public"]["Enums"]["ChannelType"]
+          copilot_id?: number | null
+          id?: number
+          last_message: string
+          last_message_author_type?:
+            | Database["public"]["Enums"]["MessageAuthorType"]
+            | null
+          last_message_sent_at: string
+          sender_id: string
+          sender_name?: string | null
+          sender_profile_picture?: string | null
+          workspace_id?: number | null
+        }
+        Update: {
+          channel?: Database["public"]["Enums"]["ChannelType"]
+          copilot_id?: number | null
+          id?: number
+          last_message?: string
+          last_message_author_type?:
+            | Database["public"]["Enums"]["MessageAuthorType"]
+            | null
+          last_message_sent_at?: string
+          sender_id?: string
+          sender_name?: string | null
+          sender_profile_picture?: string | null
+          workspace_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_copilot_id_fkey"
+            columns: ["copilot_id"]
+            isOneToOne: false
+            referencedRelation: "copilot_config"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "business"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       copilot_analytics: {
         Row: {
           business_id: number | null
@@ -281,47 +350,38 @@ export type Database = {
       copilot_config: {
         Row: {
           business_id: number
-          closing_style: string | null
           created_at: string
-          cultural_context: string | null
-          greeting_style: string | null
+          human_fallback_cases: string[] | null
+          human_fallback_message: string | null
           id: number
           is_active: boolean
           language_preference: string | null
           name: string | null
-          personalities: string[] | null
-          rules: string[] | null
-          task_description: string | null
+          prompt: string | null
           use_emojis: boolean | null
         }
         Insert: {
           business_id: number
-          closing_style?: string | null
           created_at?: string
-          cultural_context?: string | null
-          greeting_style?: string | null
+          human_fallback_cases?: string[] | null
+          human_fallback_message?: string | null
           id?: number
           is_active?: boolean
           language_preference?: string | null
           name?: string | null
-          personalities?: string[] | null
-          rules?: string[] | null
-          task_description?: string | null
+          prompt?: string | null
           use_emojis?: boolean | null
         }
         Update: {
           business_id?: number
-          closing_style?: string | null
           created_at?: string
-          cultural_context?: string | null
-          greeting_style?: string | null
+          human_fallback_cases?: string[] | null
+          human_fallback_message?: string | null
           id?: number
           is_active?: boolean
           language_preference?: string | null
           name?: string | null
-          personalities?: string[] | null
-          rules?: string[] | null
-          task_description?: string | null
+          prompt?: string | null
           use_emojis?: boolean | null
         }
         Relationships: [
@@ -420,6 +480,44 @@ export type Database = {
           },
         ]
       }
+      messages: {
+        Row: {
+          author_type: Database["public"]["Enums"]["MessageAuthorType"]
+          conversation_id: number
+          has_error: boolean | null
+          id: number
+          message: string
+          sender_id: string
+          sent_at: string
+        }
+        Insert: {
+          author_type: Database["public"]["Enums"]["MessageAuthorType"]
+          conversation_id: number
+          has_error?: boolean | null
+          id?: number
+          message: string
+          sender_id: string
+          sent_at: string
+        }
+        Update: {
+          author_type?: Database["public"]["Enums"]["MessageAuthorType"]
+          conversation_id?: number
+          has_error?: boolean | null
+          id?: number
+          message?: string
+          sender_id?: string
+          sent_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       plans: {
         Row: {
           channels: Database["public"]["Enums"]["ChannelType"][]
@@ -499,6 +597,7 @@ export type Database = {
           ai_processing_started_at: string | null
           ai_processing_time: number | null
           ai_response_text: string | null
+          author_type: Database["public"]["Enums"]["MessageAuthorType"]
           business_id: number
           cached_data_sufficient: boolean | null
           channel: Database["public"]["Enums"]["ChannelType"]
@@ -527,6 +626,9 @@ export type Database = {
           response_generation_time: number | null
           response_length: number | null
           response_sent_at: string | null
+          sender_id: string
+          sender_name: string | null
+          sender_profile_picture: string | null
           suggested_response_type: string | null
           total_processing_time: number | null
           updated_at: string | null
@@ -539,6 +641,7 @@ export type Database = {
           ai_processing_started_at?: string | null
           ai_processing_time?: number | null
           ai_response_text?: string | null
+          author_type: Database["public"]["Enums"]["MessageAuthorType"]
           business_id: number
           cached_data_sufficient?: boolean | null
           channel: Database["public"]["Enums"]["ChannelType"]
@@ -567,6 +670,9 @@ export type Database = {
           response_generation_time?: number | null
           response_length?: number | null
           response_sent_at?: string | null
+          sender_id: string
+          sender_name?: string | null
+          sender_profile_picture?: string | null
           suggested_response_type?: string | null
           total_processing_time?: number | null
           updated_at?: string | null
@@ -579,6 +685,7 @@ export type Database = {
           ai_processing_started_at?: string | null
           ai_processing_time?: number | null
           ai_response_text?: string | null
+          author_type?: Database["public"]["Enums"]["MessageAuthorType"]
           business_id?: number
           cached_data_sufficient?: boolean | null
           channel?: Database["public"]["Enums"]["ChannelType"]
@@ -607,6 +714,9 @@ export type Database = {
           response_generation_time?: number | null
           response_length?: number | null
           response_sent_at?: string | null
+          sender_id?: string
+          sender_name?: string | null
+          sender_profile_picture?: string | null
           suggested_response_type?: string | null
           total_processing_time?: number | null
           updated_at?: string | null
@@ -631,6 +741,7 @@ export type Database = {
       }
       workspace_usage: {
         Row: {
+          author_id: string
           channels: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit: number
           copilots_number: number
@@ -641,8 +752,10 @@ export type Database = {
           messages_limit: number
           plan_expiration: string
           plan_id: number
+          plan_name: string
         }
         Insert: {
+          author_id: string
           channels: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit: number
           copilots_number: number
@@ -653,8 +766,10 @@ export type Database = {
           messages_limit: number
           plan_expiration: string
           plan_id: number
+          plan_name: string
         }
         Update: {
+          author_id?: string
           channels?: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit?: number
           copilots_number?: number
@@ -665,6 +780,7 @@ export type Database = {
           messages_limit?: number
           plan_expiration?: string
           plan_id?: number
+          plan_name?: string
         }
         Relationships: [
           {
@@ -672,6 +788,13 @@ export type Database = {
             columns: ["plan_id"]
             isOneToOne: false
             referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "workspace_usage_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: true
+            referencedRelation: "profile"
             referencedColumns: ["id"]
           },
           {
@@ -739,7 +862,8 @@ export type Database = {
         | "WhatsApp"
         | "WebWidget"
         | "Playground"
-        | "Mobile"
+        | "API"
+      MessageAuthorType: "lead" | "human_agent" | "copilot"
       platform: "shopify" | "woocommerce" | "youcan"
       ProductCategory: "accessories"
     }
@@ -877,8 +1001,9 @@ export const Constants = {
         "WhatsApp",
         "WebWidget",
         "Playground",
-        "Mobile",
+        "API",
       ],
+      MessageAuthorType: ["lead", "human_agent", "copilot"],
       platform: ["shopify", "woocommerce", "youcan"],
       ProductCategory: ["accessories"],
     },

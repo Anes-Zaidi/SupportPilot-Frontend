@@ -1,10 +1,7 @@
 export interface CopilotFormData {
   name: string;
-  task_description: string;
   language_preference: string;
-  personality: string[];
   useEmojis: boolean;
-  rules: string[];
 }
 
 export interface CopilotCreationState {
@@ -17,7 +14,8 @@ export interface CopilotCreationState {
 export interface CreateCopilotModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onCreate: (copilotData: CopilotFormData) => void;
+  onCreate: (copilotData: CopilotFormData) => Promise<string | null>; // Returns copilot ID on success
+  onConfigureCopilot?: (copilotId: string) => void;
   loading?: boolean;
 }
 

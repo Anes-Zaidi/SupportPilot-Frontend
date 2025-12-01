@@ -91,6 +91,10 @@ interface Config {
   // Webhook URL
   MESSAGING_WEBHOOK_URL: string;
 
+
+  // Mobile Webhook URL for mobile apps
+   MOBILE_MESSAGING_WEBHOOK_URL: string; 
+
   // EcomCopilot API Token
   COPILOT_ANON_KEY: string;
 
@@ -125,6 +129,8 @@ class ConfigManager {
  
       CLIENT_URL: process.env.NEXT_PUBLIC_FRONT_END_URL || "https://ecomcopilot.net", // for backward compatibility
 
+      MOBILE_MESSAGING_WEBHOOK_URL : process.env.NEXT_PUBLIC_MOBILE_MESSAGING_WEBHOOK_URL || "https://acechat.up.railway.app/api/v1/mobile/",
+
 
       // API Configuration
       API_BASE_URL:
@@ -154,9 +160,9 @@ class ConfigManager {
       IS_PRODUCTION: nodeEnv === "production",
 
       // App Configuration
-      APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || 'EcomCopilot',
+      APP_NAME: process.env.NEXT_PUBLIC_APP_NAME || 'SupportPilot',
       APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || '1.0.0',
-      COMPANY_NAME: process.env.NEXT_PUBLIC_COMPANY_NAME || 'EcomCopilot',
+      COMPANY_NAME: process.env.NEXT_PUBLIC_COMPANY_NAME || 'SupportPilot',
       
       // API Timeouts (in milliseconds)
       API_TIMEOUT: parseInt(process.env.NEXT_PUBLIC_API_TIMEOUT || "30000"),

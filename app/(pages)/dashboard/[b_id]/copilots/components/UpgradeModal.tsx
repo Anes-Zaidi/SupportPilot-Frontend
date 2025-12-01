@@ -9,13 +9,13 @@ import {
   Zap
 } from "lucide-react";
 import { Database as SupabaseDatabase } from "@/app/lib/database.types";
+import { WorkspaceUsageType } from "@/app/lib/types/businessConfig.types";
 
-type WorkspaceUsageData = SupabaseDatabase["public"]["Tables"]["workspace_usage"]["Row"];
 
 interface UpgradeModalProps {
   isOpen: boolean;
   onClose: () => void;
-  currentUsage: Partial<WorkspaceUsageData>;
+  currentUsage: WorkspaceUsageType;
 }
 
 

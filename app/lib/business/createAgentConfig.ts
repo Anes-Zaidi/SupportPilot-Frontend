@@ -46,10 +46,8 @@ export async function createCopilotConfigToDB(
 
     const newCopilotConfig = {
       business_id: bId,
-      personalities: config.personality || [],
-      rules: config.rules || [],
+      prompt: "",
       name: config.copilotName || null,
-      task_description: config.taskDescription || null,
       language_preference: config.languagePreference || null,
       use_emojis: config.useEmojis ?? true,
       is_active: config.isActive ?? true,

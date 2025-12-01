@@ -4,11 +4,11 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Bot } from "lucide-react";
+import { getStyles } from "@/app/core/constants";
 
 // Import components
 import StepProgress from "./StepProgress";
 import BasicInfoStep from "./BasicInfoStep";
-import PersonalityAndRulesStep from "./PersonalityAndRulesStep";
 import OverviewStep from "./OverviewStep";
 import SuccessStep from "./SuccessStep";
 import StepNavigation from "./StepNavigation";
@@ -17,14 +17,17 @@ import StepNavigation from "./StepNavigation";
 import { CreateCopilotModalProps, CopilotFormData, CopilotCreationState } from "./types";
 import { steps } from "./constants";
 
+const { containerStyles, separatorStyles, titleStyles, titleTextStyles, subtitleStyles } = getStyles('dark');
+
 
 export default function CreateCopilotModal({
   isOpen,
   onClose,
   onCreate,
-  loading = false
+  onConfigureCopilot,
 }: CreateCopilotModalProps) {
   const [currentStep, setCurrentStep] = useState(1);
+  const [createdCopilotId, setCreatedCopilotId] = useState<string | null>(null);
   const [creationState, setCreationState] = useState<CopilotCreationState>({
     isCreating: false,
     isSuccess: false,
@@ -32,16 +35,14 @@ export default function CreateCopilotModal({
   });
   const [formData, setFormData] = useState<CopilotFormData>({
     name: '',
-    task_description: '',
     language_preference: 'auto',
-    personality: [],
     useEmojis: true,
-    rules: []
   });
 
+  const totalSteps = 2;
 
   const handleNext = () => {
-    if (currentStep < 3) {
+    if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1);
     }
   };
@@ -55,9 +56,22 @@ export default function CreateCopilotModal({
   const handleSubmit = async () => {
     setCreationState({ isCreating: true, isSuccess: false, isError: false });
     try {
-      await onCreate(formData);
-      setCreationState({ isCreating: false, isSuccess: true, isError: false });
-      setCurrentStep(4); // Move to success step
+      const copilotId = await onCreate(formData);
+      
+      if (copilotId) {
+        // Creation successful - show success step
+        setCreatedCopilotId(copilotId);
+        setCreationState({ isCreating: false, isSuccess: true, isError: false });
+        setCurrentStep(3); // Move to success step (step 3 after the 2 main steps)
+      } else {
+        // Creation returned null - show error
+        setCreationState({ 
+          isCreating: false, 
+          isSuccess: false, 
+          isError: true,
+          errorMessage: 'Failed to create copilot. Please try again.'
+        });
+      }
     } catch (error) {
       setCreationState({ 
         isCreating: false, 
@@ -67,23 +81,27 @@ export default function CreateCopilotModal({
       });
     }
   };
-
+  
   const handleConfigureKnowledgeBase = () => {
-    // This would typically navigate to the knowledge base configuration page
-    // For now, we'll just close the modal
+    // Navigate to the copilot configuration page
+    if (createdCopilotId && onConfigureCopilot) {
+      onConfigureCopilot(createdCopilotId);
+    }
     handleClose();
-    // TODO: Navigate to knowledge base configuration
   };
 
   const handleClose = () => {
     setCurrentStep(1);
+    setCreatedCopilotId(null);
+    setCreationState({
+      isCreating: false,
+      isSuccess: false,
+      isError: false
+    });
     setFormData({
       name: '',
-      task_description: '',
       language_preference: 'auto',
-      personality: [],
-      useEmojis: true,
-      rules: []
+      useEmojis: true
     });
     onClose();  
   };
@@ -91,12 +109,9 @@ export default function CreateCopilotModal({
   const isStepValid = (step: number) => {
     switch (step) {
       case 1:
-        return formData.name.trim() !== '' && 
-               formData.task_description.trim() !== '' && 
-               formData.language_preference.trim() !== '';
+        return formData.name.trim() !== '' &&
+          formData.language_preference.trim() !== '';
       case 2:
-        return formData.personality.length > 0;
-      case 3:
         return true; // Overview step is always valid
       default:
         return false;
@@ -108,10 +123,8 @@ export default function CreateCopilotModal({
       case 1:
         return <BasicInfoStep formData={formData} setFormData={setFormData} />;
       case 2:
-        return <PersonalityAndRulesStep formData={formData} setFormData={setFormData} />;
-      case 3:
         return <OverviewStep formData={formData} setFormData={setFormData} />;
-      case 4:
+      case 3:
         return (
           <SuccessStep 
             copilotName={formData.name}
@@ -124,24 +137,57 @@ export default function CreateCopilotModal({
     }
   };
 
+  // Show success step (step 3) after creation
+  const isSuccessStep = currentStep === 3;
+
+  // Handle dialog close attempts
+  const handleDialogOpenChange = (open: boolean) => {
+    // Only allow closing if not creating and not on success step
+    // User must use the buttons on success step to close
+    if (!open && !creationState.isCreating && currentStep !== 3) {
+      handleClose();
+    }
+  };
+
   return (
-    <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="bg-slate-800 border-slate-700 text-white max-w-6xl max-h-[90vh] overflow-y-auto">
+    <Dialog open={isOpen} onOpenChange={handleDialogOpenChange}>
+      <DialogContent 
+        className="bg-slate-800 border-slate-700 text-white sm:max-w-5xl lg:max-w-4xl w-full max-h-[90vh] overflow-y-auto scrollbar-hide"
+        onEscapeKeyDown={(e) => {
+          // Prevent closing via ESC during creation or success step
+          if (creationState.isCreating || currentStep === 3) {
+            e.preventDefault();
+          }
+        }}
+        onInteractOutside={(e) => {
+          // Prevent closing on outside click during creation or success step
+          if (creationState.isCreating || currentStep === 3) {
+            e.preventDefault();
+          }
+        }}
+      >
         <DialogHeader>
-          <DialogTitle className="flex items-center text-xl">
-            <div className="p-2 bg-blue-600 rounded-lg mr-3">
+          <DialogTitle className={`flex items-center text-xl ${titleTextStyles}`}>
+            <div className={`p-2 rounded-lg mr-3 ${isSuccessStep ? 'bg-green-600' : 'bg-blue-600'}`}>
               <Bot className="w-5 h-5 text-white" />
             </div>
-            Create New AI Copilot
+            {isSuccessStep ? 'Copilot Created!' : 'Create New AI Copilot'}
           </DialogTitle>
         </DialogHeader>
 
-        {/* Progress Steps - Only show for steps 1-3 */}
-        {currentStep <= 3 && (
+        {/* Progress Steps - Only show for steps 1-2 (not success step) */}
+        {currentStep <= totalSteps && (
           <>
             <StepProgress currentStep={currentStep} steps={steps} />
-            <Separator className="bg-slate-700 mb-2" />
+            <Separator className={separatorStyles} />
           </>
+        )}
+
+        {/* Error Message */}
+        {creationState.isError && creationState.errorMessage && (
+          <div className="bg-red-500/10 border border-red-500/30 rounded-lg p-4 mb-4">
+            <p className="text-red-400 text-sm">{creationState.errorMessage}</p>
+          </div>
         )}
 
         {/* Step Content */}
@@ -149,8 +195,8 @@ export default function CreateCopilotModal({
           {renderStepContent()}
         </div>  
 
-        {/* Navigation - Only show for steps 1-3 */}
-        {currentStep <= 3 && (
+        {/* Navigation - Only show for steps 1-2 (not success step) */}
+        {currentStep <= totalSteps && (
           <StepNavigation
             currentStep={currentStep}
             onNext={handleNext}

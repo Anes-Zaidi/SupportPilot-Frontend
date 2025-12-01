@@ -276,7 +276,7 @@ export default function AboutPage() {
         </section>
 
         {/* Team Section */}
-        <section className="py-20 bg-gradient-to-b from-slate-950 to-slate-900">
+        {/* <section className="py-20 bg-gradient-to-b from-slate-950 to-slate-900">
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center mb-16">
               <h2 className="text-3xl font-bold text-white mb-6">
@@ -323,7 +323,7 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* Call to Action */}
         <div className="py-20 px-4">

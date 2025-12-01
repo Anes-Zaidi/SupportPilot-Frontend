@@ -1,23 +1,11 @@
-import { FaBuilding, FaPhone, FaEnvelope, FaInfoCircle, FaExclamationTriangle, FaMapMarkerAlt, FaGlobe } from "react-icons/fa";
+import { type ReactNode } from "react";
+import { FaBuilding, FaPhone, FaEnvelope, FaInfoCircle, FaExclamationTriangle, FaMapMarkerAlt, FaGlobe, FaShieldAlt, FaStreetView, FaClock } from "react-icons/fa";
 import WorkHoursEditor from "./WorkHoursEditor";
 import RichTextEditor from "./RichTextEditor";
 import CharacterCounter from "./CharacterCounter";
 import { LIMITS } from "@/app/lib/validation/agentConfig.validation";
+import {BusinessAddressTypes, WorkHoursType, BusinessPoliciesTypes} from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/knowledge-base/localTypes"
 
-interface WorkHours {
-  day: string;
-  open: string;
-  close: string;
-  isOpen: boolean;
-}
-
-interface BusinessAddress {
-  street: string;
-  city: string;
-  state: string;
-  zipCode: string;
-  country: string;
-}
 
 interface BusinessDetailsProps {
   businessName: string;
@@ -30,14 +18,44 @@ interface BusinessDetailsProps {
   onEmailChange: (email: string) => void;
   isOnlineOnly: boolean;
   onIsOnlineOnlyChange: (isOnlineOnly: boolean) => void;
-  address: BusinessAddress;
-  onAddressChange: (address: BusinessAddress) => void;
-  workHours: WorkHours[];
-  onWorkHoursChange: (workHours: WorkHours[]) => void;
+  address: BusinessAddressTypes;
+  onAddressChange: (address: BusinessAddressTypes) => void;
+  workHours: WorkHoursType[];
+  onWorkHoursChange: (workHours: WorkHoursType[]) => void;
+  businessPolicies?: BusinessPoliciesTypes;
+  onBusinessPolicyChange?: (field: keyof BusinessPoliciesTypes, value: string) => void;
   t: (key: string) => string;
   isMobile?: boolean;
   validationErrors?: Record<string, string>;
+  policyValidationErrors?: Record<string, string>;
+  showPoliciesSection?: boolean;
 }
+
+
+export const SectionHeader = ({ title, icon, subtitle }: { title: string ; icon: ReactNode | React.ComponentType<any> ; subtitle?: string }) => {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-lg bg-slate-800 border border-slate-700">
+        {/* {icon} */}
+      </div>
+      <div>
+        <h2 className="text-sm font-semibold text-white">{title}</h2>
+        {subtitle ? <p className="text-xs text-gray-300">{subtitle}</p> : null}
+      </div>
+    </div>
+  );
+}; 
+
+// Helper component for validation errors
+export const ValidationError = ({ error }: { error?: string }) => {
+  if (!error) return null;
+  return (
+    <div className="flex items-center gap-1 mt-1 text-red-600 text-xs">
+      <FaExclamationTriangle className="w-3 h-3" />
+      <span>{error}</span>
+    </div>
+  );
+};
 
 export default function BusinessDetails({
   businessName,
@@ -54,28 +72,32 @@ export default function BusinessDetails({
   onAddressChange,
   workHours,
   onWorkHoursChange,
+  businessPolicies,
+  onBusinessPolicyChange,
   t,
   isMobile = false,
-  validationErrors = {}
+  validationErrors = {},
+  policyValidationErrors = {},
+  showPoliciesSection = true,
 }: BusinessDetailsProps) {
   
-  // Helper component for validation errors
-  const ValidationError = ({ error }: { error?: string }) => {
-    if (!error) return null;
-    return (
-      <div className="flex items-center gap-1 mt-1 text-red-600 text-xs">
-        <FaExclamationTriangle className="w-3 h-3" />
-        <span>{error}</span>
-      </div>
-    );
+
+  const getSubtitle = (key: string, fallback?: string) => {
+    const translation = t(key);
+    if (translation === key) {
+      return fallback ?? "";
+    }
+    return translation;
   };
   return (
-    <div className="flex flex-col space-y-4 sm:space-y-6">
+    <div className="flex flex-col space-y-6">
       {/* Business Name */}
-      <div>
-        <label className="block text-sm font-medium text-white mb-2">
-          {t("businessName")} *
-        </label>
+      <div className="space-y-2">
+        <SectionHeader
+          title={t("businessName")}
+          icon={<FaBuilding className="text-blue-600 w-4 h-4" />}
+          subtitle={getSubtitle("businessNameHelp", t("enterBusinessName"))}
+        />
         <input
           type="text"
           value={businessName}
@@ -99,19 +121,12 @@ export default function BusinessDetails({
       </div>
 
       {/* Business Identity */}
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <label className="block text-sm font-medium text-white">
-            {t("businessIdentity")}
-          </label>
-          <button 
-            onClick={() => {}} // TODO: Add help popup
-            className="text-blue-600 hover:text-blue-700 transition-colors"
-            title={t("businessIdentityGuidance")}
-          >
-            <FaInfoCircle className="text-sm" />
-          </button>
-        </div>
+      <div className="space-y-2">
+        <SectionHeader
+          title={t("businessIdentity")}
+          icon={<FaInfoCircle className="text-blue-600 w-4 h-4" />}
+          subtitle={t("businessIdentityGuidance")}
+        />
         <RichTextEditor
           value={businessIdentity}
           onChange={(value) => {
@@ -133,12 +148,13 @@ export default function BusinessDetails({
       </div>
 
       {/* Contact Information */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-        <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-white mb-2">
-            <FaPhone className="text-blue-600 w-4 h-4" />
-            {t("phoneNumber")}
-          </label>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <SectionHeader
+            title={t("phoneNumber")}
+            icon={<FaPhone className="text-blue-600 w-4 h-4" />}
+            subtitle={getSubtitle("phoneNumberHelp", t("enterPhoneNumber"))}
+          />
           <input
             type="tel"
             value={phone}
@@ -152,11 +168,12 @@ export default function BusinessDetails({
           />
           <ValidationError error={validationErrors.business_phone} />
         </div>
-        <div>
-          <label className="flex items-center gap-2 text-sm font-medium text-white mb-2">
-            <FaEnvelope className="text-blue-600 w-4 h-4" />
-            {t("emailAddress")}
-          </label>
+        <div className="space-y-2">
+          <SectionHeader
+            title={t("emailAddress")}
+            icon={<FaEnvelope className="text-blue-600 w-4 h-4" />}
+            subtitle={getSubtitle("emailAddressHelp", t("enterEmailAddress"))}
+          />
           <input
             type="email"
             value={email}
@@ -173,40 +190,43 @@ export default function BusinessDetails({
       </div>
 
       {/* Business Type */}
-      <div className="border-t pt-4 sm:pt-6">
-        <div className="flex items-center gap-2 mb-4">
-          <label className="flex items-center gap-3 text-sm font-medium text-white cursor-pointer">
-            <input
-              type="checkbox"
-              checked={isOnlineOnly}
-              onChange={(e) => onIsOnlineOnlyChange(e.target.checked)}
-              className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
-            />
-            <FaGlobe className="text-blue-600 w-4 h-4" />
-            {t("onlineOnlyBusiness")}
-          </label>
-        </div>
-        <p className="text-xs sm:text-sm text-gray-300 mb-4">
+      <div className="border-t pt-6 space-y-3">
+        <SectionHeader
+          title={t("onlineOnlyBusiness")}
+          icon={<FaGlobe className="text-blue-600 w-4 h-4" />}
+          subtitle={getSubtitle("onlineOnlyBusinessHelp", t("onlineOnlyHelp"))}
+        />
+        <label className="flex items-center gap-3 text-sm font-medium text-white cursor-pointer">
+          <input
+            type="checkbox"
+            checked={isOnlineOnly}
+            onChange={(e) => onIsOnlineOnlyChange(e.target.checked)}
+            className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2"
+          />
+          <span>{getSubtitle("onlineOnlyBusinessToggle", t("onlineOnlyBusiness"))}</span>
+        </label>
+        <p className="text-xs sm:text-sm text-gray-300">
           {t("onlineOnlyHelp")}
         </p>
       </div>
 
       {/* Address - Only show if not online only */}
       {!isOnlineOnly && (
-        <div className="border-t pt-4 sm:pt-6">
-          <div className="flex items-center gap-2 mb-4">
-            <FaMapMarkerAlt className="text-blue-600 w-4 h-4" />
-            <label className="block text-sm font-medium text-white">
-              {t("businessAddress")} *
-            </label>
-          </div>
+        <div className="border-t pt-6">
+          <SectionHeader
+            title={t("businessAddress")}
+            icon={<FaMapMarkerAlt className="text-blue-600 w-4 h-4" />}
+            subtitle={getSubtitle("businessAddressHelp")}
+          />
           
-          <div className="space-y-4">
+          <div className="space-y-6">
             {/* Street Address */}
-            <div>
-              <label className="block text-xs font-medium text-gray-300 mb-2">
-                {t("streetAddress")}
-              </label>
+            <div className="space-y-2">
+              <SectionHeader
+                title={t("streetAddress")}
+                icon={<FaStreetView className="text-blue-600 w-4 h-4" />}
+                subtitle={getSubtitle("streetAddressHelp", t("enterStreetAddress"))}
+              />
               <input
                 type="text"
                 value={address.street}
@@ -229,11 +249,13 @@ export default function BusinessDetails({
             </div>
 
             {/* City, State, ZIP */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-              <div>
-                <label className="block text-xs font-medium text-gray-300 mb-2">
-                  {t("city")}
-                </label>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <SectionHeader
+                    title={t("city")}
+                    icon={<FaMapMarkerAlt className="text-blue-600 w-4 h-4" />}
+                    subtitle={getSubtitle("cityHelp", t("enterCity"))}
+                  />
                 <input
                   type="text"
                   value={address.city}
@@ -255,10 +277,12 @@ export default function BusinessDetails({
                 <ValidationError error={validationErrors.address_city} />
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-gray-300 mb-2">
-                  {t("state")}
-                </label>
+                <div className="space-y-2">
+                  <SectionHeader
+                    title={t("state")}
+                    icon={<FaMapMarkerAlt className="text-blue-600 w-4 h-4" />}
+                    subtitle={getSubtitle("stateHelp", t("enterState"))}
+                  />
                 <input
                   type="text"
                   value={address.state}
@@ -280,17 +304,19 @@ export default function BusinessDetails({
                 <ValidationError error={validationErrors.address_state} />
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-gray-300 mb-2">
-                  {t("zipCode")}
-                </label>
+                <div className="space-y-2">
+                  <SectionHeader
+                    title={t("zipCode")}
+                    icon={<FaMapMarkerAlt className="text-blue-600 w-4 h-4" />}
+                    subtitle={getSubtitle("zipCodeHelp", t("enterZipCode"))}
+                  />
                 <input
                   type="text"
-                  value={address.zipCode}
+                  value={address.zip}
                   onChange={(e) => {
                     const value = e.target.value;
                     if (value.length <= LIMITS.ADDRESS_ZIP) {
-                      onAddressChange({ ...address, zipCode: value });
+                      onAddressChange({ ...address, zip: value });
                     }
                   }}
                   placeholder={t("enterZipCode")}
@@ -301,16 +327,18 @@ export default function BusinessDetails({
                   }`}
                   maxLength={LIMITS.ADDRESS_ZIP}
                 />
-                <CharacterCounter current={address.zipCode.length} max={LIMITS.ADDRESS_ZIP} className="mt-1" />
+                <CharacterCounter current={address.zip.length} max={LIMITS.ADDRESS_ZIP} className="mt-1" />
                 <ValidationError error={validationErrors.address_zipCode} />
               </div>
             </div>
 
             {/* Country */}
-            <div>
-              <label className="block text-xs font-medium text-gray-300 mb-2">
-                {t("country")}
-              </label>
+            <div className="space-y-2">
+              <SectionHeader
+                title={t("country")}
+                icon={<FaMapMarkerAlt className="text-blue-600 w-4 h-4" />}
+                subtitle={getSubtitle("countryHelp", t("enterCountry"))}
+              />
               <input
                 type="text"
                 value={address.country}
@@ -339,13 +367,67 @@ export default function BusinessDetails({
       )}
 
       {/* Work Hours */}
-      <div className="border-t pt-4 sm:pt-6">
+      <div className="border-t pt-6 space-y-3">
+        <SectionHeader
+          title={t("workHours")}
+          icon={<FaClock className="text-blue-600 w-4 h-4" />}
+          subtitle={getSubtitle("workHoursHelp")}
+        />
         <WorkHoursEditor
           workHours={workHours}
           onChange={onWorkHoursChange}
           t={t}
         />
       </div>
+
+      {showPoliciesSection && businessPolicies && onBusinessPolicyChange && (
+        <div className="border-t pt-6 space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-lg bg-slate-800 border border-slate-700">
+              <FaShieldAlt className="text-blue-400" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-white">{t("businessPolicies")}</p>
+              <p className="text-xs text-gray-300">
+                {t("policiesGuidance")}
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4">
+            {([
+              { key: "privacy", label: t("privacyPolicy") },
+              { key: "shipping", label: t("shippingPolicy") },
+              { key: "return", label: t("returnRefundPolicy") },
+              { key: "termsAndConditions", label: t("termsConditions") },
+            ] as const).map(({ key, label }) => (
+              <div key={key} className="space-y-2 rounded-xl border border-slate-700 bg-slate-900/40 p-4">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-white">{label}</label>
+                  <span className="text-xs text-gray-400">
+                    {businessPolicies[key]?.length || 0}/{LIMITS.BUSINESS_POLICY}
+                  </span>
+                </div>
+                <RichTextEditor
+                  value={businessPolicies[key] || ""}
+                  onChange={(value) => onBusinessPolicyChange(key, value)}
+                  placeholder={`${t("enterYour")} ${label.toLowerCase()}...`}
+                  rows={isMobile ? 5 : 4}
+                  t={t}
+                  maxLength={LIMITS.BUSINESS_POLICY}
+                  hasError={!!policyValidationErrors[`policy_${key}`] || !!policyValidationErrors[key]}
+                />
+                <CharacterCounter
+                  current={(businessPolicies[key] || "").length}
+                  max={LIMITS.BUSINESS_POLICY}
+                  className="mt-1"
+                />
+                <ValidationError error={policyValidationErrors[`policy_${key}`] || policyValidationErrors[key]} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 } 

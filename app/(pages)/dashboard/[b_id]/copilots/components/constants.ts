@@ -34,18 +34,12 @@ export const closingStyles: StyleOption[] = [
 export const steps = [
   {
     id: 1,
-    title: "Name & Description",
-    description: "Set up your copilot's identity",
+    title: "Name & Basic Config",
+    description: "Set up your copilot's name and basic settings",
     icon: User
   },
   {
     id: 2,
-    title: "Personalities & Rules",
-    description: "Define personality and behavior",
-    icon: MessageSquare
-  },
-  {
-    id: 3,
     title: "Overview Summary",
     description: "Review and create your copilot",
     icon: Settings

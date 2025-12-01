@@ -196,7 +196,7 @@ export default function FilesPage() {
       title="Files"
       subtitle="Upload and manage files to build your knowledge base"
       breadcrumbs={[
-        { label: "My Copilots", href: `/my-businesses/dashboard/${b_id}/copilots/` },
+        { label: "My Copilots", href: `/dashboard/${b_id}/copilots/` },
         { label: "Knowledge Base" },
         { label: "Files" }
       ]}

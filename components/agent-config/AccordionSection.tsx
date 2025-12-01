@@ -1,11 +1,12 @@
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { SectionHeader } from "./BusinessDetails";
 
 interface AccordionSectionProps {
   title: string;
   children: React.ReactNode;
   isOpen: boolean;
   onToggle: () => void;
-  icon?: React.ComponentType<any>;
+  icon?: React.ComponentType<any> ;
   className?: string;
 }
 
@@ -25,10 +26,10 @@ export default function AccordionSection({
         aria-expanded={isOpen}
         aria-controls={`accordion-${title.toLowerCase().replace(/\s+/g, '-')}`}
       >
-        <div className="flex items-center gap-2">
-          {Icon && <Icon className="text-blue-600 w-5 h-5 sm:w-6 sm:h-6" />}
-          <h2 className="text-base sm:text-lg font-bold text-white">{title}</h2>
-        </div>
+        <SectionHeader
+          title={title}
+          icon={Icon}
+         />
         {isOpen ? (
           <FaChevronUp className="text-gray-400 w-4 h-4 sm:w-5 sm:h-5 transition-transform" />
         ) : (

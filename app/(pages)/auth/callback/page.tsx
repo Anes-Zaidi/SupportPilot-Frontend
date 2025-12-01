@@ -6,7 +6,7 @@ import FacebookPageSelector from "@/components/FacebookPageSelector";
 import { fetchPages } from "@/app/lib/api";
 import { getCurrentSupabaseUser } from "@/app/lib/session";
 import { ChannelType } from "@/app/lib/types/types";
-export type PlatformType = "facebook" | "instagram";
+export type PlatformType = "facebook" | "instagram" | "whatsapp";
 
 function AuthCallbackPageContent() {
   const router = useRouter();
@@ -91,6 +91,8 @@ function AuthCallbackPageContent() {
         const platformName =
           detectedType === "instagram"
             ? "Instagram"
+            : detectedType === "whatsapp"
+            ? "WhatsApp"
             : ("Facebook" as ChannelType);
         setMessage(
           `Failed to fetch ${platformName} pages. Error: ${
@@ -107,6 +109,8 @@ function AuthCallbackPageContent() {
         const platformName =
           detectedType === "instagram"
             ? "Instagram"
+            : detectedType === "whatsapp"
+            ? "WhatsApp"
             : ("Facebook" as ChannelType);
         setMessage(
           `No ${platformName} accounts found. Please make sure you have ${platformName} Business accounts connected to your Facebook pages.`
@@ -122,7 +126,11 @@ function AuthCallbackPageContent() {
   const handlePageSelected = (page: Record<string, any>) => {
     setStatus("success");
     const platformName =
-      type === "instagram" ? "Instagram account" : "Facebook page";
+      type === "instagram" 
+        ? "Instagram account" 
+        : type === "whatsapp"
+        ? "WhatsApp account"
+        : "Facebook page";
     setMessage(`${platformName} connected successfully!`);
     setTimeout(() => {
       router.push(`/my-businesses/dashboard/${business_id}/integrations`);
@@ -143,7 +151,7 @@ function AuthCallbackPageContent() {
         user_id={user_id}
         copilot_id={copilot_id}
         business_id={business_id}
-        type={type as "facebook" | "instagram"}
+        type={type as "facebook" | "instagram" | "whatsapp"}
       />
     );
   }
@@ -156,7 +164,7 @@ function AuthCallbackPageContent() {
             <>
               <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-4"></div>
               <h2 className="text-xl font-semibold text-gray-900 mb-2">
-                Connecting to {type === "instagram" ? "Instagram" : "Facebook"}
+                Connecting to {type === "instagram" ? "Instagram" : type === "whatsapp" ? "WhatsApp" : "Facebook"}
               </h2>
               <p className="text-gray-600">
                 Please wait while we authenticate your account...

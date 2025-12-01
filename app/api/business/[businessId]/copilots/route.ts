@@ -50,10 +50,8 @@ export async function GET(
       status: copilot.is_active ? 'active' : 'inactive',
       lastUpdated: copilot.created_at,
       config: {
-        personality: copilot.personalities || [],
-        rules: copilot.rules || [],
+        personality: copilot.prompt || "",
         copilotName: copilot.name || '',
-        taskDescription: copilot.task_description || '',
         languagePreference: copilot.language_preference || 'auto',
         useEmojis: copilot.use_emojis ?? true,
         isActive: copilot.is_active ?? true,

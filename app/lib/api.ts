@@ -4,6 +4,7 @@ import {  ApiResponseType } from "./api/response";
 import {
     AgentConfig,
     KnowledgeBaseConfig,
+    WorkspaceUsageType,
 } from "./types/businessConfig.types";
 import { CreateBusinessRequest } from "./types/business.types";
 import type { Tables } from "./database.types";
@@ -136,6 +137,14 @@ export const fetchPages = async (
                 }>
             >(`/api/channels/instagram/accounts/${key}`);
         }
+        if (type === "whatsapp") {
+            response = await api.get<
+                ApiResponseType<{
+                    accountsMetadata: Array<{ id: string; name: string; picture?: string }>;
+                    accountRetrievalKey: string;
+                }>
+            >(`/api/channels/whatsapp/accounts/${key}`);
+        }
         if (response && response.data.success && response.data.data) {
             if (type === "instagram") {
                 const instagramData = response.data.data as {
@@ -149,6 +158,17 @@ export const fetchPages = async (
                 return {
                     pages: instagramData.accountsMetadata,
                     retrival_key: instagramData.accountRetrievalKey,
+                    error: response?.data.error || null,
+                };
+            } else if (type === "whatsapp") {
+                const whatsappData = response.data.data as {
+                    accountsMetadata: Array<{ id: string; name: string; picture?: string }>;
+                    accountRetrievalKey: string;
+                };
+                console.log("WhatsApp Accounts: ", whatsappData.accountsMetadata);
+                return {
+                    pages: whatsappData.accountsMetadata,
+                    retrival_key: whatsappData.accountRetrievalKey,
                     error: response?.data.error || null,
                 };
             } else {
@@ -247,7 +267,41 @@ export const connectInstagramAccountToBusiness = async (account: any, business_i
   return response.data.success;
 };
 
-export const createCopilot = async (businessId: string, config: AgentConfig ): Promise<ApiResponseType<Business>> => {
+export const connectWhatsAppAccountToBusiness = async (account: any, business_id: string, copilot_id: string, retrival_key: string , user_id: string , setError: (error: string) => void) => {
+  const response = await api.post(`/api/channels/whatsapp/connect-account`, {
+    account_id: account.id,
+    retrival_key: retrival_key,
+    account_name: account.name,
+    user_id: user_id,
+    copilot_id: copilot_id,
+    business_id: business_id,
+    account_picture: account.picture
+  });
+
+  if (response.status === 404) {
+    setError("Failed to connect WhatsApp account, Try again");
+    return false;
+  }
+
+  if (response.status === 401) {
+    setError("Unauthorized");
+    return false;
+  }
+
+  if (response.status === 400) {
+    setError("WhatsApp account already connected");
+    return false;
+  }
+
+  if (!response.data.success) {
+    const errorData = response.data.error;
+    throw new Error(errorData.error || "Failed to connect WhatsApp account");
+  }
+
+  return response.data.success;
+};
+
+export const createCopilot = async (businessId: string, config: AgentConfig ): Promise<ApiResponseType<{ copilotId: string }>> => {
   try {
     const response = await api.post<ApiResponseType<string>>(`/api/business/agent/create`, {
       business_id: businessId,
@@ -256,6 +310,7 @@ export const createCopilot = async (businessId: string, config: AgentConfig ): P
     if (response.data.success && response.data.data) {
       return {
         success: true,
+        data: { copilotId: response.data.data }
       };
     }
     return {
@@ -269,91 +324,9 @@ export const createCopilot = async (businessId: string, config: AgentConfig ): P
     };
   }
 };
-export const getKnowledgeBaseConfig = async (copilotId: string): Promise<ApiResponseType<KnowledgeBaseConfig>> => {
-  try {
-    // Get business details from database
-    const { data: businessDetails, error: businessError } = await PublicSupabaseClient
-      .from("business_details")
-      .select("*")
-      .eq("copilot_id", copilotId)
-      .single();
-
-    if (businessError) {
-      console.error('Failed to fetch business details:', businessError);
-      return {
-        success: false,
-        error: "Failed to get business details"
-      };
-    }
-    return {
-      success: false,
-      error: "Failed to get business details"
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.message || "Failed to get business details"
-    };
-  }
-}
-
-
-// Beta Access API
-export const requestBetaAccess = async (userId: string): Promise<ApiResponseType<boolean>> => {
-  try {
-    const { error } = await PublicSupabaseClient
-      .from("profile")
-      .update({ requested_beta_access: true })
-      .eq("id", userId);
-
-    if (error) {
-      return {
-        success: false,
-        error: "Failed to request beta access"
-      };
-    }
-
-    return {
-      success: true,
-      data: true
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.message || "Failed to request beta access"
-    };
-  }
-};
-
-export const getBetaAccessStatus = async (userId: string): Promise<ApiResponseType<{ requestedBetaAccess: boolean }>> => {
-  try {
-    const { data: profile, error } = await PublicSupabaseClient
-      .from("profile")
-      .select("requested_beta_access")
-      .eq("id", userId)
-      .single();
-
-    if (error) {
-      return {
-        success: false,
-        error: "Failed to get beta access status"
-      };
-    }
-
-    return {
-      success: true,
-      data: { requestedBetaAccess: profile?.requested_beta_access || false }
-    };
-  } catch (error: any) {
-    return {
-      success: false,
-      error: error.message || "Failed to get beta access status"
-    };
-  }
-};
 
 // User Usage API
-export const getWorkspaceUsage = async (workspaceId: string): Promise<ApiResponseType<any>> => {
+export const getWorkspaceUsage = async (workspaceId: string): Promise<ApiResponseType<WorkspaceUsageType>> => {
   try {
     const response = await api.get<ApiResponseType<any>>(`/api/usage?workspaceId=${encodeURIComponent(workspaceId)}`);
 

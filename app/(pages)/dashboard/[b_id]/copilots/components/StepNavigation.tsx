@@ -1,7 +1,8 @@
 import { ArrowRight, ArrowLeft, Bot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StepNavigationProps } from "./types";
-
+import { getStyles } from "@/app/core/constants";
+const { containerStyles, backButtonStyles } = getStyles('dark');
 export default function StepNavigation({
   currentStep,
   onNext,
@@ -11,12 +12,14 @@ export default function StepNavigation({
   isStepValid,
   loading
 }: StepNavigationProps) {
+  const totalSteps = 2;
+
   return (
-    <div className="flex justify-between pt-6 border-t border-slate-700">
+    <div className={`flex justify-between pt-6 border-t border-slate-700`}>
       <Button
         variant="outline"
         onClick={currentStep === 1 ? onClose : onPrevious}
-        className="border-slate-600 text-slate-300 hover:bg-slate-700"
+        className={`border-slate-600 text-slate-300 hover:bg-slate-700 ${backButtonStyles}`}
       >
         {currentStep === 1 ? (
           'Cancel'
@@ -29,7 +32,7 @@ export default function StepNavigation({
       </Button>
 
       <div className="flex space-x-3">
-        {currentStep < 3 ? (
+        {currentStep < totalSteps ? (
           <Button
             onClick={onNext}
             disabled={!isStepValid(currentStep)}

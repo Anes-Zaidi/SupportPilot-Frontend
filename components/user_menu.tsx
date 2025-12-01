@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
-import { getSession } from "../app/lib/session";
 import { useEffect, useState, useCallback } from "react";
-import { Session } from "@supabase/supabase-js";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { 
   FaChartLine, 
@@ -20,61 +18,67 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import routes from "@/app/lib/routes";
+import { useUserStore } from "@/app/lib/states/UserState";
 
 interface UserMenuProps {
   variant?: 'light' | 'dark';
 }
 
 function User({ variant = 'light' }: UserMenuProps) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [businessID, setBusinessID] = useState<string | null>(null);
-  const [copilotID, setCopilotID] = useState<string | null>(null);
-  const [betaAccessGranted, setBetaAccessGranted] = useState<boolean>(false);
   const { t } = useTranslation('user_menu');
+  const { 
+    user, 
+    isAuthenticated, 
+    businessId, 
+    isInitialized,
+    initializeAuth,
+    reset 
+  } = useUserStore();
+  const [businessID, setBusinessID] = useState<string | null>(null);
 
+  // Initialize auth if not already initialized
   useEffect(() => {
-    const fetchSession = async () => {
-      const session = await getSession();
-      setSession(session);
+    if (!isInitialized) {
+      initializeAuth();
+    }
+  }, [isInitialized, initializeAuth]);
 
-      if (session?.user?.id) {
-        const { data: business, error } = await PublicSupabaseClient
-          .from('business')
-          .select('id')
-          .eq('author_id', session.user.id)
-          .single();
-        setBusinessID(business?.id || null);
-
-        // Fetch beta access status
-        const { data: profile } = await PublicSupabaseClient
-          .from('profile')
-          .select('beta_access_granted')
-          .eq('id', session.user.id)
-          .single();
-        setBetaAccessGranted(profile?.beta_access_granted || false);
+  // Fetch business ID if user is authenticated and we don't have it
+  useEffect(() => {
+    const fetchBusinessID = async () => {
+      if (isAuthenticated && user?.id) {
+        // Use store's businessId if available, otherwise fetch it
+        if (businessId) {
+          setBusinessID(businessId);
+        } else {
+          const { data: business, error } = await PublicSupabaseClient
+            .from('business')
+            .select('id')
+            .eq('author_id', user.id)
+            .single();
+          setBusinessID(business?.id?.toString() || null);
+        }
       }
-      
     };
-    fetchSession();
-  }, []);
+    fetchBusinessID();
+  }, [isAuthenticated, user?.id, businessId]);
 
   const handleSignOut = useCallback(async () => {
     try {
       await PublicSupabaseClient.auth.signOut();
+      reset(); // Clear the user store
       window.location.href = '/';
     } catch (error) {
       console.error('Sign out error:', error);
     }
-  }, []);
+  }, [reset]);
 
   return (
     <div className="relative">
-      {session ? (
+      {isAuthenticated && user ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -82,23 +86,23 @@ function User({ variant = 'light' }: UserMenuProps) {
               className={`flex items-center gap-3 px-3 py-7 rounded-xl backdrop-blur-sm border transition-all duration-200 hover:shadow-lg group ${
                 variant === 'dark'
                   ? 'bg-slate-800/50 hover:bg-slate-700/50 border-slate-600/50'
-                  : 'bg-white/10 hover:bg-white/20 border-white/20'
+                  : 'bg-white/10 hover:bg-white/20 border-gray-500/20 md:border-white/80'
               }`}
             >
               <Avatar className="size-9">
                 <AvatarImage 
-                  src={session.user.user_metadata.avatar_url as string}
-                  alt={session.user.user_metadata.full_name ?? session.user.email ?? "User"}
+                  src={user.user_metadata.avatar_url as string}
+                  alt={user.user_metadata.full_name ?? user.email ?? "User"}
                 />
                 <AvatarFallback>
-                  {session.user.user_metadata.full_name?.[0] ?? session.user.email?.[0] ?? "U"}
+                  {user.user_metadata.full_name?.[0] ?? user.email?.[0] ?? "U"}
                 </AvatarFallback>
               </Avatar>
-              <div className="hidden md:block text-left">
+              <div className="block text-left">
                 <p className={`font-semibold text-sm leading-tight ${
                   variant === 'dark' ? 'text-white' : 'text-gray-900'
                 }`}>
-                  {session.user.user_metadata.full_name ?? session.user.email ?? "User"}
+                  {user.user_metadata.full_name ?? user.email ?? "User"}
                 </p>
               </div>
               <FaChevronDown className={`w-3 h-3 transition-transform duration-200 ${
@@ -121,23 +125,23 @@ function User({ variant = 'light' }: UserMenuProps) {
               <div className="flex items-center gap-3">
                 <Avatar className="size-9">
                   <AvatarImage 
-                    src={session.user.user_metadata.avatar_url as string}
-                    alt={session.user.user_metadata.full_name ?? session.user.email ?? "User"}
+                    src={user.user_metadata.avatar_url as string}
+                    alt={user.user_metadata.full_name ?? user.email ?? "User"}
                   />
                   <AvatarFallback>
-                    {session.user.user_metadata.full_name?.[0] ?? session.user.email?.[0] ?? "U"}
+                    {user.user_metadata.full_name?.[0] ?? user.email?.[0] ?? "U"}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <p className={`font-semibold truncate ${
                     variant === 'dark' ? 'text-white' : 'text-gray-900'
                   }`}>
-                    {session.user.user_metadata.full_name ?? "User"}
+                    {user.user_metadata.full_name ?? "User"}
                   </p>
                   <p className={`text-sm truncate ${
                     variant === 'dark' ? 'text-slate-400' : 'text-gray-600'
                   }`}>
-                    {session.user.email}
+                    {user.email}
                   </p>
                 </div>
               </div>
@@ -145,10 +149,6 @@ function User({ variant = 'light' }: UserMenuProps) {
 
             {/* Menu Items */}
             <div className="py-2">
-              {/* Beta Access Menu Items - Only show for users with beta access */}
-              { (
-                <>
-                  {betaAccessGranted ? (
                     <DropdownMenuItem asChild>
                       <Link 
                         href={routes.DashboardId(businessID || '')} 
@@ -171,28 +171,7 @@ function User({ variant = 'light' }: UserMenuProps) {
                         </div>
                       </Link>
                     </DropdownMenuItem>
-                  ) : (
-                    <DropdownMenuItem disabled className="flex flex-col items-start gap-1 px-4 py-3">
-                      <div className="flex items-center gap-3 w-full">
-                        <div className="w-5 h-5 flex items-center justify-center">
-                          <FaChartLine className={`w-4 h-4 ${
-                            variant === 'dark' ? 'text-slate-600' : 'text-gray-400'
-                          }`} />
-                        </div>
-                        <div className="flex-1">
-                          <div className={`font-medium ${
-                            variant === 'dark' ? 'text-slate-400' : 'text-gray-400'
-                          }`}>Dashboard</div>
-                        </div>
-                      </div>
-                      <div className={`text-xs pl-8 italic ${
-                        variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                      }`}>
-                        You'll access the dashboard as soon as your beta access is granted
-                      </div>
-                    </DropdownMenuItem>
-                  )}
-
+                
 
                   <DropdownMenuItem asChild>
                     <Link 
@@ -240,11 +219,6 @@ function User({ variant = 'light' }: UserMenuProps) {
                       </div>
                     </Link>
                   </DropdownMenuItem>                  
-
-                  {/* Divider - Only show if there are beta menu items */}
-                  <DropdownMenuSeparator />
-                </>
-              )}
 
               {/* Sign Out - Always show for all users */}
               <DropdownMenuItem 

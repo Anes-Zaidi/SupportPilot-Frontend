@@ -1,9 +1,9 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
-import { FaFacebook, FaInstagram, FaCheck, FaTimes } from "react-icons/fa";
+import { FaFacebook, FaInstagram, FaWhatsapp, FaCheck, FaTimes } from "react-icons/fa";
 import { FacebookPage } from "@/app/lib/types/types";
-import { connectPageToBusiness, connectInstagramAccountToBusiness } from "@/app/lib/api";
+import { connectPageToBusiness, connectInstagramAccountToBusiness, connectWhatsAppAccountToBusiness } from "@/app/lib/api";
 import { getUserChannels } from "@/app/lib/utils/get_user_channels";
 import { useDebounce } from "@/app/lib/hooks/useDebounce";
 
@@ -15,7 +15,7 @@ interface FacebookPageSelectorProps {
   user_id: string;
   business_id: string;
   copilot_id: string;
-  type?: "facebook" | "instagram";
+  type?: "facebook" | "instagram" | "whatsapp";
 }
 
 export default function FacebookPageSelector({
@@ -39,7 +39,8 @@ export default function FacebookPageSelector({
   useEffect(() => {
     const fetchExistingChannels = async () => {
       try {
-        const { data, error } = await getUserChannels(Number(business_id), type === "instagram" ? "Instagram" : "Facebook");
+        const channelType = type === "instagram" ? "Instagram" : type === "whatsapp" ? "WhatsApp" : "Facebook";
+        const { data, error } = await getUserChannels(Number(business_id), channelType);
         if (error) {
           console.error("Error fetching existing channels:", error);
         } else {
@@ -83,6 +84,8 @@ export default function FacebookPageSelector({
         let success;
         if (type === "instagram") {
           success = await connectInstagramAccountToBusiness(selectedPageObject, business_id, copilot_id, retrival_key, user_id, setError);
+        } else if (type === "whatsapp") {
+          success = await connectWhatsAppAccountToBusiness(selectedPageObject, business_id, copilot_id, retrival_key, user_id, setError);
         } else {
           success = await connectPageToBusiness(selectedPageObject as FacebookPage, business_id, copilot_id, retrival_key, user_id, setError);
         }
@@ -107,11 +110,17 @@ export default function FacebookPageSelector({
           <div className="flex items-center gap-3">
             {type === "instagram" ? (
               <FaInstagram className="w-6 h-6 text-[#E4405F]" />
+            ) : type === "whatsapp" ? (
+              <FaWhatsapp className="w-6 h-6 text-[#25D366]" />
             ) : (
               <FaFacebook className="w-6 h-6 text-[#1877F3]" />
             )}
             <h2 className="text-xl font-semibold text-gray-900">
-              {type === "instagram" ? t("selectInstagramAccounts") : t("selectFacebookPages")}
+              {type === "instagram" 
+                ? t("selectInstagramAccounts") 
+                : type === "whatsapp"
+                ? "Select WhatsApp Accounts"
+                : t("selectFacebookPages")}
             </h2>
           </div>
           <button
@@ -123,7 +132,11 @@ export default function FacebookPageSelector({
         </div>
 
         <p className="text-gray-600 mb-6">
-          {type === "instagram" ? t("selectInstagramAccountsDescription") : t("selectFacebookPagesDescription")}
+          {type === "instagram" 
+            ? t("selectInstagramAccountsDescription") 
+            : type === "whatsapp"
+            ? "Choose which WhatsApp Business accounts you want to connect to your business. You can select multiple accounts."
+            : t("selectFacebookPagesDescription")}
         </p>
 
         {error && (

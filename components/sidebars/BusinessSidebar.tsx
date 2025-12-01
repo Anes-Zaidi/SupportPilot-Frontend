@@ -36,10 +36,10 @@ import {
 
 interface BusinessSidebarProps {
   onClose?: () => void;
+  collapsible?: "offcanvas" | "icon" | "none";
 }
 
-
-export default function BusinessSidebar({ onClose }: BusinessSidebarProps = {}) {
+export default function BusinessSidebar({ onClose, collapsible = "offcanvas" }: BusinessSidebarProps) {
   const pathname = usePathname();
   const params = useParams();
   const businessId = params?.b_id as string;
@@ -85,7 +85,7 @@ export default function BusinessSidebar({ onClose }: BusinessSidebarProps = {}) 
   ];
 
   return (
-    <Sidebar variant="inset" className="border-r border-slate-700 bg-slate-950">
+    <Sidebar variant="inset" collapsible={collapsible} className="border-r border-slate-700 bg-slate-950">
       <SidebarHeader className="border-b border-slate-700 bg-slate-950">
         <div className="flex items-center justify-between p-4">
           <AceKyaLogo showText={true} variant="dark" />

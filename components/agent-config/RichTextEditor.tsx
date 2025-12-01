@@ -61,7 +61,7 @@ export default function RichTextEditor({
 
   return (
     <div className="border border-gray-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent transition-all">
-      <div className="flex flex-wrap border-b bg-gray-300">
+      <div className="flex flex-wrap border-b bg-stale-300">
         <div className="flex flex-wrap">
           <button
             onClick={() => formatText('bold')}

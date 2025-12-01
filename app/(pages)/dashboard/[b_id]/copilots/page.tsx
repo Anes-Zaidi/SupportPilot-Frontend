@@ -7,7 +7,7 @@ import { Plus } from "lucide-react";
 import { BusinessLayout } from "@/components/business";
 import { createCopilot, getWorkspaceUsage } from "@/app/lib/api";
 import { deleteCopilot, getAllCopilots , saveCopilotConfig } from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/agent-settings/actions";
-import { AgentConfig } from "@/app/lib/types/businessConfig.types";
+import { AgentConfig, WorkspaceUsageType } from "@/app/lib/types/businessConfig.types";
 import { ApiResponseType } from "@/app/lib/api/response";
 import { CopilotCard, CreateCopilotModal, EmptyState, UpgradeModal } from "./components";
 
@@ -23,13 +23,6 @@ interface CopilotData {
   };
 }
 
-interface UserUsage {
-  copilots_number: number;
-  copilots_limit: number;
-  messages: number;
-  messages_limit: number;
-  plan_name: string;
-}
 
 export default function CopilotsPage() {
   const { b_id } = useParams() as { b_id: string };
@@ -39,7 +32,7 @@ export default function CopilotsPage() {
   const [creating, setCreating] = useState(false);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [userUsage, setUserUsage] = useState<UserUsage | null>(null);
+  const [userUsage, setUserUsage] = useState<WorkspaceUsageType | null>(null);
   const [deletingCopilot, setDeletingCopilot] = useState<string | null>(null);
 
   useEffect(() => {
@@ -61,7 +54,7 @@ export default function CopilotsPage() {
         setCopilots([]);
       }
     } catch (error) {
-      console.error('Failed to fetch copilots:', error);
+      console.error('Failed  fetch copilots:', error);
       setCopilots([]);
     } finally {
       setLoading(false);
@@ -70,54 +63,56 @@ export default function CopilotsPage() {
 
   const fetchUserUsage = async () => {
     try {
-      // Get user ID from business
-      const response = await fetch(`/api/business/user/${b_id}`);
-      const data = await response.json();
-      
-      if (data.success && data.data) {
-        const usageResponse = await getWorkspaceUsage(b_id);
-        if (usageResponse.success && usageResponse.data) {
-          setUserUsage(usageResponse.data);
-        }
+
+      const usageResponse = await getWorkspaceUsage(b_id);
+      if (usageResponse.success && usageResponse.data) {
+        setUserUsage(usageResponse.data as WorkspaceUsageType);
       }
     } catch (error) {
       console.error('Failed to fetch user usage:', error);
     }
   };
 
-  const handleCreateCopilot = async (copilotData: any) => {
+  const handleCreateCopilot = async (copilotData: any): Promise<string | null> => {
     try {
       setCreating(true);
       
       // Check if user has reached copilot limit
       if (userUsage && userUsage.copilots_number >= userUsage.copilots_limit) {
         setShowUpgradeModal(true);
-        return;
+        throw new Error('Copilot limit reached. Please upgrade your plan.');
       }
       
       const config: AgentConfig = {
         copilotName: copilotData.name,
-        personality: copilotData.personality,
         languagePreference: copilotData.language_preference,
-        taskDescription: copilotData.task_description,
         useEmojis: copilotData.useEmojis,
-        isActive: true,
-        rules: copilotData.rules
+        isActive: true
       };
 
-      const response: ApiResponseType<any> = await createCopilot(b_id, config);
+      const response = await createCopilot(b_id, config);
       
-      if (response.success) {
+      if (response.success && response.data?.copilotId) {
         // Refresh the copilots list and user usage
         await fetchCopilots();
         await fetchUserUsage();
-        setShowCreateForm(false);
+        // Return the created copilot ID
+        return response.data.copilotId;
       }
+      
+      // If no copilotId, throw error
+      throw new Error(response.error || 'Failed to create copilot');
     } catch (error) {
       console.error('Failed to create copilot:', error);
+      throw error;
     } finally {
       setCreating(false);
     }
+  };
+
+  const handleConfigureCopilot = (copilotId: string) => {
+    // Navigate to the copilot configuration/settings page
+    router.push(`/dashboard/${b_id}/copilots/${copilotId}/agent-settings`);
   };
 
   const handleToggleStatus = async (copilotId: string, currentStatus: string) => {
@@ -236,6 +231,7 @@ export default function CopilotsPage() {
               <CopilotCard
                 key={copilot.id}
                 copilot={copilot}
+                workspaceId={b_id}
                 onToggleStatus={handleToggleStatus}
                 onEdit={handleEditCopilot}
                 onDelete={handleDeleteCopilot}
@@ -253,6 +249,7 @@ export default function CopilotsPage() {
           isOpen={showCreateForm}
           onClose={() => setShowCreateForm(false)}
           onCreate={handleCreateCopilot}
+          onConfigureCopilot={handleConfigureCopilot}
           loading={creating}
         />
 

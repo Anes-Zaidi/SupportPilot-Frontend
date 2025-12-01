@@ -23,6 +23,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { redirect } from "next/dist/server/api-utils";
+import routes from "@/app/lib/routes";
 
 interface CopilotData {
   id: string;
@@ -37,6 +39,7 @@ interface CopilotData {
 
 interface CopilotCardProps {
   copilot: CopilotData;
+  workspaceId : string;
   onToggleStatus: (copilotId: string, currentStatus: string) => void;
   onEdit: (copilotId: string) => void;
   onDelete: (copilotId: string) => void;
@@ -46,10 +49,10 @@ interface CopilotCardProps {
 
 export default function CopilotCard({
   copilot,
+  workspaceId,
   onToggleStatus,
   onEdit,
   onDelete,
-  onViewAnalytics,
   isDeleting = false
 }: CopilotCardProps) {
   const [isHovered, setIsHovered] = useState(false);
@@ -121,20 +124,6 @@ export default function CopilotCard({
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="bg-slate-800 border-slate-700 ">
               <DropdownMenuItem 
-                onClick={() => onEdit(copilot.id)}
-                className="text-slate-300 hover:bg-slate-700"
-              >
-                <Edit className="w-4 h-4 mr-2" />
-                Edit Settings
-              </DropdownMenuItem>
-              {/* <DropdownMenuItem 
-                onClick={() => onViewAnalytics(copilot.id)}
-                className="text-slate-300 hover:bg-slate-700"
-              >
-                <Activity className="w-4 h-4 mr-2" />
-                View Analytics
-              </DropdownMenuItem> */}
-              <DropdownMenuItem 
                 onClick={() => onDelete(copilot.id)}
                 className="text-red-400 hover:bg-red-900/20"
                 disabled={isDeleting}
@@ -157,7 +146,6 @@ export default function CopilotCard({
       </CardHeader>
       
       <CardContent className="pt-0">
-        <p className="text-slate-300 text-sm mb-4 line-clamp-2">{copilot.description}</p>
         
         {/* Stats */}
         <div className="text-center p-2 bg-slate-700/50 rounded-lg mb-4">
@@ -170,28 +158,21 @@ export default function CopilotCard({
         
         {/* Actions */}
         <div className="flex space-x-2">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={() => onToggleStatus(copilot.id, copilot.status)}
-            className={`flex-1 ${
-              copilot.status === 'active' 
-                ? 'border-orange-600 text-orange-400 hover:bg-orange-900/20 border-1 hover:border-none hover:text-gray-200' 
-                : 'border-green-600 text-green-400 hover:bg-green-900/20 border-1 hover:border-none hover:text-gray-200'
-            }`}
-          >
-            {copilot.status === 'active' ? (
+          <a className="w-full" href={routes.CopilotSettings(workspaceId , copilot.id)}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className={`flex-1 w-full ${
+                  'border-stale-600 text-gray-200 hover:bg-gray-200/20 border-1 hover:border-none hover:text-gray-200'
+              }`}
+            >   
               <>
-                <Pause className="w-4 h-4 mr-2" />
-                Pause
+                <Edit className="w-4 h-4 mr-2" />
+                Edit Settings
               </>
-            ) : (
-              <>
-                <Play className="w-4 h-4 mr-2" />
-                Activate
-              </>
-            )}
-          </Button>
+            
+            </Button>
+          </a>
         </div>
       </CardContent>
     </Card>

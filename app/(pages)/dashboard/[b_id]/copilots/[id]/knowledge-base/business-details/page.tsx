@@ -1,32 +1,108 @@
 "use client";
 import { useState, useCallback, useEffect, useRef } from "react";
-import { FaInfoCircle,  FaShieldAlt,  FaBuilding} from "react-icons/fa";
+import { FaInfoCircle, FaBuilding } from "react-icons/fa";
 import { BusinessLayout, Card } from "@/components/business";
 import { useTranslation } from "react-i18next";
 import { useParams} from "next/navigation";
-import { saveKnowledgebaseText, getKnowledgeBaseConfig } from "@/app/lib/api";
+import { saveBusinessDetailsToKnowledgebase, getCopilotBusinessDetails } from "../actions";
 import { 
   LIMITS, 
 } from "@/app/lib/validation/agentConfig.validation";
 import { WorkHours } from "@/app/lib/types/businessConfig.types";
 import { 
   AccordionSection, 
-  RichTextEditor, 
   SaveConfigurationSection,
   BusinessDetails
 } from "@/components/agent-config";
-import CharacterCounter from "@/components/agent-config/CharacterCounter";
-import { policyTemplates,
-  defaultFaqs,
-  BusinessPolicies}
-from "@/app/lib/deafualt_values";
 import routes from "@/app/lib/routes";
+import {
+  BusinessDetailsTypes, 
+  BusinessPoliciesTypes,
+  BusinessAddressTypes
+} from "../localTypes";
+import type { Tables } from "@/app/lib/database.types";
+
+type BusinessDetailsRow = Tables<"business_details"> & { is_online_only?: boolean };
+
+type ConfigSnapshot = {
+  businessPolicies: BusinessPoliciesTypes;
+  businessDetails: BusinessDetailsTypes;
+};
+
+const createEmptyPolicies = (): BusinessPoliciesTypes => ({
+  privacy: "",
+  shipping: "",
+  return: "",
+  termsAndConditions: "",
+});
+
+const createEmptyAddress = (): BusinessAddressTypes => ({
+  street: "",
+  city: "",
+  state: "",
+  zip: "",
+  country: "",
+});
+
+const mapPoliciesFromDb = (policies: BusinessDetailsRow["policies"]): BusinessPoliciesTypes => {
+  if (!policies || typeof policies !== "object") {
+    return createEmptyPolicies();
+  }
+
+  const typedPolicies = policies as {
+    privacyPolicy?: string | null;
+    shippingPolicy?: string | null;
+    returnRefundPolicy?: string | null;
+    termsConditions?: string | null;
+  };
+
+  return {
+    privacy: typedPolicies.privacyPolicy || "",
+    shipping: typedPolicies.shippingPolicy || "",
+    return: typedPolicies.returnRefundPolicy || "",
+    termsAndConditions: typedPolicies.termsConditions || "",
+  };
+};
+
+const parseAddressFromDb = (addressValue: BusinessDetailsRow["address"]): BusinessAddressTypes => {
+  if (!addressValue) {
+    return createEmptyAddress();
+  }
+
+  try {
+    const parsedValue = typeof addressValue === "string" ? JSON.parse(addressValue) : addressValue;
+    if (!parsedValue || typeof parsedValue !== "object") {
+      return createEmptyAddress();
+    }
+
+    const parsed = parsedValue as Partial<BusinessAddressTypes>;
+    return {
+      street: parsed.street || "",
+      city: parsed.city || "",
+      state: parsed.state || "",
+      zip: parsed.zip || "",
+      country: parsed.country || "",
+    };
+  } catch (error) {
+    console.warn("Failed to parse business address from knowledge base", error);
+    return createEmptyAddress();
+  }
+};
+
+const mapWorkHoursFromDb = (workHours: BusinessDetailsRow["work_hours"]): WorkHours[] => {
+  return Array.isArray(workHours) ? (workHours as unknown as WorkHours[]) : [];
+};
+
+const extractIsOnlineOnly = (config: BusinessDetailsRow): boolean => {
+  const value = (config as Record<string, unknown>)?.is_online_only;
+  return typeof value === "boolean" ? value : false;
+};
 
 
-
-export default function TextKnowledgeBasePage() {
+export default function BusinessDetailsPage() {
   const { t } = useTranslation('agent_config');
   const { id } = useParams() as { id: string };
+  const { b_id } = useParams() as { b_id: string };
   
   // Responsive state
   const [isMobile, setIsMobile] = useState(false);
@@ -43,7 +119,7 @@ export default function TextKnowledgeBasePage() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [showUnsavedWarning, setShowUnsavedWarning] = useState(false);
   const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
-  const initialConfigRef = useRef<any>(null);
+  const initialConfigRef = useRef<ConfigSnapshot | null>(null);
   
   // Validation errors
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
@@ -54,24 +130,13 @@ export default function TextKnowledgeBasePage() {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [isOnlineOnly, setIsOnlineOnly] = useState(false);
-  const [address, setAddress] = useState({
-    street: "",
-    city: "",
-    state: "",
-    zipCode: "",
-    country: "",
-  });
+  const [address, setAddress] = useState<BusinessAddressTypes>(() => createEmptyAddress());
   const [workHours, setWorkHours] = useState<WorkHours[]>([]);
   
 
 
   // Business Policies state
-  const [businessPolicies, setBusinessPolicies] = useState<BusinessPolicies>({
-    privacyPolicy: "",
-    shippingPolicy: "",
-    returnRefundPolicy: "",
-    termsConditions: "",
-  });
+  const [businessPolicies, setBusinessPolicies] = useState<BusinessPoliciesTypes>(() => createEmptyPolicies());
 
   // Mobile accordion state
   const [openSections, setOpenSections] = useState<string[]>(['businessDetails']);
@@ -97,63 +162,41 @@ export default function TextKnowledgeBasePage() {
       
       setIsLoading(true);
       try {
-        const result = await getKnowledgeBaseConfig(id as string);
-        if (result.success && result.data) {
-          const config = result.data;
+        const result = await getCopilotBusinessDetails(parseInt(id));
+        if (result.success && result.content) {
+          const config = result.content as BusinessDetailsRow;
           
-          // Update all state first
-  
-          const updatedFaqs = config.faqs && config.faqs.length > 0 ? config.faqs : [...defaultFaqs];
-          const updatedPolicies = config.businessPolicies ? {
-            privacyPolicy: config.businessPolicies.privacyPolicy || "",
-            shippingPolicy: config.businessPolicies.shippingPolicy || "",
-            returnRefundPolicy: config.businessPolicies.returnRefundPolicy || "",
-            termsConditions: config.businessPolicies.termsConditions || "",
-          } : {
-            privacyPolicy: "",
-            shippingPolicy: "",
-            returnRefundPolicy: "",
-            termsConditions: "",
+          const updatedPolicies = mapPoliciesFromDb(config.policies);
+          const parsedAddress = parseAddressFromDb(config.address);
+          const workHoursFromDb = mapWorkHoursFromDb(config.work_hours);
+          const isOnlineFlag = extractIsOnlineOnly(config);
+
+          const loadedDetails: BusinessDetailsTypes = {
+            name: config.name || '',
+            identity: config.identity || '',
+            phone: config.phone_number || '',
+            email: config.email || '',
+            isOnlineOnly: isOnlineFlag,
+            address: parsedAddress,
+            workHours: workHoursFromDb,
           };
           
-          // Set state values
           setBusinessPolicies(updatedPolicies);
+          setBusinessName(loadedDetails.name);
+          setBusinessIdentity(loadedDetails.identity);
+          setPhone(loadedDetails.phone);
+          setEmail(loadedDetails.email);
+          setIsOnlineOnly(loadedDetails.isOnlineOnly);
+          setAddress(loadedDetails.address || createEmptyAddress());
+          setWorkHours(loadedDetails.workHours || []);
 
-          // Store initial config for comparison - use the same values we just set
           initialConfigRef.current = {
             businessPolicies: updatedPolicies,
             businessDetails: {
-              name: config.businessDetails?.name || '',
-              identity: config.businessDetails?.identity || '',
-              phone: config.businessDetails?.phone || '',
-              email: config.businessDetails?.email || '',
-              isOnlineOnly: config.businessDetails?.isOnlineOnly || false,
-              address: config.businessDetails?.address || {
-                street: '',
-                city: '',
-                state: '',
-                zipCode: '',
-                country: '',
-              },
-              workHours: config.businessDetails?.workHours || [],
+              ...loadedDetails,
+              address: loadedDetails.address,
             },
-
           };
-          
-          // Update business details
-          setBusinessName(config.businessDetails?.name || '');
-          setBusinessIdentity(config.businessDetails?.identity || '');
-          setPhone(config.businessDetails?.phone || '');
-          setEmail(config.businessDetails?.email || '');
-          setIsOnlineOnly(config.businessDetails?.isOnlineOnly || false);
-          setAddress(config.businessDetails?.address || {
-            street: '',
-            city: '',
-            state: '',
-            zipCode: '',
-            country: '',
-          });
-          setWorkHours(config.businessDetails?.workHours || []);
           
           
           // Reset unsaved changes after loading with a small delay to ensure all state updates complete
@@ -164,60 +207,59 @@ export default function TextKnowledgeBasePage() {
             }
           }, 100);
         } else {
-          // No config data - set up initial config with defaults
-          initialConfigRef.current = {
-            personality: [],
-            faqs: [...defaultFaqs],
-            businessPolicies: {
-              privacyPolicy: "",
-              shippingPolicy: "",
-              returnRefundPolicy: "",
-              termsConditions: "",
-            },
-            businessDetails: {
-              name: '',
-              identity: '',
-              phone: '',
-              email: '',
-              isOnlineOnly: false,
-              address: {
-                street: '',
-                city: '',
-                state: '',
-                zipCode: '',
-                country: '',
-              },
-              workHours: [],
-            }   
-          };
-          setHasUnsavedChanges(false);
-        }
-      } catch (error) {
-        console.error('Error fetching agent configuration:', error);
-        // Set up default initial config on error
-        initialConfigRef.current = {
-          faqs: [...defaultFaqs],
-          businessPolicies: {
-            privacyPolicy: "",
-            shippingPolicy: "",
-            returnRefundPolicy: "",
-            termsConditions: "",
-          },
-          businessDetails: {
+          const emptyPolicies = createEmptyPolicies();
+          const emptyAddress = createEmptyAddress();
+          const emptyDetails: BusinessDetailsTypes = {
             name: '',
             identity: '',
             phone: '',
             email: '',
             isOnlineOnly: false,
-            address: {
-              street: '',
-              city: '',
-              state: '',
-              zipCode: '',
-              country: '',
-            },
+            address: emptyAddress,
             workHours: [],
-          } 
+          };
+
+          setBusinessPolicies(emptyPolicies);
+          setBusinessName('');
+          setBusinessIdentity('');
+          setPhone('');
+          setEmail('');
+          setIsOnlineOnly(false);
+          setAddress(emptyAddress);
+          setWorkHours([]);
+
+          initialConfigRef.current = {
+            businessPolicies: emptyPolicies,
+            businessDetails: emptyDetails,
+          };
+          setHasUnsavedChanges(false);
+        }
+      } catch (error) {
+        console.error('Error fetching agent configuration:', error);
+        const emptyPolicies = createEmptyPolicies();
+        const emptyAddress = createEmptyAddress();
+        const emptyDetails: BusinessDetailsTypes = {
+          name: '',
+          identity: '',
+          phone: '',
+          email: '',
+          isOnlineOnly: false,
+          address: emptyAddress,
+          workHours: [],
+        };
+
+        setBusinessPolicies(emptyPolicies);
+        setBusinessName('');
+        setBusinessIdentity('');
+        setPhone('');
+        setEmail('');
+        setIsOnlineOnly(false);
+        setAddress(emptyAddress);
+        setWorkHours([]);
+
+        initialConfigRef.current = {
+          businessPolicies: emptyPolicies,
+          businessDetails: emptyDetails,
         };
         setHasUnsavedChanges(false);
       } finally {
@@ -234,7 +276,7 @@ export default function TextKnowledgeBasePage() {
   const checkForUnsavedChanges = useCallback(() => {
     if (!initialConfigRef.current) return false;
     
-    const currentConfig = {
+    const currentConfig: ConfigSnapshot = {
       businessPolicies,
       businessDetails: {
         name: businessName,
@@ -242,7 +284,7 @@ export default function TextKnowledgeBasePage() {
         phone,
         email,
         isOnlineOnly,
-        address,
+        address: isOnlineOnly ? undefined : address,
         workHours,
       } 
     };
@@ -312,16 +354,13 @@ export default function TextKnowledgeBasePage() {
 
 
   
-  const updateBusinessPolicy = (field: keyof BusinessPolicies, value: string) => {
+  const updateBusinessPolicy = (field: keyof BusinessPoliciesTypes, value: string) => {
     // Limit character count
     if (value.length <= LIMITS.BUSINESS_POLICY) {
       setBusinessPolicies(prev => ({ ...prev, [field]: value }));
     }
   };
 
-  const applyTemplate = (field: keyof BusinessPolicies) => {
-    setBusinessPolicies(prev => ({ ...prev, [field]: policyTemplates[field] }));
-  };
 
   const toggleSection = (section: string) => {
     setOpenSections(prev => 
@@ -339,19 +378,17 @@ export default function TextKnowledgeBasePage() {
     
     try {
       const config = {
-        businessPolicies,
-        businessDetails: {
-          name: businessName,
-          identity: businessIdentity,
-          phone,
-          email,
-          isOnlineOnly,
-          address: isOnlineOnly ? undefined : address,
-          workHours,
-        }
+        name: businessName,
+        identity: businessIdentity,
+        phone,
+        email,
+        isOnlineOnly,
+        address: isOnlineOnly ? undefined : address,
+        workHours,
+        policies: businessPolicies,
       };
       
-      const response = await saveKnowledgebaseText(id as string, config);
+      const response = await saveBusinessDetailsToKnowledgebase(config , parseInt(id) , parseInt(b_id) );
       
       if (response.success) {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
@@ -364,22 +401,22 @@ export default function TextKnowledgeBasePage() {
             phone,
             email,
             isOnlineOnly,
-            address,
+            address: isOnlineOnly ? undefined : address,
             workHours,
-          }
+          },
         };
         setHasUnsavedChanges(false);
         // Clear success message after 3 seconds
         setTimeout(() => setSaveMessage(null), 3000);
       } else {
-        setSaveMessage({ type: 'error', text: response.error || t("failedToSaveSettings") });
+        setSaveMessage({ type: 'error', text: response.message || t("failedToSaveSettings") });
       }
     } catch (error) {
       setSaveMessage({ type: 'error', text: t("errorOccurredWhileSaving") });
     } finally {
       setIsSaving(false);
     }
-  }, [businessPolicies, businessName, businessIdentity, phone, email, workHours, id, t]);
+  }, [businessPolicies, businessName, businessIdentity, phone, email, workHours, address, isOnlineOnly, id, t]);
 
 
   // Keyboard shortcuts
@@ -475,44 +512,12 @@ export default function TextKnowledgeBasePage() {
                     onAddressChange={setAddress}
                     workHours={workHours}
                     onWorkHoursChange={setWorkHours}
+                    businessPolicies={businessPolicies}
+                    onBusinessPolicyChange={updateBusinessPolicy}
                     t={t}
                     isMobile={true}
                     validationErrors={validationErrors}
                   />
-                </div>
-              </AccordionSection>
-
-              <AccordionSection
-                title={t("businessPolicies")}
-                isOpen={openSections.includes('policies')}
-                onToggle={() => toggleSection('policies')}
-                icon={FaShieldAlt}
-              >
-                <div className="py-2 space-y-6">
-                  {Object.entries(businessPolicies).map(([key, value]) => (
-                    <div key={key} className="bg-slate-700 rounded-lg p-4 border border-slate-600">
-                      <div className="flex items-center justify-between mb-3">
-                        <label className="block text-sm font-semibold text-white capitalize">
-                          {key.replace(/([A-Z])/g, ' $1').trim()}
-                        </label>
-                        <button
-                          onClick={() => applyTemplate(key as keyof BusinessPolicies)}
-                          className="text-xs text-blue-400 hover:text-blue-300 transition-colors bg-slate-800 px-3 py-1 rounded-full hover:bg-slate-600"
-                        >
-                          Use Template
-                        </button>
-                      </div>
-                      <RichTextEditor
-                        value={value}
-                        onChange={(newValue) => updateBusinessPolicy(key as keyof BusinessPolicies, newValue)}
-                        placeholder={`${t("enterYour")} ${t(key as keyof BusinessPolicies).toLowerCase()}...`}
-                        rows={4}
-                        t={t}
-                        maxLength={LIMITS.BUSINESS_POLICY}
-                      />
-                      <CharacterCounter current={value.length} max={LIMITS.BUSINESS_POLICY} className="mt-1" />
-                    </div>
-                  ))}
                 </div>
               </AccordionSection>
 
@@ -527,7 +532,7 @@ export default function TextKnowledgeBasePage() {
                 </div>
               ) : (
             // Desktop Layout
-            <>
+            <div className="space-y-6">
 
               {/* Business Details Section */}
               <Card padding="lg">
@@ -555,52 +560,13 @@ export default function TextKnowledgeBasePage() {
                   onAddressChange={setAddress}
                   workHours={workHours}
                   onWorkHoursChange={setWorkHours}
+                  businessPolicies={businessPolicies}
+                  onBusinessPolicyChange={updateBusinessPolicy}
                   t={t}
                   isMobile={false}
                   validationErrors={validationErrors}
                 />
               </Card>
-
-              {/* Business Policies Section */}
-              <Card padding="lg">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 bg-orange-100 rounded-xl">
-                    <FaShieldAlt className="text-orange-600 text-xl" />
-                  </div>
-                  <div className="flex-1">
-                    <h2 className="text-xl font-bold text-white">{t("businessPolicies")}</h2>
-                    <p className="text-gray-300 text-sm">Define your business policies and terms</p>
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                  {Object.entries(businessPolicies).map(([key, value]) => (
-                    <div key={key} className="bg-slate-700 rounded-lg p-6 border border-slate-600">
-                      <div className="flex items-center justify-between mb-4">
-                        <label className="block text-sm font-semibold text-white capitalize">
-                          {key.replace(/([A-Z])/g, ' $1').trim()}
-                        </label>
-                        <button
-                          onClick={() => applyTemplate(key as keyof BusinessPolicies)}
-                          className="text-xs text-blue-400 hover:text-blue-300 transition-colors bg-slate-800 px-3 py-1 rounded-full hover:bg-slate-600"
-                        >
-                          Use Template
-                        </button>
-                      </div>
-                      <RichTextEditor
-                        value={value}
-                        onChange={(newValue) => updateBusinessPolicy(key as keyof BusinessPolicies, newValue)}
-                        placeholder={`${t("enterYour")} ${t(key as keyof BusinessPolicies).toLowerCase()}...`}
-                        rows={4}
-                        t={t}
-                        maxLength={LIMITS.BUSINESS_POLICY}
-                      />
-                      <CharacterCounter current={value.length} max={LIMITS.BUSINESS_POLICY} className="mt-1" />
-                    </div>
-                  ))}
-                </div>
-              </Card>
-
               {/* Save Settings Section */}
               <SaveConfigurationSection
                 onSave={handleSaveSettings}
@@ -609,7 +575,7 @@ export default function TextKnowledgeBasePage() {
                 t={t}
                 isMobile={false}
               />
-            </>
+            </div>
           )}
         </div>
       )}

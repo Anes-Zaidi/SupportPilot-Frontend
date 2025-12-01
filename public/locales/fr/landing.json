@@ -1,5 +1,5 @@
 {
-  "metaTitle": "EcomCopilot – IA de Service Client Multicanal",
+  "metaTitle": "SupportPilot – Des Copilotes IA pour votre service client multicanal",
   "metaDescription": "Gérez toutes vos conversations clients en un seul endroit. Connectez Facebook, Instagram et WhatsApp pour augmenter vos ventes et automatiser vos flux de travail.",
   "hero": {
     "title": "Ne manquez plus jamais un client.",
@@ -107,7 +107,7 @@
   },
   "betaAccess": {
     "title": "Obtenir l'accès bêta",
-    "subtitle": "Inscrivez-vous maintenant et obtenez un accès bêta exclusif à EcomCopilot",
+    "subtitle": "Inscrivez-vous maintenant et obtenez un accès bêta exclusif à SupportPilot",
     "signUpButton": "S'inscrire maintenant",
     "requestBeta": "Demander l'accès bêta",
     "requestBetaSuccess": "Accès bêta demandé avec succès avec succès",
@@ -119,7 +119,8 @@
     "beta_access": "Accès bêta",
     "waitlist": "Liste d'attente",
     "blog": "Blog",
-    "about": "À propos"
+    "about": "À propos",
+    "requestDemo": "Demander une démo"
   },
   "waitlist": {
     "title": "Rejoignez la liste d'attente",
@@ -166,14 +167,14 @@
     "whyJoin": "Pourquoi rejoindre la liste d'attente ?",
     "bottomCta": {
       "title": "Impatient de commencer ?",
-      "description": "Demandez l'accès bêta pour tester EcomCopilot en vous inscrivant !",
+      "description": "Demandez l'accès bêta pour tester SupportPilot en vous inscrivant !",
       "seeDemo": "Voir la démo",
       "learnMore": "En savoir plus"
     }
   },
   "cta": {
     "title": "Prêt à transformer votre service client ?",
-    "subtitle": "Rejoignez des milliers d'entreprises qui utilisent déjà EcomCopilot pour automatiser leur support client et augmenter les ventes.",
+    "subtitle": "Rejoignez des milliers d'entreprises qui utilisent déjà SupportPilot pour automatiser leur support client et augmenter les ventes.",
     "getStarted": "Commencer gratuitement",
     "noCredit": "Aucune carte de crédit requise"
   },
@@ -187,7 +188,7 @@
     "badge": "PROGRAMME D'AFFILIATION",
     "title": "Votre lien d'affiliation",
     "subtitle": "Partagez ce lien pour gagner des récompenses quand d'autres rejoignent",
-    "shareTitle": "Rejoignez EcomCopilot",
+    "shareTitle": "Rejoignez SupportPilot",
     "shareText": "Découvrez cette plateforme IA incroyable !",
     "share": "Partager le lien",
     "viewStats": "Voir les statistiques",
@@ -197,7 +198,7 @@
     "activeReferrals": "Parrainages actifs",
     "bonus": "Bonus",
     "bonusTitle": "Gagnez 20% de commission",
-    "bonusDescription": "Soyez récompensé pour chaque parrainage réussi sur EcomCopilot"
+    "bonusDescription": "Soyez récompensé pour chaque parrainage réussi sur SupportPilot"
   },
   "howItWorks" : {
     "badge": "COMMENT ÇA MARCHE",
@@ -239,15 +240,15 @@
   "faq": {
     "badge": "QUESTIONS FRÉQUEMMENT POSÉES",
     "title": "Vous avez des questions ? Nous avons les réponses",
-    "subtitle": "Tout ce que vous devez savoir sur EcomCopilot et comment il peut transformer votre service client.",
+    "subtitle": "Tout ce que vous devez savoir sur SupportPilot et comment il peut transformer votre service client.",
     "items": {
       "whatIsEcomCopilot": {
-        "question": "Qu'est-ce qu'EcomCopilot ?",
-        "answer": "EcomCopilot est une plateforme IA qui permet aux entreprises de créer et de lancer leur propre copilote de service client. Il peut gérer les demandes clients 24/7, fournir des réponses instantanées et escalader les problèmes complexes vers des agents humains quand nécessaire, sans aucune compétence en programmation ou en technologie."
+        "question": "Qu'est-ce qu'SupportPilot ?",
+        "answer": "SupportPilot est une plateforme IA qui permet aux entreprises de créer et de lancer leur propre copilote de service client. Il peut gérer les demandes clients 24/7, fournir des réponses instantanées et escalader les problèmes complexes vers des agents humains quand nécessaire, sans aucune compétence en programmation ou en technologie."
       },
       "howDoesItWork": {
-        "question": "Comment fonctionne EcomCopilot ?",
-        "answer": "EcomCopilot utilise une IA avancée pour comprendre les questions clients et fournir des réponses précises. Vous l'entraînez simplement avec les informations de votre entreprise, le connectez à vos plateformes (site web, réseaux sociaux, etc.), et il commence à gérer automatiquement les demandes clients tout en apprenant de chaque interaction."
+        "question": "Comment fonctionne SupportPilot ?",
+        "answer": "SupportPilot utilise une IA avancée pour comprendre les questions clients et fournir des réponses précises. Vous l'entraînez simplement avec les informations de votre entreprise, le connectez à vos plateformes (site web, réseaux sociaux, etc.), et il commence à gérer automatiquement les demandes clients tout en apprenant de chaque interaction."
       },
       "pricing": {
         "question": "Quelles sont les options de tarification ?",
@@ -255,7 +256,7 @@
       },
       "integration": {
         "question": "Quelle est la facilité d'intégration avec mes systèmes existants ?",
-        "answer": "Très facile ! EcomCopilot offre des options d'intégration simples incluant des APIs, des webhooks et des widgets prêts à l'emploi. Vous pouvez le connecter à votre site web, plateformes de réseaux sociaux, systèmes CRM et autres outils métier en quelques minutes avec notre guide de configuration étape par étape."
+        "answer": "Très facile ! SupportPilot offre des options d'intégration simples incluant des APIs, des webhooks et des widgets prêts à l'emploi. Vous pouvez le connecter à votre site web, plateformes de réseaux sociaux, systèmes CRM et autres outils métier en quelques minutes avec notre guide de configuration étape par étape."
       },
       "dataSecurity": {
         "question": "Mes données sont-elles sécurisées ?",
@@ -270,7 +271,7 @@
         "answer": "Nous fournissons un support complet incluant documentation, tutoriels vidéo, support par e-mail et support prioritaire pour les utilisateurs premium. Notre équipe est également disponible via notre communauté Discord pour une aide rapide et des discussions sur les fonctionnalités."
       },
       "trial": {
-        "question": "Puis-je essayer EcomCopilot avant d'acheter ?",
+        "question": "Puis-je essayer SupportPilot avant d'acheter ?",
         "answer": "Oui ! Nous offrons un essai gratuit pour que vous puissiez tester toutes les fonctionnalités et voir comment EcomCopilot fonctionne avec votre entreprise. Aucune carte de crédit requise pour commencer. Vous pouvez également rejoindre notre liste d'attente pour un accès anticipé et des tarifs de lancement spéciaux."
       }
     },
@@ -283,14 +284,14 @@
   "demo": {
     "header": {
       "badge": "Demander une démo",
-      "title": "Voir EcomCopilot en action",
-      "description": "Planifiez une démo personnalisée pour voir comment notre copilote IA peut transformer votre service client. Obtenez des conseils d'experts et découvrez la plateforme adaptée à vos besoins commerciaux."
+      "title": "Voir SupportPilot en action",
+      "description": "Planifiez une démo personnalisée pour voir comment vous pouvez créer votre propre copilote IA pour transformer votre service client. Obtenez des conseils d'experts et découvrez la plateforme adaptée à vos besoins commerciaux."
     },
     "benefits": {
       "title": "Ce que vous obtiendrez",
       "liveDemo": {
         "title": "Démo en direct de la plateforme",
-        "description": "Voyez EcomCopilot en action avec votre cas d'usage spécifique"
+        "description": "Voyez SupportPilot en action avec votre cas d'usage spécifique"
       },
       "expertConsultation": {
         "title": "Consultation d'expert",
@@ -306,7 +307,7 @@
       },
       "noCommitment": {
         "title": "Aucun engagement requis",
-        "description": "Il s'agit d'une consultation gratuite pour vous aider à comprendre comment EcomCopilot peut bénéficier à votre entreprise. Aucune pression commerciale, juste des informations précieuses."
+        "description": "Il s'agit d'une consultation gratuite pour vous aider à comprendre comment SupportPilot peut bénéficier à votre entreprise."
       }
     },
     "form": {

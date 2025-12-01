@@ -12,7 +12,7 @@ export interface BusinessPolicies {
   termsConditions: string;
 }
 
-export interface FAQ {
+export interface FAQType {
   id: string;
   question: string;
   answer: string;

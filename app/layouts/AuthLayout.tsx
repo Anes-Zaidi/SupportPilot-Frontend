@@ -4,6 +4,7 @@ import { getCurrentSupabaseUser } from "../lib/session"
 import { useEffect } from "react"
 import { useRouter } from "next/navigation";
 import { getLogger } from "../core";
+import { useUserStore } from "../lib/states/UserState";
 
 
 const logger = getLogger("AuthLayout");
@@ -14,10 +15,17 @@ export function AuthLayout({
     children: React.ReactNode
 }) {
     const router = useRouter();
+    const initializeAuth = useUserStore((state) => state.initializeAuth);
+    const isAuthenticated = useUserStore((state) => state.isAuthenticated);
 
     const UnallowedUrls = ['/dashboard', '/copilots' , '/api']
 
   
+    // Initialize auth state on mount
+    useEffect(() => {
+        initializeAuth();
+    }, [initializeAuth]);
+
     // Every thing must be withing the useEffect to avoid SSR issues
     useEffect(() => {
         (async () => {

@@ -2,7 +2,6 @@ const routes = {
     home: "/",
     login: "/signup",
     signup: "/signup",
-    myBusinesses: "/my-businesses",
     DashboardId(business_id: string): string {
         return `/dashboard/${business_id}/copilots`;
     },
@@ -62,6 +61,11 @@ const routes = {
     // Deploy
     Deploy(business_id: string, copilot_id: string): string {
         return `/dashboard/${business_id}/copilots/${copilot_id}/deploy`;
+    },
+
+    // Copilot Settings
+    CopilotSettings(business_id: string, copilot_id: string): string {
+        return `/dashboard/${business_id}/copilots/${copilot_id}/agent-settings`;
     },
 
     // Platforms

@@ -13,6 +13,14 @@ export interface ActionResult {
     content ?: any
 } 
 
+export type EmbeddedDocumentType = "product" | "service" | "identity"| "policies"| "details" 
+
+export interface EmbeddedDocumentMetadata {
+  copilot_id : number
+  workspace_id : number
+  type : EmbeddedDocumentType 
+}
+
 export type FacebookPage = {
   id: string;
   name: string;

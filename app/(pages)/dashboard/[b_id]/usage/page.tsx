@@ -22,18 +22,7 @@ interface WorkspaceUsageData {
   channels: string[];
   plan_expiration: string;
   plan_id: number;
-  profile: {
-    name: string;
-    email: string;
-    plan_id: number;
-  };
-  plan: {
-    name: string;
-    messages_limit: number;
-    copilots_limit: number;
-    knowledge_base_size: number;
-    channels: string[];
-  };
+  plan_name: string;
 }
 
 export default function UsagePage() {
@@ -89,13 +78,7 @@ export default function UsagePage() {
     if (percentage >= 75) return 'text-yellow-500';
     return 'text-green-500';
   };
-
-  const getProgressColor = (percentage: number) => {
-    if (percentage >= 90) return 'bg-red-500';
-    if (percentage >= 75) return 'bg-yellow-500';
-    return 'bg-green-500';
-  };
-
+  
   const isPlanExpiring = (expirationDate: string) => {
     const expiration = new Date(expirationDate);
     const now = new Date();
@@ -183,10 +166,6 @@ export default function UsagePage() {
             <h1 className="text-3xl font-bold text-white">Usage & Limits</h1>
             <p className="text-slate-400">Monitor your current plan usage and limits</p>
           </div>
-          <Button onClick={fetchWorkspaceUsage} variant="outline" size="sm">
-            <RefreshCw className="h-4 w-4 mr-2" />
-            Refresh
-          </Button>
         </div>
 
         {/* Plan Info Card */}
@@ -195,12 +174,15 @@ export default function UsagePage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <Crown className="h-6 w-6 text-yellow-500" />
-                <div>
+                <div className='text-gray-200 '>
+                  <p className='text-xl font-bold'>
+                    {workspaceUsage.plan_name} Plan
+                  </p>
                 </div>
               </div>
               <Badge 
                 variant={isPlanExpiring(workspaceUsage.plan_expiration) ? "destructive" : "secondary"}
-                className={isPlanExpiring(workspaceUsage.plan_expiration) ? "bg-red-600" : "bg-slate-600"}
+                className={`${isPlanExpiring(workspaceUsage.plan_expiration) ? "bg-red-600" : "bg-slate-600"} text-gray-300`}
               >
                 {daysUntilExpiration > 0 
                   ? `${daysUntilExpiration} days left` 
@@ -231,6 +213,7 @@ export default function UsagePage() {
             <CardContent>
               <Progress 
                 value={messagesPercentage} 
+                progresscolor='bg-blue-500'
                 className="h-2 mb-2"
               />
               <p className="text-xs text-slate-400">
@@ -255,6 +238,7 @@ export default function UsagePage() {
             <CardContent>
               <Progress 
                 value={copilotsPercentage} 
+                progresscolor='bg-green-500'
                 className="h-2 mb-2"
               />
               <p className="text-xs text-slate-400">
@@ -279,6 +263,7 @@ export default function UsagePage() {
             <CardContent>
               <Progress 
                 value={knowledgeBasePercentage} 
+                progresscolor='bg-purple-500'
                 className="h-2 mb-2"
               />
               <p className="text-xs text-slate-400">

@@ -11,6 +11,7 @@ import { getLogger } from '@/app/core/logger';
 import { getSession } from '@/app/lib/session';
 import axios from 'axios';
 import routes from '@/app/lib/routes';
+import { fetchApiKeys } from '../../../settings/api-keys/actions';
 
 interface Message {
   id: string;
@@ -23,9 +24,11 @@ const logger = getLogger('PlaygroundPage');
 
 export default function PlaygroundPage() {
   const { id } = useParams<{ id: string }>();
+  const { b_id } = useParams<{ b_id: string }>();
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -50,69 +53,66 @@ export default function PlaygroundPage() {
     setInputMessage('');
     setIsLoading(true);
 
+
     // Get current user session
     const session = await getSession();
     if (!session?.user?.id) {
       throw new Error('Authentication required. Please log in and try again.');
     }
-
-    // Get API key from the route
-    let apiToken: string;
-    try {
-      const response = await axios.get(`${config.API_BASE_URL}/api/business/${id}/api-keys`, {
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        // Add user_id for authentication
-        params: {
-          user_id: session.user.id
-        }
-      });
-
-      logger.debug('API Keys Response:', response.data);
-
-      // Check if we have API keys
-      if (!response.data || !Array.isArray(response.data) || response.data.length === 0) {
-        throw new Error('No API keys found for this business. Please create an API key first.');
-      }
-
-      // Get the first active API key
-      const firstApiKey = response.data[0];
-      if (!firstApiKey.key) {
-        throw new Error('API key is not available. Please create a new API key.');
-      }
-
-      apiToken = firstApiKey.key;
-      logger.debug('API Token retrieved successfully:', apiToken.substring(0, 20) + '...');
-
-    } catch (error) {
-      logger.error('Failed to get API key:', error);
-      if (axios.isAxiosError(error)) {
-        if (error.response?.status === 400) {
-          throw new Error('Authentication required. Please log in and try again.');
-        } else if (error.response?.status === 404) {
+    // To avoid the problem of token state not updating in time
+    let tempToken = token;
+    if(!token){
+      try {
+        const api_keys = await fetchApiKeys(b_id, session.user.id);
+        logger.debug('Fetched API Keys:', api_keys);
+  
+        // Check if we have API keys
+        if (!api_keys || !Array.isArray(api_keys) || api_keys.length === 0) {
           throw new Error('No API keys found for this business. Please create an API key first.');
-        } else {
-          throw new Error(`Failed to retrieve API key: ${error.response?.data?.error || error.message}`);
         }
+  
+        // Get the first active API key
+        for(const key of api_keys) {
+          logger.debug(`API Key ID: ${key.id}, Status: ${key.status}`);
+          if(key.type === 'private' && key.status === 'active') {
+            setToken(key.key);
+            tempToken = key.key;
+            break;
+          }
+        }
+  
+        if (token) {
+          throw new Error('API key is not available. Please create a new API key.');
+        }
+  
+        logger.debug('API Token retrieved successfully:', token?.substring(0, 20) + '...');
+  
+      } catch (error) {
+        logger.error('Failed to get API key:', error);
+        if (axios.isAxiosError(error)) {
+          if (error.response?.status === 400) {
+            throw new Error('Authentication required. Please log in and try again.');
+          } else if (error.response?.status === 404) {
+            throw new Error('No API keys found for this business. Please create an API key first.');
+          } else {
+            throw new Error(`Failed to retrieve API key: ${error.response?.data?.error || error.message}`);
+          }
+        }
+        throw new Error('Failed to retrieve API key. Please try again.');
       }
-      throw new Error('Failed to retrieve API key. Please try again.');
     }
-
-
 
     try {
         // Send to the same webhook endpoint as the chat widget
-        const response = await fetch(config.MESSAGING_WEBHOOK_URL, {
+        const response = await fetch(config.MOBILE_MESSAGING_WEBHOOK_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            'x-api-key':  tempToken || ''
           },
           body: JSON.stringify({
-            user_message: userMessage.content,
-            user_id: `playground_${id}_${new Date().getHours()}`,
-            channel: 'Playground',
-            apiToken: apiToken
+            message: userMessage.content,
+            copilot_id: id,
           })
         });
 
@@ -122,9 +122,11 @@ export default function PlaygroundPage() {
           
           // Handle different response structures
           let responseText = 'Sorry, I couldn\'t process your message.';
-          
-          if (data?.data?.response) {
-            responseText = data.data.response;
+
+
+          // Walah just for safety, sometimes i change stuff and forget it is related to other things
+          if (data?.data?.reply) {
+            responseText = data.data.reply;
           } else if (data?.response) {
             responseText = data.response;
           } else if (data?.message) {
@@ -224,10 +226,10 @@ export default function PlaygroundPage() {
       <div className="min-h-screen flex">
         {/* Right Panel - Chat Interface */}
         <div className="w-full bg-slate-900 flex flex-col p-8 lg:p-12">
-          <div className="max-w-4xl mx-auto w-full space-y-8 flex-1 flex flex-col">
+          <div className="max-w-4xl mx-auto w-full space-y-4 flex-1 flex flex-col">
 
             {/* Chat Interface */}
-            <Card className="bg-slate-800 border-slate-700 flex flex-col h-[600px]">
+            <Card className="bg-slate-800 border-slate-700 flex flex-col h-[800px]">
               <CardHeader className="space-y-1 flex-shrink-0">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
@@ -235,7 +237,7 @@ export default function PlaygroundPage() {
                     <div>
                       <CardTitle className="text-xl text-white">Copilot Chat</CardTitle>
                       <CardDescription className="text-slate-400">
-                        Test your Copilot with live API calls
+                        Test your Copilot 
                       </CardDescription>
                     </div>
                   </div>
@@ -288,7 +290,7 @@ export default function PlaygroundPage() {
                 </div>
 
                 {/* Messages */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900 rounded-lg min-h-0">
+                <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-900 rounded-lg h-">
                   <div className="space-y-4">
                     {messages.length === 0 ? (
                       <div className="text-center text-slate-400 py-12">
