@@ -178,7 +178,7 @@ export type Database = {
           {
             foreignKeyName: "business_details_copilot_id_fkey"
             columns: ["copilot_id"]
-            isOneToOne: false
+            isOneToOne: true
             referencedRelation: "copilot_config"
             referencedColumns: ["id"]
           },
@@ -359,6 +359,7 @@ export type Database = {
           name: string | null
           prompt: string | null
           use_emojis: boolean | null
+          use_markdown: boolean
         }
         Insert: {
           business_id: number
@@ -371,6 +372,7 @@ export type Database = {
           name?: string | null
           prompt?: string | null
           use_emojis?: boolean | null
+          use_markdown?: boolean
         }
         Update: {
           business_id?: number
@@ -383,6 +385,7 @@ export type Database = {
           name?: string | null
           prompt?: string | null
           use_emojis?: boolean | null
+          use_markdown?: boolean
         }
         Relationships: [
           {

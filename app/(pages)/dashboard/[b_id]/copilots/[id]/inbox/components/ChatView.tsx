@@ -15,12 +15,18 @@ interface ChatViewProps {
   };
   messages: Message[];
   isLoading?: boolean;
+  hasMoreMessages?: boolean;
+  onLoadMoreMessages?: () => void;
+  isLoadingMoreMessages?: boolean;
 }
 
 export default function ChatView({
   conversation,
   messages,
   isLoading = false,
+  hasMoreMessages = false,
+  onLoadMoreMessages,
+  isLoadingMoreMessages = false,
 }: ChatViewProps) {
   if (isLoading) {
     return (
@@ -74,6 +80,17 @@ export default function ChatView({
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 sm:space-y-4">
+        {hasMoreMessages && (
+          <div className="flex justify-center mb-2">
+            <button
+              onClick={onLoadMoreMessages}
+              disabled={isLoadingMoreMessages}
+              className="px-3 py-1 text-xs sm:text-sm rounded-full border border-slate-600 text-slate-200 hover:bg-slate-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {isLoadingMoreMessages ? "Loading older messages..." : "Load older messages"}
+            </button>
+          </div>
+        )}
         {messages.map((message) => {
           // Determine if message is from copilot based on author_type
           const isCopilot = message.author_type === "copilot";

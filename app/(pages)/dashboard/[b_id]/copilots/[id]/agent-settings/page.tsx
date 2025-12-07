@@ -49,6 +49,7 @@ export default function AgentConfigPage() {
   const [copilotName, setCopilotName] = useState("");
   const [languagePreference, setLanguagePreference] = useState("auto");
   const [useEmojis, setUseEmojis] = useState(true);
+  const [useMarkdown, setUseMarkdown] = useState(false);
   const [prompt, setPrompt] = useState<string>("")
 
 
@@ -82,6 +83,7 @@ export default function AgentConfigPage() {
           copilotName: result.content.name,
           languagePreference: result.content.language_preference,
           useEmojis: result.content.use_emojis,
+          useMarkdown: result.content.use_markdown ?? false,
           prompt: result.content.prompt,
           isActive: result.content.is_active,
         }
@@ -94,6 +96,7 @@ export default function AgentConfigPage() {
           setCopilotName(config.copilotName || "");
           setLanguagePreference(config.languagePreference || "auto");
           setUseEmojis(config.useEmojis ?? true);
+          setUseMarkdown(config.useMarkdown ?? false);
           
           // Store initial config for comparison - use the same values we just set
           initialConfigRef.current = {
@@ -101,6 +104,7 @@ export default function AgentConfigPage() {
             name: config.copilotName || "",
             language_preference: config.languagePreference || "auto",
             use_emojis: config.useEmojis ?? true,
+            use_markdown: config.useMarkdown ?? false,
           };
           
           // Reset unsaved changes after loading with a small delay to ensure all state updates complete
@@ -121,8 +125,10 @@ export default function AgentConfigPage() {
           name: "",
           language_preference: "auto",
           use_emojis: true,
+          use_markdown: false,
         };
         setLanguagePreference("auto");
+        setUseMarkdown(false);
         setHasUnsavedChanges(false);
       } finally {
         setIsLoading(false);
@@ -143,10 +149,11 @@ export default function AgentConfigPage() {
       name: copilotName,
       language_preference: languagePreference,
       use_emojis: useEmojis,
+      use_markdown: useMarkdown,
     };
 
     return JSON.stringify(currentConfig) !== JSON.stringify(initialConfigRef.current);
-  }, [prompt, copilotName, languagePreference, useEmojis]);
+  }, [prompt, copilotName, languagePreference, useEmojis, useMarkdown]);
 
   // Navigation interception - only triggers when user tries to leave
   useEffect(() => {
@@ -247,6 +254,7 @@ export default function AgentConfigPage() {
         copilotName: copilotName,
         languagePreference: languagePreference,
         useEmojis: useEmojis,
+        useMarkdown: useMarkdown,
       };
       
       const response = await saveCopilotConfig(id as string, config);
@@ -259,6 +267,7 @@ export default function AgentConfigPage() {
           name: copilotName,
           language_preference: languagePreference,
           use_emojis: useEmojis,
+          use_markdown: useMarkdown,
         };
         setHasUnsavedChanges(false);
         // Clear success message after 3 seconds
@@ -271,7 +280,7 @@ export default function AgentConfigPage() {
     } finally {
       setIsSaving(false);
     }
-  }, [prompt , copilotName, languagePreference, useEmojis, id, t]);
+  }, [prompt , copilotName, languagePreference, useEmojis, useMarkdown, id, t]);
 
 
   // Keyboard shortcuts
@@ -403,6 +412,40 @@ export default function AgentConfigPage() {
                           <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                         </label>
                       </div>
+
+                      <div className="flex items-start justify-between pt-4 border-t border-slate-700">
+                        <div className="flex-1">
+                          <label className="text-sm font-medium text-slate-300 block mb-1">Markdown Formatting</label>
+                          <p className="text-xs text-slate-400 mb-3">Enable markdown formatting for structured responses</p>
+                          <div className="mt-3 p-3 bg-slate-900/50 rounded-lg border border-slate-700">
+                            <p className="text-xs font-medium text-slate-300 mb-2">Example {useMarkdown ? 'with' : 'without'} markdown:</p>
+                            <div className="text-xs text-slate-400 font-mono bg-slate-950 p-2 rounded border border-slate-800">
+                              {useMarkdown ? (
+                                <>
+                                  <div className="mb-1">• <strong>Bold text</strong> for emphasis</div>
+                                  <div className="mb-1">- Numbered lists for steps</div>
+                                  <div>• `Code` formatting available</div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="mb-1">Plain text response</div>
+                                  <div className="mb-1">No formatting applied</div>
+                                  <div>Simple and clean</div>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer ml-4 mt-1">
+                          <input
+                            type="checkbox"
+                            checked={useMarkdown}
+                            onChange={(e) => setUseMarkdown(e.target.checked)}
+                            className="sr-only peer"
+                          />
+                          <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                      </div>
                     </div>
 
                     <div className="space-y-2">
@@ -506,6 +549,40 @@ export default function AgentConfigPage() {
                             type="checkbox"
                             checked={useEmojis}
                             onChange={(e) => setUseEmojis(e.target.checked)}
+                            className="sr-only peer"
+                          />
+                          <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                      </div>
+
+                      <div className="flex items-start justify-between pt-4 border-t border-slate-700">
+                        <div className="flex-1">
+                          <label className="text-sm font-medium text-slate-300 block mb-1">Markdown Formatting</label>
+                          <p className="text-xs text-slate-400 mb-3">Enable markdown formatting for structured responses (automatically enabled for WebWidget)</p>
+                          <div className="mt-3 p-3 bg-slate-900/50 rounded-lg border border-slate-700">
+                            <p className="text-xs font-medium text-slate-300 mb-2">Example {useMarkdown ? 'with' : 'without'} markdown:</p>
+                            <div className="text-xs text-slate-400 font-mono bg-slate-950 p-2 rounded border border-slate-800">
+                              {useMarkdown ? (
+                                <>
+                                  <div className="mb-1">• <strong>Bold text</strong> for emphasis</div>
+                                  <div className="mb-1">• Numbered lists for steps</div>
+                                  <div>• `Code` formatting available</div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="mb-1">Plain text response</div>
+                                  <div className="mb-1">No formatting applied</div>
+                                  <div>Simple and clean</div>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                        <label className="relative inline-flex items-center cursor-pointer ml-4 mt-1">
+                          <input
+                            type="checkbox"
+                            checked={useMarkdown}
+                            onChange={(e) => setUseMarkdown(e.target.checked)}
                             className="sr-only peer"
                           />
                           <div className="w-11 h-6 bg-slate-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>

@@ -11,7 +11,11 @@ interface ConversationListProps {
   conversations: ConversationWithDetails[];
   selectedConversationId: number | null;
   onSelectConversation: (conversation: ConversationWithDetails) => void;
+  totalCount?: number;
+  hasMore?: boolean;
+  onLoadMore?: () => void;
   isLoading?: boolean;
+  isLoadingMore?: boolean;
 }
 
 const channelIcons: Record<string, React.ReactNode> = {
@@ -36,7 +40,11 @@ export default function ConversationList({
   conversations,
   selectedConversationId,
   onSelectConversation,
+  totalCount,
+  hasMore = false,
+  onLoadMore,
   isLoading = false,
+  isLoadingMore = false,
 }: ConversationListProps) {
   if (isLoading) {
     return (
@@ -65,7 +73,11 @@ export default function ConversationList({
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-slate-700">
         <h2 className="text-lg font-semibold text-white">Conversations</h2>
-        <p className="text-sm text-slate-400 mt-1">{conversations.length} total</p>
+        <p className="text-sm text-slate-400 mt-1">
+          Showing {conversations.length}
+          {typeof totalCount === "number" ? ` of ${totalCount}` : ""} conversation
+          {totalCount !== 1 ? "s" : ""}
+        </p>
       </div>
       
       <div className="flex-1 overflow-y-auto">
@@ -137,6 +149,18 @@ export default function ConversationList({
           })}
         </div>
       </div>
+
+      {hasMore && (
+        <div className="p-4 border-t border-slate-700 bg-slate-900">
+          <button
+            onClick={onLoadMore}
+            disabled={isLoadingMore}
+            className="w-full py-2 px-4 rounded-lg bg-slate-800 text-slate-100 hover:bg-slate-700 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {isLoadingMore ? "Loading more conversations..." : "Load more conversations"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

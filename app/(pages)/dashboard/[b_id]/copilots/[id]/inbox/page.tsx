@@ -12,35 +12,65 @@ export default function InboxPage() {
   const params = useParams();
   const b_id = params?.b_id as string;
   const id = params?.id as string;
+  const CONVERSATION_PAGE_SIZE = 20;
+  const MESSAGE_PAGE_SIZE = 25;
   
   const [conversations, setConversations] = useState<ConversationWithDetails[]>([]);
   const [selectedConversation, setSelectedConversation] = useState<ConversationWithDetails | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoadingConversations, setIsLoadingConversations] = useState(true);
   const [isLoadingMessages, setIsLoadingMessages] = useState(false);
+  const [isLoadingMoreConversations, setIsLoadingMoreConversations] = useState(false);
+  const [isLoadingMoreMessages, setIsLoadingMoreMessages] = useState(false);
+  const [conversationPage, setConversationPage] = useState(1);
+  const [conversationsTotal, setConversationsTotal] = useState(0);
+  const [hasMoreConversations, setHasMoreConversations] = useState(true);
+  const [messagePage, setMessagePage] = useState(1);
+  const [hasMoreMessages, setHasMoreMessages] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchConversations();
+    setSelectedConversation(null);
+    setMessages([]);
+    setConversationPage(1);
+    setHasMoreConversations(true);
+    fetchConversations(1, false);
   }, [id, b_id]);
 
   useEffect(() => {
     if (selectedConversation) {
-      fetchMessages(selectedConversation);
+      fetchMessages(selectedConversation, 1, false);
     } else {
       setMessages([]);
     }
   }, [selectedConversation]);
 
-  const fetchConversations = async () => {
+  const fetchConversations = async (page = 1, append = false) => {
     try {
-      setIsLoadingConversations(true);
+      if (append) {
+        setIsLoadingMoreConversations(true);
+      } else {
+        setIsLoadingConversations(true);
+      }
       setError(null);
       
-      const result = await getConversations(parseInt(id), parseInt(b_id));
-      
-      if (result.success && result.data) {
-        setConversations(result.data);
+      const result = await getConversations(parseInt(id), parseInt(b_id), {
+        page,
+        pageSize: CONVERSATION_PAGE_SIZE,
+      });
+      const payload = result.data;
+      if (result.success && payload) {
+        setConversations((prev) => {
+          if (append) {
+            const existingIds = new Set(prev.map((conv) => conv.id));
+            const newItems = payload.items.filter((conv) => !existingIds.has(conv.id));
+            return [...prev, ...newItems];
+          }
+          return payload.items;
+        });
+        setConversationsTotal(payload.total);
+        setHasMoreConversations(payload.hasMore);
+        setConversationPage(page);
       } else {
         setError(result.error || "Failed to load conversations");
       }
@@ -49,18 +79,40 @@ export default function InboxPage() {
       setError(err.message || "Failed to load conversations");
     } finally {
       setIsLoadingConversations(false);
+      setIsLoadingMoreConversations(false);
     }
   };
 
-  const fetchMessages = async (conversation: ConversationWithDetails) => {
+  const fetchMessages = async (
+    conversation: ConversationWithDetails,
+    page = 1,
+    append = false
+  ) => {
     try {
-      setIsLoadingMessages(true);
+      if (append) {
+        setIsLoadingMoreMessages(true);
+      } else {
+        setIsLoadingMessages(true);
+      }
       setError(null);
       
-      const result = await getConversationMessages(conversation.id);
-      
-      if (result.success && result.data) {
-        setMessages(result.data);
+      const result = await getConversationMessages(conversation.id, {
+        page,
+        pageSize: MESSAGE_PAGE_SIZE,
+      });
+      const payload = result.data;
+      if (result.success && payload) {
+        setMessages((prev) => {
+          const newItems = payload.items;
+          if (append) {
+            const existingIds = new Set(prev.map((msg) => msg.id));
+            const filtered = newItems.filter((msg) => !existingIds.has(msg.id));
+            return [...filtered, ...prev];
+          }
+          return newItems;
+        });
+        setHasMoreMessages(payload.hasMore);
+        setMessagePage(page);
       } else {
         setError(result.error || "Failed to load messages");
       }
@@ -68,12 +120,28 @@ export default function InboxPage() {
       console.error("Error fetching messages:", err);
       setError(err.message || "Failed to load messages");
     } finally {
-      setIsLoadingMessages(false);
+      if (append) {
+        setIsLoadingMoreMessages(false);
+      } else {
+        setIsLoadingMessages(false);
+      }
     }
   };
 
   const handleSelectConversation = (conversation: ConversationWithDetails) => {
     setSelectedConversation(conversation);
+    setMessagePage(1);
+    setHasMoreMessages(false);
+  };
+
+  const handleLoadMoreConversations = () => {
+    if (!hasMoreConversations || isLoadingMoreConversations) return;
+    fetchConversations(conversationPage + 1, true);
+  };
+
+  const handleLoadMoreMessages = () => {
+    if (!selectedConversation || !hasMoreMessages || isLoadingMoreMessages) return;
+    fetchMessages(selectedConversation, messagePage + 1, true);
   };
 
   return (
@@ -94,6 +162,10 @@ export default function InboxPage() {
             selectedConversationId={selectedConversation?.id || null}
             onSelectConversation={handleSelectConversation}
             isLoading={isLoadingConversations}
+            totalCount={conversationsTotal}
+            hasMore={hasMoreConversations}
+            onLoadMore={handleLoadMoreConversations}
+            isLoadingMore={isLoadingMoreConversations}
           />
         </div>
 
@@ -121,6 +193,9 @@ export default function InboxPage() {
                 }}
                 messages={messages}
                 isLoading={isLoadingMessages}
+                hasMoreMessages={hasMoreMessages}
+                onLoadMoreMessages={handleLoadMoreMessages}
+                isLoadingMoreMessages={isLoadingMoreMessages}
               />
             </>
           ) : (

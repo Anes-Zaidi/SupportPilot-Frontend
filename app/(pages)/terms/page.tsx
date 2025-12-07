@@ -28,15 +28,14 @@ const termsSections = [
     id: 'service-description',
     title: 'Our Service',
     icon: FaRocket,
-    content: `${COMPANY_NAME} provides AI-powered customer service automation for ecommerce businesses:
+    content: `${COMPANY_NAME} provides customer service Copilots for businesses:
 
 ## What We Provide:
-- AI chatbot for customer inquiries
+- AI Copilot for customer service
+- Integration with your existing CRM, ERP, etc.
 - Multi-channel conversation management (WhatsApp, Facebook, Instagram, etc.)
-- Order tracking and management integration
 - Analytics and reporting dashboard
 - 24/7 service availability
-- Customer support from our team
 
 ## Service Levels:
 - 99.9% uptime guarantee (excludes scheduled maintenance)
@@ -84,7 +83,6 @@ const termsSections = [
 ## Free Trial:
 - 14-day free trial for new customers
 - No credit card required for trial signup
-- Full access to all features during trial
 - Cancel anytime during trial with no charges
 
 ## Refunds:
@@ -95,7 +93,6 @@ const termsSections = [
 
 ## Price Changes:
 - We'll give you 30 days notice before any price increases
-- Current subscribers keep their pricing for 12 months after any increase
 - You can cancel before price changes take effect`
   },
   {
@@ -119,7 +116,6 @@ const termsSections = [
 ## Data Security:
 - Bank-level encryption for all data
 - Regular security audits and updates
-- SOC 2 Type II compliance
 - GDPR and CCPA compliant data handling
 
 ## Data Retention:
@@ -253,7 +249,7 @@ const termsSections = [
 - You can update your communication preferences anytime
 
 ## How to Contact Us:
-**E-mail:** support@ecomcopilot.net,
+**E-mail:** support@supportpilot.biz,
 **WhatsApp:** +213550133725
 
 
@@ -318,7 +314,7 @@ export default function TermsPage() {
         <meta property="og:title" content="Terms of Service - {COMPANY_NAME}" />
         <meta property="og:description" content="Fair and transparent terms for our AI customer service platform. Cancel anytime with 30 days notice." />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://ecomcopilot.net/terms" />
+        <link rel="canonical" href="https://supportpilot.biz/terms" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -397,7 +393,7 @@ export default function TermsPage() {
                 no confusing legal language. Just fair terms that work for everyone.
               </p>
               <div className="text-slate-500 text-sm mt-4">
-                Last updated: September 2025
+                Last updated: December 2025
               </div>
             </div>
           </div>
@@ -498,7 +494,7 @@ export default function TermsPage() {
             description="Our team is here to help clarify anything. We respond to all inquiries within 24 hours."
             primaryButton={{
               text: "Ask Our Support Team",
-              href: "mailto:support@ecomcopilot.net",
+              href: "mailto:support@supportpilot.biz",
               icon: <FaEnvelope className="w-4 h-4" />,
               variant: "email"
             }}

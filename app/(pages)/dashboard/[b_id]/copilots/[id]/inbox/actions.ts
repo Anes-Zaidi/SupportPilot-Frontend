@@ -16,20 +16,38 @@ export interface ActionResult<T = any> {
   error?: string;
 }
 
+export interface PaginationParams {
+  page?: number;
+  pageSize?: number;
+}
+
+export interface PaginatedResult<T> {
+  items: T[];
+  total: number;
+  hasMore: boolean;
+}
+
 /**
  * Fetch all conversations for a specific copilot
  */
 export async function getConversations(
   copilotId: number,
-  workspaceId: number
-): Promise<ActionResult<ConversationWithDetails[]>> {
+  workspaceId: number,
+  pagination: PaginationParams = {}
+): Promise<ActionResult<PaginatedResult<ConversationWithDetails>>> {
+  const pageSize = pagination.pageSize ?? 20;
+  const page = pagination.page && pagination.page > 0 ? pagination.page : 1;
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+
   try {
-    const { data, error } = await PrivateSupabaseClient
+    const { data, error, count } = await PrivateSupabaseClient
       .from("conversations")
-      .select("*")
+      .select("*", { count: "exact" })
       .eq("copilot_id", copilotId)
       .eq("workspace_id", workspaceId)
-      .order("last_message_sent_at", { ascending: false });
+      .order("last_message_sent_at", { ascending: false })
+      .range(from, to);
 
     if (error) {
       console.error("Error fetching conversations:", error);
@@ -39,7 +57,7 @@ export async function getConversations(
       };
     }
 
-    // Get message counts for each conversation
+    // Get message counts for each conversation in the current page
     const conversationsWithCounts = await Promise.all(
       (data || []).map(async (conversation) => {
         const { count, error: countError } = await PrivateSupabaseClient
@@ -58,9 +76,16 @@ export async function getConversations(
       })
     );
 
+    const total = count ?? conversationsWithCounts.length;
+    const hasMore = count !== null && count !== undefined ? to + 1 < count : conversationsWithCounts.length === pageSize;
+
     return {
       success: true,
-      data: conversationsWithCounts,
+      data: {
+        items: conversationsWithCounts,
+        total,
+        hasMore,
+      },
     };
   } catch (error: any) {
     console.error("Error in getConversations:", error);
@@ -75,14 +100,21 @@ export async function getConversations(
  * Fetch all messages for a specific conversation
  */
 export async function getConversationMessages(
-  conversationId: number
-): Promise<ActionResult<Message[]>> {
+  conversationId: number,
+  pagination: PaginationParams = {}
+): Promise<ActionResult<PaginatedResult<Message>>> {
+  const pageSize = pagination.pageSize ?? 25;
+  const page = pagination.page && pagination.page > 0 ? pagination.page : 1;
+  const from = (page - 1) * pageSize;
+  const to = from + pageSize - 1;
+
   try {
-    const { data, error } = await PrivateSupabaseClient
+    const { data, error, count } = await PrivateSupabaseClient
       .from("messages")
-      .select("*")
+      .select("*", { count: "exact" })
       .eq("conversation_id", conversationId)
-      .order("sent_at", { ascending: true });
+      .order("sent_at", { ascending: false })
+      .range(from, to);
 
     if (error) {
       console.error("Error fetching messages:", error);
@@ -92,9 +124,20 @@ export async function getConversationMessages(
       };
     }
 
+    const orderedMessages = (data || [])
+      .map((message) => message as Message)
+      .sort((a, b) => new Date(a.sent_at).getTime() - new Date(b.sent_at).getTime());
+
+    const total = count ?? orderedMessages.length;
+    const hasMore = count !== null && count !== undefined ? to + 1 < count : orderedMessages.length === pageSize;
+
     return {
       success: true,
-      data: (data || []) as Message[],
+      data: {
+        items: orderedMessages,
+        total,
+        hasMore,
+      },
     };
   } catch (error: any) {
     console.error("Error in getConversationMessages:", error);

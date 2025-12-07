@@ -346,6 +346,7 @@ export async function updateCopilotConfigToDB(
       name: config.copilotName || null,
       language_preference: config.languagePreference || null,
       use_emojis: config.useEmojis || null,
+      use_markdown: config.useMarkdown ?? null,
     };
 
     logger.info("Attempting to update copilot config", {

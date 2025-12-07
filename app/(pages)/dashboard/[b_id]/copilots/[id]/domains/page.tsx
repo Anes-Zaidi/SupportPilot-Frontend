@@ -9,12 +9,14 @@ import {
 } from "lucide-react";
 import { BusinessLayout, Card } from "@/components/business";
 import routes from "@/app/lib/routes";
-import { getCurrentSupabaseUser } from "@/app/lib/session";
-import { User } from "@/app/lib/types/types";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PublicSupabaseClient } from "@/app/lib/supabase";
+import { fetchDomain } from "./actions";
+import { useUserStore } from "@/app/lib/states/UserState";
+import { getLogger } from "@/app/core/logger";
+
+const logger = getLogger("Domains page")
 
 export default function DomainsPage() {
   const { id } = useParams() as { id: string };
@@ -22,50 +24,52 @@ export default function DomainsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [domainInput, setDomainInput] = useState("");
-  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  useEffect(() => {
-    const fetchUser = async () => {
-      const user = await getCurrentSupabaseUser();
-      setUser(user);
-    };
-    fetchUser();
-  }, []);
+  const initializeAuth = useUserStore(state => state.initializeAuth)
 
-  // Fetch domain from Supabase
-  useEffect(() => {
-    if (!user) return;
-    fetchDomain();
-  }, [id, user]);
 
-  const fetchDomain = async () => {
+  const fetchDomainData = async () => {
     try {
       setIsLoading(true);
-      const { data, error } = await PublicSupabaseClient
-        .from('business_details')
-        .select('domain')
-        .eq('copilot_id', id)
-        .single();
-
-      if (error && error.code !== 'PGRST116') { // PGRST116 = no rows returned
-        console.error('Error fetching domain:', error);
-        setError('Failed to fetch domain');
+      const f_domain = await fetchDomain(parseInt(id))
+      if (f_domain) {
+        setDomain(f_domain);
+        setDomainInput(f_domain); // Populate the input field with fetched domain
+        setError(null);
       } else {
-        setDomain(data?.domain || '');
-        setDomainInput(data?.domain || '');
+        setDomain(null);
+        setDomainInput(""); // Clear input if no domain found
+        setError(null); // Don't show error if no domain exists yet
       }
     } catch (error) {
-      console.error('Error fetching domain:', error);
+      logger.error("Error fetching domain:", error);
       setError('Failed to fetch domain');
     } finally {
       setIsLoading(false);
     }
-  };
+  }
+  
+  useEffect(() => {
+    (async () => {
+      await initializeAuth()
+      const isAuthenticated  = useUserStore.getState().isAuthenticated
+
+      logger.info("is auth " , {isAuthenticated})
+      setIsAuthenticated(isAuthenticated);
+      
+      // Fetch domain data after authentication is confirmed
+      if (isAuthenticated) {
+        await fetchDomainData();
+      }
+    })();
+  }, []);
+
 
   const handleSaveDomain = async () => {
-    if (!domainInput.trim() || !user) return;
+    if (!domainInput.trim() || !isAuthenticated) return;
 
     // Basic domain validation
     const domainRegex = /^[a-zA-Z0-9][a-zA-Z0-9-]{0,61}[a-zA-Z0-9]?\.([a-zA-Z]{2,}|[a-zA-Z]{2,}\.[a-zA-Z]{2,})$/;
@@ -81,7 +85,7 @@ export default function DomainsPage() {
 
       const domainData = {
         domain: domainInput.trim(),
-        business_id: id
+        copilot_id: id
       };
 
       // Use single POST route for upsert
@@ -95,12 +99,13 @@ export default function DomainsPage() {
 
       const result = await response.json();
 
-      if (result.success) {
-        setSuccess(result.message || "Domain saved successfully!");
-        await fetchDomain(); // Refresh the domain data
-      } else {
+      if (!response.ok || !result.success) {
         setError(result.error || "Failed to save domain");
+        return;
       }
+
+      setSuccess(result.message || "Domain saved successfully!");
+      await fetchDomainData(); // Refresh the domain data (this will update domainInput)
     } catch (error) {
       setError("An error occurred while saving the domain");
       console.error('Error saving domain:', error);
@@ -110,13 +115,12 @@ export default function DomainsPage() {
   };
 
   // Show login prompt if no user
-  if (user === null) {
+  if (!isAuthenticated) {
     return (
       <BusinessLayout
         title="Domain"
         subtitle="Manage your business domain"
         breadcrumbs={[
-          { label: "My Business", href: routes.myBusinesses },
           { label: "Dashboard", href: routes.DashboardId(id) },
           { label: "Domain" }
         ]}
@@ -152,7 +156,6 @@ export default function DomainsPage() {
       title="Domain"
       subtitle="Manage your business domain"
       breadcrumbs={[
-        { label: "My Business", href: routes.myBusinesses },
         { label: "Dashboard", href: routes.DashboardId(id) },
         { label: "Domain" }
       ]}

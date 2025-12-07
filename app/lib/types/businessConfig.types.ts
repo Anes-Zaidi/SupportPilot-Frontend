@@ -27,6 +27,7 @@ export interface WorkHours {
     languagePreference?: string;
     prompt ?: string;
     useEmojis?: boolean;
+    useMarkdown?: boolean;
     isActive?: boolean;
   }
 

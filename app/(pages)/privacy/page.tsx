@@ -48,7 +48,7 @@ const privacySections = [
 - **Encryption**: All data is encrypted in transit and at rest using AES-256 encryption
 - **Access Controls**: Strict employee access controls with multi-factor authentication
 - **Regular Audits**: Quarterly security audits and penetration testing
-- **Secure Infrastructure**: SOC 2 Type II compliant hosting with AWS
+- **Secure Infrastructure**: GDPR compliant hosting with AWS
 - **Data Minimization**: We only collect and store data that's absolutely necessary`
   },
   {
@@ -120,14 +120,8 @@ Contact us anytime to exercise these rights.`
     title: 'Contact Us',
     icon: FaEnvelope,
     content: `Questions about privacy? We're here to help:
-
-**Privacy Officer**: privacy@acekya.ai  
-**General Support**: support@acekya.ai  
-
-## Mailing Address:
-${COMPANY_NAME} Privacy Team  
-[Your Address]  
-[City, State, ZIP]
+  
+**General Support**: support@supportpilot.biz  
 
 **Response time**: We respond to all privacy inquiries within 48 hours.`
   }
@@ -190,7 +184,7 @@ export default function PrivacyPage() {
         <meta property="og:title" content="Privacy Policy - {COMPANY_NAME}" />
         <meta property="og:description" content="Transparent privacy practices. We protect your data with bank-level security and never sell your information." />
         <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://ecomcopilot.net/privacy" />
+        <link rel="canonical" href="https://supportpilot.biz/privacy" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
 
@@ -269,7 +263,7 @@ export default function PrivacyPage() {
                 what we do with it, and what we'll never do.
               </p>
               <div className="text-slate-500 text-sm mt-4">
-                Last updated: December 2024
+                Last updated: December 2025
               </div>
             </div>
           </div>
@@ -293,8 +287,8 @@ export default function PrivacyPage() {
             </div>
             <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
               <FaShieldAlt className="w-6 h-6 text-cyan-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">SOC 2</div>
-              <div className="text-xs text-slate-400">Certified</div>
+              <div className="text-xs font-semibold text-white">Full security</div>
+              <div className="text-xs text-slate-400">Protection</div>
             </div>
           </div>          
 
@@ -370,7 +364,7 @@ export default function PrivacyPage() {
             description="Our privacy team is here to help. We respond to all privacy inquiries within 48 hours."
             primaryButton={{
               text: "Ask Our Support Team",
-              href: "mailto:support@ecomcopilot.net",
+              href: "mailto:support@supportpilot.biz",
               icon: <FaEnvelope className="w-4 h-4" />,
               variant: "email"
             }}
