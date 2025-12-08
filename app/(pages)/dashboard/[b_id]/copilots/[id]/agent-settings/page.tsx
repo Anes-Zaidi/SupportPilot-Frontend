@@ -357,7 +357,7 @@ export default function AgentConfigPage() {
                   title="Copilot Settings & Prompt"
                   isOpen={openSections.includes('personality')}
                   onToggle={() => toggleSection('personality')}
-                  icon={<User/>}
+                  icon={User}
                   className="bg-slate-800 text-white"
                   >
                   <div className="py-2 space-y-6">

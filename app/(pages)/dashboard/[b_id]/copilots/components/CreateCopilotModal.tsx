@@ -1,10 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useRouter, useParams } from "next/navigation";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Separator } from "@/components/ui/separator";
 import { Bot } from "lucide-react";
 import { getStyles } from "@/app/core/constants";
+import routes from "@/app/lib/routes";
 
 // Import components
 import StepProgress from "./StepProgress";
@@ -26,6 +28,10 @@ export default function CreateCopilotModal({
   onCreate,
   onConfigureCopilot,
 }: CreateCopilotModalProps) {
+  const router = useRouter();
+  const params = useParams();
+  const businessId = params?.b_id as string;
+  
   const [currentStep, setCurrentStep] = useState(1);
   const [createdCopilotId, setCreatedCopilotId] = useState<string | null>(null);
   const [creationState, setCreationState] = useState<CopilotCreationState>({
@@ -59,10 +65,15 @@ export default function CreateCopilotModal({
       const copilotId = await onCreate(formData);
       
       if (copilotId) {
-        // Creation successful - show success step
+        // Creation successful - redirect to agent-settings page
         setCreatedCopilotId(copilotId);
         setCreationState({ isCreating: false, isSuccess: true, isError: false });
-        setCurrentStep(3); // Move to success step (step 3 after the 2 main steps)
+        
+        // Close the modal and redirect to agent-settings
+        handleClose();
+        if (businessId && copilotId) {
+          router.push(routes.AgentSettings(businessId, copilotId));
+        }
       } else {
         // Creation returned null - show error
         setCreationState({ 

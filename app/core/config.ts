@@ -92,8 +92,8 @@ interface Config {
   MESSAGING_WEBHOOK_URL: string;
 
 
-  // Mobile Webhook URL for mobile apps
-   MOBILE_MESSAGING_WEBHOOK_URL: string; 
+  // API URL for messaging
+   MESSAGING_API_URL: string; 
 
   // EcomCopilot API Token
   COPILOT_ANON_KEY: string;
@@ -125,21 +125,21 @@ class ConfigManager {
 
     return {
       // Frontend Configuration
-      BASE_URL: process.env.NEXT_PUBLIC_FRONT_END_URL || "https://ecomcopilot.net",
+      BASE_URL: process.env.NEXT_PUBLIC_FRONT_END_URL!,
  
-      CLIENT_URL: process.env.NEXT_PUBLIC_FRONT_END_URL || "https://ecomcopilot.net", // for backward compatibility
+      CLIENT_URL: process.env.NEXT_PUBLIC_FRONT_END_URL!, // for backward compatibility
 
-      MOBILE_MESSAGING_WEBHOOK_URL : process.env.NEXT_PUBLIC_MOBILE_MESSAGING_WEBHOOK_URL || "https://acechat.up.railway.app/api/v1/mobile/",
+      MESSAGING_API_URL : process.env.NEXT_PUBLIC_MESSAGING_API_URL!,
 
 
       // API Configuration
       API_BASE_URL:
-        process.env.NEXT_PUBLIC_API_URL || "https://ecomcopilot.net",
+        process.env.NEXT_PUBLIC_API_URL || "https://supportpilot.cc",
       BACKEND_URL:
         process.env.NEXT_PUBLIC_BACKEND_URL || "https://acekya-ai.onrender.com",
 
       // Webhook URL
-      MESSAGING_WEBHOOK_URL: process.env.NEXT_PUBLIC_MESSAGING_WEBHOOK_URL || "https://acechat.up.railway.app/api/v1/webhook/message/",
+      MESSAGING_WEBHOOK_URL: process.env.NEXT_PUBLIC_MESSAGING_WEBHOOK_URL!,
 
       // Supabase Configuration
       SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || '',

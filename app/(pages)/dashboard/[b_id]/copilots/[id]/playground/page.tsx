@@ -104,7 +104,7 @@ export default function PlaygroundPage() {
 
     try {
         // Send to the same webhook endpoint as the chat widget
-        const response = await fetch(config.MOBILE_MESSAGING_WEBHOOK_URL, {
+        const response = await fetch(config.MESSAGING_API_URL, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -118,7 +118,6 @@ export default function PlaygroundPage() {
 
         if (response.ok) {
           const data = await response.json();
-          console.log('API Response:', data); // Debug log
           
           // Handle different response structures
           let responseText = 'Sorry, I couldn\'t process your message.';
@@ -218,7 +217,6 @@ export default function PlaygroundPage() {
       title="Copilot Playground"
       subtitle="Test and interact with your Copilot configuration"
       breadcrumbs={[
-        { label: "My Business", href: routes.myBusinesses },
         { label: "Dashboard", href: routes.DashboardId(id) },
         { label: "Playground" }
       ]}

@@ -12,13 +12,13 @@ const plans = [
         price: "Free",
         period: "",
         description:
-            "Perfect for exploring and learning the basics of our platform. Start your free trial today!",
+            "Perfect for exploring and learning how to build your own AI copilot. Start your free trial today!",
         features: [
             "API & Webwidget integration",
             "Facebook, Instagram & WhatsApp",
-            "2,000 messages/month",
-            "5MB Knowledge Base size",
-            "2 Copilots",
+            "500 messages/month",
+            "1MB Knowledge Base size",
+            "1 Copilots",
         ],
         buttonText: "Start Free Trial",
         buttonVariant: "default" as const,
