@@ -92,14 +92,7 @@ export default function CreateCopilotModal({
       });
     }
   };
-  
-  const handleConfigureKnowledgeBase = () => {
-    // Navigate to the copilot configuration page
-    if (createdCopilotId && onConfigureCopilot) {
-      onConfigureCopilot(createdCopilotId);
-    }
-    handleClose();
-  };
+
 
   const handleClose = () => {
     setCurrentStep(1);
@@ -139,7 +132,6 @@ export default function CreateCopilotModal({
         return (
           <SuccessStep 
             copilotName={formData.name}
-            onConfigureKnowledgeBase={handleConfigureKnowledgeBase}
             onClose={handleClose}
           />
         );

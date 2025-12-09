@@ -93,9 +93,7 @@ export default function CopilotsPage() {
       const response = await createCopilot(b_id, config);
       
       if (response.success && response.data?.copilotId) {
-        // Refresh the copilots list and user usage
-        await fetchCopilots();
-        await fetchUserUsage();
+        router.push(`/dashboard/${b_id}/copilots/${response.data.copilotId}/agent-settings`);
         // Return the created copilot ID
         return response.data.copilotId;
       }

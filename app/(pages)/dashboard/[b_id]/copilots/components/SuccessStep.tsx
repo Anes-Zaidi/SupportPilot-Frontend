@@ -4,11 +4,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface SuccessStepProps {
   copilotName: string;
-  onConfigureKnowledgeBase: () => void;
   onClose: () => void;
 }
 
-export default function SuccessStep({ copilotName, onConfigureKnowledgeBase, onClose }: SuccessStepProps) {
+export default function SuccessStep({ copilotName, onClose }: SuccessStepProps) {
   return (
     <div className="space-y-6">
       {/* Success Header */}
@@ -86,12 +85,12 @@ export default function SuccessStep({ copilotName, onConfigureKnowledgeBase, onC
             </div>
           </div>
         </CardContent>
-      </Card>
+      </Card> 
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row gap-3 pt-2">
         <Button
-          onClick={onConfigureKnowledgeBase}
+          onClick={onClose}
           className="flex-1 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white h-12 text-base font-medium shadow-lg shadow-blue-600/20"
         >
           <Settings className="w-5 h-5 mr-2" />
