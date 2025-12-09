@@ -12,6 +12,7 @@ import { getSession } from '@/app/lib/session';
 import axios from 'axios';
 import routes from '@/app/lib/routes';
 import { fetchApiKeys } from '../../../settings/api-keys/actions';
+import { getMessage } from './actions';
 
 interface Message {
   id: string;
@@ -104,47 +105,25 @@ export default function PlaygroundPage() {
 
     try {
         // Send to the same webhook endpoint as the chat widget
-        const response = await fetch(config.MESSAGING_API_URL, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'x-api-key':  tempToken || ''
-          },
-          body: JSON.stringify({
-            message: userMessage.content,
-            copilot_id: id,
-          })
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          
-          // Handle different response structures
-          let responseText = 'Sorry, I couldn\'t process your message.';
-
-
-          // Walah just for safety, sometimes i change stuff and forget it is related to other things
-          if (data?.data?.reply) {
-            responseText = data.data.reply;
-          } else if (data?.response) {
-            responseText = data.response;
-          } else if (data?.message) {
-            responseText = data.message;
-          } else if (typeof data === 'string') {
-            responseText = data;
-          }
-          
+        const response = await getMessage(tempToken || '', userMessage.content, id);
+        if (response) {
           const assistantMessage: Message = {
             id: (Date.now() + 1).toString(),
             type: 'assistant',
-            content: responseText,
+            content: response,
             timestamp: new Date()
           };
           setMessages(prev => [...prev, assistantMessage]);
         } else {
-          const errorData = await response.json().catch(() => ({}));
-          console.error('API Error:', response.status, errorData);
-          throw new Error(`API request failed: ${response.status}`);
+          const errorMessage = 'Failed to get response from the AI service. Please try again later.';
+          const assistantMessage: Message = {
+            id: (Date.now() + 1).toString(),
+            type: 'assistant',
+            content: errorMessage,
+            timestamp: new Date()
+          };
+          setMessages(prev => [...prev, assistantMessage]);
+          throw new Error(errorMessage);
         }
       } catch (error) {
         console.error('Playground API error:', error);
