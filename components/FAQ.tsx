@@ -173,11 +173,11 @@ export default function FAQ() {
               <ArrowRight size={18} />
             </a>
             <a
-              href={config.DISCORD_COMMUNITY_URL} target="_blank"
+              href="/request-demo" target="_blank"
               className="inline-flex items-center gap-2 px-8 py-3.5 text-slate-300 border border-slate-700 rounded-lg font-semibold hover:text-white hover:border-slate-500 hover:bg-slate-800/50 transition-all duration-200"
             >
               <MessageCircle size={18} />
-              {t("faq.cta.joinDiscord", "Join Dev Community")}
+              {t("demo.header.badge", "Book a demo")}
             </a>
           </div>
         </div>
