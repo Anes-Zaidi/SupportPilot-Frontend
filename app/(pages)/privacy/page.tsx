@@ -1,163 +1,131 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaLock, FaUserShield, FaDatabase, FaCookie, FaGlobe, FaEnvelope, FaRocket, FaChevronDown, FaChevronUp, FaShieldAlt, FaCheckCircle, FaClock, FaCreditCard } from 'react-icons/fa';
+import { 
+  Shield, 
+  Database, 
+  Lock, 
+  Globe, 
+  Cookie, 
+  Eye, 
+  FileText, 
+  Mail, 
+  ArrowRight,
+  CheckCircle2,
+  Server
+} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { COMPANY_NAME } from '@/app/core/constants';
 import AceKyaLogo from '@/components/AceKyaLogo';
 import BottomCTA from '@/components/BottomCTA';
 
+// --- DATA CONFIGURATION ---
 const privacySections = [
   {
     id: 'overview',
     title: 'Privacy Overview',
-    icon: FaShieldAlt,
-    content: `At ${COMPANY_NAME}, your privacy is our top priority. We believe in complete transparency about how we handle your data. This policy explains what information we collect, how we use it, and most importantly - what we DON'T do with your data.`
+    icon: Shield,
+    content: `At ${COMPANY_NAME}, transparency is our core operating principle. This document outlines our data handling protocols, encryption standards, and your rights as a user.`
   },
   {
     id: 'data-collection',
-    title: 'Information We Collect',
-    icon: FaDatabase,
-    content: `We only collect information that's essential for providing our AI customer service platform:
+    title: 'Data Collection Protocol',
+    icon: Database,
+    content: `We practice strict data minimization. We only collect essential telemetry and account data required for system operation:
 
-- **Account Information**: Your name, email address, and company details when you sign up
-- **Usage Data**: How you use our platform to improve our service (anonymized)  
-- **Customer Conversations**: Messages processed by our AI (encrypted and never read by humans)
-- **Technical Data**: IP address, browser type, and device information for security purposes`
+- **Identity Data**: Name, email, and authentication tokens.
+- **Telemetry**: Anonymized usage patterns to optimize system latency.
+- **Conversation Logs**: Encrypted message payloads processed by our AI (ephemeral storage).
+- **Device Fingerprints**: IP address and browser agents for security auditing.`
   },
   {
     id: 'data-usage',
-    title: 'How We Use Your Information',
-    icon: FaUserShield,
-    content: `Your data is used exclusively to provide and improve our service:
+    title: 'Usage Logic',
+    icon: Server,
+    content: `Data is processed strictly for the following execution paths:
 
-- **Service Delivery**: Processing customer conversations through our AI
-- **Account Management**: Managing your subscription and providing support
-- **Platform Improvement**: Analyzing usage patterns to enhance our AI (anonymized data only)
-- **Security**: Protecting your account and preventing fraud
-- **Communication**: Sending important updates about your account or our service`
+- **Core Functionality**: Routing messages through LLM endpoints.
+- **System Integrity**: Fraud detection and rate limiting.
+- **Optimization**: Training local models (only with explicit opt-in).
+- **Communication**: Critical system alerts and security notifications.`
   },
   {
     id: 'data-protection',
-    title: 'How We Protect Your Data',
-    icon: FaLock,
-    content: `We implement industry-leading security measures:
+    title: 'Security Architecture',
+    icon: Lock,
+    content: `Our infrastructure is built on a Zero-Trust architecture:
 
-- **Encryption**: All data is encrypted in transit and at rest using AES-256 encryption
-- **Access Controls**: Strict employee access controls with multi-factor authentication
-- **Regular Audits**: Quarterly security audits and penetration testing
-- **Secure Infrastructure**: GDPR compliant hosting with AWS
-- **Data Minimization**: We only collect and store data that's absolutely necessary`
+- **Encryption**: AES-256 for data at rest; TLS 1.3 for data in transit.
+- **Access Control**: Role-Based Access Control (RBAC) with mandatory MFA for all staff.
+- **Auditing**: Continuous automated security scanning and penetration testing.
+- **Isolation**: Customer data is logically isolated in multi-tenant databases.`
   },
   {
     id: 'data-sharing',
-    title: 'Data Sharing & Third Parties',
-    icon: FaGlobe,
-    content: `We have a simple policy on data sharing:
+    title: 'Third-Party Interconnects',
+    icon: Globe,
+    content: `**WE DO NOT SELL DATA.** Data is only transmitted to verified upstream providers required for service delivery:
 
-## WE DO NOT SELL YOUR DATA. PERIOD.
-
-We only share data in these limited circumstances:
-- **Service Providers**: Trusted partners who help us operate our platform (under strict agreements)
-- **Legal Requirements**: When required by law or to protect our legal rights
-- **Business Transfer**: In the unlikely event of a merger or acquisition (with your consent)
-
-We never share your customer conversations or personal information for marketing purposes.`
+- **LLM Providers**: OpenAI / Anthropic / Google (via enterprise agreements with zero-retention).
+- **Infrastructure**: AWS.
+- **Legal Compliance**: Only when compelled by a valid court order.`
   },
   {
     id: 'cookies',
-    title: 'Cookies & Tracking',
-    icon: FaCookie,
-    content: `We use cookies responsibly:
+    title: 'Cookie Policy',
+    icon: Cookie,
+    content: `We utilize local storage and secure cookies for session management:
 
-- **Essential Cookies**: Required for the platform to function (login sessions, security)
-- **Analytics Cookies**: Help us understand how you use our platform (anonymized)
-- **Preference Cookies**: Remember your settings and preferences
-
-You can control cookie settings in your browser. Disabling essential cookies may affect platform functionality.`
+- **Essential**: Session tokens and CSRF protection.
+- **Analytics**: Anonymized performance metrics (can be disabled).
+- **Preferences**: UI state and theme settings.`
   },
   {
     id: 'your-rights',
-    title: 'Your Privacy Rights',
-    icon: FaUserShield,
-    content: `You have complete control over your data:
+    title: 'User Sovereignty',
+    icon: Eye,
+    content: `You maintain full sovereignty over your data stack:
 
-- **Access**: Request a copy of all data we have about you
-- **Correction**: Update or correct any inaccurate information
-- **Deletion**: Request deletion of your data (subject to legal requirements)
-- **Portability**: Export your data in a machine-readable format
-- **Objection**: Object to certain types of data processing
-- **Restriction**: Request we limit how we process your data
-
-Contact us anytime to exercise these rights.`
-  },
-  {
-    id: 'data-retention',
-    title: 'Data Retention',
-    icon: FaDatabase,
-    content: `We keep your data only as long as necessary:
-
-- **Account Data**: Retained while your account is active, deleted within 30 days of account closure
-- **Conversation Data**: Processed in real-time, not stored permanently unless required for service delivery
-- **Usage Analytics**: Anonymized data may be retained for product improvement
-- **Legal Requirements**: Some data may be retained longer if required by law`
-  },
-  {
-    id: 'international',
-    title: 'International Data Transfers',
-    icon: FaGlobe,
-    content: `If you're outside the United States:
-
-- **Secure Transfers**: All international data transfers use approved safeguards
-- **Privacy Shield**: We comply with applicable international privacy frameworks
-- **Local Laws**: We respect local privacy laws including GDPR, CCPA, and others
-- **Data Localization**: Option to store data in your region (enterprise plans)`
+- **Right to Audit**: Request a dump of all data associated with your ID.
+- **Right to Erasure**: Request total deletion of account and logs ("Right to be forgotten").
+- **Right to Rectification**: Correct system records.
+- **Export**: Download data in standard JSON/CSV formats.`
   },
   {
     id: 'contact',
-    title: 'Contact Us',
-    icon: FaEnvelope,
-    content: `Questions about privacy? We're here to help:
+    title: 'Security Contact',
+    icon: Mail,
+    content: `For security disclosures or privacy concerns:
   
-**General Support**: support@supportpilot.biz  
-
-**Response time**: We respond to all privacy inquiries within 48 hours.`
+**Channel**: support@supportpilot.cc  
+**SLA**: Critical security tickets are addressed within 24 hours.`
   }
 ];
 
 export default function PrivacyPage() {
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['overview']));
   const [activeSection, setActiveSection] = useState('overview');
-
-  const toggleSection = (sectionId: string) => {
-    const newExpanded = new Set(expandedSections);
-    if (newExpanded.has(sectionId)) {
-      newExpanded.delete(sectionId);
-    } else {
-      newExpanded.add(sectionId);
-    }
-    setExpandedSections(newExpanded);
-  };
 
   const scrollToSection = (sectionId: string) => {
     setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Offset for sticky header
+      const y = element.getBoundingClientRect().top + window.pageYOffset - 100;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
-  // Scroll spy effect to update active section based on scroll position
-  React.useEffect(() => {
+  // Scroll Spy Logic
+  useEffect(() => {
     const handleScroll = () => {
       const sections = privacySections.map(section => ({
         id: section.id,
         element: document.getElementById(section.id),
       }));
 
-      const scrollPosition = window.scrollY + 200; // Offset for better UX
+      const scrollPosition = window.scrollY + 150; 
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
@@ -169,211 +137,171 @@ export default function PrivacyPage() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Call once to set initial state
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <>
       <Head>
-        <title>Privacy Policy - {COMPANY_NAME} | Your Data, Your Control</title>
-        <meta name="description" content="Learn how {COMPANY_NAME} protects your privacy. We don't sell your data, use bank-level encryption, and give you complete control over your information." />
-        <meta name="keywords" content="privacy policy, data protection, GDPR compliance, customer data security, AI privacy" />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Privacy Policy - {COMPANY_NAME}" />
-        <meta property="og:description" content="Transparent privacy practices. We protect your data with bank-level security and never sell your information." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://supportpilot.biz/privacy" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Privacy Policy - {COMPANY_NAME} | Security Architecture</title>
+        <meta name="description" content="Technical overview of our data protection standards and privacy protocols." />
       </Head>
 
-      <div className="min-h-screen flex">
-        {/* Left Panel - Fixed Navigation */}
-        <div className="hidden lg:flex lg:w-1/3 bg-slate-950 flex-col gap-8 p-8 fixed left-0 top-0 h-screen overflow-y-auto scrollbar-hide ">
-          {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <AceKyaLogo variant='dark'/>
-          </div>
+      <div className="min-h-screen bg-slate-950 font-sans text-slate-400 selection:bg-indigo-500/30">
+        
+        {/* GLOBAL BACKGROUNDS */}
+        <div className="fixed inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0" />
+        
+        <div className="flex flex-col lg:flex-row min-h-screen relative z-10">
+          
+          {/* --- LEFT SIDEBAR (Navigation) --- */}
+          <div className="hidden lg:flex lg:w-80 xl:w-96 fixed left-0 top-0 h-screen flex-col border-r border-slate-800 bg-slate-950/50 backdrop-blur-md">
+            
+            {/* Header */}
+            <div className="p-8 border-b border-slate-800">
+              <AceKyaLogo variant='dark'/>
+              <div className="mt-6">
+                <div className="text-xs font-mono text-indigo-400 mb-1">DOCUMENT_ID: PRIV-2025</div>
+                <h1 className="text-2xl font-bold text-white">Privacy Protocols</h1>
+              </div>
+            </div>
 
-          {/* Navigation */}
-          <div className="space-y-4">
-            <h2 className="text-white text-2xl font-bold mb-6">Privacy Policy</h2>
-            <nav className="space-y-2">
-              {privacySections.map((section) => (
-                <button
-                  key={section.id}
-                  onClick={() => scrollToSection(section.id)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
-                    activeSection === section.id
-                      ? 'bg-blue-600 text-white shadow-lg transform scale-105'
-                      : 'text-slate-400 hover:bg-slate-800 hover:text-white hover:transform hover:scale-102'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <section.icon className="w-4 h-4" />
+            {/* Navigation Links */}
+            <nav className="flex-1 overflow-y-auto p-6 space-y-1 custom-scrollbar">
+              {privacySections.map((section) => {
+                const Icon = section.icon;
+                const isActive = activeSection === section.id;
+                
+                return (
+                  <button
+                    key={section.id}
+                    onClick={() => scrollToSection(section.id)}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition-all duration-200 group
+                      ${isActive 
+                        ? 'bg-indigo-500/10 text-white border border-indigo-500/20' 
+                        : 'text-slate-500 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
+                      }
+                    `}
+                  >
+                    <Icon size={16} className={isActive ? 'text-indigo-400' : 'text-slate-600 group-hover:text-slate-400'} />
                     <span className="font-medium">{section.title}</span>
-                  </div>
-                </button>
-              ))}
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,1)]" />}
+                  </button>
+                );
+              })}
             </nav>
-          </div>
 
-          {/* Progress Indicator */}
-          <div className="mt-auto">
-            <div className="bg-slate-800 rounded-lg p-4">
-              <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                <span>Progress</span>
+            {/* Progress Bar */}
+            <div className="p-6 border-t border-slate-800 bg-slate-900/30">
+              <div className="flex justify-between text-[10px] uppercase tracking-wider text-slate-500 mb-2">
+                <span>Reading Progress</span>
                 <span>{Math.round(((privacySections.findIndex(s => s.id === activeSection) + 1) / privacySections.length) * 100)}%</span>
               </div>
-              <div className="w-full bg-slate-700 rounded-full h-2">
+              <div className="h-1 bg-slate-800 rounded-full overflow-hidden">
                 <div 
-                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                  style={{
-                    width: `${((privacySections.findIndex(s => s.id === activeSection) + 1) / privacySections.length) * 100}%`
-                  }}
-                ></div>
+                  className="h-full bg-indigo-500 transition-all duration-300 ease-out"
+                  style={{ width: `${((privacySections.findIndex(s => s.id === activeSection) + 1) / privacySections.length) * 100}%` }}
+                />
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Panel - Privacy Content */}
-        <div className="w-full lg:w-2/3 lg:ml-[33.333333%] bg-slate-900 flex flex-col gap-5 p-8 lg:p-12 overflow-y-auto">
-          {/* Header */}
-          <div className="mb-8">
-            <nav className="flex items-center space-x-2 text-sm text-slate-400 mb-6">
-              <Link href="/" className="hover:text-blue-400 transition-colors">
-                Home
-              </Link>
-              <span className="text-slate-600">/</span>
-              <span className="text-white font-medium">Privacy Policy</span>
-            </nav>
+          {/* --- RIGHT CONTENT --- */}
+          <div className="flex-1 lg:pl-80 xl:pl-96">
             
-            <div className="text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-full mb-6">
-                <FaShieldAlt className="w-4 h-4" />
-                PRIVACY POLICY
-              </div>
-              <h1 className="text-3xl font-bold text-white mb-4">
-                Your Privacy, <span className="text-blue-400">Our Promise</span>
-              </h1>
-              <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                We believe privacy should be simple and transparent. Here's exactly how we protect your data, 
-                what we do with it, and what we'll never do.
-              </p>
-              <div className="text-slate-500 text-sm mt-4">
-                Last updated: December 2025
-              </div>
+            {/* Mobile Header */}
+            <div className="lg:hidden p-6 border-b border-slate-800 bg-slate-950 flex items-center justify-between sticky top-0 z-50">
+               <AceKyaLogo variant='dark'/>
+               <div className="text-xs font-mono text-slate-500">PRIVACY_POLICY</div>
             </div>
-          </div>
 
-          {/* Trust Badges */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaLock className="w-6 h-6 text-green-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">Bank-Level</div>
-              <div className="text-xs text-slate-400">Encryption</div>
-            </div>
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaUserShield className="w-6 h-6 text-blue-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">GDPR</div>
-              <div className="text-xs text-slate-400">Compliant</div>
-            </div>
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaDatabase className="w-6 h-6 text-purple-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">No Data</div>
-              <div className="text-xs text-slate-400">Selling</div>
-            </div>
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaShieldAlt className="w-6 h-6 text-cyan-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">Full security</div>
-              <div className="text-xs text-slate-400">Protection</div>
-            </div>
-          </div>          
+            <div className="max-w-4xl mx-auto p-6 lg:p-16">
+              
+              {/* Intro Card */}
+              <div className="mb-16">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-medium mb-6 font-mono">
+                  <Shield size={12} />
+                  <span>STATUS: ENFORCED</span>
+                </div>
+                
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+                  Data Governance <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+                    & Security Standards
+                  </span>
+                </h2>
+                
+                <p className="text-lg text-slate-400 leading-relaxed mb-8">
+                  We believe privacy should be engineered into the core, not added as an afterthought. 
+                  Below is the technical specification of how we handle your digital assets.
+                </p>
 
-          {/* Privacy Sections */}
-          <div className="space-y-6">
-            {privacySections.map((section, index) => (
-              <div key={section.id} id={section.id} className="scroll-mt-24">
-                <div className={`bg-slate-800 rounded-2xl border overflow-hidden transition-all duration-300 ${
-                  activeSection === section.id 
-                    ? 'border-blue-500 shadow-lg shadow-blue-500/20' 
-                    : 'border-slate-700'
-                }`}>
-                  <button
-                    onClick={() => toggleSection(section.id)}
-                    className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-slate-700 transition-colors lg:cursor-default"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                        activeSection === section.id 
-                          ? 'bg-blue-500 shadow-lg' 
-                          : 'bg-blue-600'
-                      }`}>
-                        <section.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h2 className={`text-xl lg:text-2xl font-bold transition-colors duration-300 ${
-                          activeSection === section.id ? 'text-blue-400' : 'text-white'
-                        }`}>
-                          {section.title}
-                        </h2>
-                        <div className="text-xs text-slate-400 mt-1">
-                          Section {index + 1} of {privacySections.length}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="lg:hidden">
-                      {expandedSections.has(section.id) ? (
-                        <FaChevronUp className="w-5 h-5 text-slate-400" />
-                      ) : (
-                        <FaChevronDown className="w-5 h-5 text-slate-400" />
-                      )}
-                    </div>
-                  </button>
-                  
-                  <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
-                    <div className="pl-16 lg:pl-0">
-                      <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed">
-                        <ReactMarkdown 
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            h2: ({children}) => <h2 className="text-lg font-bold text-white mt-6 mb-3">{children}</h2>,
-                            h3: ({children}) => <h3 className="text-base font-semibold text-white mt-4 mb-2">{children}</h3>,
-                            p: ({children}) => <p className="mb-3 leading-relaxed text-slate-300">{children}</p>,
-                            ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1 text-slate-300">{children}</ul>,
-                            ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1 text-slate-300">{children}</ol>,
-                            li: ({children}) => <li className="ml-2">{children}</li>,
-                            strong: ({children}) => <strong className="font-semibold text-white">{children}</strong>,
-                          }}
-                        >
-                          {section.content}
-                        </ReactMarkdown>
-                      </div>
-                    </div>
-                  </div>
+                {/* Quick Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                   {[
+                     { label: "Encryption", value: "AES-256", icon: Lock },
+                     // { label: "Compliance", value: "GDPR/SOC2", icon: FileText },
+                     { label: "Data Sale", value: "Strictly Prohibited", icon: CheckCircle2 },
+                     { label: "Retention", value: "User Defined", icon: Database },
+                   ].map((stat, i) => (
+                     <div key={i} className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <stat.icon className="w-5 h-5 text-indigo-500 mb-2" />
+                        <div className="text-xs text-slate-500 uppercase tracking-wider">{stat.label}</div>
+                        <div className="text-sm font-bold text-white">{stat.value}</div>
+                     </div>
+                   ))}
                 </div>
               </div>
-            ))}
-          </div>
 
-          {/* Bottom CTA */}
-          <BottomCTA
-            title="Questions About Your Privacy?"
-            description="Our privacy team is here to help. We respond to all privacy inquiries within 48 hours."
-            primaryButton={{
-              text: "Ask Our Support Team",
-              href: "mailto:support@supportpilot.biz",
-              icon: <FaEnvelope className="w-4 h-4" />,
-              variant: "email"
-            }}
-            secondaryButton={{
-              text: "Get Started Now",
-              href: "/signup",
-              icon: <FaRocket className="w-4 h-4" />
-            }}
-          />
+              {/* Main Content Sections */}
+              <div className="space-y-12">
+                {privacySections.map((section) => (
+                  <div 
+                    key={section.id} 
+                    id={section.id} 
+                    className={`scroll-mt-32 transition-opacity duration-500 ${activeSection === section.id ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
+                  >
+                    <div className="flex items-start gap-4 mb-4">
+                       <div className="p-2 bg-slate-900 rounded-lg border border-slate-800 text-indigo-400">
+                          <section.icon size={24} />
+                       </div>
+                       <h3 className="text-2xl font-bold text-white mt-1">
+                         {section.title}
+                       </h3>
+                    </div>
+                    
+                    <div className="pl-14 prose prose-invert prose-p:text-slate-400 prose-headings:text-white prose-li:text-slate-400 prose-strong:text-white max-w-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {section.content}
+                      </ReactMarkdown>
+                    </div>
+                    
+                    <div className="ml-14 mt-8 h-px bg-slate-800 w-full" />
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom CTA */}
+              <div className="mt-20">
+                <BottomCTA
+                  title="Compliance Question?"
+                  description="Our Data Protection Officer (DPO) is available for specific inquiries regarding your organization's compliance needs."
+                  primaryButton={{
+                    text: "Contact Privacy Team",
+                    href: "mailto:support@supportpilot.cc",
+                    icon: <Mail className="w-4 h-4" />,
+                    variant: "email" 
+                  }}
+                  secondaryButton={{
+                    text: "Return to Console",
+                    href: "/signup",
+                    icon: <ArrowRight className="w-4 h-4" />
+                  }}
+                />
+              </div>
+
+            </div>
+          </div>
         </div>
       </div>
     </>

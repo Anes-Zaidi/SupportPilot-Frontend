@@ -2,7 +2,7 @@
 
 import { TabsContent } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, CheckCircle, AlertCircle, Info, Globe, Code, Copy, MessageCircle, ServerCog, Rocket, Lock } from "lucide-react";
+import { ArrowRight, CheckCircle, AlertCircle, Info, MessageCircle , Globe, Code, Code2 , Check , Copy , AlertTriangle, CheckCircle2, ServerCog, Rocket, Lock, Terminal, FileJson, Layers } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -45,113 +45,130 @@ export function WebWidgetSection({
   copyToClipboard,
 }: WebWidgetSectionProps) {
   return (
-        <TabsContent value="webwidget" className="space-y-6 mt-8">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold mb-2 text-white">Web Widget</h2>
-            <p className="text-slate-400">Embed a chat widget directly on your website</p>
+    <TabsContent value="webwidget" className="space-y-6 mt-8">
+
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center p-3 mb-4 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+          <Globe size={28} />
+        </div>
+        <h2 className="text-2xl font-bold text-white mb-2">Web SDK Deployment</h2>
+        <p className="text-slate-400 max-w-lg mx-auto">
+          Inject our autonomous chat interface directly into your frontend.
+        </p>
+      </div>
+
+
+      <Card className="max-w-4xl mx-auto bg-slate-900 border-slate-800 shadow-xl">
+        <CardHeader className="border-b border-slate-800 pb-4">
+          <div className="flex items-start justify-between">
+            <div className="flex items-center gap-4">
+              <div className="p-3 rounded-xl bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <Globe size={24} />
+              </div>
+              <div>
+                <CardTitle className="text-lg text-white font-medium">{webWidget.name}</CardTitle>
+                <p className="text-slate-400 text-sm mt-0.5">{webWidget.description}</p>
+              </div>
+            </div>
+            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 px-3 py-1 font-mono">
+              ACTIVE v1.0
+            </Badge>
           </div>
-          <Card className="max-w-4xl mx-auto bg-slate-800 border-slate-700">
-            <CardHeader>
-              <div className="flex items-start justify-between">
-                <div className="flex items-center gap-3">
-                  <div 
-                    className="p-3 rounded-lg"
-                    style={{ backgroundColor: `${webWidget.color}15`, color: webWidget.color }}
-                  >
-                    {webWidget.icon}
-                  </div>
-                  <div>
-                    <CardTitle className="text-xl text-white">{webWidget.name}</CardTitle>
-                    <p className="text-slate-400 mt-1">{webWidget.description}</p>
-                  </div>
-                </div>
-                <Badge className="bg-green-600 text-white border-green-500">
-                  <CheckCircle className="w-3 h-3 mr-1" />
-                  Available
-                </Badge>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h4 className="text-sm font-medium text-white mb-2">Key Features</h4>
-                  <ul className="text-sm text-slate-400 space-y-1">
-                    {webWidget.features.map((feature, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <CheckCircle className="w-3 h-3 text-green-500" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                
-                <div>
-                  <h4 className="text-sm font-medium text-white mb-2">Requirements</h4>
-                  <ul className="text-sm text-slate-400 space-y-1">
-                    {webWidget.requirements.map((requirement, index) => (
-                      <li key={index} className="flex items-center gap-2">
-                        <AlertCircle className="w-3 h-3 text-orange-500" />
-                        {requirement}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              {/* Domain Setup Notice */}
-              <Alert className="bg-red-900/20 border-red-600">
-                <AlertCircle className="w-4 h-4 text-orange-500" />
-                <AlertDescription className="text-blue-200">
-              <strong className="text-red-600/90">Important:</strong> Before using the chat widget, you must set up your domain in the <a href={routes.Domains(b_id, id)} className="underline"><strong>Domain section.</strong></a> The chat widget needs to know which domain it's being used on to function properly. Make sure to add your website's domain (e.g., "example.com") before embedding the widget code.
-                </AlertDescription>
-              </Alert>
-              <div className="border-t border-slate-700 pt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <h4 className="text-sm font-medium text-white">Integration Code</h4>
-                  <div className="flex gap-2">
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={() => setShowWidgetCode(!showWidgetCode)}
-                      className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
-                    >
-                      <Code className="w-4 h-4 mr-2" />
-                      {showWidgetCode ? 'Hide Code' : 'Show Code'}
-                    </Button>
-                    {showWidgetCode && (
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={copyToClipboard}
-                        className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
-                      >
-                        <Copy className="w-4 h-4 mr-2" />
-                        {copied ? 'Copied!' : 'Copy'}
-                      </Button>
-                    )}
-                  </div>
-                </div>
-                
+        </CardHeader>
+
+        <CardContent className="pt-6 space-y-8">
+          
+          {/* Features & Requirements Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-3">
+              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Capabilities</h4>
+              <ul className="space-y-2">
+                {webWidget.features.map((feature, index) => (
+                  <li key={index} className="flex items-center gap-2 text-sm text-slate-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="space-y-3">
+              <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Prerequisites</h4>
+              <ul className="space-y-2">
+                {webWidget.requirements.map((requirement, index) => (
+                  <li key={index} className="flex items-center gap-2 text-sm text-slate-300">
+                    <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
+                    {requirement}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* Configuration Warning */}
+          <Alert className="bg-amber-950/20 border-amber-900/50 text-amber-200">
+            <Info className="w-4 h-4 text-amber-500" />
+            <AlertDescription className="text-xs ml-2">
+              <strong className="text-amber-400 block mb-1">Configuration Required</strong>
+              The widget will only render on authorized domains. Configure your allow-list in the{" "}
+              <a href={routes.Domains(b_id, id)} className="text-amber-400 underline hover:text-amber-300">
+                Domains Settings
+              </a>{" "}
+              before deployment.
+            </AlertDescription>
+          </Alert>
+
+          {/* Installation Code Block */}
+          <div className="border-t border-slate-800 pt-6">
+            <div className="flex items-center justify-between mb-4">
+              <h4 className="text-sm font-semibold text-white">Installation Snippet</h4>
+              <div className="flex gap-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => setShowWidgetCode(!showWidgetCode)}
+                  className="bg-slate-950 border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800"
+                >
+                  <Code2 className="w-4 h-4 mr-2" />
+                  {showWidgetCode ? 'Collapse' : 'Expand'}
+                </Button>
                 {showWidgetCode && (
-                  <div className="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-sm overflow-x-auto border border-slate-700">
-                    <pre>{widgetCode}</pre>
-                  </div>
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    onClick={copyToClipboard}
+                    className="bg-slate-950 border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800"
+                  >
+                    {copied ? <Check className="w-4 h-4 mr-2 text-emerald-500" /> : <Copy className="w-4 h-4 mr-2" />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </Button>
                 )}
+              </div>
+            </div>
+            
+            {showWidgetCode && (
+              <div className="relative group">
+                <div className="bg-slate-950 rounded-lg border border-slate-800 p-4 font-mono text-xs overflow-x-auto text-blue-300">
+                  <pre>{widgetCode}</pre>
+                </div>
                 
-                <div className="mt-4 p-4 bg-slate-700 rounded-lg border border-slate-600">
-                  <h5 className="text-sm font-medium text-white mb-2">How to install:</h5>
-                  <ol className="text-sm text-slate-300 space-y-1 list-decimal list-inside">
-                    <li>Set up your domain in the <a href={routes.Domains(b_id, id)} className="text-blue-400 hover:text-blue-300 underline">Domain section</a> (e.g., "example.com")</li>
-                    <li>Copy the integration code above</li>
-                    <li>Replace <code className="bg-slate-800 px-1 rounded">YOUR_API_TOKEN_HERE</code> with your actual API token</li>
-                    <li>Paste the code before the closing <code className="bg-slate-800 px-1 rounded">&lt;/head&gt;</code> tag on your website</li>
-                    <li>The chat widget will appear automatically on your site</li>
-                    <li>Customize colors, messages, and behavior by modifying the configuration object</li>
+                {/* Installation Steps */}
+                <div className="mt-6 p-5 bg-slate-900/50 rounded-lg border border-slate-800">
+                  <h5 className="text-xs font-semibold text-white uppercase tracking-wider mb-3">Deployment Steps</h5>
+                  <ol className="space-y-3 text-sm text-slate-400 list-decimal list-inside">
+                    <li>Add your domain to the allow-list.</li>
+                    <li>Copy the snippet above.</li>
+                    <li>Replace <code className="bg-slate-800 px-1.5 py-0.5 rounded text-white text-xs">YOUR_API_TOKEN</code> with your public key.</li>
+                    <li>Paste immediately before the closing <code className="bg-slate-800 px-1.5 py-0.5 rounded text-white text-xs">&lt;/head&gt;</code> tag.</li>
                   </ol>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </TabsContent>
   );
 }
 
@@ -218,120 +235,111 @@ export function SocialMediaSection({ socialPlatforms, id }: SocialMediaSectionPr
   };
 
   return (
-    <TabsContent value="social" className="space-y-6 mt-8">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold mb-2 text-white">Social Media Platforms</h2>
-        <p className="text-slate-400">Connect your social media accounts for customer support</p>
+    <TabsContent value="social" className="space-y-8 mt-8">
+
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center p-3 mb-4 rounded-xl bg-green-500/10 text-green-400 border border-green-500/20">
+           <MessageCircle size={28} />
+        </div>
+        <h2 className="text-2xl font-bold text-white mb-2">Social Connectors</h2>
+        <p className="text-slate-400 max-w-lg mx-auto">
+          Bridge your AI agent to external communication channels.
+        </p>
       </div>
 
-      {/* Beta Access Notice */}
+      {/* Beta Access Gate */}
       {!isLoading && betaAccessGranted === false && (
-        <Alert className="bg-yellow-900/20 border-yellow-600">
-          <Lock className="w-4 h-4 text-yellow-500" />
-          <AlertDescription className="text-yellow-200">
-            <div className="space-y-3">
+        <Alert className="bg-amber-950/30 border-amber-500/30 text-amber-200 mb-8">
+          <Lock className="w-4 h-4 text-amber-500" />
+          <AlertDescription className="ml-2">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 justify-between">
               <div>
-                <strong className="text-yellow-400">Beta Access Required:</strong> Social media integrations (Facebook, Instagram, WhatsApp) are currently in beta. You need beta access to use these features.
+                <strong className="text-amber-400 block mb-1">Restricted Access</strong>
+                Social integrations are currently in closed beta. Request access to unlock these channels.
               </div>
               {!requestedBetaAccess ? (
                 <Button
                   onClick={handleRequestBetaAccess}
                   disabled={isRequesting}
-                  className="bg-blue-600 hover:bg-blue-700 text-white"
                   size="sm"
+                  className="bg-amber-600 hover:bg-amber-500 text-white border border-amber-400/20 whitespace-nowrap"
                 >
-                  <Rocket className="w-4 h-4 mr-2" />
-                  {isRequesting ? 'Requesting...' : 'Request Beta Access'}
+                  {isRequesting ? 'Processing...' : 'Request Access'}
                 </Button>
               ) : (
-                <div className="text-sm text-yellow-300">
-                  ✓ Your beta access request has been submitted. We'll review your request and notify you once access is granted.
-                </div>
+                <span className="text-xs bg-amber-500/10 text-amber-400 px-3 py-1 rounded-full border border-amber-500/20 whitespace-nowrap">
+                  Request Pending
+                </span>
               )}
             </div>
           </AlertDescription>
         </Alert>
       )}
 
-      {/* Loading state for integrations */}
-      {isLoading && (
-        <div className="text-center py-8">
-          <div className="text-slate-400">Loading integrations...</div>
+      {isLoading ? (
+        <div className="flex justify-center py-12">
+           <div className="w-8 h-8 border-2 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin" />
         </div>
-      )}
-
-      {/* Integration Cards */}
-      {!isLoading && (
+      ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {socialPlatforms.map((platform) => (
-            <Card key={platform.id} className="transition-all duration-200 hover:shadow-lg bg-slate-800 border-slate-700">
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">
+            <Card key={platform.id} className="group bg-slate-900 border-slate-800 hover:border-indigo-500/50 transition-all duration-300">
+              <CardHeader className="pb-4">
+                <div className="flex justify-between items-start">
+                  <div className="flex items-center gap-4">
                     <div 
-                      className="p-3 rounded-lg"
+                      className="p-3 rounded-xl transition-all group-hover:scale-110"
                       style={{ backgroundColor: `${platform.color}15`, color: platform.color }}
                     >
                       {platform.icon}
                     </div>
                     <div>
-                      <CardTitle className="text-lg text-white">{platform.name}</CardTitle>
-                      <p className="text-sm text-slate-400 mt-1">{platform.description}</p>
+                      <CardTitle className="text-lg text-white font-medium">{platform.name}</CardTitle>
+                      <p className="text-slate-500 text-xs mt-1 font-mono">EST. SETUP: {platform.setupTime}</p>
                     </div>
                   </div>
-                  <Badge className={platform.status === 'available' || platform.status === 'available for testers only' ? "bg-green-600 text-white border-green-500" : "bg-blue-600 text-white border-blue-500"}>
-                    <CheckCircle className="w-3 h-3 mr-1" />
-                    {platform.status}
+                  <Badge 
+                    className={`${
+                      platform.status.includes('available') 
+                        ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" 
+                        : "bg-slate-800 text-slate-400 border-slate-700"
+                    } font-mono text-[10px] uppercase`}
+                  >
+                    {platform.status === 'available' ? 'Ready' : 'Beta'}
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="pt-0">
-                <div className="space-y-4">
+              
+              <CardContent>
+                <p className="text-slate-400 text-sm mb-6 min-h-[40px]">{platform.description}</p>
+                
+                <div className="space-y-4 mb-6">
                   <div>
-                    <h4 className="text-sm font-medium text-white mb-2">Key Features</h4>
-                    <ul className="text-xs text-slate-400 space-y-1">
-                      {platform.features.map((feature, index) => (
-                        <li key={index} className="flex items-center gap-2">
-                          <CheckCircle className="w-3 h-3 text-green-500" />
+                    <h4 className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Features</h4>
+                    <ul className="space-y-1">
+                      {platform.features.slice(0, 2).map((feature, i) => (
+                        <li key={i} className="flex items-center gap-2 text-xs text-slate-300">
+                          <CheckCircle2 className="w-3 h-3 text-indigo-500" />
                           {feature}
                         </li>
                       ))}
                     </ul>
                   </div>
-                  
-                  <div>
-                    <h4 className="text-sm font-medium text-white mb-2">Requirements</h4>
-                    <ul className="text-xs text-slate-400 space-y-1">
-                      {platform.requirements.map((requirement, index) => (
-                        <li key={index} className="flex items-center gap-2">
-                          <AlertCircle className="w-3 h-3 text-orange-500" />
-                          {requirement}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="flex items-center justify-between text-sm">
-                    <span className="text-slate-400">Setup time: {platform.setupTime}</span>
-                    <Button 
-                      size="sm" 
-                      disabled={platform.status === 'coming soon' || (betaAccessGranted === false)}
-                      className="bg-blue-600 hover:bg-blue-700 text-white disabled:bg-slate-600 disabled:text-slate-400 disabled:cursor-not-allowed"
-                      onClick={() => {
-                        if (platform.id === 'facebook') {
-                          window.location.href = `${process.env.NEXT_PUBLIC_AI_API_URL}api/v1/auth/facebook/login?business_id=${id}&type=facebook`;
-                        } else if (platform.id === 'instagram') {
-                          window.location.href = `${process.env.NEXT_PUBLIC_AI_API_URL}api/v1/auth/facebook/login?business_id=${id}&type=instagram`;
-                        } else if (platform.id === 'whatsapp') {
-                          window.location.href = `${process.env.NEXT_PUBLIC_AI_API_URL}api/v1/auth/facebook/login?business_id=${id}&type=whatsapp`;
-                        }
-                      }}
-                    >
-                      Get Started
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </div>
                 </div>
+
+                <Button 
+                  className="w-full bg-slate-950 text-white border border-slate-700 hover:bg-indigo-600 hover:border-indigo-500 transition-all group-hover:shadow-lg group-hover:shadow-indigo-500/10"
+                  disabled={platform.status === 'coming soon' || betaAccessGranted === false}
+                  onClick={() => {
+                    const baseUrl = process.env.NEXT_PUBLIC_AI_API_URL;
+                    const authUrl = `${baseUrl}api/v1/auth/facebook/login?business_id=${id}&type=${platform.id}`;
+                    window.location.href = authUrl;
+                  }}
+                >
+                  Connect {platform.name}
+                  <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
               </CardContent>
             </Card>
           ))}
@@ -343,64 +351,6 @@ export function SocialMediaSection({ socialPlatforms, id }: SocialMediaSectionPr
         onClose={() => setShowSuccessModal(false)}
         type="beta-access"
       />
-
-      {/* Setup Instructions for Social Media */}
-      <Card className="bg-slate-800 border-slate-700">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-white">
-            <Info className="w-5 h-5 text-blue-400" />
-            Setup Instructions
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-semibold text-white mb-2 flex items-center gap-2">
-                <FaFacebook className="w-4 h-4 text-blue-400" />
-                Facebook
-              </h4>
-              <ol className="text-sm text-slate-400 space-y-2 list-decimal list-inside">
-                <li>Click "Get Started" on Facebook integration</li>
-                <li>Login with your Facebook account</li>
-                <li>Grant permissions for pages</li>
-                <li>Select which pages to connect</li>
-              </ol>
-            </div>
-          </div>
-        </CardContent>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-semibold text-white mb-2 flex items-center gap-2">
-                <FaInstagram className="w-4 h-4 text-red-400" />
-                Instagram
-              </h4>
-              <ol className="text-sm text-slate-400 space-y-2 list-decimal list-inside">
-                <li>Click "Get Started" on Instagram integration</li>
-                <li>Login with your Instagram account</li>
-                <li>Grant permissions for accounts</li>
-                <li>Select which accounts to connect</li>
-              </ol>
-            </div>
-          </div>
-        </CardContent>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="font-semibold text-white mb-2 flex items-center gap-2">
-                <FaWhatsapp className="w-4 h-4 text-green-400" />
-                WhatsApp
-              </h4>
-              <ol className="text-sm text-slate-400 space-y-2 list-decimal list-inside">
-                <li>Click "Get Started" on WhatsApp integration</li>
-                <li>Login with your Facebook page that is connected to your WhatsApp business account</li>
-                <li>Grant permissions for accounts</li>
-                <li>Select which accounts to connect</li>
-              </ol>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
     </TabsContent>
   );
 }
@@ -413,21 +363,25 @@ interface ApiSectionProps {
 
 export function ApiSection({ b_id, id, apiBaseUrl }: ApiSectionProps) {
   const [showCode, setShowCode] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [copiedExample, setCopiedExample] = useState(false);
+  const [copiedCurl, setCopiedCurl] = useState(false);
+  const [copiedJs, setCopiedJs] = useState(false);
+  const [copiedPy, setCopiedPy] = useState(false);
 
   const apiEndpoint = `${apiBaseUrl}api/v1/generate-message/`;
   
+  // --- Code Snippets (Restored Full Detail) ---
   const curlExample = `curl -X POST "${apiEndpoint}" \\
   -H "Content-Type: application/json" \\
   -H "x-api-key: YOUR_API_TOKEN_HERE" \\
   -d '{
     "message": "What products do you have?",
     "copilot_id": "${id}",
-    "sender_id" : "2828737278287"
+    "sender_id": "user_12345",
+    "sender_name": "John Doe",
+    "sender_profile_picture": "https://example.com/avatar.jpg"
   }'`;
 
-  const javascriptExample = `// Using fetch API
+  const javascriptExample = `// Using Fetch API
 const response = await fetch("${apiEndpoint}", {
   method: "POST",
   headers: {
@@ -437,7 +391,9 @@ const response = await fetch("${apiEndpoint}", {
   body: JSON.stringify({
     message: "What products do you have?",
     copilot_id: "${id}",
-    sender_id : "2828737278287"
+    sender_id: "user_12345",
+    sender_name: "John Doe", // Optional
+    sender_profile_picture: "https://example.com/avatar.jpg" // Optional
   })
 });
 
@@ -458,8 +414,10 @@ headers = {
 }
 payload = {
     "message": "What products do you have?",
-    "copilot_id": "${id}"
-    "sender_id" : "2828737278287"
+    "copilot_id": "${id}",
+    "sender_id": "user_12345",
+    "sender_name": "John Doe", # Optional
+    "sender_profile_picture": "https://example.com/avatar.jpg" # Optional
 }
 
 response = requests.post(url, json=payload, headers=headers)
@@ -469,6 +427,21 @@ if data.get("success"):
     print("Reply:", data["data"]["reply"])
 else:
     print("Error:", data.get("error"))`;
+
+  const successResponse = JSON.stringify({
+    success: true,
+    data: {
+      reply: "We offer a wide range of premium products...",
+      conversation_id: "conv_998877",
+      usage: { prompt_tokens: 45, completion_tokens: 120 }
+    }
+  }, null, 2);
+
+  const errorResponse = JSON.stringify({
+    success: false,
+    error: "Invalid API Key provided",
+    code: "auth_failed"
+  }, null, 2);
 
   const copyToClipboard = async (text: string, setCopiedState: (value: boolean) => void) => {
     try {
@@ -481,219 +454,209 @@ else:
   };
 
   return (
-    <TabsContent value="api" className="space-y-6 mt-8">
-      <div className="text-center">
-        <h2 className="text-2xl font-bold mb-2 text-white">API Integration</h2>
-        <p className="text-slate-400">Integrate with our messaging API to send and receive messages programmatically</p>
+    <TabsContent value="api" className="space-y-8 mt-8">
+      
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="inline-flex items-center justify-center p-3 mb-4 rounded-xl bg-purple-500/10 text-purple-400 border border-purple-500/20">
+           <ServerCog size={28} />
+        </div>
+        <h2 className="text-2xl font-bold text-white mb-2">Messaging API</h2>
+        <p className="text-slate-400 max-w-lg mx-auto">
+          Full programmatic access to your Copilot's reasoning engine. Integrate chat capabilities into mobile apps, custom web portals, or backend workflows.
+        </p>
       </div>
 
-      <Card className="max-w-4xl mx-auto bg-slate-800 border-slate-700">
-        <CardHeader>
-          <div className="flex items-start justify-between">
+      <Card className="max-w-5xl mx-auto bg-slate-900 border-slate-800 shadow-xl">
+        <CardHeader className="border-b border-slate-800 pb-4">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div 
-                className="p-3 rounded-lg"
-                style={{ backgroundColor: '#8B5CF615', color: '#8B5CF6' }}
-              >
-                <ServerCog className="w-6 h-6" />
-              </div>
-              <div>
-                <CardTitle className="text-xl text-white">Messaging API</CardTitle>
-                <p className="text-slate-400 mt-1">Send messages and receive AI-powered responses via REST API</p>
-              </div>
+              <Terminal className="text-slate-500" size={20} />
+              <CardTitle className="text-lg text-white font-mono">REST Interface</CardTitle>
             </div>
-            <Badge className="bg-green-600 text-white border-green-500">
-              <CheckCircle className="w-3 h-3 mr-1" />
-              Available
-            </Badge>
+            <div className="flex gap-2">
+               <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 px-2 font-mono">POST</Badge>
+               <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 px-2 font-mono">JSON</Badge>
+            </div>
           </div>
         </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h4 className="text-sm font-medium text-white mb-2">Key Features</h4>
-              <ul className="text-sm text-slate-400 space-y-1">
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3 text-green-500" />
-                  RESTful API endpoint
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3 text-green-500" />
-                  Easy Integration with any website or mobile app
-                </li>
-                <li className="flex items-center gap-2">
-                  <CheckCircle className="w-3 h-3 text-green-500" />
-                  Real-time AI responses
-                </li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-sm font-medium text-white mb-2">Requirements</h4>
-              <ul className="text-sm text-slate-400 space-y-1">
-                <li className="flex items-center gap-2">
-                  <AlertCircle className="w-3 h-3 text-orange-500" />
-                  Valid API token (private key)
-                </li>
-                <li className="flex items-center gap-2">
-                  <AlertCircle className="w-3 h-3 text-orange-500" />
-                  Active Copilot 
-                </li>
-              </ul>
-            </div>
+        
+        <CardContent className="pt-6 space-y-8">
+          
+          {/* Endpoint */}
+          <div className="space-y-2">
+             <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider ml-1">Target Endpoint</h4>
+             <div className="flex items-center gap-4 p-4 bg-slate-950 rounded-lg border border-slate-800 font-mono text-sm shadow-inner">
+                <span className="text-purple-400 font-bold">POST</span>
+                <span className="text-slate-300 break-all">{apiEndpoint}</span>
+             </div>
           </div>
 
-          {/* API Endpoint Info */}
-          <Alert className="bg-blue-900/20 border-blue-600">
-            <Info className="w-4 h-4 text-blue-400" />
-            <AlertDescription className="text-blue-200">
-              <strong className="text-blue-400">API Endpoint:</strong> <code className="bg-slate-900 px-2 py-1 rounded text-sm">{apiEndpoint}</code>
-            </AlertDescription>
-          </Alert>
-
-          {/* Request Format */}
-          <div className="border-t border-slate-700 pt-6">
-            <div className="flex items-center justify-between mb-4">
-              <h4 className="text-sm font-medium text-white">Request Format</h4>
-            </div>
-            
-            <div className="space-y-4">
-              <div>
-                <h5 className="text-xs font-medium text-slate-300 mb-2">Headers:</h5>
-                <div className="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                  <pre>{`Content-Type: application/json
-x-api-key: YOUR_API_TOKEN_HERE`}</pre>
+          {/* Request Specification */}
+          <div className="grid md:grid-cols-2 gap-8">
+             
+             {/* Headers */}
+             <div className="space-y-3">
+                <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                   <Layers size={14} /> Request Headers
+                </h4>
+                <div className="bg-slate-950 rounded-lg border border-slate-800 p-4 font-mono text-xs space-y-2">
+                   <div className="flex justify-between">
+                      <span className="text-blue-400">Content-Type</span>
+                      <span className="text-slate-400">application/json</span>
+                   </div>
+                   <div className="flex justify-between">
+                      <span className="text-amber-400">x-api-key</span>
+                      <span className="text-slate-400">YOUR_PRIVATE_KEY</span>
+                   </div>
                 </div>
-              </div>
+             </div>
 
-              <div>
-                <h5 className="text-xs font-medium text-slate-300 mb-2">Request Body:</h5>
-                <div className="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                  <pre>{JSON.stringify({
-                    message: "What products do you have?",
-                    copilot_id: "ID of your copilot",
-                    sender_id : "ID of the sender",
-                    sender_name : "Name of the sender (Optional)",
-                    sender_profile_picture : "Profile Picture of the sender (Optional)"
-                  }, null, 2)}</pre>
+             {/* Body Params */}
+             <div className="space-y-3">
+                <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                   <FileJson size={14} /> Body Parameters
+                </h4>
+                <div className="bg-slate-950 rounded-lg border border-slate-800 p-4 font-mono text-xs space-y-3">
+                   <div className="grid grid-cols-3 gap-2">
+                      <span className="text-indigo-400">message</span>
+                      <span className="text-slate-500 text-[10px] uppercase">String • Required</span>
+                      <span className="text-slate-400">User's query</span>
+                   </div>
+                   <div className="grid grid-cols-3 gap-2">
+                      <span className="text-indigo-400">copilot_id</span>
+                      <span className="text-slate-500 text-[10px] uppercase">UUID • Required</span>
+                      <span className="text-slate-400">Target agent ID</span>
+                   </div>
+                   <div className="grid grid-cols-3 gap-2">
+                      <span className="text-indigo-400">sender_id</span>
+                      <span className="text-slate-500 text-[10px] uppercase">String • Required</span>
+                      <span className="text-slate-400">Unique user ID</span>
+                   </div>
+                   <div className="grid grid-cols-3 gap-2 opacity-75">
+                      <span className="text-slate-400">sender_name</span>
+                      <span className="text-slate-600 text-[10px] uppercase">String • Optional</span>
+                      <span className="text-slate-500">For personalization</span>
+                   </div>
+                   <div className="grid grid-cols-3 gap-2 opacity-75">
+                      <span className="text-slate-400 truncate" title="sender_profile_picture">sender_profile...</span>
+                      <span className="text-slate-600 text-[10px] uppercase">Url • Optional</span>
+                      <span className="text-slate-500">Avatar image</span>
+                   </div>
                 </div>
-              </div>
-
-              <div>
-                <h5 className="text-xs font-medium text-slate-300 mb-2">Success Response (200):</h5>
-                <div className="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                  <pre>{JSON.stringify({
-                    success: true,
-                    data: {
-                      reply: "We have a wide variety of products..."
-                    }
-                  }, null, 2)}</pre>
-                </div>
-              </div>
-
-              <div>
-                <h5 className="text-xs font-medium text-slate-300 mb-2">Error Response (400/401/500):</h5>
-                <div className="bg-slate-900 text-slate-100 p-3 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                  <pre>{JSON.stringify({
-                    success: false,
-                    error: "Error message"
-                  }, null, 2)}</pre>
-                </div>
-              </div>
-            </div>
+             </div>
           </div>
 
-          {/* Code Examples */}
-          <div className="border-t border-slate-700 pt-6">
-            <div className="flex items-center justify-between mb-4">
-              <h4 className="text-sm font-medium text-white">Code Examples</h4>
-              <div className="flex gap-2">
+          {/* Response Schemas */}
+          <div className="space-y-3">
+             <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                <ServerCog size={14} /> Response Schema
+             </h4>
+             <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-slate-950 rounded-lg border border-slate-800 p-4">
+                   <div className="text-xs text-emerald-500 mb-2 font-bold">200 OK</div>
+                   <pre className="text-[10px] font-mono text-slate-300 overflow-x-auto">
+                      {successResponse}
+                   </pre>
+                </div>
+                <div className="bg-slate-950 rounded-lg border border-slate-800 p-4">
+                   <div className="text-xs text-red-400 mb-2 font-bold">400/401/500 Error</div>
+                   <pre className="text-[10px] font-mono text-slate-300 overflow-x-auto">
+                      {errorResponse}
+                   </pre>
+                </div>
+             </div>
+          </div>
+
+          {/* Integration Examples (Collapsible) */}
+          <div className="border-t border-slate-800 pt-6">
+             <div className="flex items-center justify-between mb-6">
+                <h4 className="text-sm font-semibold text-white flex items-center gap-2">
+                   <Code2 size={16} className="text-indigo-500"/> Integration Code
+                </h4>
                 <Button 
                   variant="outline" 
-                  size="sm"
+                  size="sm" 
                   onClick={() => setShowCode(!showCode)}
-                  className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
+                  className="bg-slate-950 border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800"
                 >
-                  <Code className="w-4 h-4 mr-2" />
-                  {showCode ? 'Hide Examples' : 'Show Examples'}
+                  {showCode ? 'Hide Snippets' : 'View Snippets'}
                 </Button>
-              </div>
-            </div>
-            
-            {showCode && (
-              <div className="space-y-4">
-                {/* cURL Example */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-xs font-medium text-slate-300">cURL</h5>
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => copyToClipboard(curlExample, setCopied)}
-                      className="h-6 px-2 text-xs text-slate-400 hover:text-white"
-                    >
-                      <Copy className="w-3 h-3 mr-1" />
-                      {copied ? 'Copied!' : 'Copy'}
-                    </Button>
-                  </div>
-                  <div className="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                    <pre>{curlExample}</pre>
-                  </div>
-                </div>
+             </div>
 
-                {/* JavaScript Example */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-xs font-medium text-slate-300">JavaScript/TypeScript</h5>
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => copyToClipboard(javascriptExample, setCopiedExample)}
-                      className="h-6 px-2 text-xs text-slate-400 hover:text-white"
-                    >
-                      <Copy className="w-3 h-3 mr-1" />
-                      {copiedExample ? 'Copied!' : 'Copy'}
-                    </Button>
-                  </div>
-                  <div className="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                    <pre>{javascriptExample}</pre>
-                  </div>
-                </div>
+             {showCode && (
+                <div className="space-y-8 animate-in fade-in slide-in-from-top-4 duration-300">
+                   
+                   {/* cURL */}
+                   <div className="relative group">
+                      <div className="flex items-center justify-between bg-slate-900 px-4 py-2 border-t border-x border-slate-800 rounded-t-lg">
+                         <span className="text-xs font-mono text-slate-400">cURL / Bash</span>
+                         <Button 
+                           size="icon" 
+                           variant="ghost" 
+                           className="h-6 w-6 text-slate-400 hover:text-white"
+                           onClick={() => copyToClipboard(curlExample, setCopiedCurl)}
+                         >
+                            {copiedCurl ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                         </Button>
+                      </div>
+                      <div className="bg-slate-950 border border-slate-800 rounded-b-lg p-4 overflow-x-auto">
+                         <pre className="text-xs font-mono text-blue-300 whitespace-pre">{curlExample}</pre>
+                      </div>
+                   </div>
 
-                {/* Python Example */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <h5 className="text-xs font-medium text-slate-300">Python</h5>
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => copyToClipboard(pythonExample, setCopiedExample)}
-                      className="h-6 px-2 text-xs text-slate-400 hover:text-white"
-                    >
-                      <Copy className="w-3 h-3 mr-1" />
-                      {copiedExample ? 'Copied!' : 'Copy'}
-                    </Button>
-                  </div>
-                  <div className="bg-slate-900 text-slate-100 p-4 rounded-lg font-mono text-xs overflow-x-auto border border-slate-700">
-                    <pre>{pythonExample}</pre>
-                  </div>
+                   {/* JavaScript */}
+                   <div className="relative group">
+                      <div className="flex items-center justify-between bg-slate-900 px-4 py-2 border-t border-x border-slate-800 rounded-t-lg">
+                         <span className="text-xs font-mono text-slate-400">JavaScript / Node.js</span>
+                         <Button 
+                           size="icon" 
+                           variant="ghost" 
+                           className="h-6 w-6 text-slate-400 hover:text-white"
+                           onClick={() => copyToClipboard(javascriptExample, setCopiedJs)}
+                         >
+                            {copiedJs ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                         </Button>
+                      </div>
+                      <div className="bg-slate-950 border border-slate-800 rounded-b-lg p-4 overflow-x-auto">
+                         <pre className="text-xs font-mono text-yellow-200 whitespace-pre">{javascriptExample}</pre>
+                      </div>
+                   </div>
+
+                   {/* Python */}
+                   <div className="relative group">
+                      <div className="flex items-center justify-between bg-slate-900 px-4 py-2 border-t border-x border-slate-800 rounded-t-lg">
+                         <span className="text-xs font-mono text-slate-400">Python 3</span>
+                         <Button 
+                           size="icon" 
+                           variant="ghost" 
+                           className="h-6 w-6 text-slate-400 hover:text-white"
+                           onClick={() => copyToClipboard(pythonExample, setCopiedPy)}
+                         >
+                            {copiedPy ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                         </Button>
+                      </div>
+                      <div className="bg-slate-950 border border-slate-800 rounded-b-lg p-4 overflow-x-auto">
+                         <pre className="text-xs font-mono text-emerald-300 whitespace-pre">{pythonExample}</pre>
+                      </div>
+                   </div>
+
                 </div>
-              </div>
-            )}
+             )}
           </div>
 
-          {/* Important Notes */}
-          <div className="mt-4 p-4 bg-slate-700 rounded-lg border border-slate-600">
-            <h5 className="text-sm font-medium text-white mb-2">Important Notes:</h5>
-            <ul className="text-sm text-slate-300 space-y-1 list-disc list-inside">
-              <li>You must use a <strong>private</strong> API key (not an anonymous key) for this endpoint</li>
-              <li>The API key must be sent in the <code className="bg-slate-800 px-1 rounded">x-api-key</code> header</li>
-              <li>The <code className="bg-slate-800 px-1 rounded">copilot_id</code> is the ID of the copilot you want to use</li>
-              <li>All requests must include <code className="bg-slate-800 px-1 rounded">Content-Type: application/json</code> header</li>
-              <li>Rate limiting may apply - check response headers for rate limit information</li>
-              <li>Create API keys in your workspace settings or contact support for assistance</li>
-            </ul>
-          </div>
+          {/* Technical Notes Footer */}
+          <Alert className="bg-indigo-950/20 border-indigo-500/20 text-indigo-200">
+             <Info className="h-4 w-4 text-indigo-400" />
+             <AlertDescription>
+                <div className="text-xs space-y-1">
+                   <p><strong className="text-indigo-400">Rate Limiting:</strong> Rate limiting may apply depending on the plan. Enterprise tiers have custom limits.</p>
+                   <p><strong className="text-indigo-400">Context:</strong> Providing a consistent <code className="bg-indigo-900/50 px-1 rounded">sender_id</code> ensures the Copilot remembers previous interactions with that user.</p>
+                   <p><strong className="text-indigo-400">Security:</strong> Never expose your private <code className="bg-indigo-900/50 px-1 rounded">x-api-key</code> in client-side code (browsers/mobile apps). Proxy requests through your backend.</p>
+                </div>
+             </AlertDescription>
+          </Alert>
+
         </CardContent>
       </Card>
     </TabsContent>

@@ -1,0 +1,50 @@
+{
+  "badge": "POWERFUL CAPABILITIES",
+  "title": "Built for Growth,",
+  "titleHighlight": "Not Just for Developers.",
+  "subtitle": "Empower your team to deliver world-class support automation without needing to hire more engineers.",
+  "preview": "Preview",
+  "items": {
+    "builder": {
+      "title": "Launch Without Engineers",
+      "description": "Your product team can build, test, and update AI flows instantly. No coding required, just drag, drop, and launch.",
+      "visual": {
+         "trigger": "Trigger: \"Where is my order?\"",
+         "check": "Check Shopify Status",
+         "reply": "Reply: \"Arriving Tuesday!\"",
+         "live": "Live"
+      }
+    },
+    "integrations": {
+      "title": "Works With Your Stack",
+      "description": "Seamlessly connects with the tools you already use in just a few clicks.",
+      "visual": {
+         "shopify": "Shopify",
+         "email": "Email",
+         "web": "Web",
+         "zendesk": "Zendesk"
+      }
+    },
+    "roi": {
+      "title": "Cut Support Volume by 50%",
+      "description": "Turn your support center from a cost center into an efficiency engine. Watch ticket volumes drop as the AI learns.",
+      "visual": {
+         "ticketVolume": "Monthly Ticket Volume",
+         "roiPositive": "ROI Positive",
+         "now": "Now",
+         "month1": "Month 1",
+         "month6": "Month 6"
+      }
+    },
+    "safety": {
+      "title": "Brand-Safe Guarantee",
+      "description": "You control the tone. Our 'Smart Escrow' system ensures the AI never guesses—it hands off to humans when unsure.",
+      "visual": {
+         "profanity": "Profanity Filter",
+         "competitor": "Competitor Mention Block",
+         "handoff": "Human Handoff on Low Confidence",
+         "tone": "Tone: Professional & Friendly"
+      }
+    }
+  }
+}

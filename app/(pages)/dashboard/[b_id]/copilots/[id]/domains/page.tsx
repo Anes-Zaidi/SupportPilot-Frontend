@@ -3,23 +3,29 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import { 
   Globe, 
-  CheckCircle,
-  AlertTriangle,
-  Shield
+  CheckCircle2, 
+  AlertTriangle, 
+  ShieldCheck, 
+  Server, 
+  Lock,
+  RefreshCw
 } from "lucide-react";
-import { BusinessLayout, Card } from "@/components/business";
+import { BusinessLayout } from "@/components/business";
 import routes from "@/app/lib/routes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { fetchDomain } from "./actions";
 import { useUserStore } from "@/app/lib/states/UserState";
 import { getLogger } from "@/app/core/logger";
 
-const logger = getLogger("Domains page")
+const logger = getLogger("Domains page");
 
 export default function DomainsPage() {
-  const { id } = useParams() as { id: string };
+  const { id, b_id } = useParams() as { id: string; b_id: string };
   const [domain, setDomain] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
@@ -28,21 +34,20 @@ export default function DomainsPage() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
 
-  const initializeAuth = useUserStore(state => state.initializeAuth)
-
+  const initializeAuth = useUserStore(state => state.initializeAuth);
 
   const fetchDomainData = async () => {
     try {
       setIsLoading(true);
-      const f_domain = await fetchDomain(parseInt(id))
+      const f_domain = await fetchDomain(parseInt(id));
       if (f_domain) {
         setDomain(f_domain);
-        setDomainInput(f_domain); // Populate the input field with fetched domain
+        setDomainInput(f_domain);
         setError(null);
       } else {
         setDomain(null);
-        setDomainInput(""); // Clear input if no domain found
-        setError(null); // Don't show error if no domain exists yet
+        setDomainInput("");
+        setError(null);
       }
     } catch (error) {
       logger.error("Error fetching domain:", error);
@@ -50,23 +55,19 @@ export default function DomainsPage() {
     } finally {
       setIsLoading(false);
     }
-  }
+  };
   
   useEffect(() => {
     (async () => {
-      await initializeAuth()
-      const isAuthenticated  = useUserStore.getState().isAuthenticated
-
-      logger.info("is auth " , {isAuthenticated})
+      await initializeAuth();
+      const isAuthenticated = useUserStore.getState().isAuthenticated;
+      logger.info("is auth ", { isAuthenticated });
       setIsAuthenticated(isAuthenticated);
-      
-      // Fetch domain data after authentication is confirmed
       if (isAuthenticated) {
         await fetchDomainData();
       }
     })();
   }, []);
-
 
   const handleSaveDomain = async () => {
     if (!domainInput.trim() || !isAuthenticated) return;
@@ -88,12 +89,9 @@ export default function DomainsPage() {
         copilot_id: id
       };
 
-      // Use single POST route for upsert
       const response = await fetch('/api/domains', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(domainData),
       });
 
@@ -105,7 +103,7 @@ export default function DomainsPage() {
       }
 
       setSuccess(result.message || "Domain saved successfully!");
-      await fetchDomainData(); // Refresh the domain data (this will update domainInput)
+      await fetchDomainData();
     } catch (error) {
       setError("An error occurred while saving the domain");
       console.error('Error saving domain:', error);
@@ -114,35 +112,35 @@ export default function DomainsPage() {
     }
   };
 
-  // Show login prompt if no user
+  // Auth Guard
   if (!isAuthenticated) {
     return (
       <BusinessLayout
-        title="Domain"
-        subtitle="Manage your business domain"
+        title="Domain Config"
+        subtitle="Access Restricted"
         breadcrumbs={[
-          { label: "Dashboard", href: routes.DashboardId(id) },
+          { label: "Dashboard", href: routes.DashboardId(b_id) },
           { label: "Domain" }
         ]}
-        className="p-3 sm:p-4 lg:p-6 bg-slate-950 min-h-screen"
+        className="bg-slate-950 min-h-screen p-4 sm:p-6 lg:p-8"
       >
-        <div className="max-w-2xl mx-auto">
-          <Card className="text-center py-12 bg-slate-800 border-slate-700">
+        <div className="max-w-xl mx-auto mt-20">
+          <Card className="bg-slate-900 border-slate-800 text-center py-12 shadow-2xl">
             <div className="flex flex-col items-center gap-6">
-              <div className="w-16 h-16 bg-slate-700 rounded-full flex items-center justify-center">
-                <Shield className="w-8 h-8 text-blue-400" />
+              <div className="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center border border-slate-700">
+                <Lock className="w-10 h-10 text-slate-500" />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-white mb-2">Authentication Required</h3>
-                <p className="text-slate-400 mb-6 max-w-md">
-                  You need to be logged in to manage your domain. Please log in to continue.
+                <h3 className="text-xl font-bold text-white mb-2">Authentication Required</h3>
+                <p className="text-slate-400 mb-8 max-w-sm mx-auto text-sm">
+                  Security protocols require an active session to modify domain configurations.
                 </p>
-                <button
+                <Button
                   onClick={() => window.location.href = routes.login}
-                  className="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-8"
                 >
-                  Log In
-                </button>
+                  Authenticate
+                </Button>
               </div>
             </div>
           </Card>
@@ -153,107 +151,129 @@ export default function DomainsPage() {
 
   return (
     <BusinessLayout
-      title="Domain"
-      subtitle="Manage your business domain"
+      title="Domain Configuration"
+      subtitle="DNS & Origin Settings"
       breadcrumbs={[
-        { label: "Dashboard", href: routes.DashboardId(id) },
+        { label: "Dashboard", href: routes.DashboardId(b_id) },
+        { label: "Copilots", href: `/dashboard/${b_id}/copilots` },
         { label: "Domain" }
       ]}
-      className="p-3 sm:p-4 lg:p-6 bg-slate-950 min-h-screen"
+      className="bg-slate-950 min-h-screen font-sans text-slate-400 p-4 sm:p-6 lg:p-8"
     >
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="max-w-3xl mx-auto space-y-8 relative z-10">
         
-        {/* Domain Form */}
-        <Card className="bg-slate-800 border-slate-700">
-          <div className="p-6">
-            <div className="flex items-center gap-3 mb-6">
-              <Globe className="w-6 h-6 text-blue-400" />
-              <h2 className="text-xl font-semibold text-white">Business Domain</h2>
+        {/* Background Grid */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none h-screen" />
+
+        {/* Header Card */}
+        <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-6 backdrop-blur-sm shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="p-3 bg-blue-500/10 rounded-lg border border-blue-500/20 text-blue-400">
+              <Globe size={24} />
             </div>
+            <div>
+              <h2 className="text-xl font-bold text-white mb-1">Primary Domain Assignment</h2>
+              <p className="text-sm text-slate-400">Define the authoritative domain for this Copilot. This setting enforces CORS policies and origin verification.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Configuration Card */}
+        <Card className="bg-slate-900 border-slate-800 shadow-xl overflow-hidden">
+          <CardHeader className="border-b border-slate-800 pb-4 bg-slate-950/30">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                <Server size={16} className="text-indigo-500" />
+                Domain Record
+              </CardTitle>
+              {domain && (
+                <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 px-2 font-mono text-xs">
+                  ACTIVE
+                </Badge>
+              )}
+            </div>
+          </CardHeader>
+          
+          <CardContent className="pt-6 space-y-6">
             
-            {/* Success/Error Messages */}
+            {/* Feedback Alerts */}
             {success && (
-              <div className="mb-4 p-3 bg-green-900/20 border border-green-600 rounded-lg">
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="w-4 h-4 text-green-400" />
-                  <p className="text-green-300 text-sm">{success}</p>
-                </div>
-              </div>
+              <Alert className="bg-emerald-500/10 border-emerald-500/20 text-emerald-400">
+                <CheckCircle2 className="h-4 w-4" />
+                <AlertDescription>{success}</AlertDescription>
+              </Alert>
             )}
-            
             {error && (
-              <div className="mb-4 p-3 bg-red-900/20 border border-red-600 rounded-lg">
-                <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-red-400" />
-                  <p className="text-red-300 text-sm">{error}</p>
-                </div>
-              </div>
+              <Alert className="bg-red-500/10 border-red-500/20 text-red-400">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
             )}
 
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="domain" className="text-sm font-medium text-slate-300 mb-2 block">
-                  Domain Name
-                </Label>
+            {/* Input Field */}
+            <div className="space-y-3">
+              <Label htmlFor="domain" className="text-xs font-mono text-slate-500 uppercase">
+                Fully Qualified Domain Name (FQDN)
+              </Label>
+              <div className="relative">
                 <Input
                   id="domain"
                   type="text"
-                  placeholder="example.com"
+                  placeholder="e.g., app.yourcompany.com"
                   value={domainInput}
                   onChange={(e) => setDomainInput(e.target.value)}
-                  className="bg-slate-700 border-slate-600 text-white placeholder-slate-400 focus:border-blue-500 focus:ring-blue-500"
-                  onKeyPress={(e) => e.key === 'Enter' && handleSaveDomain()}
+                  className="bg-slate-950 border-slate-700 text-white placeholder-slate-600 focus:border-indigo-500 focus:ring-indigo-500/20 h-12 pl-4 font-mono"
+                  onKeyDown={(e) => e.key === 'Enter' && handleSaveDomain()}
+                  disabled={isLoading || isSaving}
                 />
-                <p className="text-xs text-slate-400 mt-2">
-                  Enter only the domain name without "https://" or "www."
-                </p>
+                {/* Optional Status Icon inside input */}
+                {domain && (
+                  <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                    <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                  </div>
+                )}
               </div>
-              
+              <p className="text-xs text-slate-500">
+                Do not include protocol (https://) or path segments. Subdomains are supported.
+              </p>
+            </div>
+
+            {/* Action Bar */}
+            <div className="pt-4 flex justify-end">
               <Button
                 onClick={handleSaveDomain}
-                disabled={isSaving || !domainInput.trim()}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white disabled:bg-blue-400 disabled:cursor-not-allowed"
+                disabled={isSaving || !domainInput.trim() || isLoading}
+                className="bg-indigo-600 hover:bg-indigo-500 text-white font-medium min-w-[140px] shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] transition-all border border-indigo-500/50"
               >
-                {isSaving ? (
+                {isSaving || isLoading ? (
                   <>
-                    <div className="w-4 h-4 mr-2 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Saving...
+                    <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                    Processing...
                   </>
                 ) : (
                   <>
-                    <CheckCircle className="w-4 h-4 mr-2" />
-                    {domain ? 'Update Domain' : 'Save Domain'}
+                    <CheckCircle2 className="w-4 h-4 mr-2" />
+                    {domain ? 'Update Record' : 'Register Domain'}
                   </>
                 )}
               </Button>
             </div>
-          </div>
+
+          </CardContent>
         </Card>
 
-        {/* Information Card */}
-        <Card className="border-blue-600 bg-blue-900/20">
-          <div className="p-4">
-            <div className="flex items-start gap-3">
-              <Shield className="w-5 h-5 text-blue-400 mt-0.5 flex-shrink-0" />
-              <div> 
-                <h3 className="font-semibold text-blue-200 mb-2">Domain Usage</h3>
-                <p className="text-sm text-blue-300">
-                  Your domain is used for webhook verification and API access. Only one domain per business is allowed.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Card>
+        {/* Info Note */}
+        <div className="p-4 rounded-lg bg-indigo-950/20 border border-indigo-500/20 flex gap-4 items-start">
+           <ShieldCheck className="text-indigo-400 shrink-0 mt-0.5" size={18} />
+           <div>
+             <h4 className="text-indigo-300 font-semibold text-sm mb-1">Security Enforcement</h4>
+             <p className="text-indigo-200/60 text-xs leading-relaxed">
+               The configured domain is used for strict origin verification (CORS) on API requests and Webhook validation. 
+               Ensure this matches your production environment to prevent service interruption.
+             </p>
+           </div>
+        </div>
 
-        {/* Loading State */}
-        {isLoading && (
-          <Card className="text-center py-12 bg-slate-800 border-slate-700">
-            <div className="flex flex-col items-center gap-4">
-              <div className="w-8 h-8 border-4 border-slate-600 border-t-blue-600 rounded-full animate-spin"></div>
-              <p className="text-slate-400 font-medium">Loading domain...</p>
-            </div>
-          </Card>
-        )}
       </div>
     </BusinessLayout>
   );

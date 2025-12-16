@@ -1,211 +1,196 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { Check, Rocket, CreditCard, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import routes from "@/app/lib/routes";
 import { useUserStore } from "@/app/lib/states/UserState";
-
-const plans = [
-    {
-        name: "Free Trial",
-        price: "Free",
-        period: "",
-        description:
-            "Perfect for exploring and learning how to build your own AI copilot. Start your free trial today!",
-        features: [
-            "API & Webwidget integration",
-            "Facebook, Instagram & WhatsApp",
-            "500 messages/month",
-            "1MB Knowledge Base size",
-            "1 Copilots",
-        ],
-        buttonText: "Start Free Trial",
-        buttonVariant: "default" as const,
-        highlighted: true,
-        bgColor: "bg-gradient-to-br from-cyan-500 to-blue-600",
-        borderColor: "border-cyan-400",
-        textColor: "text-white",
-    },
-];
-
-
+import { useTranslation } from 'react-i18next';
 
 export function PricingPlans() {
-    const router = useRouter();
-    const initializeAuth = useUserStore((state) => state.initializeAuth);
+  const router = useRouter();
+  const initializeAuth = useUserStore((state) => state.initializeAuth);
+  const { t } = useTranslation('landing'); 
 
-    async function handleSubmit() {
-        // Ensure auth state is initialized
-        await initializeAuth();
-        
-        // Get the current state after initialization
-        const currentState = useUserStore.getState();
-        
-        // Check if user is authenticated from store
-        if (!currentState.isAuthenticated) {
-            // User is not signed in, redirect to signup
-            router.push(routes.signup);
-            return;
-        }
-
-        // User is signed in, redirect to dashboard
-        // If businessId exists, go to that business dashboard, otherwise go to home
-        if (currentState.businessId) {
-            router.push(routes.DashboardId(currentState.businessId));
-        } else {
-            router.push(routes.home);
-        }
-    
-        // TODO: send plan info
-        // const response = await fetch(routes.PaymentAPI, {
-        //     method: "POST",
-        //     headers: {
-        //         "Content-Type": "application/json",
-        //     },
-        // });
-        // const body = await response.json();
-        // if (!body.checkout_url) {
-        //     // TODO: handle error
-        //     return;
-        // }
-        // window.open(body.checkout_url);
+  const plans = [
+    {
+      name: t('pricingPlans.launchSpecial.name'),
+      price: t('pricingPlans.launchSpecial.price'),
+      description: t('pricingPlans.launchSpecial.description'),
+      features: (t('pricingPlans.launchSpecial.features', { returnObjects: true }) as string[]) || [],
+      buttonText: t('pricingPlans.launchSpecial.button'),
+      highlighted: true
     }
+  ];
+
+  async function handleSubmit() {
+    // Ensure auth state is initialized
+    await initializeAuth();
     
-    return (
-        <main className="min-h-screen bg-gradient-to-br from-gray-50 to-white py-12 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-7xl mx-auto">
-                {/* Header */}
-                <div className="text-center mb-12">
-                    <div className="inline-block mb-4 px-3 py-1 bg-blue-100 border border-blue-200 rounded-full">
-                        <span className="text-blue-700 text-sm font-medium">
-                            🚀 Just Launched
-                        </span>
-                    </div>
-                    <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4 text-balance">
-                        Start Your Free Trial Today
-                    </h1>
-                    <p className="text-lg text-gray-600 max-w-2xl mx-auto text-balance">
-                        Get started with our free trial. No credit card required.
-                        Explore all features and see what we can do for you.
-                    </p>
+    // Get the current state after initialization
+    const currentState = useUserStore.getState();
+    
+    // Check if user is authenticated from store
+    if (!currentState.isAuthenticated) {
+      // User is not signed in, redirect to signup
+      router.push(routes.signup);
+      return;
+    }
+
+    // User is signed in, redirect to dashboard
+    // If businessId exists, go to that business dashboard, otherwise go to home
+    if (currentState.businessId) {
+      router.push(routes.DashboardId(currentState.businessId));
+    } else {
+      router.push(routes.home);
+    }
+  
+    // TODO: send plan info
+    // const response = await fetch(routes.PaymentAPI, {
+    //    method: "POST",
+    //    // ...
+    // });
+  }
+  
+  return (
+    <section className="relative min-h-screen py-24 bg-slate-950 overflow-hidden px-4 sm:px-6 lg:px-8">
+      
+      {/* 1. BACKGROUND GRID */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+      {/* 2. AMBIENT GLOWS */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="relative z-10 max-w-7xl mx-auto">
+        
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-medium mb-6">
+             <span className="relative flex h-2 w-2">
+               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+               <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+             </span>
+             <span>{t('pricingPlans.badge')}</span>
+          </div>
+
+          <h1 className="text-4xl sm:text-6xl font-bold text-white mb-6 text-balance tracking-tight">
+            {t('pricingPlans.title')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">{t('pricingPlans.titleHighlight')}</span> {t('pricingPlans.titleSuffix')}
+          </h1>
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto text-balance leading-relaxed">
+            {t('pricingPlans.subtitle')}
+          </p>
+        </div>
+
+        {/* Pricing Cards Grid */}
+        <div className="flex justify-center mb-20">
+          <div className="w-full max-w-lg">
+          {plans.map((plan, index) => (
+            <div
+              key={index}
+              className={`relative rounded-3xl border transition-all duration-300 hover:shadow-2xl overflow-hidden
+                ${plan.highlighted 
+                  ? "bg-slate-900/80 border-indigo-500 shadow-[0_0_40px_rgba(99,102,241,0.15)] scale-100 lg:scale-105" 
+                  : "bg-slate-900/40 border-slate-800"
+                }
+              `}
+            >
+              {/* Recommended Badge */}
+              {plan.highlighted && (
+                <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white py-1.5 text-center font-bold text-xs uppercase tracking-widest z-20">
+                  {t('pricingPlans.launchSpecial.badge')}
+                </div>
+              )}
+
+              {/* Content */}
+              <div className={`relative p-8 md:p-10 ${plan.highlighted ? "pt-12" : ""}`}>
+                
+                {/* Plan Name and Price */}
+                <div className="mb-8 text-center border-b border-slate-800 pb-8">
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 text-indigo-400 mb-4 shadow-inner">
+                    <Rocket size={24} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-2">
+                    {plan.name}
+                  </h3>
+                  <div className="flex items-baseline justify-center gap-1 mb-3">
+                    <span className="text-5xl font-bold text-white tracking-tight">
+                      {plan.price}
+                    </span>
+                    <span className="text-slate-500 font-medium">{t('pricingPlans.launchSpecial.period')}</span>
+                  </div>
+                  <p className="text-sm text-slate-400 max-w-xs mx-auto">
+                    {plan.description}
+                  </p>
                 </div>
 
-                {/* Pricing Cards Grid */}
-                <div className="flex justify-center mb-12">
-                    <div className="w-full max-w-md">
-                    {plans.map((plan, index) => (
-                        <div
-                            key={index}
-                            className={`relative rounded-2xl border-2 overflow-hidden transition-transform hover:scale-105 ${
-                                plan.highlighted ? "lg:scale-105 lg:z-10" : ""
-                            } ${plan.borderColor}`}
-                        >
-                            {/* Background */}
-                            <div
-                                className={`absolute inset-0 ${plan.bgColor}`}
-                            />
-
-                            {/* Recommended Badge */}
-                            {plan.highlighted && (
-                                <div className="absolute top-0 left-0 right-0 bg-cyan-500 text-slate-900 py-2 text-center font-semibold text-sm">
-                                    Recommended
-                                </div>
-                            )}
-
-                            {/* Content */}
-                            <div
-                                className={`relative p-8 ${plan.highlighted ? "pt-16" : ""}`}
-                            >
-                                {/* Plan Name and Price */}
-                                <div className="mb-6">
-                                    <h3
-                                        className={`text-2xl font-bold ${plan.textColor} mb-2`}
-                                    >
-                                        {plan.name}
-                                    </h3>
-                                    <div className="flex items-baseline gap-1 mb-3">
-                                        <span
-                                            className={`text-4xl font-bold ${plan.textColor}`}
-                                        >
-                                            {plan.price}
-                                        </span>
-                                        <span
-                                            className={`${plan.textColor} opacity-75`}
-                                        >
-                                            {plan.period}
-                                        </span>
-                                    </div>
-                                    <p
-                                        className={`text-sm ${plan.textColor} opacity-80`}
-                                    >
-                                        {plan.description}
-                                    </p>
-                                </div>
-
-                                {/* Button */}
-                                <Button
-                                    className="w-full mb-8 font-semibold bg-white text-slate-900 hover:bg-slate-100"
-                                    variant={plan.buttonVariant}
-                                    onClick={handleSubmit}
-                                >
-                                    {plan.buttonText}
-                                </Button>
-
-                                {/* Features List */}
-                                <div className="space-y-4">
-                                    {plan.features.map(
-                                        (feature, featureIndex) => (
-                                            <div
-                                                key={featureIndex}
-                                                className="flex items-start gap-3"
-                                            >
-                                                <Check
-                                                    className={`w-5 h-5 flex-shrink-0 mt-0.5 ${plan.textColor}`}
-                                                />
-                                                <span
-                                                    className={`text-sm ${plan.textColor} opacity-90`}
-                                                >
-                                                    {feature}
-                                                </span>
-                                            </div>
-                                        ),
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                    ))}
+                {/* Features List */}
+                <div className="space-y-4 mb-8">
+                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
+                    {t('pricingPlans.everythingIncluded')}
+                  </div>
+                  {plan.features.map((feature, featureIndex) => (
+                    <div key={featureIndex} className="flex items-start gap-3">
+                      <div className="mt-0.5 w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                        <Check size={12} strokeWidth={3} />
+                      </div>
+                      <span className="text-sm text-slate-300 font-medium opacity-90">
+                        {feature}
+                      </span>
                     </div>
+                  ))}
                 </div>
 
-                {/* FAQ Section */}
-                <div className="max-w-3xl mx-auto text-center">
-                    <p className="text-gray-600 mb-8">
-                        Start your free trial today. No credit card required.
-                        Cancel anytime.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-white border border-gray-200 rounded-lg p-6 text-left hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
-                            <h3 className="font-semibold text-gray-900 mb-2">
-                                How long is the free trial?
-                            </h3>
-                            <p className="text-gray-600 text-sm">
-                                The free trial gives you full access to all features for a month.
-                                with the ability to renew it for free!. Start exploring today!
-                            </p>
-                        </div>
-                        <div className="bg-white border border-gray-200 rounded-lg p-6 text-left hover:border-blue-300 transition-all duration-300 hover:shadow-lg">
-                            <h3 className="font-semibold text-gray-900 mb-2">
-                                Do I need a credit card?
-                            </h3>
-                            <p className="text-gray-600 text-sm">
-                                No credit card required to start your free trial.
-                                Sign up and get started immediately.
-                            </p>
-                        </div>
-                    </div>
-                </div>
+                {/* Button */}
+                <Button
+                  className="w-full py-6 font-bold text-lg rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg hover:shadow-indigo-500/25 transition-all duration-200 border border-white/10"
+                  onClick={handleSubmit}
+                >
+                  {plan.buttonText}
+                </Button>
+                
+                <p className="text-center text-xs text-slate-500 mt-4 flex items-center justify-center gap-2">
+                  <CreditCard size={12} /> {t('pricingPlans.noCreditCard')}
+                </p>
+              </div>
             </div>
-        </main>
-    );
+          ))}
+          </div>
+        </div>
+
+        {/* Mini FAQ Section */}
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-8">
+            <p className="text-slate-500">
+              {t('pricingPlans.faq.title')}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-left hover:border-indigo-500/30 transition-all duration-300 hover:bg-slate-900/80">
+              <div className="flex items-center gap-3 mb-3">
+                <HelpCircle className="text-indigo-400" size={20} />
+                <h3 className="font-semibold text-white">
+                  {t('pricingPlans.faq.trial.question')}
+                </h3>
+              </div>
+              <p className="text-slate-400 text-sm leading-relaxed pl-8 border-l border-slate-800 ml-2">
+                {t('pricingPlans.faq.trial.answer')}
+              </p>
+            </div>
+            <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-left hover:border-indigo-500/30 transition-all duration-300 hover:bg-slate-900/80">
+               <div className="flex items-center gap-3 mb-3">
+                <CreditCard className="text-cyan-400" size={20} />
+                <h3 className="font-semibold text-white">
+                  {t('pricingPlans.faq.creditCard.question')}
+                </h3>
+              </div>
+              <p className="text-slate-400 text-sm leading-relaxed pl-8 border-l border-slate-800 ml-2">
+                {t('pricingPlans.faq.creditCard.answer')}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

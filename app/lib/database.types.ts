@@ -14,6 +14,73 @@ export type Database = {
   }
   public: {
     Tables: {
+      actions: {
+        Row: {
+          action_type: Database["public"]["Enums"]["actiontype"]
+          author_id: string | null
+          configuration: Json
+          copilot_id: number
+          created_at: string
+          description: string
+          id: number
+          inputs: Json
+          name: string
+          state: Database["public"]["Enums"]["actionstate"]
+          updated_at: string
+          workspace_id: number
+        }
+        Insert: {
+          action_type: Database["public"]["Enums"]["actiontype"]
+          author_id?: string | null
+          configuration?: Json
+          copilot_id: number
+          created_at?: string
+          description: string
+          id?: number
+          inputs: Json
+          name: string
+          state?: Database["public"]["Enums"]["actionstate"]
+          updated_at?: string
+          workspace_id: number
+        }
+        Update: {
+          action_type?: Database["public"]["Enums"]["actiontype"]
+          author_id?: string | null
+          configuration?: Json
+          copilot_id?: number
+          created_at?: string
+          description?: string
+          id?: number
+          inputs?: Json
+          name?: string
+          state?: Database["public"]["Enums"]["actionstate"]
+          updated_at?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "actions_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profile"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "actions_copilot_id_fkey"
+            columns: ["copilot_id"]
+            isOneToOne: false
+            referencedRelation: "copilot_config"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "actions_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "business"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       affiliate: {
         Row: {
           affiliations: string[]
@@ -356,8 +423,10 @@ export type Database = {
           id: number
           is_active: boolean
           language_preference: string | null
+          model: Database["public"]["Enums"]["models"]
           name: string | null
           prompt: string | null
+          temperature: number
           use_emojis: boolean | null
           use_markdown: boolean
         }
@@ -369,8 +438,10 @@ export type Database = {
           id?: number
           is_active?: boolean
           language_preference?: string | null
+          model?: Database["public"]["Enums"]["models"]
           name?: string | null
           prompt?: string | null
+          temperature?: number
           use_emojis?: boolean | null
           use_markdown?: boolean
         }
@@ -382,8 +453,10 @@ export type Database = {
           id?: number
           is_active?: boolean
           language_preference?: string | null
+          model?: Database["public"]["Enums"]["models"]
           name?: string | null
           prompt?: string | null
+          temperature?: number
           use_emojis?: boolean | null
           use_markdown?: boolean
         }
@@ -523,6 +596,7 @@ export type Database = {
       }
       plans: {
         Row: {
+          actions_limit: number
           channels: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit: number
           id: number
@@ -531,6 +605,7 @@ export type Database = {
           name: string
         }
         Insert: {
+          actions_limit?: number
           channels?: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit: number
           id?: number
@@ -539,6 +614,7 @@ export type Database = {
           name: string
         }
         Update: {
+          actions_limit?: number
           channels?: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit?: number
           id?: number
@@ -744,6 +820,8 @@ export type Database = {
       }
       workspace_usage: {
         Row: {
+          actions_count: number
+          actions_limit: number
           author_id: string
           channels: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit: number
@@ -758,6 +836,8 @@ export type Database = {
           plan_name: string
         }
         Insert: {
+          actions_count?: number
+          actions_limit?: number
           author_id: string
           channels: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit: number
@@ -772,6 +852,8 @@ export type Database = {
           plan_name: string
         }
         Update: {
+          actions_count?: number
+          actions_limit?: number
           author_id?: string
           channels?: Database["public"]["Enums"]["ChannelType"][]
           copilots_limit?: number
@@ -844,6 +926,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      apply_plan_to_workspace_usage: {
+        Args: { target_plan_id: number }
+        Returns: undefined
+      }
       create_missing_user_usage_records: { Args: never; Returns: number }
       create_user_usage_for_existing_profiles: { Args: never; Returns: number }
       increment_field: {
@@ -857,6 +943,8 @@ export type Database = {
       }
     }
     Enums: {
+      actionstate: "Active" | "Unacticve" | "Error"
+      actiontype: "Webhook" | "Email" | "SMS"
       api_key_type: "anon" | "private"
       ChannelStatus: "active" | "revoked" | "expired" | "error"
       ChannelType:
@@ -867,6 +955,7 @@ export type Database = {
         | "Playground"
         | "API"
       MessageAuthorType: "lead" | "human_agent" | "copilot"
+      models: "qwen-max" | "qwen-turbo" | "gpt-4o" | "gpt-5"
       platform: "shopify" | "woocommerce" | "youcan"
       ProductCategory: "accessories"
     }
@@ -996,6 +1085,8 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      actionstate: ["Active", "Unacticve", "Error"],
+      actiontype: ["Webhook", "Email", "SMS"],
       api_key_type: ["anon", "private"],
       ChannelStatus: ["active", "revoked", "expired", "error"],
       ChannelType: [
@@ -1007,6 +1098,7 @@ export const Constants = {
         "API",
       ],
       MessageAuthorType: ["lead", "human_agent", "copilot"],
+      models: ["qwen-max", "qwen-turbo", "gpt-4o", "gpt-5"],
       platform: ["shopify", "woocommerce", "youcan"],
       ProductCategory: ["accessories"],
     },

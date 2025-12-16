@@ -110,19 +110,7 @@ export const policyTemplates = {
   We may update these terms from time to time. Continued use constitutes acceptance of changes.`,
   };      
   
-  
-  export const defaultFaqs: FAQ[] = [
-    { id: "1", question: "What are your opening hours?", answer: "We are open from 9am to 6pm, Monday to Saturday." },
-    { id: "2", question: "How do I place an order?", answer: "You can place an order through our website or by contacting us on WhatsApp." },
-    { id: "3", question: "What is your return policy?", answer: "Returns are accepted within 14 days of purchase with a valid receipt." },
-  ];
-  
-  export const defaultRules = [
-    "Do not answer questions unrelated to our business.",
-    "Never provide personal or sensitive information.",
-    "Always be polite and professional.",
-  ];
-  
+
   export const personalityOptions: PersonalityTrait[] = [
   { value: "professional", label: "Professional", description: "Formal, business-like, and authoritative tone", icon: "handshake" },
   { value: "friendly", label: "Friendly", description: "Warm, approachable, and conversational tone", icon: "smile" },

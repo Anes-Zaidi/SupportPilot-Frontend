@@ -170,6 +170,7 @@
       "learnMore": "Learn More"
     }
   },
+
   "cta": {
     "title": "Ready to Transform Your Customer Service?",
     "subtitle": "Join thousands of businesses already using EcomCopilot to automate their customer support and boost sales.",
@@ -198,41 +199,65 @@
     "bonusTitle": "Earn 20% commission",
     "bonusDescription": "Get rewarded for every successful referral to EcomCopilot"
   },
-  "howItWorks" : {
-    "badge": "HOW IT WORKS",
+  "howItWorks": {
+    "badge": "SYSTEM ARCHITECTURE",
     "title": "Get started in",
-    "titleHighlight": "3 simple steps",
-    "steps":{
-      "1":{
-        "title" : "Build and Customize Your Copilot",
-        "description" : "Create your AI copilot and customize it to fit your brand and business needs.",
-        "features":{
-          "0":"Create your AI copilot and train it on your business information to fit your brand and business.",
-          "1":"Customize its name, personality, and behavior to match your brand voice and tone",
-          "2":"Add your rules and policies to the copilot",
-          "3":"Invite teammates and manage access with roles and permissions"
+    "titleHighlight": "4 Powerful Steps",
+    "subtitle": "From initialization to complex workflow automation. Deploy a production-ready AI agent without touching a single line of backend code.",
+    "steps": {
+      "1": {
+        "title": "Create Copilot",
+        "description": "Initialize your AI agent identity.",
+        "details": {
+          "identity": "Identity",
+          "identityDesc": "Set name & personality matrix",
+          "config": "Config",
+          "configDesc": "Auto-detect language settings",
+          "prompt": "Prompt",
+          "promptDesc": "Define behavioral directives"
         }
       },
-      "2":{
-        "title" : "Connect to your platforms",
-        "description" : "Integrate your Copilot with your websites, social media platforms, and communication channels.",
-        "features":{
-          "0":"Connect your social media (Facebook, Instagram, Gmail, and WhatsApp)",
-          "1":"Integrate your Copilot easily into any website",
-          "2":"Connect with your CRM and other business tools",
-          "3":"Use APIs and webhooks for custom workflows"
+      "2": {
+        "title": "Train on your Knowledge",
+        "description": "Train on your proprietary data.",
+        "details": {
+          "faqs": "FAQs",
+          "faqsDesc": "Import existing Q&A pairs",
+          "documents": "Documents",
+          "documentsDesc": "Process PDF/Docs via OCR",
+          "crawl": "Crawl",
+          "crawlDesc": "Scrape website content"
         }
       },
-      "3":{
-        "title" : "Deploy & Monitor",
-        "description" : "Deploy and test your Copilot performance.",
-        "features":{
-          "0":"Use our playground to test and fine-tune your Copilot locally",
-          "1":"Analyze your Copilot's performance and improve with real-time analytics",
-          "2":"Launch your Copilot on your website and start helping your customers",
-          "3":"Continuously optimize responses with human-in-the-loop reviews"
+      "3": {
+        "title": "Actions & Workflows",
+        "description": "Connect APIs and define logic.",
+        "details": {
+          "actions": "Actions",
+          "actionsDesc": "Connect REST API Webhooks",
+          "flows": "Flows",
+          "flowsDesc": "Visual conversation builder",
+          "triggers": "Triggers",
+          "triggersDesc": "Automate Email & SMS"
+        }
+      },
+      "4": {
+        "title": "Deploy & Scale",
+        "description": "Go live across all channels.",
+        "details": {
+          "apiKeys": "API Keys",
+          "apiKeysDesc": "Generate secure access tokens",
+          "channels": "Channels",
+          "channelsDesc": "Connect Web, Mobile & Social",
+          "launch": "Launch",
+          "launchDesc": "Monitor real-time analytics"
         }
       }
+    },
+    "ui": {
+       "hide_specs": "// HIDE_SPECS",
+       "view_specs": "// VIEW_SPECS",
+       "step_prefix": "Step 0"
     }
   },
   "faq": {
@@ -240,44 +265,48 @@
     "title": "Got Questions? We've Got Answers",
     "subtitle": "Everything you need to know about SupportPilot and how it can transform your customer service.",
     "items": {
-      "whatIsEcomCopilot": {
+      "whatIsSupportPilot": {
         "question": "What is SupportPilot?",
-        "answer": "SupportPilot is an AI-powered platform that enables businesses to create and launch their own customer service copilot. It can handle customer inquiries around the clock, deliver instant responses, and seamlessly escalate complex issues to human agents—all without requiring any coding or technical skills."
+        "answer": "SupportPilot is an AI-powered platform that enables businesses to create and launch their own intelligent workforce. It handles customer inquiries around the clock, delivers instant responses, and seamlessly escalates complex issues to human agents—all without requiring coding skills."
+      },
+      "copilotActions": {
+        "question": "What makes 'Copilot Actions' unique?",
+        "answer": "Unlike standard chatbots that only chat, SupportPilot can actually do work. Copilot Actions allow your bot to securely interact with your backend systems to perform real tasks. For example, it can check a live order status in Shopify, process a refund in Stripe, or book an appointment in your calendar—automatically and in real-time."
       },
       "howDoesItWork": {
         "question": "How does SupportPilot work?",
-        "answer": "SupportPilot uses advanced AI to understand customer questions and provide accurate responses. You simply train it with your business information, connect it to your platforms (website, social media, etc.), and it starts handling customer inquiries automatically while learning from each interaction."
+        "answer": "SupportPilot uses advanced AI to understand intent rather than just keywords. You simply train it with your business data, connect it to your channels (website, WhatsApp, etc.), and it starts handling inquiries immediately while learning from every interaction."
       },
       "pricing": {
         "question": "What are the pricing options?",
-        "answer": "We offer flexible pricing plans to suit businesses of all sizes. Start with our free trial to test the platform, then choose from our tiered plans based on your conversation volume and feature needs. Early adopters get special launch pricing with up to 50% off."
+        "answer": "We offer flexible plans for every stage of growth. Start with our Free Plan to build and test, then upgrade as your volume grows. Our tiered plans are designed to scale with your business needs."
       },
       "integration": {
         "question": "How easy is it to integrate with my existing systems?",
-        "answer": "Very easy! SupportPilot offers simple integration options including APIs, webhooks, and ready-to-use widgets. You can connect it to your website, social media platforms (Facebook, Instagram, WhatsApp), CRM systems, and other business tools in just a few minutes with our step-by-step setup guide."
+        "answer": "Seamless integration is at our core. SupportPilot offers native connections, APIs, and webhooks. You can connect to your website, social platforms (Facebook, Instagram, WhatsApp), and CRM tools in minutes using our step-by-step setup guide."
       },
       "dataSecurity": {
         "question": "Is my data secure?",
-        "answer": "Absolutely. We use bank-level encryption and follow enterprise security standards. Your customer data and business information are always protected and private. We're GDPR compliant and never share your data with third parties without your explicit consent."
+        "answer": "Absolutely. We utilize bank-level encryption and adhere to strict enterprise security standards. Your data is isolated, never used to train public models, and fully compliant with GDPR regulations."
       },
       "customization": {
-        "question": "Can I customize the AI responses to match my brand?",
-        "answer": "Yes! You can fully customize your AI copilot's personality, tone, and responses to match your brand voice. Set custom rules, add your business policies, and train it on your specific products and services to ensure consistent, on-brand customer interactions."
+        "question": "Can I customize the AI to match my brand?",
+        "answer": "Yes! You have granular control over your Copilot's personality, tone, and knowledge base. You can set specific behavioral rules and upload your own policy documents to ensure every interaction reflects your brand voice perfectly."
       },
       "support": {
         "question": "What kind of support do you provide?",
-        "answer": "We provide comprehensive support including documentation, video tutorials, email support, and priority support for premium users. Our team is also available through our Discord community for quick help and feature discussions."
+        "answer": "We provide comprehensive documentation, video tutorials, and dedicated email support. For premium users, we offer priority support channels. We also have an active Discord community for real-time help and feature discussions."
       },
       "trial": {
-        "question": "Can I try SupportPilot before purchasing?",
-        "answer": "Yes! We offer a free trial so you can test all features and see how SupportPilot works with your business. No credit card required to start. The free trial includes API & Webwidget integration, Facebook, Instagram & WhatsApp support, 2,000 messages/month, 5MB storage, and 2 Copilots."
+        "question": "Can I try SupportPilot for free?",
+        "answer": "Yes! Our Free Plan is not just a trial—it's free forever. It includes 500 messages/month, 1 Copilot, 2 Premium Actions, Web Widget & API access, and full social media channel support (Facebook, Instagram, WhatsApp). No credit card required."
       }
     },
     "cta": {
       "subtitle": "Still have questions? Join our community discord or start building your copilot for free!",
       "joinDiscord": "Join our community discord",
       "signup": "Sign Up to start for free"
-    }   
+    }
   },
   "demo": {
     "header": {
@@ -349,11 +378,185 @@
       "footer": "We'll get back to you within 24 hours to schedule your personalized demo."
     }
   },
+  "featuresBusiness": {
+    "badge": "POWERFUL CAPABILITIES",
+    "title": "Built for Growth, ",
+    "titleHighlight": "Not Just for Developers.",
+    "subtitle": "Empower your team to deliver world-class support automation without needing to hire more engineers.",
+    "preview": "Preview",
+    "list": {
+      "builder": {
+        "title": "Launch Without Engineers",
+        "description": "Your product team can build, test, and update AI flows instantly. No coding required, just drag, drop, and launch.",
+        "visual": {
+          "trigger": "Trigger: \"Where is my order?\"",
+          "action": "Check Shopify Status",
+          "reply": "Reply: \"Arriving Tuesday!\"",
+          "live": "Live"
+        }
+      },
+      "integrations": {
+        "title": "Works With Your Stack",
+        "description": "Seamlessly connects with the tools you already use in just a few clicks."
+      },
+      "roi": {
+        "title": "Cut Support Volume by 50%",
+        "description": "Turn your support center from a cost center into an efficiency engine. Watch ticket volumes drop as the AI learns.",
+        "visual": {
+          "label": "Monthly Ticket Volume",
+          "roi": "ROI Positive",
+          "now": "Now",
+          "month1": "Month 1",
+          "month6": "Month 6"
+        }
+      },
+      "safety": {
+        "title": "Brand-Safe Guarantee",
+        "description": "You control the tone. Our 'Smart Escrow' system ensures the AI never guesses—it hands off to humans when unsure.",
+        "visual": {
+          "profanity": "Profanity Filter",
+          "competitor": "Competitor Mention Block",
+          "handoff": "Human Handoff on Low Confidence",
+          "tone": "Tone: Professional & Friendly"
+        }
+      }
+    }
+  },
+  "trustSecurity": {
+    "badge": "ENTERPRISE SECURITY",
+    "title": "Trust & Security",
+    "titleHighlight": "Built into the Core",
+    "subtitle": "Our architecture prioritizes sovereignty, compliance, and speed.",
+    "features": {
+      "privacy": {
+        "title": "Data Sovereignty",
+        "description": "We don't train on your data.",
+        "detail": "Zero-retention policy on prompts.",
+        "monitor": { "label": "TRAINING_MODE", "status": "DISABLED", "value": "0%" }
+      },
+      "control": {
+        "title": "Granular Control",
+        "description": "You define the API scopes.",
+        "detail": "Principle of least privilege.",
+        "monitor": { "label": "API_ACCESS_LEVEL", "status": "RESTRICTED", "value": "READ_ONLY" }
+      },
+      "speed": {
+        "title": "Low-Latency",
+        "description": "Optimized for speed.",
+        "detail": "Global edge caching enabled.",
+        "monitor": { "label": "RESPONSE_TIME", "status": "OPTIMAL", "value": "42ms" }
+      }
+    },
+    "monitor": {
+      "title": "Security_Layer_Monitor_v2.0",
+      "checkId": "CHECK_ID",
+      "gdpr": "GDPR COMPLIANT"
+    }
+  },
+  "comparison": {
+    "title": "Most AI bots just summarize text.",
+    "titleHighlight": "Yours should do the work.",
+    "subtitle": "Stop paying for \"wrappers\" that just regurgitate your documentation. SupportPilot is built to perform actions, not just conversation.",
+    "cards": {
+      "generic": {
+        "title": "Generic AI Chatbots",
+        "subtitle": "The \"Wrapper\" Standard"
+      },
+      "pilot": {
+        "title": "SupportPilot Agents",
+        "subtitle": "Programmable Workforce"
+      }
+    },
+    "rows": {
+      "dataAccess": {
+        "feature": "Data Access",
+        "generic": "Can only read static FAQ documents",
+        "pilot": "Queries your live Database & APIs"
+      },
+      "actionCapability": {
+        "feature": "Action Capability",
+        "generic": "Gives generic \"Contact Support\" replies",
+        "pilot": "Executes refunds, resets, & updates"
+      },
+      "logicControl": {
+        "feature": "Logic Control",
+        "generic": "Black-box logic (hallucination prone)",
+        "pilot": "Fully customizable visual workflows"
+      }
+    }
+  },
+  "pricingPlans": {
+    "badge": "JUST LAUNCHED",
+    "title": "Start Your",
+    "titleHighlight": "Free Plan",
+    "titleSuffix": "Today",
+    "subtitle": "Get started immediately. No credit card required. Explore all features and see what we can do for you.",
+    "launchSpecial": {
+      "badge": "Launch Special",
+      "name": "Free Plan",
+      "price": "$0",
+      "period": " / month",
+      "description": "Perfect for testing and personal projects.",
+      "button": "Get Started Free",
+      "features": [
+        "500 messages / month",
+        "1 Copilot",
+        "2 Copilot Actions",
+        "Access to premium models",
+        "1 MB Knowledge Base size",
+        "Web Widget & API Access",
+        "All Social Media Channels"
+      ]
+    },
+    "everythingIncluded": "Everything included:",
+    "noCreditCard": "No credit card required",
+    "faq": {
+      "title": "Have questions before starting?",
+      "trial": {
+        "question": "How long is the free trial?",
+        "answer": "The free trial gives you full access to all features for a month, with the ability to renew it for free! Start exploring today."
+      },
+      "creditCard": {
+        "question": "Do I need a credit card?",
+        "answer": "No credit card required to start your free trial. Sign up and get started immediately with zero friction."
+      }
+    }
+  },
   "footer": {
-    "about": "About",
-    "blog": "Blog",
-    "privacy": "Privacy",
-    "terms": "Terms",
-    "allRightsReserved": "All rights reserved"
+    "description": "Building the next generation of AI-powered customer support. Automate effortlessly, scale instantly.",
+    "columns": {
+      "product": {
+        "title": "Product",
+        "links": {
+          "features": "Features",
+          "pricing": "Pricing",
+          "integrations": "Integrations",
+          "changelog": "Changelog"
+        }
+      },
+      "company": {
+        "title": "Company",
+        "links": {
+          "about": "About Us",
+          "blog": "Blog",
+          "careers": "Careers",
+          "contact": "Contact"
+        }
+      },
+      "legal": {
+        "title": "Legal",
+        "links": {
+          "privacy": "Privacy Policy",
+          "terms": "Terms of Service",
+          "security": "Security",
+          "cookies": "Cookie Policy"
+        }
+      },
+      "status": {
+        "title": "Status",
+        "operational": "All systems operational"
+      }
+    },
+    "allRightsReserved": "All rights reserved."
   }
 }

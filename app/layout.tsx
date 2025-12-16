@@ -16,56 +16,54 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: 'EcomCopilot - Build Custom AI-Copilots for customer service',
-    template: '%s | EcomCopilot'
+    default: 'SupportPilot - Platform to Build AI Agents That Take Action',
+    template: '%s | SupportPilot'
   },
-  description: 'Build Custom AI-Copilots for customer service. EcomCopilot provides intelligent customer support solutions for e-commerce businesses.',
+  description: 'SupportPilot is a professional platform to build AI agents that take action. Automate business processes with intelligent, actionable AI agents.',
   keywords: [
+    'AI agents',
+    'actionable AI',
     'AI customer service',
     'chatbot',
     'customer support automation',
-    'e-commerce AI',
-    'customer service platform',
-    'AI assistant',
-    'automated support',
     'business automation',
     'customer experience',
-    'AI copilot'
+    'SupportPilot'
   ],
-  authors: [{ name: 'EcomCopilot Team' }],
-  creator: 'EcomCopilot',
-  publisher: 'EcomCopilot',
+  authors: [{ name: 'SupportPilot Team' }],
+  creator: 'SupportPilot',
+  publisher: 'SupportPilot',
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://ecomcopilot.net'),
+  metadataBase: new URL('https://supportpilot.cc'),
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://ecomcopilot.net',
-    title: 'EcomCopilot - Build Custom AI-Copilots for customer service',
-    description: 'Automate your customer service with AI-powered chatbots. Join thousands of businesses using EcomCopilot for intelligent customer support.',
-    siteName: 'EcomCopilot',
+    url: 'https://supportpilot.cc',
+    title: 'SupportPilot - Platform to Build AI Agents That Take Action',
+    description: 'SupportPilot is a platform to build AI agents that take action. Automate business processes with intelligent, actionable AI agents.',
+    siteName: 'SupportPilot',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'EcomCopilot - Build Custom AI-Copilots for customer service',
+        alt: 'SupportPilot - Platform to Build AI Agents That Take Action',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'EcomCopilot - Build Custom AI-Copilots for customer service',
-    description: 'Automate your customer service with AI-powered chatbots. Join thousands of businesses using EcomCopilot.',
+    title: 'SupportPilot - Platform to Build AI Agents That Take Action',
+    description: 'SupportPilot is a platform to build AI agents that take action. Automate business processes with intelligent, actionable AI agents.',
     images: ['/og-image.png'],
-    creator: '@ecomcopilot',
+    creator: '@supportpilot',
   },
   robots: {
     index: true,
@@ -100,9 +98,9 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              "name": "EcomCopilot",
-              "description": "Build Custom AI-Copilots for customer service",
-              "url": "https://ecomcopilot.net",
+              "name": "SupportPilot",
+              "description": "Platform to Build AI Agents That Take Action",
+              "url": "https://supportpilot.cc",
               "applicationCategory": "BusinessApplication",
               "operatingSystem": "Web",
               "offers": {
@@ -113,16 +111,16 @@ export default function RootLayout({
               },
               "creator": {
                 "@type": "Organization",
-                "name": "EcomCopilot",
-                "url": "https://ecomcopilot.net"
+                "name": "SupportPilot",
+                "url": "https://supportpilot.cc"
               },
               "featureList": [
-                "Build Custom AI-Copilots for customer service",
+                "Build Custom AI Agents that Take Action",
                 "Automated chatbot responses",
-                "E-commerce integration",
+                "Actionable AI integration",
                 "Real-time customer support",
                 "Business automation",
-                "Custom AI-Copilots"
+                "Custom AI Agents"
               ]
             })
           }}
@@ -133,7 +131,7 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#2563eb" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="EcomCopilot" />
+        <meta name="apple-mobile-web-app-title" content="SupportPilot" />
         
         {/* Preconnect to external domains */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -141,8 +139,8 @@ export default function RootLayout({
         <link rel="preconnect" href="https://ecom-copilot-chat-web-widget.vercel.app" />
         
         {/* Favicon */}
-        <link rel="icon" href="/EcomCopilot_icon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="icon" href="/SupportPilot_icon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/SupportPilot_icon.ico" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className={poppins.className}>

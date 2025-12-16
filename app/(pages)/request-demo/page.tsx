@@ -1,6 +1,17 @@
 "use client";
 import { useState } from "react";
-import { FaCalendarAlt, FaClock, FaUsers, FaVideo, FaCheckCircle, FaArrowRight, FaExclamationTriangle } from "react-icons/fa";
+import { 
+  Video, 
+  Users, 
+  Calendar, 
+  Clock, 
+  CheckCircle2, 
+  ArrowRight, 
+  AlertTriangle,
+  ShieldCheck,
+  Zap,
+  Activity
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import Header from "@/components/Header";
@@ -9,6 +20,7 @@ import SuccessModal from "@/components/SuccessModal";
 import NoCreditCardBadge from "@/components/NoCreditCardBadge";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 
+// Validation Schema
 const DemoRequestFormSchema = z.object({
   email: z.string().email('invalid_email'),
   name: z.string().min(2, 'name_too_short'),
@@ -62,26 +74,16 @@ export default function RequestDemoPage() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value
-    });
-    
-    // Clear error when user starts typing
+    setFormData({ ...formData, [name]: value });
     if (errors[name as keyof DemoRequestForm]) {
       setErrors(prev => ({ ...prev, [name]: undefined }));
     }
-    if (serverError) {
-      setServerError("");
-    }
+    if (serverError) setServerError("");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
+    if (!validateForm()) return;
     
     setIsSubmitting(true);
     setServerError("");
@@ -89,42 +91,22 @@ export default function RequestDemoPage() {
     try {
       const response = await fetch('/api/request-demo', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        let errorCode = null;
-        
-        if (result.error && typeof result.error === 'string') {
-          errorCode = result.error;
-        } else if (result.message && typeof result.message === 'string' && result.message.startsWith('error.')) {
-          errorCode = result.message;
-        } else if (result.errors && Array.isArray(result.errors)) {
-          errorCode = 'error.validation_failed';
-        }
-        
-        if (errorCode === 'error.email_already_exists') {
-          setServerError('email_already_exists');
-        } else if (errorCode === 'error.internal_server_error') {
-          setServerError('internal_server_error');
-        } else if (errorCode === 'error.validation_failed') {
-          setServerError('validation_failed');
-        } else {
-          setServerError('unknown_error');
-        }
+        let errorCode = 'unknown_error';
+        if (result.error) errorCode = result.error;
+        setServerError(errorCode);
         setIsSubmitting(false);
         return;
       }
 
       setIsSubmitting(false);
       setShowSuccessModal(true);
-      
-      // Reset form after modal is closed
       setFormData({
         email: "",
         name: "",
@@ -134,307 +116,259 @@ export default function RequestDemoPage() {
         preferredTime: "",
         message: ""
       });
-      setErrors({});
-      setServerError("");
-
     } catch (error) {
-      console.error('Demo request submission error:', error);
+      console.error('Demo request error:', error);
       setIsSubmitting(false);
       setServerError('network_error');
     }
   };
 
-  const getErrorMessage = (field: keyof DemoRequestForm): string => {
-    if (errors[field]) {
-      return tErrors(`demo.errors.${errors[field]}`);
-    }
-    return "";
-  };
+  const getErrorMessage = (field: keyof DemoRequestForm) => errors[field] ? tErrors(`demo.errors.${errors[field]}`) : "";
+  const getServerErrorMessage = () => serverError ? tErrors(`demo.errors.${serverError}`) : "";
 
-  const getServerErrorMessage = (): string => {
-    if (serverError) {
-      return tErrors(`demo.errors.${serverError}`);
-    }
-    return "";
-  };
-  
   const benefits = [
     {
-      icon: FaVideo,
-      title: t('demo.benefits.liveDemo.title', 'Live Platform Demo'),
-      description: t('demo.benefits.liveDemo.description', 'See SupportPilot in action with your specific use case')
+      icon: Video,
+      title: "Live Walkthrough",
+      description: "See the platform operate in real-time on your specific use case."
     },
     {
-      icon: FaUsers,
-      title: t('demo.benefits.expertConsultation.title', 'Expert Consultation'),
-      description: t('demo.benefits.expertConsultation.description', 'Get personalized recommendations from our team')
+      icon: Users,
+      title: "Solution Architecture",
+      description: "Get personalized implementation advice from our engineering team."
     },
     {
-      icon: FaCalendarAlt,
-      title: t('demo.benefits.flexibleScheduling.title', 'Flexible Scheduling'),
-      description: t('demo.benefits.flexibleScheduling.description', 'Choose a time that works best for your schedule')
+      icon: Calendar,
+      title: "Flexible Scheduling",
+      description: "Book a slot that fits your team's workflow."
     },
     {
-      icon: FaClock,
-      title: t('demo.benefits.quickSetup.title', 'Quick Setup'),
-      description: t('demo.benefits.quickSetup.description', 'Get your AI copilot running in just 15 minutes')
+      icon: Zap,
+      title: "Rapid Deployment",
+      description: "Learn how to go from zero to live agent in under 15 minutes."
     }
   ];
 
   return (
-    <div className="flex flex-col min-h-screen bg-white">
-      <Header variant="light" />
-      <main className="flex-1">
-        <section className="w-full py-20 bg-gradient-to-br from-cyan-50 via-blue-50 to-cyan-50">
-          <div className="max-w-7xl mx-auto px-4">
-            {/* Header */}
-            <div className={getAnimationClasses('demo-header', 'text-center mb-16')} {...registerElement('demo-header')}>
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-100 text-blue-800 text-sm font-medium mb-6">
-                <FaVideo className="w-4 h-4 mr-2" />
-                {t('demo.header.badge', 'Request Demo')}
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-                {t('demo.header.title', 'See SupportPilot in Action')}
-              </h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-                {t('demo.header.description', 'Schedule a personalized demo to see how our AI copilot can transform your customer service. Get expert insights and see the platform tailored to your business needs.')}
-              </p>
-            </div>
+    <div className="flex flex-col min-h-screen bg-slate-950 font-sans text-slate-400 selection:bg-indigo-500/30">
+      
+      {/* GLOBAL BACKGROUNDS */}
+      <div className="fixed inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0" />
+      <div className="fixed top-0 left-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none z-0" />
 
-            <div className="grid lg:grid-cols-2 gap-12 items-start">
-              {/* Left Column - Benefits */}
-              <div className={getAnimationClasses('demo-benefits', 'space-y-8', { delay: 200 })} {...registerElement('demo-benefits')}>
-                <h2 className="text-3xl font-bold text-gray-900 mb-8">
-                  {t('demo.benefits.title', 'What You\'ll Get')}
-                </h2>
+      <Header variant="dark" />
+      
+      <main className="flex-1 relative z-10 pt-20 pb-20">
+        <div className="max-w-7xl mx-auto px-4">
+          
+          {/* Header */}
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-medium mb-6">
+               <Activity size={12} />
+               <span>SYSTEM DEMONSTRATION</span>
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 tracking-tight">
+              Experience the Future <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+                of Automated Support
+              </span>
+            </h1>
+            
+            <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+              Schedule a technical deep dive. See how our autonomous agents can resolve 80% of your tickets without human intervention.
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+            
+            {/* LEFT: Benefits Matrix */}
+            <div className="space-y-10">
+              <h2 className="text-2xl font-bold text-white mb-8 border-b border-slate-800 pb-4">
+                What to Expect
+              </h2>
+              
+              <div className="grid gap-8">
                 {benefits.map((benefit, index) => (
-                  <div key={index} className="flex items-start space-x-4">
-                    <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                      <benefit.icon className="w-6 h-6 text-blue-600" />
+                  <div key={index} className="flex gap-4 group">
+                    <div className="shrink-0 w-12 h-12 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-indigo-400 group-hover:border-indigo-500/50 group-hover:text-indigo-300 transition-all">
+                      <benefit.icon size={20} />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                      <h3 className="text-lg font-semibold text-white mb-1 group-hover:text-indigo-200 transition-colors">
                         {benefit.title}
                       </h3>
-                      <p className="text-gray-600">
+                      <p className="text-slate-400 text-sm leading-relaxed">
                         {benefit.description}
                       </p>
                     </div>
                   </div>
                 ))}
-                
-                <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
-                  <div className="flex items-center mb-3">
-                    <FaCheckCircle className="w-5 h-5 text-blue-600 mr-2" />
-                    <h3 className="text-lg font-semibold text-blue-900">
-                      {t('demo.benefits.noCommitment.title', 'No Commitment Required')}
-                    </h3>
-                  </div>
-                  <p className="text-blue-800">
-                    {t('demo.benefits.noCommitment.description', 'This is a free consultation to help you understand how SupportPilot can benefit your business. No sales pressure, just valuable insights.')}
-                  </p>
-                </div>
               </div>
 
-              {/* Right Column - Form */}
-              <div className={getAnimationClasses('demo-form', 'bg-white rounded-2xl shadow-xl p-8 border border-gray-100', { delay: 400 })} {...registerElement('demo-form')}>
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">
-                  {t('demo.form.title', 'Schedule Your Demo')}
-                </h3>
-                
-                {/* Server Error Display */}
-                {serverError && (
-                  <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                    <div className="flex items-center">
-                      <FaExclamationTriangle className="w-5 h-5 text-red-500 mr-2" />
-                      <p className="text-red-700 font-medium">
-                        {getServerErrorMessage()}
-                      </p>
-                    </div>
-                  </div>
-                )}
+              <div className="p-6 rounded-xl bg-indigo-500/5 border border-indigo-500/20 flex gap-4">
+                 <ShieldCheck className="text-indigo-400 shrink-0" size={24} />
+                 <div>
+                    <h4 className="text-white font-semibold mb-1">Zero Commitment</h4>
+                    <p className="text-slate-400 text-sm">
+                      This is a technical consultation, not a sales pitch. We'll assess if our architecture fits your stack.
+                    </p>
+                 </div>
+              </div>
+            </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+            {/* RIGHT: Request Form */}
+            <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-8 backdrop-blur-sm shadow-2xl relative overflow-hidden">
+              
+              {/* Form Header */}
+              <div className="mb-8">
+                 <h3 className="text-xl font-bold text-white mb-2">Initialize Request</h3>
+                 <p className="text-slate-500 text-sm">Fill out the parameters below to book your session.</p>
+              </div>
+
+              {serverError && (
+                <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg flex items-start gap-3">
+                  <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                  <p className="text-red-300 text-sm">{getServerErrorMessage()}</p>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit} className="space-y-5">
+                
+                {/* Name & Email Group */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.fullName', 'Full Name')} *
-                    </label>
+                    <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Full Name *</label>
                     <input
                       type="text"
-                      id="name"
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
                       required
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.name ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder={t('demo.form.fullNamePlaceholder', 'Enter your full name')}
+                      className={`w-full bg-slate-950 border rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-700 ${errors.name ? 'border-red-500/50' : 'border-slate-800'}`}
+                      placeholder="John Doe"
                     />
-                    {errors.name && (
-                      <p className="text-red-500 text-sm mt-1">{getErrorMessage('name')}</p>
-                    )}
+                    {errors.name && <p className="text-red-400 text-xs mt-1">{getErrorMessage('name')}</p>}
                   </div>
-
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.emailAddress', 'Email Address')} *
-                    </label>
+                    <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Work Email *</label>
                     <input
                       type="email"
-                      id="email"
                       name="email"
                       value={formData.email}
                       onChange={handleInputChange}
                       required
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.email ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder={t('demo.form.emailPlaceholder', 'Enter your email address')}
+                      className={`w-full bg-slate-950 border rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-700 ${errors.email ? 'border-red-500/50' : 'border-slate-800'}`}
+                      placeholder="john@company.com"
                     />
-                    {errors.email && (
-                      <p className="text-red-500 text-sm mt-1">{getErrorMessage('email')}</p>
-                    )}
+                    {errors.email && <p className="text-red-400 text-xs mt-1">{getErrorMessage('email')}</p>}
                   </div>
+                </div>
 
+                {/* Company & Type */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.companyName', 'Company Name')} *
-                    </label>
+                    <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Company Name *</label>
                     <input
                       type="text"
-                      id="company"
                       name="company"
                       value={formData.company}
                       onChange={handleInputChange}
                       required
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.company ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder={t('demo.form.companyPlaceholder', 'Enter your company name')}
+                      className={`w-full bg-slate-950 border rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-700 ${errors.company ? 'border-red-500/50' : 'border-slate-800'}`}
+                      placeholder="Acme Inc."
                     />
-                    {errors.company && (
-                      <p className="text-red-500 text-sm mt-1">{getErrorMessage('company')}</p>
-                    )}
                   </div>
-
                   <div>
-                    <label htmlFor="businessType" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.businessType', 'Business Type')}
-                    </label>
+                    <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Sector</label>
                     <select
-                      id="businessType"
                       name="businessType"
                       value={formData.businessType}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.businessType ? 'border-red-500' : 'border-gray-300'
-                      }`}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
                     >
-                      <option value="">{t('demo.form.selectBusinessType', 'Select your business type')}</option>
-                      <option value="ecommerce">{t('demo.form.businessTypes.ecommerce', 'E-commerce Store')}</option>
-                      <option value="saas">{t('demo.form.businessTypes.saas', 'SaaS Company')}</option>
-                      <option value="agency">{t('demo.form.businessTypes.agency', 'Digital Agency')}</option>
-                      <option value="consulting">{t('demo.form.businessTypes.consulting', 'Consulting')}</option>
-                      <option value="retail">{t('demo.form.businessTypes.retail', 'Retail Store')}</option>
-                      <option value="other">{t('demo.form.businessTypes.other', 'Other')}</option>
+                      <option value="">Select Sector...</option>
+                      <option value="ecommerce">E-commerce</option>
+                      <option value="saas">SaaS</option>
+                      <option value="agency">Agency</option>
+                      <option value="other">Other</option>
                     </select>
                   </div>
+                </div>
 
-                  <div>
-                    <label htmlFor="expectedConversations" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.expectedConversations', 'Expected Monthly Conversations')}
-                    </label>
+                {/* Volume & Time */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                   <div>
+                    <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Monthly Tickets</label>
                     <select
-                      id="expectedConversations"
                       name="expectedConversations"
                       value={formData.expectedConversations}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.expectedConversations ? 'border-red-500' : 'border-gray-300'
-                      }`}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
                     >
-                      <option value="">{t('demo.form.selectExpectedConversations', 'Select expected conversations')}</option>
-                      <option value="1-100">{t('demo.form.conversationRanges.1-100', '1 - 100 conversations/month')}</option>
-                      <option value="100-1000">{t('demo.form.conversationRanges.100-1000', '100 - 1,000 conversations/month')}</option>
-                      <option value="1000-10000">{t('demo.form.conversationRanges.1000-10000', '1,000 - 10,000 conversations/month')}</option>
-                      <option value="10000+">{t('demo.form.conversationRanges.10000+', '10,000+ conversations/month')}</option>
+                      <option value="">Select Volume...</option>
+                      <option value="1-100">1 - 100</option>
+                      <option value="100-1000">100 - 1,000</option>
+                      <option value="1000-10000">1,000 - 10,000</option>
+                      <option value="10000+">10,000+</option>
                     </select>
                   </div>
-
                   <div>
-                    <label htmlFor="preferredTime" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.preferredTime', 'Preferred Demo Time')}
-                    </label>
+                    <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Preferred Slot</label>
                     <select
-                      id="preferredTime"
                       name="preferredTime"
                       value={formData.preferredTime}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.preferredTime ? 'border-red-500' : 'border-gray-300'
-                      }`}
+                      className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all"
                     >
-                      <option value="">{t('demo.form.selectPreferredTime', 'Select preferred time')}</option>
-                      <option value="morning">{t('demo.form.timeSlots.morning', 'Morning (9 AM - 12 PM)')}</option>
-                      <option value="afternoon">{t('demo.form.timeSlots.afternoon', 'Afternoon (12 PM - 5 PM)')}</option>
-                      <option value="evening">{t('demo.form.timeSlots.evening', 'Evening (5 PM - 8 PM)')}</option>
-                      <option value="flexible">{t('demo.form.timeSlots.flexible', 'Flexible - I\'ll work with your schedule')}</option>
+                      <option value="">Select Time...</option>
+                      <option value="morning">Morning (9am - 12pm)</option>
+                      <option value="afternoon">Afternoon (12pm - 5pm)</option>
+                      <option value="flexible">Flexible</option>
                     </select>
                   </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
-                      {t('demo.form.additionalInfo', 'Additional Information')}
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleInputChange}
-                      rows={4}
-                      className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
-                        errors.message ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder={t('demo.form.additionalInfoPlaceholder', 'Tell us about your specific needs or questions...')}
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-semibold py-4 px-6 rounded-lg hover:from-blue-700 hover:to-cyan-700 focus:ring-4 focus:ring-blue-300 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                        {t('demo.form.submitting', 'Submitting Request...')}
-                      </>
-                    ) : (
-                      <>
-                        {t('demo.form.submitButton', 'Request Demo')}
-                        <FaArrowRight className="ml-2 w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-                </form>
-
-                <p className="text-sm text-gray-500 mt-4 text-center">
-                  {t('demo.form.footer', 'We\'ll get back to you within 24 hours to schedule your personalized demo.')}
-                </p>
-                
-                {/* No Credit Card Badge */}
-                <div className="flex justify-center mt-4">
-                  <NoCreditCardBadge variant="compact" />
                 </div>
-              </div>
+
+                {/* Message */}
+                <div>
+                  <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Context (Optional)</label>
+                  <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
+                    rows={3}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-700"
+                    placeholder="Tell us about your current stack..."
+                  />
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3.5 px-6 rounded-xl transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] border border-indigo-500/50 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      <span>Processing...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Confirm Request</span>
+                      <ArrowRight size={16} />
+                    </>
+                  )}
+                </button>
+
+              </form>
+
             </div>
           </div>
-        </section>
+        </div>
       </main>
-      <Footer />
       
-      {/* Success Modal */}
+      <Footer />
       <SuccessModal 
         isOpen={showSuccessModal}
         onClose={() => setShowSuccessModal(false)}

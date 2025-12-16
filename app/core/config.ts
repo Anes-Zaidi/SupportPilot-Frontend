@@ -91,6 +91,9 @@ interface Config {
   // Webhook URL
   MESSAGING_WEBHOOK_URL: string;
 
+  // SupportPilot Secret Key
+  SUPPORTPILOT_SECRET_KEY: string;  
+
 
   // API URL for messaging
    MESSAGING_API_URL: string; 
@@ -123,7 +126,7 @@ class ConfigManager {
   private loadConfig(): Config {
     const nodeEnv = process.env.NODE_ENV || "development";
 
-    return {
+    return {  
       // Frontend Configuration
       BASE_URL: process.env.NEXT_PUBLIC_FRONT_END_URL!,
  
@@ -131,13 +134,15 @@ class ConfigManager {
 
       MESSAGING_API_URL : process.env.NEXT_PUBLIC_MESSAGING_API_URL!,
 
+      SUPPORTPILOT_SECRET_KEY : process.env.SUPPORTPILOT_SECRET_KEY!,
+
 
       // API Configuration
       API_BASE_URL:
         process.env.NEXT_PUBLIC_API_URL || "https://supportpilot.cc",
       BACKEND_URL:
-        process.env.NEXT_PUBLIC_BACKEND_URL || "https://acekya-ai.onrender.com",
-
+        "https://acechat.up.railway.app",
+        
       // Webhook URL
       MESSAGING_WEBHOOK_URL: process.env.NEXT_PUBLIC_MESSAGING_WEBHOOK_URL!,
 

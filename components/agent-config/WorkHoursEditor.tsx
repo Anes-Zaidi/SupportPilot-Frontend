@@ -1,6 +1,8 @@
 import { useState } from "react";
-import { FaClock, FaPlus, FaTrash } from "react-icons/fa";
+import { Plus, Trash2, Clock, Edit2, X, Check } from "lucide-react";
 import { WorkHoursType } from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/knowledge-base/localTypes";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/app//lib/utils";
 
 interface WorkHoursEditorProps {
   workHours: WorkHoursType[];
@@ -65,35 +67,37 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
     ));
   };
 
-  const getDayLabel = (dayValue: string) => {
-    return DAYS_OF_WEEK.find(day => day.value === dayValue)?.label || dayValue;
-  };
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-
-        <button
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+            <h3 className="text-lg font-medium text-white flex items-center gap-2">
+                <Clock className="w-5 h-5 text-indigo-400" />
+                {t("Operating Hours")}
+            </h3>
+            <p className="text-sm text-slate-400">What are the hours your work hours?</p>
+        </div>
+        <Button
           onClick={() => setShowAddForm(!showAddForm)}
-          className="flex items-center gap-2 px-3 py-2 text-sm bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors w-full sm:w-auto justify-center"
+          className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20 transition-all border border-indigo-500/50"
         >
-          <FaPlus className="text-xs" />
+          {showAddForm ? <X className="w-4 h-4 mr-2" /> : <Plus className="w-4 h-4 mr-2" />}
           {showAddForm ? t("cancel") : t("addHours")}
-        </button>
+        </Button>
       </div>
 
       {/* Add/Edit Form */}
       {showAddForm && (
-        <div className="bg-slate-700 rounded-lg p-3 sm:p-4 space-y-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-4 sm:p-6 space-y-4 animate-in fade-in slide-in-from-top-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <label className="block text-sm font-medium text-white mb-1">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
                 {t("day")}
               </label>
               <select
                 value={newHours.day}
                 onChange={(e) => setNewHours({ ...newHours, day: e.target.value })}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
               >
                 {DAYS_OF_WEEK.map(day => (
                   <option key={day.value} value={day.value}>
@@ -103,13 +107,13 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-white mb-1">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
                 {t("openTime")}
               </label>
               <select
                 value={newHours.open}
                 onChange={(e) => setNewHours({ ...newHours, open: e.target.value })}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
               >
                 {TIME_OPTIONS.map(time => (
                   <option key={time} value={time}>
@@ -119,13 +123,13 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-white mb-1">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
                 {t("closeTime")}
               </label>
               <select
                 value={newHours.close}
                 onChange={(e) => setNewHours({ ...newHours, close: e.target.value })}
-                className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-colors"
               >
                 {TIME_OPTIONS.map(time => (
                   <option key={time} value={time}>
@@ -134,82 +138,112 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
                 ))}
               </select>
             </div>
-            <div className="flex items-end">
-              <label className="flex items-center gap-2">
+            <div className="flex items-end pb-2">
+              <label className="flex items-center gap-2 cursor-pointer group">
                 <input
                   type="checkbox"
                   checked={newHours.isOpen}
                   onChange={(e) => setNewHours({ ...newHours, isOpen: e.target.checked })}
-                  className="text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-slate-700 bg-slate-900 text-indigo-600 focus:ring-indigo-500 focus:ring-offset-slate-900 transition-colors"
                 />
-                <span className="text-sm text-white">{t("open")}</span>
+                <span className="text-sm font-medium text-slate-300 group-hover:text-white transition-colors">
+                    {t("Set as Active")}
+                </span>
               </label>
             </div>
           </div>
-          <div className="flex gap-2">
-            <button
-              onClick={addWorkHours}
-              className="px-4 py-2 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors flex-1 sm:flex-none"
-            >
-              {workHours.find(wh => wh.day === newHours.day) ? t("update") : t("add")}
-            </button>
-            <button
+          <div className="flex gap-3 justify-end pt-2">
+            <Button
+              variant="outline"
               onClick={() => setShowAddForm(false)}
-              className="px-4 py-2 bg-gray-500 text-white text-sm rounded-lg hover:bg-gray-600 transition-colors flex-1 sm:flex-none"
+              className="border-slate-700 bg-transparent text-slate-400 hover:bg-slate-800 hover:text-white"
             >
               {t("cancel")}
-            </button>
+            </Button>
+            <Button
+              onClick={addWorkHours}
+              className="bg-emerald-600 hover:bg-emerald-500 text-white"
+            >
+              <Check className="w-4 h-4 mr-2" />
+              {workHours.find(wh => wh.day === newHours.day) ? t("update") : t("add")}
+            </Button>
           </div>
         </div>
       )}
 
       {/* Work Hours List */}
-      <div className="space-y-2">
+      <div className="grid gap-3">
         {DAYS_OF_WEEK.map(day => {
           const workHour = workHours.find(wh => wh.day === day.value);
+          const isActive = workHour && workHour.isOpen;
+          
           return (
-            <div key={day.value} className="flex flex-col sm:flex-row sm:items-center justify-between p-3 bg-slate-700 border border-slate-600 rounded-lg gap-3">
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <span className="font-medium text-white min-w-[80px] text-sm sm:text-base">{day.label}</span>
+            <div 
+                key={day.value} 
+                className={cn(
+                    "flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border transition-all duration-200",
+                    isActive 
+                        ? "bg-slate-900/40 border-slate-800 hover:border-slate-700" 
+                        : "bg-slate-950 border-slate-800/50 opacity-60 hover:opacity-100"
+                )}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="min-w-[100px]">
+                    <span className="font-medium text-slate-200 text-sm sm:text-base">{day.label}</span>
+                </div>
+
                 {workHour ? (
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                    <span className={`text-xs sm:text-sm ${workHour.isOpen ? 'text-green-500' : 'text-red-500'}`}>
-                      {workHour.isOpen ? `${workHour.open} - ${workHour.close}` : t("closed")}
-                    </span>
+                  <div className="flex items-center gap-3">
+                    {/* Status Badge */}
                     <button
                       onClick={() => toggleDayStatus(day.value)}
-                      className={`px-2 py-1 text-xs rounded transition-colors ${
-                        workHour.isOpen 
-                          ? 'bg-green-100 text-green-500 hover:bg-green-200' 
-                          : 'bg-red-100 text-red-700 hover:bg-red-200'
-                      }`}
+                      className={cn(
+                        "px-2.5 py-0.5 text-xs font-medium rounded-full border transition-all",
+                        isActive
+                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20"
+                          : "bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20"
+                      )}
                     >
-                      {workHour.isOpen ? t("open") : t("closed")}
+                      {isActive ? t("open") : t("closed")}
                     </button>
+
+                    {/* Time Range */}
+                    <span className={cn(
+                        "text-sm font-mono", 
+                        isActive ? "text-slate-300" : "text-slate-600 line-through"
+                    )}>
+                      {workHour.open} - {workHour.close}
+                    </span>
                   </div>
                 ) : (
-                  <span className="text-xs sm:text-sm text-gray-300">{t("notSet")}</span>
+                  <span className="text-sm italic text-slate-600">{t("Not Configured")}</span>
                 )}
               </div>
-              <div className="flex items-center gap-2 self-end sm:self-auto">
+
+              {/* Action Buttons */}
+              <div className="flex items-center gap-1 mt-3 sm:mt-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 {workHour && (
-                  <button
-                    onClick={() => {
-                      setNewHours(workHour);
-                      setShowAddForm(true);
-                    }}
-                    className="text-blue-600 hover:text-blue-700 text-sm transition-colors"
-                  >
-                    {t("edit")}
-                  </button>
-                )}
-                {workHour && (
-                  <button
-                    onClick={() => removeWorkHours(day.value)}
-                    className="text-red-600 hover:text-red-700 transition-colors p-1"
-                  >
-                    <FaTrash className="text-sm" />
-                  </button>
+                  <>
+                    <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => {
+                            setNewHours(workHour);
+                            setShowAddForm(true);
+                        }}
+                        className="h-8 w-8 text-slate-400 hover:text-indigo-400 hover:bg-indigo-500/10"
+                    >
+                        <Edit2 className="w-4 h-4" />
+                    </Button>
+                    <Button
+                        size="icon"
+                        variant="ghost"
+                        onClick={() => removeWorkHours(day.value)}
+                        className="h-8 w-8 text-slate-400 hover:text-red-400 hover:bg-red-500/10"
+                    >
+                        <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </>
                 )}
               </div>
             </div>
@@ -218,4 +252,4 @@ export default function WorkHoursEditor({ workHours, onChange, t }: WorkHoursEdi
       </div>
     </div>
   );
-} 
+}

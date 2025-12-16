@@ -1,293 +1,159 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaHandshake, FaRocket, FaUsers, FaCreditCard, FaShieldAlt, FaGavel, FaExclamationTriangle, FaEnvelope, FaChevronDown, FaChevronUp, FaClock, FaCheckCircle } from 'react-icons/fa';
+import { 
+  Handshake, 
+  Rocket, 
+  Users, 
+  CreditCard, 
+  ShieldAlert, 
+  Gavel, 
+  AlertTriangle, 
+  Mail, 
+  ChevronDown, 
+  ChevronUp, 
+  Clock, 
+  CheckCircle2,
+  FileText,
+  HelpCircle,
+  ArrowRight
+} from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
 import AceKyaLogo from '@/components/AceKyaLogo';
 import BottomCTA from '@/components/BottomCTA';
 
+// --- DATA CONFIGURATION ---
 const termsSections = [
   {
     id: 'overview',
     title: 'Terms Overview',
-    icon: FaHandshake,
-    content: `Welcome to ${COMPANY_NAME}! These terms are designed to be fair and straightforward. By using our service, you agree to these terms. We've written them in plain English to make sure you understand exactly what you're agreeing to.
+    icon: Handshake,
+    content: `Welcome to ${COMPANY_NAME}! These terms constitute a legally binding agreement. We prioritize clarity and fairness:
 
-## Key points:
-- You can cancel anytime with 30 days notice
-- We provide the service as described, with 99.9% uptime guarantee
-- You own your data, we just process it
-- Fair use applies - no abuse or illegal activities
-- We're here to help your business grow`
+- **Cancellation**: You may terminate service at any time with 30 days notice.
+- **SLA**: We guarantee 99.9% uptime for core services.
+- **Ownership**: You retain full intellectual property rights to your data.
+- **Compliance**: Usage is subject to fair use and legal compliance standards.`
   },
   {
     id: 'service-description',
-    title: 'Our Service',
-    icon: FaRocket,
-    content: `${COMPANY_NAME} provides customer service Copilots for businesses:
+    title: 'Service Scope',
+    icon: Rocket,
+    content: `${COMPANY_NAME} provides an enterprise-grade AI automation platform:
 
-## What We Provide:
-- AI Copilot for customer service
-- Integration with your existing CRM, ERP, etc.
-- Multi-channel conversation management (WhatsApp, Facebook, Instagram, etc.)
-- Analytics and reporting dashboard
-- 24/7 service availability
-
-## Service Levels:
-- 99.9% uptime guarantee (excludes scheduled maintenance)
-- Average response time under 3 seconds
-- 24/7 AI service availability
-- Human support during business hours (9 AM - 6 PM EST)`
+- **Core Capabilities**: Autonomous customer service agents, multi-channel routing, and analytics.
+- **Integration**: Secure connectors for CRMs, ERPs, and messaging platforms.
+- **Availability**: 24/7 autonomous operation with redundant failover systems.`
   },
   {
     id: 'user-responsibilities',
-    title: 'Your Responsibilities',
-    icon: FaUsers,
-    content: `To use ${COMPANY_NAME} effectively and fairly:
+    title: 'User Obligations',
+    icon: Users,
+    content: `To maintain system integrity, you agree to:
 
-## Account Security:
-- Keep your login credentials secure
-- Don't share your account with unauthorized users
-- Notify us immediately of any security breaches
-- Use strong passwords and enable two-factor authentication when available
-
-## Acceptable Use:
-- Use the service for legitimate business purposes only
-- Don't send spam or unsolicited messages through our platform
-- Comply with all applicable laws and regulations
-- Respect other users and our support team
-- Don't attempt to reverse engineer or hack our service
-
-## Content Responsibility:
-- You're responsible for all content sent through our platform
-- Ensure your customer communications comply with local laws
-- Don't use our service for illegal activities or harmful content`
+- **Security Hygiene**: Safeguard API keys and access tokens.
+- **Access Control**: Limit account access to authorized personnel only.
+- **Compliance**: Ensure your use of AI agents complies with local regulations (e.g., disclosing bot status).
+- **Prohibited Use**: No spamming, reverse engineering, or load testing without authorization.`
   },
   {
     id: 'billing-payments',
     title: 'Billing & Payments',
-    icon: FaCreditCard,
-    content: `Our billing is straightforward and transparent:
+    icon: CreditCard,
+    content: `Our financial terms are structured for transparency:
 
-## Payment Terms:
-- Monthly or annual billing cycles available
-- Payments are due at the start of each billing period
-- We accept major credit cards and PayPal
-- All prices are in USD unless otherwise specified
-- Automatic renewal unless cancelled
-
-## Free Trial:
-- 14-day free trial for new customers
-- No credit card required for trial signup
-- Cancel anytime during trial with no charges
-
-## Refunds:
-- 30-day money-back guarantee for new subscriptions
-- Prorated refunds for annual plans if cancelled within 30 days
-- No refunds for partial months after the guarantee period
-- Refunds processed within 5-10 business days
-
-## Price Changes:
-- We'll give you 30 days notice before any price increases
-- You can cancel before price changes take effect`
+- **Billing Cycle**: Subscriptions renew automatically on a monthly or annual basis.
+- **Trial Period**: 14-day unrestricted access. No charge if cancelled before trial expiry.
+- **Refund Policy**: 30-day satisfaction guarantee for initial purchases. Prorated refunds for annual terminations.
+- **Rate Changes**: We provide 30-day advance notice for any pricing adjustments.`
   },
   {
     id: 'data-usage',
-    title: 'Data & Privacy',
-    icon: FaShieldAlt,
-    content: `Your data belongs to you. Here's how we handle it:
+    title: 'Data Sovereignty',
+    icon: ShieldAlert,
+    content: `We operate on a principle of data stewardship, not ownership:
 
-## Your Data Rights:
-- You own all your customer data and conversations
-- We process data only to provide our service
-- You can export your data anytime
-- We delete your data within 30 days of account cancellation
-
-## Our Data Use:
-- We use conversation data to train our AI (anonymized only)
-- Technical usage data helps us improve the platform
-- We never sell your data to third parties
-- All data is encrypted and securely stored
-
-## Data Security:
-- Bank-level encryption for all data
-- Regular security audits and updates
-- GDPR and CCPA compliant data handling
-
-## Data Retention:
-- Active conversation data stored for service delivery
-- Backup data retained for 90 days after deletion
-- Analytics data (anonymized) may be retained longer for service improvement`
+- **Your Rights**: You own all input data and generated outputs.
+- **Processing**: We process data solely to execute your configured workflows.
+- **Retention**: Data is purged 30 days post-termination unless a legal hold is required.
+- **Security**: All data at rest is encrypted via AES-256.`
   },
   {
     id: 'service-availability',
-    title: 'Service Availability',
-    icon: FaClock,
-    content: `We're committed to keeping your AI assistant running smoothly:
+    title: 'SLA & Uptime',
+    icon: Clock,
+    content: `We commit to high-availability standards:
 
-## Uptime Guarantee:
-- 99.9% uptime commitment (excludes scheduled maintenance)
-- Scheduled maintenance announced 48 hours in advance
-- Emergency maintenance may occur with minimal notice
-- Service credits provided for extended outages
-
-## Service Limitations:
-- Fair use policy applies - no excessive API abuse
-- Rate limits may apply to prevent system overload
-- We may temporarily restrict access for security reasons
-- Some features may have usage limits based on your plan
-
-## Support Availability:
-- AI service operates 24/7
-- Human customer support: Monday-Friday, 9 AM - 6 PM EST
-- Emergency support available for critical issues
-- Response time: Within 24 hours for standard issues, 4 hours for urgent issues`
+- **Target Uptime**: 99.9% monthly uptime (excluding scheduled maintenance).
+- **Maintenance**: Scheduled windows are announced 48 hours in advance.
+- **Support**: Critical incident support is available 24/7 via email and dashboard.`
   },
   {
     id: 'intellectual-property',
     title: 'Intellectual Property',
-    icon: FaGavel,
-    content: `Respecting intellectual property rights:
+    icon: Gavel,
+    content: `IP rights are clearly delineated:
 
-## Our Rights:
-- ${COMPANY_NAME} platform, software, and AI models are our property
-- Our trademarks, logos, and branding materials are protected
-- You can't copy, modify, or redistribute our software
-- We retain all rights to improvements and updates
-
-## Your Rights:
-- You retain ownership of your business data and content
-- Your branding and customer data remain yours
-- You can use our service to support your business operations
-- You keep all rights to your customer relationships
-
-## Third-Party Content:
-- You're responsible for ensuring you have rights to any content you upload
-- Don't upload copyrighted material without permission
-- Respect third-party trademarks and intellectual property
-- We'll respond to valid DMCA takedown requests`
+- **Platform IP**: ${COMPANY_NAME} retains all rights to the underlying software, models, and infrastructure.
+- **User IP**: You retain all rights to your business data, customer lists, and brand assets.
+- **Feedback**: Any feature suggestions provided may be implemented without compensation.`
   },
   {
     id: 'limitations',
-    title: 'Limitations & Disclaimers',
-    icon: FaExclamationTriangle,
-    content: `Important limitations to understand:
+    title: 'Liability & Disclaimers',
+    icon: AlertTriangle,
+    content: `Service limitations and liability caps:
 
-## Service Limitations:
-- AI responses may not always be perfect - human oversight is recommended
-- We don't guarantee specific business outcomes or revenue increases
-- Service depends on third-party integrations (WhatsApp, Facebook, etc.)
-- Internet connectivity required for service access
-
-## Liability Limitations:
-- Our liability is limited to the amount you pay us monthly
-- We're not responsible for lost profits or indirect damages
-- You're responsible for backing up important data
-- Force majeure events (natural disasters, etc.) may affect service
-
-## Disclaimers:
-- Service provided "as is" with continuous improvements
-- We don't guarantee compatibility with all third-party services
-- AI technology is constantly evolving - features may change
-- You should maintain alternative customer service methods as backup
-
-## No Warranties:
-- While we strive for excellence, we can't guarantee perfection
-- Your use of the service is at your own risk
-- We disclaim implied warranties to the extent permitted by law`
+- **"As Is" Basis**: The service is provided without warranty of specific fitness for purpose.
+- **AI Behavior**: AI outputs are probabilistic; human oversight is recommended for critical workflows.
+- **Liability Cap**: Our total liability is limited to the amount paid in the 12 months preceding a claim.`
   },
   {
     id: 'termination',
-    title: 'Account Termination',
-    icon: FaCheckCircle,
-    content: `Ending our relationship (we hope it never comes to this!):
+    title: 'Termination Protocol',
+    icon: CheckCircle2,
+    content: `Procedures for ending the agreement:
 
-## Your Right to Cancel:
-- Cancel anytime with 30 days written notice
-- No cancellation fees or penalties
-- Access continues until the end of your billing period
-- Data export available for 30 days after cancellation
-
-## Our Right to Terminate:
-- We may terminate for violation of these terms
-- 30 days notice for non-payment (opportunity to cure)
-- Immediate termination for illegal activities or abuse
-- We'll try to work with you to resolve issues first
-
-## What Happens When You Cancel:
-- Your AI service stops at the end of the billing period
-- Data remains available for 30 days for export
-- No refunds for partial months (except during guarantee period)
-- You can reactivate anytime by contacting us
-
-## Data After Termination:
-- 30-day grace period to export your data
-- All data permanently deleted after 30 days
-- Anonymized analytics data may be retained for service improvement
-- We'll provide confirmation of data deletion upon request`
+- **Voluntary**: You may cancel via the dashboard or written notice.
+- **For Cause**: We may suspend accounts for TOS violations (e.g., API abuse, non-payment).
+- **Effect**: Upon termination, API access is revoked. Data export remains available for 30 days.`
   },
   {
     id: 'changes-contact',
-    title: 'Changes & Contact',
-    icon: FaEnvelope,
-    content: `Keeping you informed and staying in touch:
+    title: 'Governance',
+    icon: Mail,
+    content: `Communication and updates:
 
-## Changes to Terms:
-- We'll notify you 30 days before any significant changes
-- Continued use after changes means you accept the new terms
-- You can cancel if you don't agree with changes
-- We'll clearly explain what's changing and why
-
-## How We'll Contact You:
-- Email notifications to your registered email address
-- Important updates posted in your dashboard
-- Emergency notifications may be sent via multiple channels
-- You can update your communication preferences anytime
-
-## How to Contact Us:
-**E-mail:** support@supportpilot.biz,
-**WhatsApp:** +213550133725
-
-
-We're here to help and want to make sure you have a great experience with ${COMPANY_NAME}!`
+- **Amendments**: Material changes to terms will be notified 30 days in advance.
+- **Notices**: Official communications are sent to the primary email on file.
+- **Contact**: Legal inquiries should be directed to support@supportpilot.cc.`
   }
 ];
 
 export default function TermsPage() {
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['overview']));
   const [activeSection, setActiveSection] = useState('overview');
-
-  const toggleSection = (sectionId: string) => {
-    const newExpanded = new Set(expandedSections);
-    if (newExpanded.has(sectionId)) {
-      newExpanded.delete(sectionId);
-    } else {
-      newExpanded.add(sectionId);
-    }
-    setExpandedSections(newExpanded);
-  };
 
   const scrollToSection = (sectionId: string) => {
     setActiveSection(sectionId);
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const y = element.getBoundingClientRect().top + window.pageYOffset - 100;
+      window.scrollTo({ top: y, behavior: 'smooth' });
     }
   };
 
-  // Scroll spy effect to update active section based on scroll position
-  React.useEffect(() => {
+  // Scroll Spy Logic
+  useEffect(() => {
     const handleScroll = () => {
       const sections = termsSections.map(section => ({
         id: section.id,
         element: document.getElementById(section.id),
       }));
 
-      const scrollPosition = window.scrollY + 200; // Offset for better UX
+      const scrollPosition = window.scrollY + 150; 
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
@@ -299,211 +165,170 @@ export default function TermsPage() {
     };
 
     window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Call once to set initial state
-
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <>
       <Head>
-        <title>Terms of Service - {COMPANY_NAME} | Fair & Transparent Terms</title>
-        <meta name="description" content="Read {COMPANY_NAME}'s fair and transparent terms of service. Cancel anytime, 99.9% uptime guarantee, and user-friendly policies for our AI customer service platform." />
-        <meta name="keywords" content="terms of service, SaaS terms, AI customer service terms, user agreement, service level agreement" />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Terms of Service - {COMPANY_NAME}" />
-        <meta property="og:description" content="Fair and transparent terms for our AI customer service platform. Cancel anytime with 30 days notice." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://supportpilot.biz/terms" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Terms of Service - {COMPANY_NAME} | Legal Agreement</title>
+        <meta name="description" content="Terms of service and user agreement for the {COMPANY_NAME} platform." />
       </Head>
 
-      <div className="min-h-screen flex">
-        {/* Left Panel - Fixed Navigation */}
-        <div className="hidden lg:flex lg:w-1/3 bg-slate-950 flex-col gap-8 p-8 fixed left-0 top-0 h-screen overflow-y-auto scrollbar-hide ">
-          {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <AceKyaLogo variant="dark" />
-          </div>
+      <div className="min-h-screen bg-slate-950 font-sans text-slate-400 selection:bg-indigo-500/30">
+        
+        {/* GLOBAL BACKGROUNDS */}
+        <div className="fixed inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0" />
+        
+        <div className="flex flex-col lg:flex-row min-h-screen relative z-10">
+          
+          {/* --- LEFT SIDEBAR (Navigation) --- */}
+          <div className="hidden lg:flex lg:w-80 xl:w-96 fixed left-0 top-0 h-screen flex-col border-r border-slate-800 bg-slate-950/50 backdrop-blur-md">
+            
+            {/* Header */}
+            <div className="p-8 border-b border-slate-800">
+              <AceKyaLogo variant='dark'/>
+              <div className="mt-6">
+                <div className="text-xs font-mono text-indigo-400 mb-1">DOCUMENT_ID: TOS-2025</div>
+                <h1 className="text-2xl font-bold text-white">Terms of Service</h1>
+              </div>
+            </div>
 
-          {/* Navigation */}
-          <div className="space-y-4">
-            <h2 className="text-white text-2xl font-bold mb-6">Terms of Service</h2>
-            <nav className="space-y-2">
-              {termsSections.map((section) => (
-                <button
-                  key={section.id}
-                  onClick={() => scrollToSection(section.id)}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 ${
-                    activeSection === section.id
-                      ? 'bg-blue-600 text-white shadow-lg transform scale-105'
-                      : 'text-slate-400 hover:bg-slate-800 hover:text-white hover:transform hover:scale-102'
-                  }`}
-                >
-                  <div className="flex items-center gap-2">
-                    <section.icon className="w-4 h-4" />
+            {/* Navigation Links */}
+            <nav className="flex-1 overflow-y-auto p-6 space-y-1 custom-scrollbar">
+              {termsSections.map((section) => {
+                const Icon = section.icon;
+                const isActive = activeSection === section.id;
+                
+                return (
+                  <button
+                    key={section.id}
+                    onClick={() => scrollToSection(section.id)}
+                    className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm transition-all duration-200 group
+                      ${isActive 
+                        ? 'bg-indigo-500/10 text-white border border-indigo-500/20' 
+                        : 'text-slate-500 hover:text-slate-200 hover:bg-slate-900 border border-transparent'
+                      }
+                    `}
+                  >
+                    <Icon size={16} className={isActive ? 'text-indigo-400' : 'text-slate-600 group-hover:text-slate-400'} />
                     <span className="font-medium">{section.title}</span>
-                  </div>
-                </button>
-              ))}
+                    {isActive && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,1)]" />}
+                  </button>
+                );
+              })}
             </nav>
-          </div>
 
-          {/* Progress Indicator */}
-          <div className="mt-auto">
-            <div className="bg-slate-800 rounded-lg p-4">
-              <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-                <span>Progress</span>
+            {/* Progress Bar */}
+            <div className="p-6 border-t border-slate-800 bg-slate-900/30">
+              <div className="flex justify-between text-[10px] uppercase tracking-wider text-slate-500 mb-2">
+                <span>Reading Progress</span>
                 <span>{Math.round(((termsSections.findIndex(s => s.id === activeSection) + 1) / termsSections.length) * 100)}%</span>
               </div>
-              <div className="w-full bg-slate-700 rounded-full h-2">
+              <div className="h-1 bg-slate-800 rounded-full overflow-hidden">
                 <div 
-                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-                  style={{
-                    width: `${((termsSections.findIndex(s => s.id === activeSection) + 1) / termsSections.length) * 100}%`
-                  }}
-                ></div>
+                  className="h-full bg-indigo-500 transition-all duration-300 ease-out"
+                  style={{ width: `${((termsSections.findIndex(s => s.id === activeSection) + 1) / termsSections.length) * 100}%` }}
+                />
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Right Panel - Terms Content */}
-        <div className="w-full lg:w-2/3 lg:ml-[33.333333%] bg-slate-900 flex flex-col gap-5 p-8 lg:p-12 overflow-y-auto">
-          {/* Header */}
-          <div className="mb-8">
-            <nav className="flex items-center space-x-2 text-sm text-slate-400 mb-6">
-              <Link href="/" className="hover:text-blue-400 transition-colors">
-                Home
-              </Link>
-              <span className="text-slate-600">/</span>
-              <span className="text-white font-medium">Terms of Service</span>
-            </nav>
+          {/* --- RIGHT CONTENT --- */}
+          <div className="flex-1 lg:pl-80 xl:pl-96">
             
-            <div className="text-center">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white text-sm font-medium rounded-full mb-6">
-                <FaHandshake className="w-4 h-4" />
-                TERMS OF SERVICE
-              </div>
-              <h1 className="text-3xl font-bold text-white mb-4">
-                Fair & <span className="text-blue-400">Transparent</span> Terms
-              </h1>
-              <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                We believe in honest, straightforward terms. No hidden fees, no gotchas, 
-                no confusing legal language. Just fair terms that work for everyone.
-              </p>
-              <div className="text-slate-500 text-sm mt-4">
-                Last updated: December 2025
-              </div>
+            {/* Mobile Header */}
+            <div className="lg:hidden p-6 border-b border-slate-800 bg-slate-950 flex items-center justify-between sticky top-0 z-50">
+               <AceKyaLogo variant='dark'/>
+               <div className="text-xs font-mono text-slate-500">TERMS_OF_SERVICE</div>
             </div>
-          </div>
 
-          {/* Trust Badges */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaCheckCircle className="w-6 h-6 text-green-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">Cancel</div>
-              <div className="text-xs text-slate-400">Anytime</div>
-            </div>
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaClock className="w-6 h-6 text-blue-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">99.9%</div>
-              <div className="text-xs text-slate-400">Uptime</div>
-            </div>
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaCreditCard className="w-6 h-6 text-purple-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">30-Day</div>
-              <div className="text-xs text-slate-400">Guarantee</div>
-            </div>
-            <div className="bg-slate-800 rounded-xl p-3 text-center border border-slate-700">
-              <FaShieldAlt className="w-6 h-6 text-cyan-400 mx-auto mb-1" />
-              <div className="text-xs font-semibold text-white">Your Data</div>
-              <div className="text-xs text-slate-400">Stays Yours</div>
-            </div>
-          </div>          
+            <div className="max-w-4xl mx-auto p-6 lg:p-16">
+              
+              {/* Intro Card */}
+              <div className="mb-16">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-medium mb-6 font-mono">
+                  <FileText size={12} />
+                  <span>LEGAL AGREEMENT</span>
+                </div>
+                
+                <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+                  Transparent & <br />
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+                    Fair Terms
+                  </span>
+                </h2>
+                
+                <p className="text-lg text-slate-400 leading-relaxed mb-8">
+                  We believe in building partnerships, not locking you in. These terms outline our commitments to uptime, security, and your ownership rights.
+                </p>
 
-          {/* Terms Sections */}
-          <div className="space-y-6">
-            {termsSections.map((section, index) => (
-              <div key={section.id} id={section.id} className="scroll-mt-24">
-                <div className={`bg-slate-800 rounded-2xl border overflow-hidden transition-all duration-300 ${
-                  activeSection === section.id 
-                    ? 'border-blue-500 shadow-lg shadow-blue-500/20' 
-                    : 'border-slate-700'
-                }`}>
-                  <button
-                    onClick={() => toggleSection(section.id)}
-                    className="w-full px-6 py-6 text-left flex items-center justify-between hover:bg-slate-700 transition-colors lg:cursor-default"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${
-                        activeSection === section.id 
-                          ? 'bg-blue-500 shadow-lg' 
-                          : 'bg-blue-600'
-                      }`}>
-                        <section.icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h2 className={`text-xl lg:text-2xl font-bold transition-colors duration-300 ${
-                          activeSection === section.id ? 'text-blue-400' : 'text-white'
-                        }`}>
-                          {section.title}
-                        </h2>
-                        <div className="text-xs text-slate-400 mt-1">
-                          Section {index + 1} of {termsSections.length}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="lg:hidden">
-                      {expandedSections.has(section.id) ? (
-                        <FaChevronUp className="w-5 h-5 text-slate-400" />
-                      ) : (
-                        <FaChevronDown className="w-5 h-5 text-slate-400" />
-                      )}
-                    </div>
-                  </button>
-                  
-                  <div className={`px-6 pb-6 ${expandedSections.has(section.id) ? 'block' : 'hidden lg:block'}`}>
-                    <div className="pl-16 lg:pl-0">
-                      <div className="prose prose-invert max-w-none text-slate-300 leading-relaxed">
-                        <ReactMarkdown 
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            h2: ({children}) => <h2 className="text-lg font-bold text-white mt-6 mb-3">{children}</h2>,
-                            h3: ({children}) => <h3 className="text-base font-semibold text-white mt-4 mb-2">{children}</h3>,
-                            p: ({children}) => <p className="mb-3 leading-relaxed text-slate-300">{children}</p>,
-                            ul: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1 text-slate-300">{children}</ul>,
-                            ol: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1 text-slate-300">{children}</ol>,
-                            li: ({children}) => <li className="ml-2">{children}</li>,
-                            strong: ({children}) => <strong className="font-semibold text-white">{children}</strong>,
-                          }}
-                        >
-                          {section.content}
-                        </ReactMarkdown>
-                      </div>
-                    </div>
-                  </div>
+                {/* Quick Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                   {[
+                     { label: "Cancellation", value: "Anytime", icon: CheckCircle2 },
+                     { label: "Uptime SLA", value: "99.9%", icon: Clock },
+                     { label: "Money Back", value: "30 Days", icon: CreditCard },
+                     { label: "Ownership", value: "100% Yours", icon: ShieldAlert },
+                   ].map((stat, i) => (
+                     <div key={i} className="bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                        <stat.icon className="w-5 h-5 text-indigo-500 mb-2" />
+                        <div className="text-xs text-slate-500 uppercase tracking-wider">{stat.label}</div>
+                        <div className="text-sm font-bold text-white">{stat.value}</div>
+                     </div>
+                   ))}
                 </div>
               </div>
-            ))}
-          </div>
 
-          {/* Bottom CTA */}
-          <BottomCTA
-            title="You need further assistance?"
-            description="Our team is here to help clarify anything. We respond to all inquiries within 24 hours."
-            primaryButton={{
-              text: "Ask Our Support Team",
-              href: "mailto:support@supportpilot.biz",
-              icon: <FaEnvelope className="w-4 h-4" />,
-              variant: "email"
-            }}
-            secondaryButton={{
-              text: "Get Started Now",
-              href: "/signup",
-              icon: <FaRocket className="w-4 h-4" />
-            }}
-          />
+              {/* Main Content Sections */}
+              <div className="space-y-12">
+                {termsSections.map((section) => (
+                  <div 
+                    key={section.id} 
+                    id={section.id} 
+                    className={`scroll-mt-32 transition-opacity duration-500 ${activeSection === section.id ? 'opacity-100' : 'opacity-60 hover:opacity-100'}`}
+                  >
+                    <div className="flex items-start gap-4 mb-4">
+                       <div className="p-2 bg-slate-900 rounded-lg border border-slate-800 text-indigo-400">
+                          <section.icon size={24} />
+                       </div>
+                       <h3 className="text-2xl font-bold text-white mt-1">
+                         {section.title}
+                       </h3>
+                    </div>
+                    
+                    <div className="pl-14 prose prose-invert prose-p:text-slate-400 prose-headings:text-white prose-li:text-slate-400 prose-strong:text-white max-w-none">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {section.content}
+                      </ReactMarkdown>
+                    </div>
+                    
+                    <div className="ml-14 mt-8 h-px bg-slate-800 w-full" />
+                  </div>
+                ))}
+              </div>
+
+              {/* Bottom CTA */}
+              <div className="mt-20">
+                <BottomCTA
+                  title="Need Clarification?"
+                  description="Our legal team is available to answer specific questions regarding enterprise agreements or compliance."
+                  primaryButton={{
+                    text: "Contact Legal Team",
+                    href: "mailto:support@supportpilot.cc",
+                    icon: <HelpCircle className="w-4 h-4" />,
+                    variant: "email"
+                  }}
+                  secondaryButton={{
+                    text: "Accept & Start Trial",
+                    href: "/signup",
+                    icon: <ArrowRight className="w-4 h-4" />
+                  }}
+                />
+              </div>
+
+            </div>
+          </div>
         </div>
       </div>
     </>

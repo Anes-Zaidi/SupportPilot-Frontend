@@ -8,9 +8,9 @@ import config from "./config";
 export const COMPANY_NAME = config.COMPANY_NAME;
 
 // Business metrics and display constants
-export const BUSINESSES_WAITING = "10";
-export const TRUSTED_BY_BUSINESSES = "500";
-export const RESPONSE_TIME_DISPLAY = "< 3 seconds";
+export const BUSINESSES_WAITING = "3";
+export const TRUSTED_BY_BUSINESSES = "1500";
+export const RESPONSE_TIME_DISPLAY = "< 5 seconds";
 export const ALWAYS_AVAILABLE = "24/7";
 export const SERVICE_IMPROVEMENT = "87%";
 

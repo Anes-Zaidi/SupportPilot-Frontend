@@ -2,12 +2,11 @@
 
 import { ReactNode, useState, useEffect } from "react";
 import { useParams, usePathname } from "next/navigation";
-import { FaBars } from "react-icons/fa";
+import { Menu, X, ChevronRight } from "lucide-react";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import BusinessSidebar from "@/components/sidebars/BusinessSidebar";
 import CopilotSidebar from "@/components/sidebars/CopilotSidebar";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { getStyles } from "@/app/core/constants";
 
 interface BusinessLayoutProps {
   children: ReactNode;
@@ -54,141 +53,107 @@ export default function BusinessLayout({
   useEffect(() => {
     if (sidebarOpen && isMounted) {
       document.body.style.overflow = 'hidden';
-      document.body.style.overflowX = 'hidden';
     } else {
       document.body.style.overflow = '';
-      document.body.style.overflowX = '';
     }
     return () => {
       document.body.style.overflow = '';
-      document.body.style.overflowX = '';
     };
   }, [sidebarOpen, isMounted]);
 
-  // Close sidebar on Escape key press
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && sidebarOpen) {
-        setSidebarOpen(false);
-      }
-    };
-    
-    if (isMounted) {
-      window.addEventListener('keydown', handleEscape);
-      return () => window.removeEventListener('keydown', handleEscape);
-    }
-  }, [sidebarOpen, isMounted]);
-
-  const {
-    containerStyles,
-    titleTextStyles,
-    titleStyles,
-    separatorStyles,
-    subtitleStyles,
-    backButtonStyles
-  } = getStyles("dark", className) // TODO the variant must be dynamic
- 
   return (
-    <SidebarProvider defaultOpen={true} className="!flex !min-h-svh !w-full">
-      <div className="min-h-screen w-full max-w-full bg-slate-950 flex relative overflow-x-hidden">
-        {/* Mobile Sidebar Overlay */}
+    <SidebarProvider defaultOpen={true} className="!flex !min-h-svh !w-full bg-slate-950 font-sans text-slate-400">
+      <div className="flex w-full min-h-screen relative overflow-hidden lg:overflow-visible">
+        
+        {/* --- GLOBAL BACKGROUNDS --- */}
+        {/* Grid Pattern */}
+        <div className="fixed inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0" />
+        
+        {/* Ambient Glows */}
+        <div className="fixed top-0 left-0 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none z-0" />
+        <div className="fixed bottom-0 right-0 w-[500px] h-[500px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none z-0" />
+
+
+        {/* --- MOBILE OVERLAY --- */}
         {isMounted && sidebarOpen && (
           <div 
-            className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+            className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
         )}
         
-        {/* Sidebar - Fixed positioning, floats over content on mobile */}
+        {/* --- SIDEBAR --- */}
         <aside 
           className={`
-            fixed top-0 left-0 z-50 h-screen 
+            fixed top-0 left-0 z-50 h-screen w-64 flex flex-col 
+            bg-slate-900/95 backdrop-blur-md border-r border-slate-800
             transition-transform duration-300 ease-in-out
-            ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
-            lg:translate-x-0
-            w-64 flex flex-col bg-slate-900 shadow-xl lg:shadow-none
-            overflow-y-auto
-            lg:z-auto
+            ${sidebarOpen ? 'translate-x-0 shadow-[10px_0_30px_-10px_rgba(0,0,0,0.5)]' : '-translate-x-full'}
+            lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:z-auto
           `}
-          aria-label="Sidebar"
-          aria-hidden={!sidebarOpen && isMounted ? "true" : "false"}
         >
-          <div className="h-full w-full">
+          <div className="h-full w-full overflow-y-auto custom-scrollbar">
             {renderSidebar()}
           </div>
         </aside>
         
-        {/* Main Content - No margin on mobile (sidebar floats), margin on desktop */}
-        <div className="flex-1 flex flex-col min-h-screen w-full max-w-full overflow-x-hidden lg:ml-64">
-        {/* Header */}
-        <header className="sticky top-0 z-20 bg-slate-800 shadow-sm">
-          <div className="flex items-center justify-between h-16 px-4 sm:px-6">
-            {/* Left side - Logo and Business Info */}
-            <div className="flex items-center">
-              <button
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors flex-shrink-0"
-                aria-label="Toggle sidebar"
-              >
-                <FaBars className="w-5 h-5" />
-              </button>
-            </div>
-            
-            {/* Center - Title */}
-              {title && (
-                <div className={titleStyles}>
-                  <span className={titleTextStyles}>{title}</span>
-                  {subtitle && (
-                    <>
-                      <div className={separatorStyles}></div>
-                      <span className={subtitleStyles}>{subtitle}</span>
-                    </>
-                  )}
-                </div>
-              )}
-            
-            {/* Right side - Actions and TopNav */}
-            <div className="flex items-center gap-4">
-              {/* Header Action */}
-              {headerAction && (
-                <div className="flex-shrink-0">
-                  {headerAction}
-                </div>
-              )}
-              
-              {/* Plan Badge */}
-              {/* <div className="flex items-center gap-2">
-                <div className="px-3 py-1 bg-slate-800 rounded-full">
-                  <span className="text-white text-sm font-medium">Free</span>
-                </div>
-                <button className="p-1 text-slate-400 hover:text-white transition-colors">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
-                </button>
-              </div> */}
-        
-            </div>
-          </div>
+        {/* --- MAIN CONTENT AREA --- */}
+        <div className="flex-1 flex flex-col min-h-screen w-full relative z-10 overflow-x-hidden">
           
-          {/* Breadcrumbs */}
-          {breadcrumbs.length > 0 && (
-            <div className="px-4 sm:px-6 py-2 border-t border-slate-800">
-              <Breadcrumbs items={breadcrumbs} />
+          {/* HEADER */}
+          <header className="sticky top-0 z-20 w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+            <div className="flex items-center justify-between h-16 px-4 sm:px-6">
+              
+              {/* Left: Mobile Toggle & Title */}
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={() => setSidebarOpen(!sidebarOpen)}
+                  className="lg:hidden p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
+                  aria-label="Toggle sidebar"
+                >
+                  {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
+                </button>
+
+                {title && (
+                  <div className="flex flex-col">
+                    <div className="flex items-center gap-2">
+                      <h1 className="text-sm md:text-base font-bold text-white tracking-tight">{title}</h1>
+                      {subtitle && (
+                        <span className="hidden md:inline-flex items-center text-slate-600 text-xs font-mono px-2 py-0.5 rounded border border-slate-800 bg-slate-900/50">
+                          {subtitle}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+              
+              {/* Right: Actions */}
+              <div className="flex items-center gap-4">
+                {headerAction && (
+                  <div className="flex-shrink-0">
+                    {headerAction}
+                  </div>
+                )}
+              </div>
             </div>
-          )}
-        </header>
-        
-        {/* Main Content */}
-        <main className={`flex-1 ${className}`}>
-          {children}
-        </main>
-        
-        {/* Bottom border line */}
-        <div className="h-px bg-slate-800"></div>
+            
+            {/* Breadcrumbs Bar */}
+            {breadcrumbs.length > 0 && (
+              <div className="px-4 sm:px-6 py-2 border-t border-slate-800/50 bg-slate-900/20 flex items-center text-xs text-slate-500">
+                <Breadcrumbs items={breadcrumbs} />
+              </div>
+            )}
+          </header>
+          
+          {/* CONTENT */}
+          <main className={`flex-1 w-full ${className}`}>
+            {children}
+          </main>
+          
+        </div>
       </div>
-    </div>
     </SidebarProvider>
   );
 }

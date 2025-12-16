@@ -1,4 +1,5 @@
-import { FaCheckSquare } from "react-icons/fa";
+import { Save, CheckCircle2, AlertTriangle, Loader2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface SaveConfigurationSectionProps {
   onSave: () => void;
@@ -15,91 +16,62 @@ export default function SaveConfigurationSection({
   t, 
   isMobile = false 
 }: SaveConfigurationSectionProps) {
-  if (isMobile) {
-    return (
-      <section className="bg-slate-700 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-100">
-        <div className="space-y-4">
-          <div>
-            <h2 className="text-base sm:text-lg font-bold text-white">{t("saveConfiguration")}</h2>
-            <p className="text-xs sm:text-sm text-gray-300 mt-1">{t("saveConfigurationDescription")}</p>
-          </div>
-          <button
+  
+  return (
+    <section className={`
+      relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900 shadow-xl
+      ${isMobile ? 'p-4' : 'p-6'}
+    `}>
+      {/* Decorative Glow */}
+      <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 via-transparent to-cyan-500/5 pointer-events-none" />
+
+      <div className={`flex ${isMobile ? 'flex-col gap-4' : 'flex-row items-center justify-between gap-6'} relative z-10`}>
+        
+        {/* Text Context */}
+        <div>
+          <h2 className="text-base font-bold text-white flex items-center gap-2">
+            <Save size={18} className="text-indigo-500" />
+            {t("saveConfiguration")}
+          </h2>
+          <p className="text-sm text-slate-400 mt-1 max-w-lg">
+            {t("saveConfigurationDescription")}
+          </p>
+        </div>
+
+        {/* Action Area */}
+        <div className={`flex flex-col ${isMobile ? 'w-full' : 'items-end'}`}>
+           <Button
             onClick={onSave}
             disabled={isSaving}
-            className={`w-full px-4 sm:px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center justify-center gap-2 ${
-              isSaving
-                ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                : 'bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg transform hover:scale-[1.02]'
-            }`}
+            className={`
+              bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-all shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] border border-indigo-500/50
+              ${isMobile ? 'w-full py-6' : 'px-8 py-6'}
+            `}
           >
             {isSaving ? (
               <>
-                <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
-                <span className="text-sm sm:text-base">{t("saving")}</span>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                {t("saving")}
               </>
             ) : (
               <>
-                <FaCheckSquare className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span className="text-sm sm:text-base">{t("saveSettings")}</span>
+                <CheckCircle2 className="mr-2 h-4 w-4" />
+                {t("saveSettings")}
               </>
             )}
-          </button>
-          
-          {/* Save Message */}
+          </Button>
+
+          {/* Feedback Message */}
           {saveMessage && (
-            <div className={`p-3 rounded-lg text-sm ${
-              saveMessage.type === 'success' 
-                ? 'bg-green-50 text-green-800 border border-green-200' 
-                : 'bg-red-50 text-red-800 border border-red-200'
-            }`}>
+            <div className={`mt-3 flex items-center gap-2 text-xs font-medium animate-in fade-in slide-in-from-top-2
+              ${saveMessage.type === 'success' ? 'text-emerald-400' : 'text-red-400'}
+            `}>
+              {saveMessage.type === 'success' ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />}
               {saveMessage.text}
             </div>
           )}
         </div>
-      </section>
-    );
-  }
-
-  return (
-    <section className="bg-slate-700 rounded-xl shadow-sm p-4 sm:p-6 border border-gray-100">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-base sm:text-lg font-bold text-white">{t("saveConfiguration")}</h2>
-          <p className="text-xs sm:text-sm text-gray-300 mt-1">{t("saveConfigurationDescription")}</p>
-        </div>
-        <button
-          onClick={onSave}
-          disabled={isSaving}
-          className={`px-4 sm:px-6 py-3 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 ${
-            isSaving
-              ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg transform hover:scale-[1.02]'
-          }`}
-        >
-          {isSaving ? (
-            <>
-              <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></div>
-              <span className="text-sm sm:text-base">{t("saving")}</span>
-            </>
-          ) : (
-            <>
-              <FaCheckSquare className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span className="text-sm sm:text-base">{t("saveSettings")}</span>
-            </>
-          )}
-        </button>
       </div>
-      
-      {/* Save Message */}
-      {saveMessage && (
-        <div className={`mt-4 p-3 rounded-lg text-sm ${
-          saveMessage.type === 'success' 
-            ? 'bg-green-50 text-green-800 border border-green-200' 
-            : 'bg-red-50 text-red-800 border border-red-200'
-        }`}>
-          {saveMessage.text}
-        </div>
-      )}
     </section>
   );
-} 
+}

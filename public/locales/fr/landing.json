@@ -200,85 +200,114 @@
     "bonusTitle": "Gagnez 20% de commission",
     "bonusDescription": "Soyez récompensé pour chaque parrainage réussi sur SupportPilot"
   },
-  "howItWorks" : {
-    "badge": "COMMENT ÇA MARCHE",
-    "title": "Démarrez en",
-    "titleHighlight": "3 étapes simples",
-    "steps":{
-      "1":{
-        "title" : "Créez et personnalisez votre Copilote",
-        "description" : "Créez votre copilote IA et personnalisez-le pour correspondre à votre marque et à vos besoins métier.",
-        "features":{
-          "0":"Créez votre copilote IA et entraînez-le sur les informations de votre entreprise",
-          "1":"Personnalisez son nom, sa personnalité et son comportement pour correspondre à votre ton de marque",
-          "2":"Ajoutez vos règles et politiques au copilote",
-          "3":"Invitez des coéquipiers et gérez les accès avec des rôles et permissions"
+
+  "howItWorks": {
+    "badge": "ARCHITECTURE SYSTÈME",
+    "title": "Commencez en",
+    "titleHighlight": "4 Étapes Puissantes",
+    "subtitle": "De l'initialisation à l'automatisation de flux de travail complexes. Déployez un agent IA prêt pour la production sans toucher une seule ligne de code backend.",
+    "steps": {
+      "1": {
+        "title": "Créer le Copilote",
+        "description": "Initialiser l'identité de votre agent IA.",
+        "details": {
+          "identity": "Identité",
+          "identityDesc": "Définir nom & personnalité",
+          "config": "Config",
+          "configDesc": "Auto-détection de la langue",
+          "prompt": "Prompt",
+          "promptDesc": "Définir les directives"
         }
       },
-      "2":{
-        "title" : "Connectez-le à vos plateformes",
-        "description" : "Intégrez votre Copilote à vos sites web, réseaux sociaux et canaux de communication.",
-        "features":{
-          "0":"Connectez vos réseaux sociaux (Facebook, Instagram, Gmail et WhatsApp)",
-          "1":"Intégrez facilement votre Copilote à n'importe quel site web",
-          "2":"Connectez-vous à votre CRM et à d'autres outils métier",
-          "3":"Utilisez des APIs et webhooks pour des flux personnalisés"
+      "2": {
+        "title": "Entraîner sur vos Connaissances",
+        "description": "Formez-le sur vos données propriétaires.",
+        "details": {
+          "faqs": "FAQs",
+          "faqsDesc": "Importer des paires Q&R existantes",
+          "documents": "Documents",
+          "documentsDesc": "Traiter PDF/Docs via OCR",
+          "crawl": "Explorer",
+          "crawlDesc": "Récupérer le contenu du site web"
         }
       },
-      "3":{
-        "title" : "Déployez et Surveillez",
-        "description" : "Déployez et testez les performances de votre Copilote.",
-        "features":{
-          "0":"Utilisez notre bac à sable pour tester et affiner votre Copilote localement",
-          "1":"Analysez les performances de votre Copilote et améliorez-le avec nos analyses en temps réel",
-          "2":"Lancez votre Copilote sur votre site et commencez à aider vos clients",
-          "3":"Optimisez en continu les réponses avec des revues humaines"
+      "3": {
+        "title": "Actions & Flux de Travail",
+        "description": "Connectez des API et définissez la logique.",
+        "details": {
+          "actions": "Actions",
+          "actionsDesc": "Connecter des Webhooks API REST",
+          "flows": "Flux",
+          "flowsDesc": "Constructeur visuel de conversation",
+          "triggers": "Déclencheurs",
+          "triggersDesc": "Automatiser Email & SMS"
+        }
+      },
+      "4": {
+        "title": "Déployer & Mettre à l'Échelle",
+        "description": "Passez en direct sur tous les canaux.",
+        "details": {
+          "apiKeys": "Clés API",
+          "apiKeysDesc": "Générer des jetons d'accès sécurisés",
+          "channels": "Canaux",
+          "channelsDesc": "Connecter Web, Mobile & Social",
+          "launch": "Lancer",
+          "launchDesc": "Surveiller les analyses en temps réel"
         }
       }
+    },
+    "ui": {
+       "hide_specs": "// CACHER_SPECS",
+       "view_specs": "// VOIR_SPECS",
+       "step_prefix": "Étape 0"
     }
   },
-  "faq": {
-    "badge": "QUESTIONS FRÉQUEMMENT POSÉES",
-    "title": "Vous avez des questions ? Nous avons les réponses",
+"faq": {
+    "badge": "FOIRE AUX QUESTIONS",
+    "title": "Des questions ? Nous avons les réponses",
     "subtitle": "Tout ce que vous devez savoir sur SupportPilot et comment il peut transformer votre service client.",
     "items": {
-      "whatIsEcomCopilot": {
-        "question": "Qu'est-ce qu'SupportPilot ?",
-        "answer": "SupportPilot est une plateforme IA qui permet aux entreprises de créer et de lancer leur propre copilote de service client. Il peut gérer les demandes clients 24/7, fournir des réponses instantanées et escalader les problèmes complexes vers des agents humains quand nécessaire, sans aucune compétence en programmation ou en technologie."
+      "whatIsSupportPilot": {
+        "question": "Qu'est-ce que SupportPilot ?",
+        "answer": "SupportPilot est une plateforme alimentée par l'IA qui permet aux entreprises de créer et de lancer leur propre main-d'œuvre intelligente. Elle gère les demandes des clients 24h/24, fournit des réponses instantanées et transmet les problèmes complexes aux agents humains de manière fluide, le tout sans aucune compétence en codage."
+      },
+      "copilotActions": {
+        "question": "Qu'est-ce qui rend les « Copilot Actions » uniques ?",
+        "answer": "Contrairement aux chatbots standards qui ne font que discuter, SupportPilot peut réellement travailler. Les « Copilot Actions » permettent à votre bot d'interagir de manière sécurisée avec vos systèmes backend pour effectuer des tâches réelles. Par exemple, il peut vérifier le statut d'une commande en direct sur Shopify, effectuer un remboursement sur Stripe ou réserver un rendez-vous dans votre calendrier, automatiquement et en temps réel."
       },
       "howDoesItWork": {
         "question": "Comment fonctionne SupportPilot ?",
-        "answer": "SupportPilot utilise une IA avancée pour comprendre les questions clients et fournir des réponses précises. Vous l'entraînez simplement avec les informations de votre entreprise, le connectez à vos plateformes (site web, réseaux sociaux, etc.), et il commence à gérer automatiquement les demandes clients tout en apprenant de chaque interaction."
+        "answer": "SupportPilot utilise une IA avancée pour comprendre l'intention plutôt que de simples mots-clés. Vous l'entraînez simplement avec les données de votre entreprise, le connectez à vos canaux (site web, WhatsApp, etc.), et il commence immédiatement à traiter les demandes tout en apprenant de chaque interaction."
       },
       "pricing": {
-        "question": "Quelles sont les options de tarification ?",
-        "answer": "Nous proposons des plans tarifaires flexibles pour s'adapter aux entreprises de toutes tailles. Commencez avec notre essai gratuit pour tester la plateforme, puis choisissez parmi nos plans échelonnés basés sur votre volume de conversations et vos besoins en fonctionnalités. Les premiers adoptants bénéficient de tarifs de lancement spéciaux avec jusqu'à 50% de réduction."
+        "question": "Quelles sont les options tarifaires ?",
+        "answer": "Nous proposons des plans flexibles pour chaque étape de croissance. Commencez avec notre Plan Gratuit pour construire et tester, puis passez à la vitesse supérieure à mesure que votre volume augmente. Nos plans par paliers sont conçus pour évoluer avec les besoins de votre entreprise."
       },
       "integration": {
-        "question": "Quelle est la facilité d'intégration avec mes systèmes existants ?",
-        "answer": "Très facile ! SupportPilot offre des options d'intégration simples incluant des APIs, des webhooks et des widgets prêts à l'emploi. Vous pouvez le connecter à votre site web, plateformes de réseaux sociaux, systèmes CRM et autres outils métier en quelques minutes avec notre guide de configuration étape par étape."
+        "question": "Est-il facile de l'intégrer à mes systèmes existants ?",
+        "answer": "L'intégration transparente est au cœur de notre offre. SupportPilot propose des connexions natives, des API et des webhooks. Vous pouvez le connecter à votre site web, vos réseaux sociaux (Facebook, Instagram, WhatsApp) et vos outils CRM en quelques minutes grâce à notre guide de configuration étape par étape."
       },
       "dataSecurity": {
         "question": "Mes données sont-elles sécurisées ?",
-        "answer": "Absolument. Nous utilisons un chiffrement de niveau bancaire et suivons les normes de sécurité d'entreprise. Vos données clients et informations commerciales sont toujours protégées et privées. Nous sommes conformes au RGPD et ne partageons jamais vos données avec des tiers sans votre consentement explicite."
+        "answer": "Absolument. Nous utilisons un cryptage de niveau bancaire et respectons des normes de sécurité strictes. Vos données sont isolées, jamais utilisées pour entraîner des modèles publics, et entièrement conformes au RGPD."
       },
       "customization": {
-        "question": "Puis-je personnaliser les réponses IA pour correspondre à ma marque ?",
-        "answer": "Oui ! Vous pouvez entièrement personnaliser la personnalité, le ton et les réponses de votre copilote IA pour correspondre à la voix de votre marque. Définissez des règles personnalisées, ajoutez vos politiques d'entreprise et entraînez-le sur vos produits et services spécifiques pour assurer des interactions clients cohérentes et alignées sur la marque."
+        "question": "Puis-je personnaliser l'IA pour qu'elle corresponde à ma marque ?",
+        "answer": "Oui ! Vous avez un contrôle granulaire sur la personnalité, le ton et la base de connaissances de votre Copilote. Vous pouvez définir des règles comportementales spécifiques et télécharger vos propres documents de politique pour garantir que chaque interaction reflète parfaitement l'image de votre marque."
       },
       "support": {
-        "question": "Quel type de support fournissez-vous ?",
-        "answer": "Nous fournissons un support complet incluant documentation, tutoriels vidéo, support par e-mail et support prioritaire pour les utilisateurs premium. Notre équipe est également disponible via notre communauté Discord pour une aide rapide et des discussions sur les fonctionnalités."
+        "question": "Quel type de support proposez-vous ?",
+        "answer": "Nous fournissons une documentation complète, des tutoriels vidéo et un support par e-mail dédié. Pour les utilisateurs premium, nous offrons des canaux de support prioritaires. Nous avons également une communauté Discord active pour une aide en temps réel."
       },
       "trial": {
-        "question": "Puis-je essayer SupportPilot avant d'acheter ?",
-        "answer": "Oui ! Nous offrons un essai gratuit pour que vous puissiez tester toutes les fonctionnalités et voir comment EcomCopilot fonctionne avec votre entreprise. Aucune carte de crédit requise pour commencer. Vous pouvez également rejoindre notre liste d'attente pour un accès anticipé et des tarifs de lancement spéciaux."
+        "question": "Puis-je essayer SupportPilot gratuitement ?",
+        "answer": "Oui ! Notre Plan Gratuit n'est pas juste un essai, il est gratuit pour toujours. Il comprend 500 messages/mois, 1 Copilote, 2 Actions Premium, l'accès au Widget Web et API, ainsi que le support complet des réseaux sociaux (Facebook, Instagram, WhatsApp). Aucune carte de crédit requise."
       }
     },
     "cta": {
-      "subtitle": "Vous avez encore des questions ? Rejoignez notre communauté discord ou commencer a construisez votre copilote gratuitement !",
-      "joinDiscord": "Rejoindre Discord",
-      "signup": "S'inscrire pour commencer gratuitement"
+      "subtitle": "Vous avez encore des questions ? Rejoignez notre communauté Discord ou commencez à construire votre copilote gratuitement !",
+      "joinDiscord": "Rejoindre notre Discord",
+      "signup": "S'inscrire gratuitement"
     }
   },
   "demo": {
@@ -351,11 +380,185 @@
       "footer": "Nous vous recontacterons dans les 24 heures pour planifier votre démo personnalisée."
     }
   },
+  "featuresBusiness": {
+    "badge": "CAPACITÉS PUISSANTES",
+    "title": "Conçu pour la croissance, ",
+    "titleHighlight": "Pas seulement pour les développeurs.",
+    "subtitle": "Donnez à votre équipe les moyens de fournir une automatisation du support de classe mondiale sans avoir besoin d'embaucher plus d'ingénieurs.",
+    "preview": "Aperçu",
+    "list": {
+      "builder": {
+        "title": "Lancer sans ingénieurs",
+        "description": "Votre équipe produit peut créer, tester et mettre à jour des flux IA instantanément. Aucun codage requis, il suffit de glisser, déposer et lancer.",
+        "visual": {
+          "trigger": "Déclencheur : \"Où est ma commande ?\"",
+          "action": "Vérifier le statut Shopify",
+          "reply": "Réponse : \"Arrivée mardi !\"",
+          "live": "En direct"
+        }
+      },
+      "integrations": {
+        "title": "Fonctionne avec votre stack",
+        "description": "Se connecte de manière transparente aux outils que vous utilisez déjà en quelques clics."
+      },
+      "roi": {
+        "title": "Réduisez le volume de support de 50%",
+        "description": "Transformez votre centre de support d'un centre de coûts en un moteur d'efficacité. Regardez les volumes de tickets chuter à mesure que l'IA apprend.",
+        "visual": {
+          "label": "Volume mensuel de tickets",
+          "roi": "ROI Positif",
+          "now": "Maintenant",
+          "month1": "Mois 1",
+          "month6": "Mois 6"
+        }
+      },
+      "safety": {
+        "title": "Garantie de sécurité de la marque",
+        "description": "Vous contrôlez le ton. Notre système 'Smart Escrow' garantit que l'IA ne devine jamais - elle passe la main aux humains en cas de doute.",
+        "visual": {
+          "profanity": "Filtre de blasphème",
+          "competitor": "Blocage des mentions concurrentes",
+          "handoff": "Passage humain sur faible confiance",
+          "tone": "Ton : Professionnel & Amical"
+        }
+      }
+    }
+  },
+  "trustSecurity": {
+    "badge": "SÉCURITÉ D'ENTREPRISE",
+    "title": "Confiance & Sécurité",
+    "titleHighlight": "Intégrées au Cœur",
+    "subtitle": "Notre architecture privilégie la souveraineté, la conformité et la vitesse.",
+    "features": {
+      "privacy": {
+        "title": "Souveraineté des Données",
+        "description": "Nous ne nous entraînons pas sur vos données.",
+        "detail": "Politique de zéro rétention sur les prompts.",
+        "monitor": { "label": "MODE_ENTRAINEMENT", "status": "DÉSACTIVÉ", "value": "0%" }
+      },
+      "control": {
+        "title": "Contrôle Granulaire",
+        "description": "Vous définissez les portées API.",
+        "detail": "Principe du moindre privilège.",
+        "monitor": { "label": "NIVEAU_ACCES_API", "status": "RESTREINT", "value": "LECTURE_SEULE" }
+      },
+      "speed": {
+        "title": "Faible Latence",
+        "description": "Optimisé pour la vitesse.",
+        "detail": "Mise en cache mondiale activée.",
+        "monitor": { "label": "TEMPS_REPONSE", "status": "OPTIMAL", "value": "42ms" }
+      }
+    },
+    "monitor": {
+      "title": "Moniteur_Couche_Sécurité_v2.0",
+      "checkId": "ID_VERIF",
+      "gdpr": "CONFORME RGPD"
+    }
+  },
+  "comparison": {
+    "title": "La plupart des bots résument juste.",
+    "titleHighlight": "Le vôtre devrait travailler.",
+    "subtitle": "Arrêtez de payer pour des \"wrappers\" qui ne font que régurgiter votre documentation. SupportPilot est conçu pour effectuer des actions, pas seulement des conversations.",
+    "cards": {
+      "generic": {
+        "title": "Chatbots IA Génériques",
+        "subtitle": "Le Standard \"Wrapper\""
+      },
+      "pilot": {
+        "title": "Agents SupportPilot",
+        "subtitle": "Force de Travail Programmable"
+      }
+    },
+    "rows": {
+      "dataAccess": {
+        "feature": "Accès aux Données",
+        "generic": "Peut seulement lire des FAQ statiques",
+        "pilot": "Interroge vos Bases de Données & API en direct"
+      },
+      "actionCapability": {
+        "feature": "Capacité d'Action",
+        "generic": "Donne des réponses génériques \"Contactez le Support\"",
+        "pilot": "Exécute des remboursements, réinitialisations & mises à jour"
+      },
+      "logicControl": {
+        "feature": "Contrôle Logique",
+        "generic": "Logique boîte noire (sujet aux hallucinations)",
+        "pilot": "Flux de travail visuels entièrement personnalisables"
+      }
+    }
+  },
+  "pricingPlans": {
+    "badge": "VIENT DE SORTIR",
+    "title": "Commencez Votre",
+    "titleHighlight": "Plan Gratuit",
+    "titleSuffix": "Aujourd'hui",
+    "subtitle": "Commencez immédiatement. Aucune carte de crédit requise. Explorez toutes les fonctionnalités et voyez ce que nous pouvons faire pour vous.",
+    "launchSpecial": {
+      "badge": "Offre de Lancement",
+      "name": "Plan Gratuit",
+      "price": "0€",
+      "period": " / mois",
+      "description": "Parfait pour tester et pour les projets personnels.",
+      "button": "Commencer gratuitement",
+      "features": [
+        "500 messages / mois",
+        "1 Copilote",
+        "2 Actions de Copilote",
+        "Accès aux modèles premium",
+        "Taille Base de Connaissances 1Mo",
+        "Accès Widget Web & API",
+        "Tous les canaux réseaux sociaux"
+      ]
+    },
+    "everythingIncluded": "Tout inclus :",
+    "noCreditCard": "Aucune carte de crédit requise",
+    "faq": {
+      "title": "Des questions avant de commencer ?",
+      "trial": {
+        "question": "Combien de temps dure l'essai gratuit ?",
+        "answer": "L'essai gratuit vous donne un accès complet à toutes les fonctionnalités pendant un mois, avec la possibilité de le renouveler gratuitement ! Commencez à explorer dès aujourd'hui."
+      },
+      "creditCard": {
+        "question": "Ai-je besoin d'une carte de crédit ?",
+        "answer": "Aucune carte de crédit n'est requise pour commencer votre essai gratuit. Inscrivez-vous et commencez immédiatement sans friction."
+      }
+    }
+  },
   "footer": {
-    "about": "À propos",
-    "blog": "Blog",
-    "privacy": "Confidentialité",
-    "terms": "Conditions",
-    "allRightsReserved": "Tous droits réservés"
+    "description": "Construire la prochaine génération de support client alimenté par l'IA. Automatisez sans effort, évoluez instantanément.",
+    "columns": {
+      "product": {
+        "title": "Produit",
+        "links": {
+          "features": "Fonctionnalités",
+          "pricing": "Tarifs",
+          "integrations": "Intégrations",
+          "changelog": "Journal des modifications"
+        }
+      },
+      "company": {
+        "title": "Entreprise",
+        "links": {
+          "about": "À Propos",
+          "blog": "Blog",
+          "careers": "Carrières",
+          "contact": "Contact"
+        }
+      },
+      "legal": {
+        "title": "Légal",
+        "links": {
+          "privacy": "Politique de Confidentialité",
+          "terms": "Conditions d'Utilisation",
+          "security": "Sécurité",
+          "cookies": "Politique de Cookies"
+        }
+      },
+      "status": {
+        "title": "Statut",
+        "operational": "Tous les systèmes opérationnels"
+      }
+    },
+    "allRightsReserved": "Tous droits réservés."
   }
 }

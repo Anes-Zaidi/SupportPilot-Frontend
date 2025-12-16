@@ -4,6 +4,7 @@ export interface WorkspaceUsageType {
     id: string;
     messages: number;
     messages_limit: number;
+    actions_limit: number;
     copilots_number: number;
     copilots_limit: number;
     knowledge_base_size: number;

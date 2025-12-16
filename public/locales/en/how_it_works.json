@@ -1,0 +1,61 @@
+{
+  "badge": "SYSTEM ARCHITECTURE",
+  "title": "Get started in",
+  "titleHighlight": "4 Powerful Steps",
+  "subtitle": "From initialization to complex workflow automation. Deploy a production-ready AI agent without touching a single line of backend code.",
+  "steps": {
+    "1": {
+      "title": "Create Copilot",
+      "description": "Initialize your AI agent identity.",
+      "details": {
+        "identity": "Identity",
+        "identityDesc": "Set name & personality matrix",
+        "config": "Config",
+        "configDesc": "Auto-detect language settings",
+        "prompt": "Prompt",
+        "promptDesc": "Define behavioral directives"
+      }
+    },
+    "2": {
+      "title": "Train on your Knowledge",
+      "description": "Train on your proprietary data.",
+      "details": {
+        "faqs": "FAQs",
+        "faqsDesc": "Import existing Q&A pairs",
+        "documents": "Documents",
+        "documentsDesc": "Process PDF/Docs via OCR",
+        "crawl": "Crawl",
+        "crawlDesc": "Scrape website content"
+      }
+    },
+    "3": {
+      "title": "Actions & Workflows",
+      "description": "Connect APIs and define logic.",
+      "details": {
+        "actions": "Actions",
+        "actionsDesc": "Connect REST API Webhooks",
+        "flows": "Flows",
+        "flowsDesc": "Visual conversation builder",
+        "triggers": "Triggers",
+        "triggersDesc": "Automate Email & SMS"
+      }
+    },
+    "4": {
+      "title": "Deploy & Scale",
+      "description": "Go live across all channels.",
+      "details": {
+        "apiKeys": "API Keys",
+        "apiKeysDesc": "Generate secure access tokens",
+        "channels": "Channels",
+        "channelsDesc": "Connect Web, Mobile & Social",
+        "launch": "Launch",
+        "launchDesc": "Monitor real-time analytics"
+      }
+    }
+  },
+  "ui": {
+     "hide_specs": "HIDE SPECS",
+     "view_specs": "VIEW SPECS",
+     "step_prefix": "STEP 0"
+  }
+}

@@ -3,11 +3,12 @@
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Globe, MessageCircle, ServerCog } from "lucide-react";
+import { Globe, MessageCircle, ServerCog, Copy, Check, Terminal } from "lucide-react";
 import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { BusinessLayout } from "@/components/business";
 import { WebWidgetSection, SocialMediaSection, ApiSection } from "./tabContent";
 
+// --- DATA CONFIGURATION ---
 const socialPlatforms = [
   {
     id: 'facebook',
@@ -62,8 +63,7 @@ export default function IntegrationsPage() {
   const [showWidgetCode, setShowWidgetCode] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const widgetCode = `<!-- EcomCopilot Chat Widget -->
-<script>
+  const widgetCode = `<script>
   // Configure the chat widget
   window.ecomCopilotConfig = {
     primaryColor: '#3b82f6',
@@ -76,7 +76,7 @@ export default function IntegrationsPage() {
     apiToken: 'YOUR_API_TOKEN_HERE', // Replace with your actual API token
     showPopups: true,
     popupMessages: [
-      'Need help? We\'re here to assist you!',
+      'Need help? We\\'re here to assist you!',
       'Have a question? Click to chat with us!',
       'Looking for something specific? Ask us!'
     ],
@@ -87,9 +87,8 @@ export default function IntegrationsPage() {
   };
 </script>
 
-<!-- Load the EcomCopilot widget script -->
 <script 
-  src="https://ecom-copilot-chat-web-widget.vercel.app/ecomcopilot/dist/ecomcopilot.min.js"
+  src="https://ecomcopilot.net/ecomcopilot/dist/ecomcopilot.min.js"
   async
 ></script>`;
 
@@ -108,54 +107,71 @@ export default function IntegrationsPage() {
       title="Integrations"
       subtitle="Connect your platforms and embed chat widgets for customer engagement"
       breadcrumbs={[
-        { label: "Dashboard", href: `/dashboard/${id}/copilots` },
+        { label: "Dashboard", href: `/dashboard/${b_id}/copilots` }, // Fixed param to b_id for consistency
         { label: "Integrations" }
       ]}
-      className="p-4 sm:p-6 lg:p-8 bg-slate-950 min-h-screen"
+      className="p-4 sm:p-6 lg:p-8 bg-slate-950 min-h-screen font-sans text-slate-400"
     >
-      <div className="max-w-6xl mx-auto space-y-8">
+      <div className="max-w-6xl mx-auto space-y-8 relative z-10">
+        
+        {/* Background Grid */}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+
+        {/* Ambient Glows */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
         {/* Tabs */}
         <Tabs defaultValue="webwidget" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto bg-slate-800 border-slate-700">
-            <TabsTrigger value="webwidget" className="flex items-center gap-2 data-[state=active]:bg-slate-700 data-[state=active]:text-white text-slate-400">
+          <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto bg-slate-900 border border-slate-800 p-1 rounded-xl">
+            <TabsTrigger 
+              value="webwidget" 
+              className="flex items-center gap-2 data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400 rounded-lg transition-all"
+            >
               <Globe className="w-4 h-4" />
               Web Widget
             </TabsTrigger>
-            <TabsTrigger value="social" className="flex items-center gap-2 data-[state=active]:bg-slate-700 data-[state=active]:text-white text-slate-400">
+            <TabsTrigger 
+              value="social" 
+              className="flex items-center gap-2 data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400 rounded-lg transition-all"
+            >
               <MessageCircle className="w-4 h-4" />
               Social Media
             </TabsTrigger>
-            <TabsTrigger value="api" className="flex items-center gap-2 data-[state=active]:bg-slate-700 data-[state=active]:text-white text-slate-400">
+            <TabsTrigger 
+              value="api" 
+              className="flex items-center gap-2 data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400 rounded-lg transition-all"
+            >
               <ServerCog className="w-4 h-4"/>
               API
             </TabsTrigger>
           </TabsList>
 
-          {/* Web Widget Tab */}
-          <WebWidgetSection
-            webWidget={webWidget}
-            b_id={b_id}
-            id={id}
-            widgetCode={widgetCode}
-            showWidgetCode={showWidgetCode}
-            setShowWidgetCode={setShowWidgetCode}
-            copied={copied}
-            copyToClipboard={copyToClipboard}
-          />
+          <div className="mt-8">
+            {/* Web Widget Tab */}
+            <WebWidgetSection
+              webWidget={webWidget}
+              b_id={b_id}
+              id={id}
+              widgetCode={widgetCode}
+              showWidgetCode={showWidgetCode}
+              setShowWidgetCode={setShowWidgetCode}
+              copied={copied}
+              copyToClipboard={copyToClipboard}
+            />
 
-          {/* Social Media Tab */}
-          <SocialMediaSection
-            socialPlatforms={socialPlatforms}
-            id={id}
-          />
+            {/* Social Media Tab */}
+            <SocialMediaSection
+              socialPlatforms={socialPlatforms}
+              id={id}
+            />
 
-          {/* API Tab */}
-          <ApiSection
-            b_id={b_id}
-            id={id}
-            apiBaseUrl={process.env.NEXT_PUBLIC_AI_API_URL || ''}
-          />
+            {/* API Tab */}
+            <ApiSection
+              b_id={b_id}
+              id={id}
+              apiBaseUrl={process.env.NEXT_PUBLIC_AI_API_URL || ''}
+            />
+          </div>
         </Tabs>
       </div>
     </BusinessLayout>

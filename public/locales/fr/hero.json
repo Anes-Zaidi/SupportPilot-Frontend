@@ -1,0 +1,53 @@
+{
+  "title": "Créez des agents IA qui\nagissent réellement.",
+  "subtitle": "Ne vous contentez plus de chatbots passifs. Créez des copilotes IA qui s'intègrent à votre espace de travail, exécutent des actions et augmentent la productivité de votre équipe.",
+  "badge": "Copilotes IA pour le support client",
+  "startForFree": "Commencer à construire",
+  "requestDemo": "Voir la démo",
+  "stats": {
+    "responseTime": "Temps de réponse moyen",
+    "alwaysAvailable": "Disponibilité",
+    "fasterService": "Résolution plus rapide"
+  },
+  "scenarios": {
+    "1": {
+      "user": "Sarah Jenkins",
+      "query": "Reprogramme ma synchro de 15h à 16h.",
+      "visual": "Synchro hebdo",
+      "time_label": "Aujourd'hui",
+      "response": "C'est fait. J'ai déplacé la réunion à 16h00."
+    },
+    "4": {
+      "user": "David Ross",
+      "query": "Envoie la facture par email à billing@acme.com",
+      "response": "Envoyé. La facture #4092 a été envoyée à billing."
+    },
+    "2": {
+      "user": "Marcus Chen",
+      "query": "Où est mon colis #8821 ?",
+      "visual_transit": "En transit",
+      "visual_status": "En livraison",
+      "visual_arriving": "Arrivée prévue à 14h00",
+      "response": "Il est en cours de livraison ! Attendez-le pour 14h00."
+    },
+    "5": {
+      "user": "Elena G.",
+      "query": "Envoie-moi le code de vérification par SMS.",
+      "visual_secure": "AuthSécurisée",
+      "visual_code": "Votre code est :",
+      "response": "SMS envoyé au +1 (555) ***-**92."
+    },
+    "3": {
+      "user": "Alicia V.",
+      "query": "Mets à jour l'affaire Acme Corp en 'Gagnée'.",
+      "visual_status": "État de l'affaire",
+      "visual_negotiation": "Négociation",
+      "visual_won": "Gagnée",
+      "response": "Mis à jour ! Acme Corp est maintenant marquée comme Gagnée."
+    }
+  },
+  "visual": {
+      "executing": "Exécution",
+      "copilot": "Copilote"
+  }
+}

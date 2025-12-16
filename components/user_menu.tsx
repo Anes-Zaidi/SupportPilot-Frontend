@@ -1,23 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslation } from "react-i18next";
 import { useEffect, useState, useCallback } from "react";
 import { PublicSupabaseClient } from "@/app/lib/supabase";
 import { 
-  FaChartLine, 
-  FaSignOutAlt, 
-  FaUserCircle, 
-  FaQuestionCircle,
-  FaChevronDown,
-  FaShieldAlt
-} from "react-icons/fa";
+  LayoutDashboard, 
+  LogOut, 
+  User as UserIcon, 
+  HelpCircle,
+  ChevronDown,
+  ShieldCheck,
+  Settings
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import routes from "@/app/lib/routes";
@@ -27,8 +29,7 @@ interface UserMenuProps {
   variant?: 'light' | 'dark';
 }
 
-function User({ variant = 'light' }: UserMenuProps) {
-  const { t } = useTranslation('user_menu');
+function User({ variant = 'dark' }: UserMenuProps) {
   const { 
     user, 
     isAuthenticated, 
@@ -50,11 +51,10 @@ function User({ variant = 'light' }: UserMenuProps) {
   useEffect(() => {
     const fetchBusinessID = async () => {
       if (isAuthenticated && user?.id) {
-        // Use store's businessId if available, otherwise fetch it
         if (businessId) {
           setBusinessID(businessId);
         } else {
-          const { data: business, error } = await PublicSupabaseClient
+          const { data: business } = await PublicSupabaseClient
             .from('business')
             .select('id')
             .eq('author_id', user.id)
@@ -76,191 +76,127 @@ function User({ variant = 'light' }: UserMenuProps) {
     }
   }, [reset]);
 
+  // Styles configuration
+  const triggerStyles = variant === 'dark'
+    ? "flex items-center gap-3 px-3 py-2 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-800 hover:border-slate-700 transition-all duration-200"
+    : "flex items-center gap-3 px-3 py-2 rounded-xl border border-gray-200 bg-white hover:bg-gray-50 transition-all duration-200";
+
+  const dropdownStyles = variant === 'dark'
+    ? "bg-slate-900 border-slate-800 text-slate-300"
+    : "bg-white border-gray-200 text-gray-700";
+
+  const itemStyles = variant === 'dark'
+    ? "focus:bg-slate-800 focus:text-white cursor-pointer"
+    : "focus:bg-gray-100 focus:text-gray-900 cursor-pointer";
+
+  if (!isAuthenticated || !user) {
+    return (
+      <Button 
+        variant="ghost" 
+        asChild
+        className={variant === 'dark' 
+          ? "text-slate-300 hover:text-white hover:bg-slate-800" 
+          : "text-gray-700 hover:text-gray-900 hover:bg-gray-100"
+        }
+      >
+        <Link href="/signup" className="flex items-center gap-2">
+          <UserIcon size={18} />
+          <span>Sign In</span>
+        </Link>
+      </Button>
+    );
+  }
+
   return (
-    <div className="relative">
-      {isAuthenticated && user ? (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              className={`flex items-center gap-3 px-3 py-7 rounded-xl backdrop-blur-sm border transition-all duration-200 hover:shadow-lg group ${
-                variant === 'dark'
-                  ? 'bg-slate-800/50 hover:bg-slate-700/50 border-slate-600/50'
-                  : 'bg-white/10 hover:bg-white/20 border-gray-500/20 md:border-white/80'
-              }`}
-            >
-              <Avatar className="size-9">
-                <AvatarImage 
-                  src={user.user_metadata.avatar_url as string}
-                  alt={user.user_metadata.full_name ?? user.email ?? "User"}
-                />
-                <AvatarFallback>
-                  {user.user_metadata.full_name?.[0] ?? user.email?.[0] ?? "U"}
-                </AvatarFallback>
-              </Avatar>
-              <div className="block text-left">
-                <p className={`font-semibold text-sm leading-tight ${
-                  variant === 'dark' ? 'text-white' : 'text-gray-900'
-                }`}>
-                  {user.user_metadata.full_name ?? user.email ?? "User"}
-                </p>
-              </div>
-              <FaChevronDown className={`w-3 h-3 transition-transform duration-200 ${
-                variant === 'dark' ? 'text-slate-400' : 'text-white/70'
-              }`} />
-            </Button>
-          </DropdownMenuTrigger>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button className={triggerStyles}>
+          <Avatar className="h-8 w-8 border border-slate-700">
+            <AvatarImage 
+              src={user.user_metadata.avatar_url as string}
+              alt={user.user_metadata.full_name ?? "User"}
+            />
+            <AvatarFallback className="bg-indigo-600 text-white text-xs">
+              {user.user_metadata.full_name?.[0] ?? user.email?.[0] ?? "U"}
+            </AvatarFallback>
+          </Avatar>
           
-          <DropdownMenuContent 
-            className={`w-72 p-0 ${variant === 'dark' ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
-            align="end" 
-            sideOffset={8}
-          >
-            {/* User Info Header */}
-            <div className={`px-4 py-4 border-b ${
-              variant === 'dark' 
-                ? 'bg-gradient-to-r from-slate-700 to-slate-600 border-slate-600' 
-                : 'bg-gradient-to-r from-blue-50 to-cyan-50 border-gray-100'
-            }`}>
-              <div className="flex items-center gap-3">
-                <Avatar className="size-9">
-                  <AvatarImage 
-                    src={user.user_metadata.avatar_url as string}
-                    alt={user.user_metadata.full_name ?? user.email ?? "User"}
-                  />
-                  <AvatarFallback>
-                    {user.user_metadata.full_name?.[0] ?? user.email?.[0] ?? "U"}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="flex-1 min-w-0">
-                  <p className={`font-semibold truncate ${
-                    variant === 'dark' ? 'text-white' : 'text-gray-900'
-                  }`}>
-                    {user.user_metadata.full_name ?? "User"}
-                  </p>
-                  <p className={`text-sm truncate ${
-                    variant === 'dark' ? 'text-slate-400' : 'text-gray-600'
-                  }`}>
-                    {user.email}
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-col items-start text-sm">
+            <span className={`font-medium leading-none ${variant === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              {user.user_metadata.full_name?.split(' ')[0] ?? "User"}
+            </span>
+          </div>
+          
+          <ChevronDown size={14} className={`opacity-50 ${variant === 'dark' ? 'text-slate-400' : 'text-gray-500'}`} />
+        </button>
+      </DropdownMenuTrigger>
 
-            {/* Menu Items */}
-            <div className="py-2">
-                    <DropdownMenuItem asChild>
-                      <Link 
-                        href={routes.DashboardId(businessID || '')} 
-                        className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
-                          variant === 'dark'
-                            ? 'text-slate-300 hover:bg-slate-700 hover:text-green-400'
-                            : 'text-gray-700 hover:bg-green-50 hover:text-green-700'
-                        }`}
-                      >
-                        <div className="w-5 h-5  flex items-center justify-center transition-colors">
-                          <FaChartLine className={`w-4 h-4 ${
-                            variant === 'dark' ? 'text-green-400' : 'text-green-600'
-                          }`} />
-                        </div>
-                        <div>
-                          <div className="font-medium">Dashboard</div>
-                          <div className={`text-xs ${
-                            variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                          }`}>View dashboard</div>
-                        </div>
-                      </Link>
-                    </DropdownMenuItem>
-                
+      <DropdownMenuContent className={`w-64 p-2 mt-2 ${dropdownStyles}`} align="end">
+        
+        {/* User Header */}
+        <div className="px-2 py-3 mb-2 flex items-center gap-3">
+          <Avatar className="h-10 w-10 border border-slate-700">
+            <AvatarImage src={user.user_metadata.avatar_url as string} />
+            <AvatarFallback className="bg-indigo-600 text-white text-sm">
+              {user.user_metadata.full_name?.[0] ?? "U"}
+            </AvatarFallback>
+          </Avatar>
+          <div className="flex flex-col overflow-hidden">
+            <span className={`font-medium text-sm truncate ${variant === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+              {user.user_metadata.full_name ?? "User"}
+            </span>
+            <span className="text-xs text-slate-500 truncate font-mono">
+              {user.email}
+            </span>
+          </div>
+        </div>
 
-                  <DropdownMenuItem asChild>
-                    <Link 
-                      href="/about" 
-                      className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
-                        variant === 'dark'
-                          ? 'text-slate-300 hover:bg-slate-700 hover:text-cyan-400'
-                          : 'text-gray-700 hover:bg-cyan-50 hover:text-cyan-700'
-                      }`}
-                    >
-                      <div className="w-5 h-5  flex items-center justify-center transition-colors">
-                        <FaQuestionCircle className={`w-4 h-4 ${
-                          variant === 'dark' ? 'text-cyan-400' : 'text-cyan-600'
-                        }`} />
-                      </div>
-                      <div>
-                        <div className="font-medium">About</div>
-                        <div className={`text-xs ${
-                          variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                        }`}>Learn more about us</div>
-                      </div>
-                    </Link>
-                  </DropdownMenuItem>
+        <DropdownMenuSeparator className={variant === 'dark' ? 'bg-slate-800' : 'bg-gray-200'} />
 
-
-                  <DropdownMenuItem asChild>
-                    <Link 
-                      href="/privacy" 
-                      className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
-                        variant === 'dark'
-                          ? 'text-slate-300 hover:bg-slate-700 hover:text-cyan-400'
-                          : 'text-gray-700 hover:bg-cyan-50 hover:text-cyan-700'
-                      }`}
-                    >
-                      <div className="w-5 h-5  flex items-center justify-center transition-colors">
-                        <FaShieldAlt className={`w-4 h-4 ${
-                          variant === 'dark' ? 'text-cyan-400' : 'text-cyan-600'
-                        }`} />
-                      </div>  
-                      <div>
-                        <div className="font-medium">Privacy</div>
-                        <div className={`text-xs ${
-                          variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                        }`}>Learn more about our privacy policy</div>
-                      </div>
-                    </Link>
-                  </DropdownMenuItem>                  
-
-              {/* Sign Out - Always show for all users */}
-              <DropdownMenuItem 
-                onClick={handleSignOut}
-                variant="destructive"
-                className={`flex items-center gap-3 px-4 py-1 transition-colors group cursor-pointer ${
-                  variant === 'dark'
-                    ? 'text-red-400 hover:bg-slate-700 hover:text-red-300'
-                    : 'text-red-600 hover:bg-red-50 hover:text-red-700'
-                }`}
-              >
-                <div className="w-5 h-5  flex items-center justify-center transition-colors">
-                  <FaSignOutAlt className={`w-3 h-3 ${
-                    variant === 'dark' ? 'text-red-400' : 'text-red-600'
-                  }`} />
-                </div>
-                <div>
-                  <div className="font-medium">Sign Out</div>
-                  <div className={`text-xs ${
-                    variant === 'dark' ? 'text-slate-500' : 'text-gray-500'
-                  }`}>Leave your account</div>
-                </div>
-              </DropdownMenuItem>
-            </div>
-          </DropdownMenuContent>
-        </DropdownMenu>
-      ) : (
-        <Button variant="ghost" asChild>
-          <Link 
-            href="/signup"
-            className={`flex items-center gap-2 px-4 py-2 transition-colors ${
-              variant === 'dark'
-                ? 'text-slate-300 hover:text-blue-400'
-                : 'text-gray-700 hover:text-blue-600'
-            }`}
-          >
-            <FaUserCircle className="w-5 h-5" />
-            <span className="font-medium">Sign In</span>
+        {/* Primary Actions */}
+        <DropdownMenuItem asChild className={itemStyles}>
+          <Link href={routes.DashboardId(businessID || '')} className="flex items-center gap-2 py-2.5">
+            <LayoutDashboard size={16} className="text-indigo-500" />
+            <span className="flex-1">Dashboard</span>
+            {businessID && <span className="text-[10px] bg-indigo-500/10 text-indigo-400 px-1.5 py-0.5 rounded border border-indigo-500/20 font-mono">LIVE</span>}
           </Link>
-        </Button>
-      )}
-    </div>
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator className={variant === 'dark' ? 'bg-slate-800' : 'bg-gray-200'} />
+
+        {/* Secondary Actions */}
+        <DropdownMenuLabel className="text-xs text-slate-500 font-normal uppercase tracking-wider px-2 mt-2">
+          Account
+        </DropdownMenuLabel>
+
+        <DropdownMenuItem asChild className={itemStyles}>
+          <Link href="/about" className="flex items-center gap-2">
+            <HelpCircle size={16} />
+            <span>Help & Support</span>
+          </Link>
+        </DropdownMenuItem>
+
+        <DropdownMenuItem asChild className={itemStyles}>
+          <Link href="/privacy" className="flex items-center gap-2">
+            <ShieldCheck size={16} />
+            <span>Privacy & Security</span>
+          </Link>
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator className={variant === 'dark' ? 'bg-slate-800' : 'bg-gray-200'} />
+
+        <DropdownMenuItem 
+          onClick={handleSignOut}
+          className={`${itemStyles} text-red-500 focus:text-red-500 focus:bg-red-500/10`}
+        >
+          <div className="flex items-center gap-2 w-full">
+            <LogOut size={16} />
+            <span>Sign out</span>
+          </div>
+        </DropdownMenuItem>
+
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

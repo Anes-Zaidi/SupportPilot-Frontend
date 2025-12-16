@@ -1,332 +1,169 @@
-# Styling and UI Rules - Signup Page
+Here is a comprehensive **Design & UI/UX Guideline** for the **Support Copilot** brand.
 
-## Overview
-This document outlines the styling and UI rules used in the signup page, following the Shadcn authentication example design pattern.
+This document codifies the "Enterprise Dark Mode" aesthetic we have built, ensuring consistency across your web platform, marketing materials, and future product features.
 
-## Layout Structure
+-----
 
-### 1. Two-Panel Layout
-```tsx
-<div className="min-h-screen flex">
-  {/* Left Panel - Branding & Testimonial */}
-  <div className="hidden lg:flex lg:w-1/2 bg-slate-950 flex-col justify-between p-12">
-    {/* Content */}
-  </div>
-  
-  {/* Right Panel - Authentication Form */}
-  <div className="w-full lg:w-1/2 bg-slate-900 flex flex-col justify-center p-8 lg:p-12">
-    {/* Content */}
-  </div>
-</div>
-```
+# 🎨 Support Copilot: Design System & UI/UX Guidelines
 
-**Rules:**
-- Use `min-h-screen flex` for full-height layout
-- Left panel: `hidden lg:flex lg:w-1/2` (hidden on mobile, 50% width on desktop)
-- Right panel: `w-full lg:w-1/2` (full width on mobile, 50% on desktop)
-- Use `flex-col justify-between` for left panel content distribution
-- Use `flex-col justify-center` for right panel centering
+**Version 1.0** | **Theme:** "Technical Trust & Ethereal Speed"
 
-## Color Scheme
+## 1\. Core Design Philosophy
 
-### Background Colors
-```css
-/* Left Panel */
-bg-slate-950  /* Deep dark background */
+Our visual language sits at the intersection of **Developer Tools** (technical, precise, dark mode) and **Modern SaaS** (friendly, gradient-rich, easy).
 
-/* Right Panel */
-bg-slate-900  /* Slightly lighter dark background */
+  * **Trust through Precision:** Use thin borders, grids, and monospace fonts to convey that our engine is precise and reliable.
+  * **Speed through Light:** Use gradients (Indigo/Cyan) and glows to imply energy, data flow, and speed.
+  * **Clarity through Contrast:** High contrast text (White on Slate-950) ensures readability, while muted grays (Slate-400) handle secondary info.
 
-/* Cards */
-bg-slate-800  /* Card background */
-```
+-----
 
-### Text Colors
-```css
-/* Primary Text */
-text-white           /* Main headings and important text */
+## 2\. Color Palette
 
-/* Secondary Text */
-text-slate-400       /* Descriptions, labels, muted text */
+We do not use flat colors. We use **depth**.
 
-/* Accent Text */
-text-blue-400        /* Links, quotes, highlights */
+### The "Void" (Backgrounds)
 
-/* Borders */
-border-slate-700     /* Card borders */
-border-slate-600     /* Button borders */
-```
+  * **Primary Background:** `Slate-950` (\#020617) - *Not pure black. A very deep, cold blue-grey.*
+  * **Surface / Cards:** `Slate-900` with varying opacity (e.g., `bg-slate-900/50`) + `backdrop-blur`.
 
-### Button Colors
-```css
-/* Default Button State */
-bg-slate-700 border-slate-600 text-white
+### The "Energy" (Brand Gradients)
 
-/* Hover State */
-hover:bg-slate-600 hover:border-slate-500
+  * **Primary Gradient:** `from-indigo-500` (\#6366f1) `to-cyan-400` (\#22d3ee).
+      * *Usage:* Text highlights, primary buttons, active borders, and flow lines.
+  * **Success / ROI:** `Emerald-500` (\#10b981).
+      * *Usage:* ROI stats, "Live" badges, success states.
+  * **The Glow:** `Indigo-500/20` (20% opacity).
+      * *Usage:* Ambient background blobs behind hero sections.
 
-/* Loading State */
-border-white border-t-transparent  /* Spinner */
-```
+### The "Structure" (Borders & Dividers)
 
-## Typography
+  * **Passive Border:** `Slate-800` (\#1e293b).
+  * **Active/Hover Border:** `Indigo-500/50`.
 
-### Headings
-```css
-/* Main Title */
-text-3xl font-bold text-white
+-----
 
-/* Card Title */
-text-2xl text-center text-white
+## 3\. Visual Motifs & Textures
 
-/* Section Headers */
-text-lg font-semibold
-```
+### A. The Architectural Grid
 
-### Body Text
-```css
-/* Descriptions */
-text-slate-400 mt-2
+We use a subtle background grid to ground elements in "technical reality."
 
-/* Quotes */
-text-blue-400 text-lg leading-relaxed
+  * **Implementation:** A 1px dashed or dotted line.
+  * **CSS:** `linear-gradient(to right, #4f4f4f2e 1px, transparent 1px)`
+  * **Vibe:** Blueprints, schematics, engineering.
 
-/* Footer Text */
-text-sm text-slate-400
-```
+### B. Glassmorphism (The "HUD" Effect)
 
-### Text Alignment
-```css
-text-center    /* Center alignment for titles and descriptions */
-text-right     /* Right alignment for navigation links */
-```
+UI elements (Cards, Navbars, Modals) should feel like glass floating over the grid.
 
-## Component Styling
+  * **Recipe:**
+    1.  Background: `bg-slate-900/60` (semi-transparent).
+    2.  Blur: `backdrop-blur-md`.
+    3.  Border: `border border-slate-800`.
+    4.  Inner Shadow (Optional): `shadow-inner` (white/5).
 
-### Cards
-```tsx
-<Card className="bg-slate-800 border-slate-700">
-  <CardHeader className="space-y-1">
-    <CardTitle className="text-2xl text-center text-white">
-    <CardDescription className="text-center text-slate-400">
-  </CardHeader>
-  <CardContent className="space-y-4">
-    {/* Content */}
-  </CardContent>
-</Card>
-```
+### C. Ambient Glows
 
-**Rules:**
-- Use `bg-slate-800` for card background
-- Use `border-slate-700` for card borders
-- Use `space-y-1` for header spacing
-- Use `space-y-4` for content spacing
+Never leave the background flat. Use large, blurred circles of color behind key focal points.
+
+  * **Recipe:** `bg-indigo-500/10` + `blur-[100px]`.
+
+-----
+
+## 4\. Typography
+
+### Primary Font: Sans-Serif (Inter or Geist Sans)
+
+  * **Headings:** Bold / ExtraBold. Tight tracking (`tracking-tight`).
+  * **Body:** Regular. `text-slate-400`. High readability.
+
+### Secondary Font: Monospace (JetBrains Mono or Geist Mono)
+
+  * **Usage:** API endpoints, status logs, "Step 01" labels, stats, and badges.
+  * **Why:** Reinforces that this is a *tool*, not just a marketing page.
+  * **Style:** Small size (`text-xs`), Uppercase (`uppercase`), wide tracking (`tracking-wider`).
+
+-----
+
+## 5\. UI Components Guide
 
 ### Buttons
-```tsx
-<Button
-  variant="outline"
-  className="w-full bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:border-slate-500"
-  disabled={loading}
->
-  {/* Content */}
-</Button>
-```
 
-**Rules:**
-- Always use `variant="outline"`
-- Use `w-full` for full-width buttons
-- Apply dark theme colors: `bg-slate-700 border-slate-600`
-- Add hover states: `hover:bg-slate-600 hover:border-slate-500`
-- Handle loading states with spinners
+  * **Primary:** Gradient background (`from-indigo-600 to-cyan-600`). Text White. Slight shadow glow (`shadow-indigo-500/20`). Rounded corners (`rounded-xl`).
+  * **Secondary:** Transparent background. White Border or Slate-700 Border. Text Slate-300. Hover effect: `bg-slate-800`.
 
-### Loading States
-```tsx
-{loading ? (
-  <div className="flex items-center gap-2">
-    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-    <span>Connecting...</span>
-  </div>
-) : (
-  /* Normal content */
-)}
-```
+### Cards (Features / Pricing)
 
-**Rules:**
-- Use `flex items-center gap-2` for loading layout
-- Spinner: `w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin`
-- Loading text should be descriptive
+  * **Idle State:** Dark background (`bg-slate-900/40`), Grey border (`border-slate-800`).
+  * **Hover State:** Border lights up (`border-indigo-500/50`), subtle inner glow, slight scale up (`scale-[1.02]`).
 
-## Spacing and Layout
+### Badges
 
-### Container Spacing
-```css
-/* Main Container */
-max-w-md mx-auto w-full space-y-8
+  * **Style:** Pill shape (`rounded-full`).
+  * **Background:** Low opacity color (`bg-indigo-500/10`).
+  * **Border:** Matching subtle border (`border-indigo-500/20`).
+  * **Text:** Bright accent color (`text-indigo-400`).
+  * **Detail:** Often includes a pulsing dot or icon.
 
-/* Card Spacing */
-space-y-1    /* Header spacing */
-space-y-4    /* Content spacing */
-space-y-8    /* Section spacing */
-```
+-----
 
-### Padding
-```css
-/* Panel Padding */
-p-12         /* Left panel padding (desktop) */
-p-8 lg:p-12  /* Right panel padding (responsive) */
+## 6\. Motion & Interaction (UX)
 
-/* Card Padding */
-p-8          /* Card internal padding */
-```
+### "The Live Simulator"
 
-### Margins
-```css
-mt-2         /* Small margin top */
-mt-4         /* Medium margin top */
-mt-8         /* Large margin top */
-mb-8         /* Large margin bottom */
-```
+Instead of static screenshots, we use **simulated UI**.
 
-## Responsive Design
-
-### Breakpoints
-```css
-/* Mobile First Approach */
-/* Base styles for mobile */
-
-/* Large screens and up */
-lg:flex      /* Show left panel */
-lg:w-1/2     /* 50% width */
-lg:p-12      /* Larger padding */
-```
-
-### Responsive Rules
-1. **Mobile (< 1024px):**
-   - Hide left panel (`hidden lg:flex`)
-   - Full width right panel (`w-full`)
-   - Reduced padding (`p-8`)
-
-2. **Desktop (≥ 1024px):**
-   - Show both panels (`lg:flex`)
-   - Equal width panels (`lg:w-1/2`)
-   - Increased padding (`lg:p-12`)
-
-## Interactive Elements
-
-### Links
-```tsx
-<a href="/terms" className="underline underline-offset-4 hover:text-blue-400">
-  Terms of Service
-</a>
-```
-
-**Rules:**
-- Use `underline underline-offset-4` for underlines
-- Add `hover:text-blue-400` for hover states
-- Use `transition-colors` for smooth transitions
+  * **Concept:** Don't just say "We process refunds." Show a card moving from "Requested" to "Refunded."
+  * **Execution:** Use `Framer Motion`. Elements should slide, fade, and scale. No abrupt cuts.
 
 ### Hover Effects
-```css
-/* Button Hover */
-hover:bg-slate-600 hover:border-slate-500
 
-/* Link Hover */
-hover:text-blue-400
+  * Everything interactive must react.
+  * **Cards:** Glow on hover.
+  * **Links:** Underline expands from left to right.
+  * **Buttons:** Lift slightly or glow brighter.
 
-/* General Transitions */
-transition-colors
-```
+### Flow Lines
 
-## Branding Elements
+  * Use SVG lines (dashed or solid) to connect steps (e.g., Step 1 -\> Step 2).
+  * Animate particles moving along these lines to visualize data flow.
 
-### Logo Integration
-```tsx
-<div className="flex items-center space-x-2">
-  <AceKyaLogo />
+-----
+
+## 7\. Iconography
+
+  * **Library:** `Lucide React` (or Phosphor Icons).
+  * **Style:** Thin stroke (`stroke-width={1.5}` or `2`).
+  * **Color:** Usually Slate-400 in idle state, White or Accent Color in active state.
+  * **Container:** Icons should often live inside a square container (`w-10 h-10`) with a rounded background (`bg-slate-800`).
+
+-----
+
+## 8\. Do's and Don'ts
+
+| ✅ DO | ❌ DON'T |
+| :--- | :--- |
+| **Do** use dark gradients (Slate-900 to Slate-950). | **Don't** use pure black (\#000000). It kills depth. |
+| **Do** use colored glows to guide the eye. | **Don't** use flat, solid colors for large backgrounds. |
+| **Do** use monospace fonts for small details. | **Don't** use monospace for long paragraphs. |
+| **Do** show the *product* UI (or simplified versions). | **Don't** use generic stock 3D illustrations (like 3D hands/people). |
+| **Do** keep borders thin (1px). | **Don't** use thick, chunky borders. |
+
+-----
+
+## 9\. Example Component Structure (For Devs)
+
+When handing off designs to developers, specify the structure as:
+
+```html
+<div class="relative bg-slate-950 overflow-hidden">
+  
+  <div class="absolute inset-0 bg-grid-pattern opacity-20" />
+  
+  <div class="absolute bg-indigo-500/10 blur-[100px]" />
+  
+  <div class="relative z-10 glass-card border border-slate-800">
+     </div>
 </div>
 ```
-
-**Rules:**
-- Use `flex items-center space-x-2` for logo alignment
-- Position logos in top-left of left panel
-- Maintain consistent spacing
-
-### Testimonials
-```tsx
-<blockquote className="text-blue-400 text-lg leading-relaxed">
-  "Quote text here"
-</blockquote>
-<footer className="text-slate-400 mt-4">
-  — Author Name
-</footer>
-```
-
-**Rules:**
-- Use `text-blue-400` for quote text
-- Use `text-lg leading-relaxed` for readability
-- Use `text-slate-400 mt-4` for attribution
-- Position in bottom-left of left panel
-
-## Accessibility
-
-### Focus States
-```css
-focus:outline-none focus:ring-2 focus:ring-blue-500
-```
-
-### Color Contrast
-- Ensure sufficient contrast between text and backgrounds
-- Use `text-white` on dark backgrounds
-- Use `text-slate-400` for secondary information
-
-### Screen Reader Support
-- Use semantic HTML elements
-- Provide descriptive button text
-- Include proper ARIA labels where needed
-
-## Best Practices
-
-### 1. Consistency
-- Use the same color palette throughout
-- Maintain consistent spacing patterns
-- Follow the same component structure
-
-### 2. Performance
-- Use CSS classes instead of inline styles
-- Minimize custom CSS where possible
-- Leverage Tailwind's utility classes
-
-### 3. Maintainability
-- Use semantic class names
-- Group related styles together
-- Document custom modifications
-
-### 4. User Experience
-- Provide clear loading states
-- Use descriptive button text
-- Ensure smooth transitions
-- Maintain responsive design
-
-## File Structure
-```
-signup/
-├── page.tsx          # Main signup page component
-└── actions.ts        # Authentication actions (if any)
-```
-
-## Dependencies
-- `@/components/ui/card` - Card components
-- `@/components/ui/button` - Button components
-- `@/components/ui/separator` - Separator components
-- `react-icons/fa` - Icon components
-- `react-i18next` - Internationalization
-- `tailwindcss` - Styling framework
-
-## Implementation Notes
-1. Always test on both mobile and desktop
-2. Ensure proper color contrast for accessibility
-3. Test loading states and error handling
-4. Validate responsive breakpoints
-5. Check hover and focus states
-6. Verify internationalization support

@@ -43,6 +43,7 @@ export async function GET(request: NextRequest) {
       id: workspaceId,
       messages: workspaceUsage?.messages,
       messages_limit: workspaceUsage?.messages_limit,
+      actions_limit: workspaceUsage?.actions_limit, 
       copilots_number: workspaceUsage?.copilots_number ,
       copilots_limit: workspaceUsage?.copilots_limit,
       knowledge_base_size: workspaceUsage?.knowledge_base_size ,

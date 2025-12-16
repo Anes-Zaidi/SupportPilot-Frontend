@@ -3,224 +3,191 @@ import Link from "next/link";
 import UserMenu from "./user_menu";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AceKyaLogo from "./AceKyaLogo";
-import { XIcon } from "lucide-react";
+import { X, Menu } from "lucide-react"; // Updated icons for better consistency
 import { smoothScrollTo } from "../app/lib/utils/SmoothScrool";
 
 interface HeaderProps {
   variant?: 'light' | 'dark';
 }
 
-export default function Header({ variant = 'light' }: HeaderProps) {
+export default function Header({ variant = 'dark' }: HeaderProps) {
   const { t } = useTranslation("landing");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
+  // Detect scroll to add extra glass effect
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-  // Define styles based on variant
-  const headerStyles = variant === 'dark' 
-    ? "w-full bg-slate-950/90 backdrop-blur-md border-b border-slate-700 sticky top-0 z-50"
-    : "w-full bg-white/90 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50";
+  
+  // Base Header
+  const headerBase = "w-full fixed top-0 z-50 transition-all duration-300 border-b";
+  const headerTheme = variant === 'dark' 
+    ? `bg-slate-950/80 backdrop-blur-md ${scrolled ? 'border-slate-800 shadow-lg shadow-indigo-500/5' : 'border-transparent'}`
+    : `bg-white/90 backdrop-blur-md ${scrolled ? 'border-gray-200 shadow-sm' : 'border-transparent'}`;
 
-  const navLinkStyles = variant === 'dark'
-    ? "group relative text-slate-300 hover:text-blue-400 transition-all duration-300 font-medium py-2 hover:scale-102 transform cursor-pointer"
-    : "group relative text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium py-2 hover:scale-102 transform cursor-pointer";
+  // Navigation Links
+  const linkBase = "group relative text-sm font-medium transition-colors duration-300 cursor-pointer";
+  const linkTheme = variant === 'dark'
+    ? "text-slate-400 hover:text-white"
+    : "text-gray-600 hover:text-indigo-600";
 
-  const navLinkStylesLink = variant === 'dark'
-    ? "group relative text-slate-300 hover:text-blue-400 transition-all duration-300 font-medium py-2 hover:scale-102 transform"
-    : "group relative text-gray-700 hover:text-blue-600 transition-all duration-300 font-medium py-2 hover:scale-102 transform";
+  // Underline Animation
+  const underlineBase = "absolute -bottom-1 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full";
+  const underlineTheme = variant === 'dark'
+    ? "bg-gradient-to-r from-indigo-500 to-cyan-500"
+    : "bg-indigo-600";
 
-  const underlineStyles = variant === 'dark'
-    ? "absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 transition-all duration-300 group-hover:w-full"
-    : "absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 transition-all duration-300 group-hover:w-full";
-
-  const mobileButtonStyles = variant === 'dark'
-    ? "lg:hidden p-2 hover:bg-slate-800 rounded-lg transition-all duration-200 hover:scale-105 transform"
-    : "lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-all duration-200 hover:scale-105 transform";
-
-  const mobileIconStyles = variant === 'dark'
-    ? "w-6 h-6 text-slate-300"
-    : "w-6 h-6 text-gray-700";
+  // Mobile Menu Button
+  const mobileBtnTheme = variant === 'dark'
+    ? "text-slate-300 hover:text-white hover:bg-slate-800"
+    : "text-gray-700 hover:text-indigo-600 hover:bg-gray-100";
 
   return (
-    <header className={headerStyles}>
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-        {/* Left side - Logo */}
-        <AceKyaLogo/>
+    <header className={`${headerBase} ${headerTheme}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        
+        {/* Left: Logo */}
+        <div className="flex-shrink-0">
+          <AceKyaLogo variant={variant}/>
+        </div>
 
-        {/* Center - Navigation */}
+        {/* Center: Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8">
-          <button 
-            onClick={() => smoothScrollTo('features')}
-            className={navLinkStyles}
-          >
+          <button onClick={() => smoothScrollTo('features')} className={`${linkBase} ${linkTheme}`}>
             {t("navigation.features", "Features")}
-            <span className={underlineStyles}></span>
+            <span className={`${underlineBase} ${underlineTheme}`}></span>
           </button>
-          <Link 
-            href="/request-demo" 
-            className={navLinkStylesLink}
-          >
+          
+          <button onClick={() => smoothScrollTo('how-it-works')} className={`${linkBase} ${linkTheme}`}>
+            {t("navigation.how_it_works", "How It Works")}
+            <span className={`${underlineBase} ${underlineTheme}`}></span>
+          </button>
+
+          <Link href="/request-demo" className={`${linkBase} ${linkTheme}`}>
             {t("navigation.requestDemo", "Request Demo")}
-            <span className={underlineStyles}></span>
+            <span className={`${underlineBase} ${underlineTheme}`}></span>
           </Link>
-          <button 
-            onClick={() => smoothScrollTo('how-it-works')}
-            className={navLinkStyles}
-          >
-            {t("navigation.how_it_works" ,"How It Works")}
-            <span className={underlineStyles}></span>
-          </button>
-          <Link 
-            href="/blog" 
-            className={navLinkStylesLink}
-          >
+
+          <Link href="/blog" className={`${linkBase} ${linkTheme}`}>
             {t("navigation.blog", "Blog")}
-            <span className={underlineStyles}></span>
+            <span className={`${underlineBase} ${underlineTheme}`}></span>
           </Link>
-          <Link 
-            href="/about" 
-            className={navLinkStylesLink}
-          >
+          
+          <Link href="/about" className={`${linkBase} ${linkTheme}`}>
             {t("navigation.about", "About")}
-            <span className={underlineStyles}></span>
+            <span className={`${underlineBase} ${underlineTheme}`}></span>
           </Link>
+
         </nav>
 
-        {/* Right side - Actions */}
-        <div className="flex items-center gap-3">
-          <LanguageSwitcher />
-            <div className="hidden lg:block">
-              <UserMenu variant={variant} />
-            </div>
+        {/* Right: Actions */}
+        <div className="flex items-center gap-4">
+          <div className="hidden sm:block">
+             <LanguageSwitcher />
+          </div>
+          
+          <div className="hidden lg:block">
+            <UserMenu variant={variant} />
+          </div>
+
+          {/* Mobile Menu Toggle */}
           <button
-            className={mobileButtonStyles}
-            aria-label="Open menu"
+            className={`lg:hidden p-2 rounded-lg transition-colors ${mobileBtnTheme}`}
             onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
           >
-            <svg className={mobileIconStyles} fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <Menu className="w-6 h-6" />
           </button>
         </div>
       </div>
 
-      {/* Mobile Slide Menu */}
+      {/* --- MOBILE SLIDE-OVER MENU --- */}
       {menuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden h-screen bg-black/60 backdrop-blur-sm">
-          <div className={`absolute right-0 top-0 h-full w-80 shadow-2xl flex flex-col animate-slide-in ${
-            variant === 'dark' 
-              ? 'bg-slate-900 border-l border-slate-700' 
-              : 'bg-white border-l border-gray-200'
-          }`}>
-            {/* Mobile Header */}
-            <div className={`flex items-center justify-between p-6 ${
-              variant === 'dark' ? 'border-b border-slate-700' : 'border-b border-gray-200'
-            }`}>
-              <div className="flex items-center gap-3">
-                <AceKyaLogo/>
-              </div>
+        <div className="fixed inset-0 z-[60] lg:hidden">
+          
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+            onClick={() => setMenuOpen(false)}
+          />
+
+          {/* Drawer Panel */}
+          <div className={`absolute right-0 top-0 h-full w-80 shadow-2xl flex flex-col animate-slide-in
+            ${variant === 'dark' ? 'bg-slate-950 border-l border-slate-800' : 'bg-white border-l border-gray-200'}
+          `}>
+            
+            {/* Drawer Header */}
+            <div className={`flex items-center justify-between p-6 ${variant === 'dark' ? 'border-b border-slate-800' : 'border-b border-gray-100'}`}>
+              <AceKyaLogo variant={variant}/>
               <button
-                className={`p-2 rounded-lg transition-all duration-200 hover:scale-105 transform ${
-                  variant === 'dark' 
-                    ? 'hover:bg-slate-800 text-slate-300 hover:text-white'
-                    : 'hover:bg-gray-100 text-gray-700 hover:text-gray-900'
-                }`}
-                aria-label="Close menu"
+                className={`p-2 rounded-lg transition-colors ${mobileBtnTheme}`}
                 onClick={() => setMenuOpen(false)}
               >
-                <XIcon />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Mobile Navigation */}
-            <nav className="flex flex-col p-6 space-y-1">
-              <button 
-                onClick={() => {
-                  smoothScrollTo('features');
-                  setMenuOpen(false);
-                }}
-                className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:scale-[1.02] transform hover:shadow-sm cursor-pointer ${
-                  variant === 'dark'
-                    ? 'text-slate-300 hover:bg-slate-800 hover:text-blue-400'
-                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
-                }`}
-              >
-                <span className="relative">
-                  {t("navigation.features")}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
-                    variant === 'dark' ? 'bg-blue-400' : 'bg-blue-600'
-                  }`}></span>
-                </span>
-              </button>
-              <button 
-                onClick={() => {
-                  smoothScrollTo('beta-access');
-                  setMenuOpen(false);
-                }}
-                className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:scale-[1.02] transform hover:shadow-sm cursor-pointer ${
-                  variant === 'dark'
-                    ? 'text-slate-300 hover:bg-slate-800 hover:text-purple-400'
-                    : 'text-gray-700 hover:bg-purple-50 hover:text-purple-600'
-                }`}
-              >
-                <span className="relative">
-                  {t("navigation.beta_access", "Beta Access")}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
-                    variant === 'dark' ? 'bg-purple-400' : 'bg-purple-600'
-                  }`}></span>
-                </span>
-              </button>
+            {/* Drawer Links */}
+            <nav className="flex flex-col p-6 space-y-2">
+              {[
+                { label: t("navigation.features", "Features"), action: () => smoothScrollTo('features') },
+                { label: t("navigation.how_it_works", "How It Works"), action: () => smoothScrollTo('how-it-works') },
+                { label: t("navigation.pricing", "Pricing"), action: () => smoothScrollTo('pricing') },
+              ].map((item, idx) => (
+                <button 
+                  key={idx}
+                  onClick={() => { item.action(); setMenuOpen(false); }}
+                  className={`flex items-center px-4 py-3.5 rounded-xl font-medium transition-all duration-200 text-left
+                    ${variant === 'dark' 
+                      ? 'text-slate-400 hover:text-white hover:bg-white/5' 
+                      : 'text-gray-600 hover:text-indigo-600 hover:bg-indigo-50'}
+                  `}
+                >
+                  {item.label}
+                </button>
+              ))}
+
               <Link 
                 href="/blog" 
-                className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:scale-[1.02] transform hover:shadow-sm ${
-                  variant === 'dark'
-                    ? 'text-slate-300 hover:bg-slate-800 hover:text-blue-400'
-                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
-                }`}
                 onClick={() => setMenuOpen(false)}
+                className={`flex items-center px-4 py-3.5 rounded-xl font-medium transition-all duration-200
+                  ${variant === 'dark' 
+                    ? 'text-slate-400 hover:text-white hover:bg-white/5' 
+                    : 'text-gray-600 hover:text-indigo-600 hover:bg-indigo-50'}
+                `}
               >
-                <span className="relative">
-                  {t("navigation.blog", "Blog")}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
-                    variant === 'dark' ? 'bg-blue-400' : 'bg-blue-600'
-                  }`}></span>
-                </span>
-              </Link>
-              <Link 
-                href="/about" 
-                className={`group flex items-center px-4 py-3 rounded-lg transition-all duration-300 font-medium hover:scale-[1.02] transform hover:shadow-sm ${
-                  variant === 'dark'
-                    ? 'text-slate-300 hover:bg-slate-800 hover:text-blue-400'
-                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
-                }`}
-                onClick={() => setMenuOpen(false)}
-              >
-                <span className="relative">
-                  {t("navigation.about", "About")}
-                  <span className={`absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full ${
-                    variant === 'dark' ? 'bg-blue-400' : 'bg-blue-600'
-                  }`}></span>
-                </span>
+                {t("navigation.blog", "Blog")}
               </Link>
             </nav>
 
-            {/* Mobile User Menu */}
-            <div className={`mt-auto p-4`}>
+            {/* Drawer Footer (User Actions) */}
+            <div className={`mt-auto p-6 ${variant === 'dark' ? 'border-t border-slate-800' : 'border-t border-gray-100'}`}>
+              <div className="flex items-center justify-between mb-4">
+                 <span className={`text-sm ${variant === 'dark' ? 'text-slate-500' : 'text-gray-500'}`}>Language</span>
+                 <LanguageSwitcher />
+              </div>
               <UserMenu variant={variant}/>
             </div>
+
           </div>
+
           <style jsx global>{`
             @keyframes slide-in {
               from { transform: translateX(100%); }
               to { transform: translateX(0); }
             }
             .animate-slide-in {
-              animation: slide-in 0.3s cubic-bezier(0.4,0,0.2,1);
+              animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             }
           `}</style>
         </div>
       )}
     </header>
   );
-} 
+}

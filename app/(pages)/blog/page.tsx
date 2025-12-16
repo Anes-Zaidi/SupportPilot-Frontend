@@ -2,17 +2,29 @@
 import React, { useState } from 'react';
 import Head from 'next/head';
 import Link from 'next/link';
-import { FaSearch, FaCalendar, FaClock, FaUser, FaArrowRight, FaTags, FaRocket, FaEnvelope, FaChevronDown, FaChevronUp } from 'react-icons/fa';
+import { motion } from 'framer-motion';
+import { 
+  Search, 
+  Calendar, 
+  Clock, 
+  User, 
+  ArrowRight, 
+  Tag, 
+  Zap, 
+  BookOpen,
+  Filter
+} from 'lucide-react';
 import PageNavigation from '@/components/PageNavigation';
 import { COMPANY_NAME } from '@/app/core/constants';
 
+// --- CONFIGURATION ---
 const blogCategories = [
   "All",
-  "AI Customer Service", 
-  "Ecommerce Tips",
-  "Business Growth",
-  "Technology Trends",
-  "Case Studies"
+  "AI Engineering", 
+  "Ecommerce Strategy",
+  "System Architecture",
+  "Case Studies",
+  "Product Updates"
 ];
 
 const blogPosts = [
@@ -26,87 +38,9 @@ const blogPosts = [
     readTime: "12 min read",
     featured: true,
     image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=300&fit=crop&crop=center",
-    imageAlt: "AI Customer Support Success Stories",
-    tags: ["AI", "Case Studies", "Customer Support", "ROI", "Success Stories"]
-  }
-  // {
-  //   id: "ai-customer-service-2024",
-  //   title: "The Complete Guide to AI Customer Service in 2024",
-  //   excerpt: "Discover how AI is revolutionizing customer service for ecommerce businesses. Learn strategies, benefits, and implementation tips.",
-  //   category: "AI Customer Service",
-  //   author: "Anes Nasrallah ZAIDI",
-  //   date: "2025-08-15",
-  //   readTime: "8 min read",
-  //   featured: true,
-  //   image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop&crop=center",
-  //   imageAlt: "AI Customer Service illustration",
-  //   tags: ["AI", "Customer Service", "Automation", "Ecommerce"]
-  // },
-  // {
-  //   id: "increase-sales-ai-chatbot",
-  //   title: "How AI Chatbots Increased Sales by 40% for Small Businesses",
-  //   excerpt: "Real case studies showing how small ecommerce stores used AI chatbots to boost conversions and customer satisfaction.",
-  //   category: "Case Studies",
-  //   author: "Anes Nasrallah ZAIDI",
-  //   date: "2025-08-12",
-  //   readTime: "6 min read",
-  //   featured: true,
-  //   image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=300&fit=crop&crop=center",
-  //   imageAlt: "AI Chatbot helping customers",
-  //   tags: ["Case Study", "Sales", "ROI", "Small Business"]
-  // },
-  // {
-  //   id: "ecommerce-customer-support-mistakes",
-  //   title: "7 Costly Customer Support Mistakes Killing Your Ecommerce Business",
-  //   excerpt: "Avoid these common customer service pitfalls that drive customers away and hurt your bottom line.",
-  //   category: "Ecommerce Tips",
-  //   author: "Anes Nasrallah ZAIDI",
-  //   date: "2025-08-10",
-  //   readTime: "5 min read",
-  //   featured: false,
-  //   image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop&crop=center",
-  //   imageAlt: "Customer support mistakes illustration",
-  //   tags: ["Customer Support", "Mistakes", "Best Practices"]
-  // },
-  // {
-  //   id: "whatsapp-business-automation",
-  //   title: "WhatsApp Business Automation: Complete Setup Guide",
-  //   excerpt: "Step-by-step guide to automating your WhatsApp Business with AI for better customer engagement.",
-  //   category: "Technology Trends",
-  //   author: "Anes Nasrallah ZAIDI",
-  //   date: "2025-08-08",
-  //   readTime: "7 min read",
-  //   featured: false,
-  //   image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=300&fit=crop&crop=center",
-  //   imageAlt: "WhatsApp Business automation",
-  //   tags: ["WhatsApp", "Automation", "Setup Guide"]
-  // },
-  // {
-  //   id: "24-7-customer-service-benefits",
-  //   title: "Why 24/7 Customer Service is Essential for Ecommerce Success",
-  //   excerpt: "Learn why round-the-clock customer support is crucial for modern ecommerce and how to implement it cost-effectively.",
-  //   category: "Business Growth",
-  //   author: "Anes Nasrallah ZAIDI",
-  //   date: "2025-08-05",
-  //   readTime: "4 min read",
-  //   featured: false,
-  //   image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=300&fit=crop&crop=center",
-  //   imageAlt: "24/7 Customer Service",
-  //   tags: ["24/7 Support", "Customer Experience", "Growth"]
-  // },
-  // {
-  //   id: "ai-vs-human-customer-service",
-  //   title: "AI vs Human Customer Service: Finding the Perfect Balance",
-  //   excerpt: "Discover when to use AI and when human touch is essential for optimal customer experience.",
-  //   category: "AI Customer Service",
-  //   author: "Anes Nasrallah ZAIDI",
-  //   date: "2025-08-03",
-  //   readTime: "6 min read",
-  //   featured: false,
-  //   image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop&crop=center",
-  //   imageAlt: "AI vs Human Customer Service",
-  //   tags: ["AI vs Human", "Customer Experience", "Strategy"]
-  // }
+    tags: ["AI", "ROI", "Enterprise"]
+  },
+  // Add more mock data here if needed to test grid layout
 ];
 
 export default function BlogPage() {
@@ -116,8 +50,8 @@ export default function BlogPage() {
   const filteredPosts = blogPosts.filter(post => {
     const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
     const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+                          post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          post.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
     return matchesCategory && matchesSearch;
   });
 
@@ -126,262 +60,238 @@ export default function BlogPage() {
   return (
     <>
       <Head>
-        <title>Blog - {COMPANY_NAME} | AI Customer Service Insights & Tips</title>
-        <meta name="description" content="Expert insights on AI customer service, ecommerce automation, and business growth strategies. Learn how to scale your business with AI-powered customer support." />
-        <meta name="keywords" content="AI customer service blog, ecommerce automation, chatbot tips, business growth, customer support strategies" />
-        <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="{COMPANY_NAME} Blog - AI Customer Service Insights" />
-        <meta property="og:description" content="Expert insights on AI customer service and ecommerce automation to help grow your business." />
-        <meta property="og:type" content="website" />
-        <link rel="canonical" href="https://acekya.ai/blog" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Blog - {COMPANY_NAME} | Technical Insights & Updates</title>
+        <meta name="description" content="Deep dives into AI architecture, customer support automation, and system scaling." />
       </Head>
 
-      <div className="min-h-screen bg-slate-950">
-        {/* Header */}
-        <PageNavigation 
-          title="Blog"
-          subtitle="AI Customer Service Insights"
-          backUrl="/"
-          backText="Back to Home"
-          variant="dark"
-        />
+      <div className="min-h-screen bg-slate-950 font-sans text-slate-400 overflow-hidden">
+        
+        {/* GLOBAL BACKGROUNDS */}
+        <div className="fixed inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none z-0" />
+        <div className="fixed top-0 right-0 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none z-0" />
 
-        {/* Breadcrumb Navigation */}
-        <div className="bg-slate-900 border-b border-slate-700">
-          <div className="max-w-7xl mx-auto px-4 py-3">
-            <nav className="flex items-center space-x-2 text-sm text-slate-400">
-              <Link href="/" className="hover:text-blue-400 transition-colors">
-                Home
-              </Link>
-              <span className="text-slate-600">/</span>
-              <span className="text-white font-medium">Blog</span>
-            </nav>
-          </div>
-        </div>
+        <div className="relative z-10">
+          
+          <PageNavigation 
+            title="Blog"
+            subtitle="Knowledge Base"
+            backUrl="/"
+            backText="Return to Console"
+            variant="dark"
+          />
 
-        {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900">
-          <div className="max-w-6xl mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              AI Customer Service <span className="text-blue-400">Insights</span>
-            </h1>
-            <p className="text-xl text-slate-400 max-w-3xl mx-auto mb-8">
-              Expert tips, strategies, and insights to help you leverage AI for better customer service 
-              and accelerated business growth.
-            </p>
+          {/* 1. HERO SECTION */}
+          <section className="relative pt-20 pb-16 border-b border-slate-800/50">
+            <div className="max-w-6xl mx-auto px-4 text-center">
+              
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-500/30 bg-indigo-500/10 text-indigo-300 text-xs font-medium mb-6">
+                 <BookOpen size={12} />
+                 <span>ENGINEERING & STRATEGY</span>
+              </div>
 
-            {/* Search Bar */}
-            <div className="max-w-md mx-auto relative">
-              <FaSearch className="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 bg-slate-800 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-slate-400"
-              />
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
+                Insights from the <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">
+                  Automation Frontier
+                </span>
+              </h1>
+              
+              <p className="text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                Technical deep dives, implementation guides, and strategic analysis on the future of autonomous support.
+              </p>
+
+              {/* Technical Search Bar */}
+              <div className="max-w-lg mx-auto relative group">
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-cyan-500 rounded-xl opacity-20 blur-lg group-hover:opacity-30 transition-opacity" />
+                <div className="relative flex items-center bg-slate-900 border border-slate-700 rounded-xl overflow-hidden shadow-2xl focus-within:border-indigo-500 transition-colors">
+                   <div className="pl-4 text-slate-500">
+                      <Search size={18} />
+                   </div>
+                   <input
+                    type="text"
+                    placeholder="Search documentation..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full bg-transparent border-none text-white placeholder-slate-500 focus:ring-0 px-4 py-3.5"
+                   />
+                   <div className="pr-4 hidden sm:block">
+                      <kbd className="hidden sm:inline-block px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 text-xs font-mono">⌘K</kbd>
+                   </div>
+                </div>
+              </div>
+
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Featured Posts */}
-        {featuredPosts.length > 0 && (
-          <section className="py-16 bg-slate-900">
-            <div className="max-w-6xl mx-auto px-4">
-              <h2 className="text-3xl font-bold text-white mb-12 text-center">
-                Featured Articles
-              </h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {featuredPosts.map((post) => (
-                  <Link key={post.id} href={`/blog/${post.id}`}>
-                    <article className="group bg-slate-800 rounded-2xl shadow-lg border border-slate-700 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
-                      <div className="aspect-video bg-slate-700 overflow-hidden relative">
-                        <img
-                          src={post.image}
-                          alt={post.imageAlt || post.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                          onError={(e) => {
-                            const target = e.target as HTMLImageElement;
-                            target.src = `https://via.placeholder.com/600x300/3B82F6/FFFFFF?text=${encodeURIComponent(post.title)}`;
-                          }}
-                        />
-                        {/* Image overlay with category */}
-                        <div className="absolute top-3 left-3">
-                          <span className="px-2 py-1 bg-blue-600 text-white text-xs font-medium rounded-full">
-                            {post.category}
-                          </span>
-                        </div>
-                        {/* Featured badge */}
-                        <div className="absolute top-3 right-3">
-                          <span className="px-2 py-1 bg-green-600 text-white text-xs font-medium rounded-full">
-                            Featured
-                          </span>
-                        </div>
-                      </div>
-                      <div className="p-6">
-                        <div className="flex items-center gap-2 mb-3">
-                          <span className="px-3 py-1 bg-blue-600 text-white text-sm font-medium rounded-full">
-                            {post.category}
-                          </span>
-                          <span className="text-sm text-slate-400">Featured</span>
-                        </div>
-                        <h3 className="text-xl font-bold text-white mb-3 group-hover:text-blue-400 transition-colors">
-                          {post.title}
-                        </h3>
-                        <p className="text-slate-400 mb-4 line-clamp-2">
-                          {post.excerpt}
-                        </p>
-                        <div className="flex items-center justify-between text-sm text-slate-500">
-                          <div className="flex items-center gap-4">
-                            <div className="flex items-center gap-1">
-                              <FaUser className="w-3 h-3" />
-                              <span>{post.author}</span>
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <FaClock className="w-3 h-3" />
-                              <span>{post.readTime}</span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-1">
-                            <FaCalendar className="w-3 h-3" />
-                            <span>{new Date(post.date).toLocaleDateString()}</span>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  </Link>
+          {/* 2. CATEGORY FILTER (Tab Style) */}
+          <section className="sticky top-0 z-30 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+            <div className="max-w-6xl mx-auto px-4 overflow-x-auto no-scrollbar">
+              <div className="flex items-center gap-1 py-4">
+                <Filter size={14} className="text-slate-500 mr-2 shrink-0" />
+                {blogCategories.map((category) => (
+                  <button
+                    key={category}
+                    onClick={() => setSelectedCategory(category)}
+                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all whitespace-nowrap
+                      ${selectedCategory === category
+                        ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 shadow-[0_0_10px_rgba(99,102,241,0.2)]'
+                        : 'text-slate-400 hover:text-white hover:bg-slate-900'
+                      }
+                    `}
+                  >
+                    {category}
+                  </button>
                 ))}
               </div>
             </div>
           </section>
-        )}
 
-        {/* Categories Filter */}
-        <section className="py-8 bg-slate-900">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="flex flex-wrap gap-3 justify-center">
-              {blogCategories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-full font-medium transition-colors ${
-                    selectedCategory === category
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white'
-                  }`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
+          {/* 3. FEATURED POST (Hero Card) */}
+          {featuredPosts.length > 0 && (
+            <section className="py-12 max-w-6xl mx-auto px-4">
+               <div className="flex items-center gap-2 mb-6 text-sm font-bold text-white uppercase tracking-wider">
+                  <Zap size={16} className="text-yellow-400" fill="currentColor" /> Featured Analysis
+               </div>
+               
+               {featuredPosts.map((post) => (
+                 <Link key={post.id} href={`/blog/${post.id}`}>
+                   <article className="group relative bg-slate-900/50 border border-slate-800 rounded-2xl overflow-hidden hover:border-indigo-500/50 transition-all duration-300">
+                      <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                      
+                      <div className="grid md:grid-cols-2 gap-0">
+                         {/* Image Side */}
+                         <div className="relative h-64 md:h-auto overflow-hidden">
+                            <div className="absolute inset-0 bg-indigo-900/20 z-10 group-hover:bg-transparent transition-colors duration-500" />
+                            <img 
+                              src={post.image} 
+                              alt={post.title}
+                              className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out grayscale group-hover:grayscale-0"
+                            />
+                         </div>
+                         
+                         {/* Content Side */}
+                         <div className="p-8 md:p-10 flex flex-col justify-center relative z-20">
+                            <div className="flex items-center gap-3 mb-4 text-xs font-mono text-indigo-400">
+                               <span className="px-2 py-1 bg-indigo-500/10 rounded border border-indigo-500/20">{post.category.toUpperCase()}</span>
+                               <span>// {post.readTime}</span>
+                            </div>
+                            
+                            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-indigo-200 transition-colors">
+                               {post.title}
+                            </h2>
+                            
+                            <p className="text-slate-400 mb-6 line-clamp-3 leading-relaxed">
+                               {post.excerpt}
+                            </p>
+                            
+                            <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-800">
+                               <div className="flex items-center gap-2 text-sm text-slate-300">
+                                  <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold">AN</div>
+                                  <span>{post.author}</span>
+                               </div>
+                               <span className="flex items-center gap-2 text-indigo-400 text-sm font-bold group-hover:translate-x-1 transition-transform">
+                                  Read Analysis <ArrowRight size={16} />
+                               </span>
+                            </div>
+                         </div>
+                      </div>
+                   </article>
+                 </Link>
+               ))}
+            </section>
+          )}
 
-        {/* All Posts */}
-        <section className="py-16 bg-slate-950">
-          <div className="max-w-6xl mx-auto px-4">
-            <div className="flex items-center justify-between mb-12">
-              <h2 className="text-3xl font-bold text-white">
-                {selectedCategory === "All" ? "All Articles" : selectedCategory}
-              </h2>
-              <span className="text-slate-400">
-                {filteredPosts.length} article{filteredPosts.length !== 1 ? 's' : ''}
-              </span>
-            </div>
+          {/* 4. POST GRID */}
+          <section className="py-12 max-w-6xl mx-auto px-4">
+             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredPosts.filter(p => !p.featured).map((post) => (
+                   <Link key={post.id} href={`/blog/${post.id}`}>
+                      <article className="h-full flex flex-col group bg-slate-900/40 border border-slate-800 rounded-xl overflow-hidden hover:bg-slate-900 hover:border-slate-700 hover:shadow-2xl transition-all duration-300">
+                         {/* Image */}
+                         <div className="relative h-48 overflow-hidden">
+                            <img 
+                              src={post.image} 
+                              alt={post.title}
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-80 group-hover:opacity-100"
+                            />
+                            <div className="absolute top-3 right-3 bg-slate-950/80 backdrop-blur px-2 py-1 rounded text-[10px] font-mono text-white border border-slate-800">
+                               {post.category}
+                            </div>
+                         </div>
+                         
+                         {/* Body */}
+                         <div className="flex-1 p-6 flex flex-col">
+                            <div className="flex items-center gap-3 text-xs text-slate-500 mb-3">
+                               <span className="flex items-center gap-1"><Calendar size={12}/> {post.date}</span>
+                               <span className="flex items-center gap-1"><Clock size={12}/> {post.readTime}</span>
+                            </div>
+                            
+                            <h3 className="text-lg font-bold text-white mb-3 group-hover:text-indigo-400 transition-colors">
+                               {post.title}
+                            </h3>
+                            
+                            <p className="text-sm text-slate-400 line-clamp-3 mb-4 flex-1">
+                               {post.excerpt}
+                            </p>
+                            
+                            {/* Tags */}
+                            <div className="flex flex-wrap gap-2 mt-auto">
+                               {post.tags.slice(0,2).map(tag => (
+                                  <span key={tag} className="text-[10px] px-2 py-1 bg-slate-800 text-slate-400 rounded flex items-center gap-1">
+                                     <Tag size={10} /> {tag}
+                                  </span>
+                               ))}
+                            </div>
+                         </div>
+                      </article>
+                   </Link>
+                ))}
+             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {filteredPosts.map((post) => (
-                <Link key={post.id} href={`/blog/${post.id}`}>
-                  <article className="group bg-slate-800 rounded-2xl shadow-lg border border-slate-700 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
-                    <div className="aspect-video bg-slate-700 overflow-hidden relative">
-                      <img
-                        src={post.image}
-                        alt={post.imageAlt || post.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        onError={(e) => {
-                          const target = e.target as HTMLImageElement;
-                          target.src = `https://via.placeholder.com/600x300/3B82F6/FFFFFF?text=${encodeURIComponent(post.title)}`;
-                        }}
+             {/* Empty State */}
+             {filteredPosts.length === 0 && (
+                <div className="py-20 text-center border border-dashed border-slate-800 rounded-2xl bg-slate-900/20">
+                   <div className="inline-flex p-4 rounded-full bg-slate-900 text-slate-500 mb-4">
+                      <Search size={32} />
+                   </div>
+                   <h3 className="text-xl font-bold text-white mb-2">No results found</h3>
+                   <p className="text-slate-500">Try adjusting your search query or filters.</p>
+                </div>
+             )}
+          </section>
+
+          {/* 5. NEWSLETTER (Terminal Style) */}
+          <section className="py-24 max-w-4xl mx-auto px-4">
+             <div className="relative bg-slate-900 border border-slate-800 rounded-2xl p-1 overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent pointer-events-none" />
+                
+                <div className="bg-slate-950/80 rounded-xl p-8 md:p-12 text-center backdrop-blur-sm relative z-10">
+                   <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                      Join the <span className="text-indigo-400">Intelligence Network</span>
+                   </h2>
+                   <p className="text-slate-400 mb-8 max-w-lg mx-auto">
+                      Receive weekly engineering updates, system architecture deep dives, and scaling strategies directly to your inbox.
+                   </p>
+                   
+                   <form className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+                      <input 
+                        type="email" 
+                        placeholder="developer@company.com"
+                        className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
                       />
-                      <div className="absolute top-3 left-3">
-                        <span className="px-2 py-1 bg-slate-800/90 backdrop-blur-sm text-white text-xs font-medium rounded-full">
-                          {post.category}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="p-6">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span className="px-3 py-1 bg-slate-700 text-slate-300 text-sm font-medium rounded-full">
-                          {post.category}
-                        </span>
-                      </div>
-                      <h3 className="text-lg font-bold text-white mb-3 group-hover:text-blue-400 transition-colors line-clamp-2">
-                        {post.title}
-                      </h3>
-                      <p className="text-slate-400 mb-4 text-sm line-clamp-3">
-                        {post.excerpt}
-                      </p>
-                      <div className="flex items-center gap-2 mb-3">
-                        <FaTags className="w-3 h-3 text-slate-500" />
-                        <div className="flex flex-wrap gap-1">
-                          {post.tags.slice(0, 2).map((tag) => (
-                            <span key={tag} className="px-2 py-1 bg-blue-600/20 text-blue-400 text-xs rounded">
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="flex items-center justify-between text-sm text-slate-500">
-                        <div className="flex items-center gap-1">
-                          <FaClock className="w-3 h-3" />
-                          <span>{post.readTime}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <FaCalendar className="w-3 h-3" />
-                          <span>{new Date(post.date).toLocaleDateString()}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                </Link>
-              ))}
-            </div>
+                      <button className="bg-white text-slate-950 font-bold px-6 py-3 rounded-lg hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2">
+                         Subscribe <ArrowRight size={16} />
+                      </button>
+                   </form>
+                   <p className="text-xs text-slate-600 mt-4">
+                      No spam. Unsubscribe at any time.
+                   </p>
+                </div>
+             </div>
+          </section>
 
-            {filteredPosts.length === 0 && (
-              <div className="text-center py-12">
-                <div className="text-6xl mb-4">🔍</div>
-                <h3 className="text-xl font-semibold text-white mb-2">No articles found</h3>
-                <p className="text-slate-400">Try adjusting your search or category filter.</p>
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Newsletter Signup */}
-        <section className="py-16 bg-gradient-to-r from-blue-600 to-cyan-600">
-          <div className="max-w-4xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">
-              Stay Updated with AI Insights
-            </h2>
-            <p className="text-blue-100 mb-8 text-lg">
-              Get the latest articles on AI customer service and business growth delivered to your inbox.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 px-4 py-3 rounded-xl border-0 focus:outline-none focus:ring-2 focus:ring-white/50"
-              />
-              <button className="px-8 py-3 bg-white text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center gap-2">
-                Subscribe
-                <FaArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </section>
+        </div>
       </div>
     </>
   );
 }
-

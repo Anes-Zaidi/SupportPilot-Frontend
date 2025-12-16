@@ -1,0 +1,61 @@
+{
+  "badge": "ARCHITECTURE SYSTÈME",
+  "title": "Commencez en",
+  "titleHighlight": "4 Étapes Puissantes",
+  "subtitle": "De l'initialisation à l'automatisation de flux de travail complexes. Déployez un agent IA prêt pour la production sans toucher une seule ligne de code backend.",
+  "steps": {
+    "1": {
+      "title": "Créer le Copilote",
+      "description": "Initialisez l'identité de votre agent IA.",
+      "details": {
+        "identity": "Identité",
+        "identityDesc": "Définir nom & personnalité",
+        "config": "Config",
+        "configDesc": "Détection auto de la langue",
+        "prompt": "Prompt",
+        "promptDesc": "Définir directives comportementales"
+      }
+    },
+    "2": {
+      "title": "Entraîner sur vos connaissances",
+      "description": "Formez sur vos données propriétaires.",
+      "details": {
+        "faqs": "FAQs",
+        "faqsDesc": "Importer paires Q&R existantes",
+        "documents": "Documents",
+        "documentsDesc": "Traiter PDF/Docs via OCR",
+        "crawl": "Crawl",
+        "crawlDesc": "Scraper contenu site web"
+      }
+    },
+    "3": {
+      "title": "Actions & Flux",
+      "description": "Connectez des API et définissez la logique.",
+      "details": {
+        "actions": "Actions",
+        "actionsDesc": "Connecter Webhooks API REST",
+        "flows": "Flux",
+        "flowsDesc": "Constructeur de conversation visuel",
+        "triggers": "Déclencheurs",
+        "triggersDesc": "Automatiser Email & SMS"
+      }
+    },
+    "4": {
+      "title": "Déployer & Évoluer",
+      "description": "Passez en direct sur tous les canaux.",
+      "details": {
+        "apiKeys": "Clés API",
+        "apiKeysDesc": "Générer jetons d'accès sécurisés",
+        "channels": "Canaux",
+        "channelsDesc": "Connecter Web, Mobile & Social",
+        "launch": "Lancer",
+        "launchDesc": "Surveiller analytique temps réel"
+      }
+    }
+  },
+  "ui": {
+     "hide_specs": "MASQUER SPÉCS",
+     "view_specs": "VOIR SPÉCS",
+     "step_prefix": "ÉTAPE 0"
+  }
+}

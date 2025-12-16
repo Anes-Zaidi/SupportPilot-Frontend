@@ -1,0 +1,53 @@
+{
+  "title": "Build AI Agents That\nActually Take Action.",
+  "subtitle": "Stop settling for passive chatbots. Build AI copilots that integrate with your workspace, preform actions and increase your team's productivity.",
+  "badge": "AI Copilots for customer support",
+  "startForFree": "Start Building",
+  "requestDemo": "View Demo",
+  "stats": {
+    "responseTime": "Avg Response Time",
+    "alwaysAvailable": "Uptime",
+    "fasterService": "Faster Resolution"
+  },
+  "scenarios": {
+    "1": {
+      "user": "Sarah Jenkins",
+      "query": "Reschedule my 3pm sync to 4pm.",
+      "visual": "Weekly Sync",
+      "time_label": "Today",
+      "response": "Done. I've moved the meeting to 4:00 PM."
+    },
+    "4": {
+      "user": "David Ross",
+      "query": "Email the invoice to billing@acme.com",
+      "response": "Sent. Invoice #4092 has been emailed to billing."
+    },
+    "2": {
+      "user": "Marcus Chen",
+      "query": "Where is my package #8821?",
+      "visual_transit": "Transit",
+      "visual_status": "Out for Delivery",
+      "visual_arriving": "Arriving by 2:00 PM",
+      "response": "It's out for delivery! Expect it by 2:00 PM."
+    },
+    "5": {
+      "user": "Elena G.",
+      "query": "Text me the verification code.",
+      "visual_secure": "SecureAuth",
+      "visual_code": "Your code is:",
+      "response": "SMS sent to +1 (555) ***-**92."
+    },
+    "3": {
+      "user": "Alicia V.",
+      "query": "Update Acme Corp deal to 'Closed Won'.",
+      "visual_status": "Deal Status",
+      "visual_negotiation": "Negotiation",
+      "visual_won": "Closed Won",
+      "response": "Updated! Acme Corp is now marked as Won."
+    }
+  },
+  "visual": {
+      "executing": "Executing",
+      "copilot": "Copilot"
+  }
+}

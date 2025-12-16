@@ -1,0 +1,59 @@
+{
+  "badge": "JUST LAUNCHED",
+  "title": "Start Your",
+  "titleHighlight": "Free Trial",
+  "titleSuffix": "Today",
+  "subtitle": "Get started immediately. No credit card required. Explore all features and see what we can do for you.",
+  "plans": {
+    "starter": {
+      "name": "Starter",
+      "price": "Free",
+      "description": "Perfect for testing and small stores.",
+      "features": [
+        "2,000 Messages/mo",
+        "2 Copilots",
+        "Web Widget",
+        "Community Support"
+      ],
+      "buttonText": "Start Free Trial"
+    },
+    "growth": {
+      "name": "Growth",
+      "price": "$49",
+      "description": "For growing businesses needing more power.",
+      "features": [
+        "10,000 Messages/mo",
+        "5 Copilots",
+        "All Channels (FB, Insta, WhatsApp)",
+        "Email Support"
+      ],
+      "buttonText": "Get Started"
+    },
+    "pro": {
+      "name": "Pro",
+      "price": "$199",
+      "description": "Maximum power for high volume stores.",
+      "features": [
+        "50,000 Messages/mo",
+        "Unlimited Copilots",
+        "Priority Support",
+        "API Access"
+      ],
+      "buttonText": "Contact Sales"
+    }
+  },
+  "faq": {
+    "title": "Have questions before starting?",
+    "trial": {
+        "question": "How long is the free trial?",
+        "answer": "The free trial gives you full access to all features for a month, with the ability to renew it for free! Start exploring today."
+    },
+    "creditCard": {
+        "question": "Do I need a credit card?",
+        "answer": "No credit card required to start your free trial. Sign up and get started immediately with zero friction."
+    },
+    "footer": {
+         "noCreditCard": "No credit card required"
+    }
+  }
+}

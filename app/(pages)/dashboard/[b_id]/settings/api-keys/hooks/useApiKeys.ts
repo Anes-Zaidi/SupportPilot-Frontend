@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { User } from '@/app/lib/types/types';
 import { ApiKey} from '../actions';
 import {fetchApiKeys, handleCreateKey, handleDeleteKey  } from "../actions"
-import { Info } from 'lucide-react';
 
 export const useApiKeys = (businessId: string, user: User | null) => {
   const [apiKeys, setApiKeys] = useState<ApiKey[]>([]);

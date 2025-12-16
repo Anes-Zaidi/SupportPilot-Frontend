@@ -9,8 +9,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Features from "@/components/Features";
 import HowItWorks from "@/components/HowItWorks";
-import BetaAccess from "@/components/BetaAccess";
+import ComparisonSection from "@/components/ComparisonSection";
 import FAQ from "@/components/FAQ";
+import TrustSecurity from "@/components/TrustSecurity";
 
 import { COMPANY_NAME, config } from "./core/config";
 import { PricingPlans } from "@/components/PricingPlans";
@@ -24,6 +25,7 @@ declare global {
             suggestedQuestions: string[];
             copilotId: string;
             apiToken: string;
+            theme: string;
             showPopups: boolean;
             popupMessages: string[];
             popupDelay: number;
@@ -48,6 +50,7 @@ function LandingPageContent() {
                 "What is SupportPilot?",
             ],
             apiToken: config.COPILOT_ANON_KEY,
+            theme: "dark",
             showPopups: true,
             popupMessages: [
                 "Hello! How can I help you?",
@@ -76,11 +79,13 @@ function LandingPageContent() {
                 />
             </Head>
             <div className="flex flex-col min-h-screen bg-white">
-                <Header variant="light" />
+                <Header variant="dark" />
                 <main className="flex-1">
                     <Hero />
                     <Features />
                     <HowItWorks />
+                    <ComparisonSection />
+                    <TrustSecurity />
                     <PricingPlans />
                     <FAQ />
                 </main>

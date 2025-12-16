@@ -1,0 +1,50 @@
+{
+  "badge": "CAPACITÉS PUISSANTES",
+  "title": "Conçu pour la croissance,",
+  "titleHighlight": "Pas seulement pour les développeurs.",
+  "subtitle": "Permettez à votre équipe de fournir une automatisation du support de classe mondiale sans avoir besoin d'embaucher plus d'ingénieurs.",
+  "preview": "Aperçu",
+  "items": {
+    "builder": {
+      "title": "Lancez sans ingénieurs",
+      "description": "Votre équipe produit peut créer, tester et mettre à jour des flux IA instantanément. Aucun codage requis, glissez, déposez et lancez.",
+      "visual": {
+         "trigger": "Déclencheur: \"Où est ma commande?\"",
+         "check": "Vérifier statut Shopify",
+         "reply": "Réponse: \"Arrive mardi!\"",
+         "live": "En ligne"
+      }
+    },
+    "integrations": {
+      "title": "Fonctionne avec vos outils",
+      "description": "Se connecte parfaitement aux outils que vous utilisez déjà en quelques clics.",
+      "visual": {
+         "shopify": "Shopify",
+         "email": "Email",
+         "web": "Web",
+         "zendesk": "Zendesk"
+      }
+    },
+    "roi": {
+      "title": "Réduisez le volume de support de 50%",
+      "description": "Transformez votre centre de support d'un centre de coûts en un moteur d'efficacité. Regardez les volumes de tickets chuter à mesure que l'IA apprend.",
+      "visual": {
+         "ticketVolume": "Volume mensuel de tickets",
+         "roiPositive": "ROI Positif",
+         "now": "Maintenant",
+         "month1": "Mois 1",
+         "month6": "Mois 6"
+      }
+    },
+    "safety": {
+      "title": "Garantie de sécurité de la marque",
+      "description": "Vous contrôlez le ton. Notre système 'Smart Escrow' garantit que l'IA ne devine jamais - elle passe la main aux humains en cas de doute.",
+      "visual": {
+         "profanity": "Filtre de grossièretés",
+         "competitor": "Blocage mention concurrents",
+         "handoff": "Passage à l'humain si confiance faible",
+         "tone": "Ton: Professionnel & Amical"
+      }
+    }
+  }
+}
