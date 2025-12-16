@@ -222,7 +222,7 @@ export default function HowItWorks() {
       setActiveStep((prev) => (prev + 1) % STEPS.length);
     }, 5000); 
     return () => clearInterval(timer);
-  }, []); // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); 
 
   return (
     <section className="relative w-full py-24 bg-slate-950 overflow-hidden" id="how-it-works">

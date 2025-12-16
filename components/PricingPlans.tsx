@@ -12,44 +12,36 @@ export function PricingPlans() {
   const initializeAuth = useUserStore((state) => state.initializeAuth);
   const { t } = useTranslation('landing'); 
 
+  // --- SAFE FEATURE LOADING ---
+  const rawFeatures = t('pricingPlans.launchSpecial.features', { returnObjects: true });
+  // If translation is missing/returns a string, fallback to an empty array to prevent build crash
+  const safeFeatures = Array.isArray(rawFeatures) ? rawFeatures : [];
+
   const plans = [
     {
       name: t('pricingPlans.launchSpecial.name'),
       price: t('pricingPlans.launchSpecial.price'),
       description: t('pricingPlans.launchSpecial.description'),
-      features: (t('pricingPlans.launchSpecial.features', { returnObjects: true }) as string[]) || [],
+      features: safeFeatures, 
       buttonText: t('pricingPlans.launchSpecial.button'),
       highlighted: true
     }
   ];
 
   async function handleSubmit() {
-    // Ensure auth state is initialized
     await initializeAuth();
-    
-    // Get the current state after initialization
     const currentState = useUserStore.getState();
     
-    // Check if user is authenticated from store
     if (!currentState.isAuthenticated) {
-      // User is not signed in, redirect to signup
       router.push(routes.signup);
       return;
     }
 
-    // User is signed in, redirect to dashboard
-    // If businessId exists, go to that business dashboard, otherwise go to home
     if (currentState.businessId) {
       router.push(routes.DashboardId(currentState.businessId));
     } else {
       router.push(routes.home);
     }
-  
-    // TODO: send plan info
-    // const response = await fetch(routes.PaymentAPI, {
-    //    method: "POST",
-    //    // ...
-    // });
   }
   
   return (
@@ -129,7 +121,8 @@ export function PricingPlans() {
                   <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
                     {t('pricingPlans.everythingIncluded')}
                   </div>
-                  {plan.features.map((feature, featureIndex) => (
+                  {/* ADDED SAFETY CHECK HERE AS WELL */}
+                  {Array.isArray(plan.features) && plan.features.map((feature: any, featureIndex: number) => (
                     <div key={featureIndex} className="flex items-start gap-3">
                       <div className="mt-0.5 w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
                         <Check size={12} strokeWidth={3} />

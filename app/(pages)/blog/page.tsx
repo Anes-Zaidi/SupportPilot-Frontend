@@ -159,41 +159,42 @@ export default function BlogPage() {
                       <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                       
                       <div className="grid md:grid-cols-2 gap-0">
-                         {/* Image Side */}
-                         <div className="relative h-64 md:h-auto overflow-hidden">
-                            <div className="absolute inset-0 bg-indigo-900/20 z-10 group-hover:bg-transparent transition-colors duration-500" />
-                            <img 
-                              src={post.image} 
-                              alt={post.title}
-                              className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out grayscale group-hover:grayscale-0"
-                            />
-                         </div>
-                         
-                         {/* Content Side */}
-                         <div className="p-8 md:p-10 flex flex-col justify-center relative z-20">
-                            <div className="flex items-center gap-3 mb-4 text-xs font-mono text-indigo-400">
-                               <span className="px-2 py-1 bg-indigo-500/10 rounded border border-indigo-500/20">{post.category.toUpperCase()}</span>
-                               <span>// {post.readTime}</span>
-                            </div>
-                            
-                            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-indigo-200 transition-colors">
-                               {post.title}
-                            </h2>
-                            
-                            <p className="text-slate-400 mb-6 line-clamp-3 leading-relaxed">
-                               {post.excerpt}
-                            </p>
-                            
-                            <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-800">
-                               <div className="flex items-center gap-2 text-sm text-slate-300">
-                                  <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold">AN</div>
-                                  <span>{post.author}</span>
-                               </div>
-                               <span className="flex items-center gap-2 text-indigo-400 text-sm font-bold group-hover:translate-x-1 transition-transform">
-                                  Read Analysis <ArrowRight size={16} />
-                               </span>
-                            </div>
-                         </div>
+                          {/* Image Side */}
+                          <div className="relative h-64 md:h-auto overflow-hidden">
+                             <div className="absolute inset-0 bg-indigo-900/20 z-10 group-hover:bg-transparent transition-colors duration-500" />
+                             <img 
+                               src={post.image} 
+                               alt={post.title}
+                               className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out grayscale group-hover:grayscale-0"
+                             />
+                          </div>
+                          
+                          {/* Content Side */}
+                          <div className="p-8 md:p-10 flex flex-col justify-center relative z-20">
+                             <div className="flex items-center gap-3 mb-4 text-xs font-mono text-indigo-400">
+                                <span className="px-2 py-1 bg-indigo-500/10 rounded border border-indigo-500/20">{post.category.toUpperCase()}</span>
+                                {/* FIX: Wrapped the // in quotes to avoid linter error */}
+                                <span>{'//'} {post.readTime}</span>
+                             </div>
+                             
+                             <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-indigo-200 transition-colors">
+                                {post.title}
+                             </h2>
+                             
+                             <p className="text-slate-400 mb-6 line-clamp-3 leading-relaxed">
+                                {post.excerpt}
+                             </p>
+                             
+                             <div className="flex items-center justify-between mt-auto pt-6 border-t border-slate-800">
+                                <div className="flex items-center gap-2 text-sm text-slate-300">
+                                   <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center text-xs font-bold">AN</div>
+                                   <span>{post.author}</span>
+                                </div>
+                                <span className="flex items-center gap-2 text-indigo-400 text-sm font-bold group-hover:translate-x-1 transition-transform">
+                                   Read Analysis <ArrowRight size={16} />
+                                </span>
+                             </div>
+                          </div>
                       </div>
                    </article>
                  </Link>
@@ -280,7 +281,7 @@ export default function BlogPage() {
                         className="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 outline-none transition-all placeholder-slate-600"
                       />
                       <button className="bg-white text-slate-950 font-bold px-6 py-3 rounded-lg hover:bg-indigo-50 transition-colors flex items-center justify-center gap-2">
-                         Subscribe <ArrowRight size={16} />
+                          Subscribe <ArrowRight size={16} />
                       </button>
                    </form>
                    <p className="text-xs text-slate-600 mt-4">
