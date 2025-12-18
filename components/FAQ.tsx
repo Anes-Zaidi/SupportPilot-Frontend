@@ -61,11 +61,6 @@ export default function FAQ() {
       id: "support",
       question: t("faq.items.support.question", "What kind of support do you provide?"),
       answer: t("faq.items.support.answer", "We provide comprehensive documentation, video tutorials, and dedicated support.")
-    },
-    {
-      id: "trial",
-      question: t("faq.items.trial.question", "Can I try SupportPilot for free?"),
-      answer: t("faq.items.trial.answer", "Yes! Our Free Plan is free forever and includes generous limits.")
     }
   ];
 

@@ -298,10 +298,6 @@
       "support": {
         "question": "Quel type de support proposez-vous ?",
         "answer": "Nous fournissons une documentation complète, des tutoriels vidéo et un support par e-mail dédié. Pour les utilisateurs premium, nous offrons des canaux de support prioritaires. Nous avons également une communauté Discord active pour une aide en temps réel."
-      },
-      "trial": {
-        "question": "Puis-je essayer SupportPilot gratuitement ?",
-        "answer": "Oui ! Notre Plan Gratuit n'est pas juste un essai, il est gratuit pour toujours. Il comprend 500 messages/mois, 1 Copilote, 2 Actions Premium, l'accès au Widget Web et API, ainsi que le support complet des réseaux sociaux (Facebook, Instagram, WhatsApp). Aucune carte de crédit requise."
       }
     },
     "cta": {

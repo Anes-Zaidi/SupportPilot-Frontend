@@ -125,7 +125,7 @@ export default function UsagePage() {
       subtitle="Resource monitoring and plan management"
       className="bg-slate-950 min-h-screen font-sans text-slate-400"
     >
-      <div className="max-w-7xl mx-auto space-y-8 relative z-10">
+      <div className="max-w-7xl mx-auto p-8 space-y-8 relative z-10">
         
         {/* Background Grid */}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
@@ -140,7 +140,7 @@ export default function UsagePage() {
                    <div className="space-y-1">
                       <div className="text-xs font-mono text-indigo-400 uppercase tracking-wider">Current Subscription</div>
                       <div className="text-2xl font-bold text-white flex items-center gap-2">
-                         {workspaceUsage.plan_name} <Crown size={18} className="text-yellow-500" />
+                         {workspaceUsage.plan_name} <Crown size={18} className="text-indigo-500" />
                       </div>
                    </div>
                    
@@ -165,12 +165,12 @@ export default function UsagePage() {
           </Card>
 
           {/* Quick Upgrade CTA */}
-          <Card className="bg-gradient-to-br from-indigo-900/20 to-slate-900 border border-indigo-500/20 flex flex-col justify-center items-center text-center p-6">
+          {/* <Card className="bg-gradient-to-br from-indigo-900/20 to-slate-900 border border-indigo-500/20 flex flex-col justify-center items-center text-center p-6">
              <Zap size={32} className="text-indigo-400 mb-3" />
              <h3 className="text-white font-bold mb-1">Need more power?</h3>
              <p className="text-sm text-slate-400 mb-4">Scale your resource limits instantly.</p>
              <Button className="w-full bg-indigo-600 hover:bg-indigo-500 text-white">Upgrade Plan</Button>
-          </Card>
+          </Card> */}
         </div>
 
         {/* 2. RESOURCE MONITORS */}
@@ -214,7 +214,7 @@ export default function UsagePage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
            
            {/* Enabled Channels */}
-           <Card className="bg-slate-900/50 border border-slate-800 backdrop-blur-sm lg:col-span-1">
+           {/* <Card className="bg-slate-900/50 border border-slate-800 backdrop-blur-sm lg:col-span-1">
               <CardHeader>
                  <CardTitle className="text-sm text-slate-400 uppercase tracking-wider font-mono">Active Channels</CardTitle>
               </CardHeader>
@@ -231,12 +231,12 @@ export default function UsagePage() {
                     )}
                  </div>
               </CardContent>
-           </Card>
+           </Card> */}
 
            {/* Analytics Chart */}
-           <div className="lg:col-span-2">
+           {/* <div className="lg:col-span-2">
               <ConversationsChart />
-           </div>
+           </div> */}
         </div>
 
       </div>

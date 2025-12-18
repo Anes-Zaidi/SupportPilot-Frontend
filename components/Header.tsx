@@ -109,16 +109,16 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
 
       {/* --- MOBILE SLIDE-OVER MENU --- */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
+        <div className="fixed inset-0 bg-stale-500 z-[60] lg:hidden">
           
           {/* Backdrop */}
           <div 
-            className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
             onClick={() => setMenuOpen(false)}
           />
 
           {/* Drawer Panel */}
-          <div className={`absolute right-0 top-0 h-full w-80 shadow-2xl flex flex-col animate-slide-in
+          <div className={`absolute right-0 top-0 h-full w-80 shadow-2xl flex flex-col z-10 animate-slide-in
             ${variant === 'dark' ? 'bg-slate-950 border-l border-slate-800' : 'bg-white border-l border-gray-200'}
           `}>
             
@@ -138,7 +138,7 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
               {[
                 { label: t("navigation.features", "Features"), action: () => smoothScrollTo('features') },
                 { label: t("navigation.how_it_works", "How It Works"), action: () => smoothScrollTo('how-it-works') },
-                { label: t("navigation.pricing", "Pricing"), action: () => smoothScrollTo('pricing') },
+                // { label: t("navigation.pricing", "Pricing"), action: () => smoothScrollTo('pricing') },
               ].map((item, idx) => (
                 <button 
                   key={idx}
@@ -177,16 +177,7 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
 
           </div>
 
-          <style jsx global>{`
-            @keyframes slide-in {
-              from { transform: translateX(100%); }
-              to { transform: translateX(0); }
-            }
-            .animate-slide-in {
-              animation: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-          `}</style>
-        </div>
+        </div> 
       )}
     </header>
   );

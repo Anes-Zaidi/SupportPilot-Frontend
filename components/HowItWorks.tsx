@@ -18,7 +18,7 @@ import {
   Zap,        
   GitBranch   
 } from 'lucide-react';
-import { themeColorsMap } from './Hero';
+import { themeColorsMap } from './WorkFlowVisiual';
 
 const getTheme = (color: string) => {
   return themeColorsMap[color as keyof typeof themeColorsMap] || themeColorsMap.indigo;

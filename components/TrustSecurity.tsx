@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Shield, Lock, Zap, CheckCircle, Server, EyeOff, Sliders } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { themeColorsMap } from "./Hero"; 
+import { themeColorsMap } from "./WorkFlowVisiual"; 
 
 
 

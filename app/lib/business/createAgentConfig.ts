@@ -1,12 +1,15 @@
+"use server"
+
 import { createErrorResponse, createSuccessResponse, ApiResponseType } from "@/app/lib/api/response";
 import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
 import { getLogger } from "@/app/core";
 import type { AgentConfig } from "@/app/lib/types/businessConfig.types";
 
+
 export async function createCopilotConfigToDB(
   businessId: string,
   config: AgentConfig
-): Promise<ApiResponseType<string>> {
+): Promise<Record<string, any>> {
   const logger = getLogger("createCopilotConfigToDB");
   logger.info("Starting copilot config creation", {
     businessId,
@@ -17,7 +20,10 @@ export async function createCopilotConfigToDB(
   if (!Number.isFinite(bId) || bId <= 0) {
     const error = `Invalid businessId: ${businessId}`;
     logger.error(error, { businessId, parsedId: bId });
-    return createErrorResponse(error);
+    return {
+      success : false,
+      message : error
+    };
   }
 
   try { 
@@ -30,7 +36,10 @@ export async function createCopilotConfigToDB(
 
     if (usageError) {
       logger.error("Failed to fetch user usage", { error: usageError });
-      return createErrorResponse(`Failed to fetch user usage: ${usageError.message}`);
+      return {
+        success : false,
+        message : `Failed to fetch user usage: ${usageError.message}`
+      };
     }
 
     // Check if user has reached their copilot limit
@@ -111,13 +120,20 @@ export async function createCopilotConfigToDB(
       });
     }
 
-    return createSuccessResponse("Copilot created successfully.");
+    return {
+      success : true,
+      message : "Copilot created successfully.",
+      copilotId : insert_resp.data?.id
+    };
   } catch (error: any) {
     logger.error("Failed to create copilot config", {
       error: error.message || error,
       errorStack: error.stack,
       businessId: bId,
     });
-    return createErrorResponse(`Unexpected error: ${error.message || error}`);
+    return {
+      success : false,
+      message : `Unexpected error: ${error.message || error}`
+    };
   }
 }

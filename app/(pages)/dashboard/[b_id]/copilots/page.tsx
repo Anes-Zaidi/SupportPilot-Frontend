@@ -29,6 +29,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useUserStore } from "@/app/lib/states/UserState";
+import { createCopilotConfigToDB } from "@/app/lib/business/createAgentConfig";
 
 interface CopilotData {
   id: string;
@@ -115,12 +116,12 @@ export default function CopilotsPage() {
         isActive: true
       };
 
-      const response = await createCopilot(b_id, config);
+      const response = await createCopilotConfigToDB(b_id, config);
       
-      if (response.success && response.data?.copilotId) {
+      if (response.success && response.copilotId) {
         await refreshUsage(); // Update usage after creation
-        router.push(`/dashboard/${b_id}/copilots/${response.data.copilotId}/agent-settings`);
-        return response.data.copilotId;
+        router.push(`/dashboard/${b_id}/copilots/${response.copilotId}/agent-settings`);
+        return response.copilotId;
       }
       throw new Error(response.error || 'Failed to create copilot');
     } catch (error) {
@@ -139,7 +140,7 @@ export default function CopilotsPage() {
     }
   };
 
-  // --- RENDER HELPERS ---
+
 
   if (loading) {
     return (
@@ -163,7 +164,7 @@ export default function CopilotsPage() {
       subtitle="Manage your autonomous agents"
       className="bg-slate-950 min-h-screen font-sans text-slate-400"
     >
-      <div className="max-w-7xl mx-auto space-y-8 relative z-10">
+      <div className="max-w-7xl mx-auto space-y-8 p-8 relative z-10">
         
         {/* Background Grid */}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
