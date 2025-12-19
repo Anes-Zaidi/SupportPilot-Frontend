@@ -118,7 +118,8 @@
     "waitlist": "Waitlist",
     "blog": "Blog",
     "about": "About",
-    "requestDemo": "Request Demo"
+    "requestDemo": "Request Demo",
+    "dashboard": "Dashboard"
   },
   "waitlist": {
     "title": "Join the Waitlist",

@@ -4,9 +4,12 @@ import UserMenu from "./user_menu";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom"; 
 import AceKyaLogo from "./AceKyaLogo";
-import { X, Menu } from "lucide-react"; // Updated icons for better consistency
+import { X, Menu } from "lucide-react"; 
 import { smoothScrollTo } from "../app/lib/utils/SmoothScrool";
+import { useUserStore } from "../app/lib/states/UserState";
+import routes from "@/app/lib/routes";
 
 interface HeaderProps {
   variant?: 'light' | 'dark';
@@ -16,6 +19,9 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
   const { t } = useTranslation("landing");
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false); // mounted state for Portal
+  
+  const { isAuthenticated, businessId } = useUserStore();
 
   // Detect scroll to add extra glass effect
   useEffect(() => {
@@ -24,7 +30,11 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  
+  // Ensure we are on the client before using Portal
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
   // Base Header
   const headerBase = "w-full fixed top-0 z-50 transition-all duration-300 border-b";
   const headerTheme = variant === 'dark' 
@@ -49,67 +59,70 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
     : "text-gray-700 hover:text-indigo-600 hover:bg-gray-100";
 
   return (
-    <header className={`${headerBase} ${headerTheme}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
-        {/* Left: Logo */}
-        <div className="flex-shrink-0">
-          <AceKyaLogo variant={variant}/>
-        </div>
-
-        {/* Center: Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
-          <button onClick={() => smoothScrollTo('features')} className={`${linkBase} ${linkTheme}`}>
-            {t("navigation.features", "Features")}
-            <span className={`${underlineBase} ${underlineTheme}`}></span>
-          </button>
+    <>
+      <header className={`${headerBase} ${headerTheme}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           
-          <button onClick={() => smoothScrollTo('how-it-works')} className={`${linkBase} ${linkTheme}`}>
-            {t("navigation.how_it_works", "How It Works")}
-            <span className={`${underlineBase} ${underlineTheme}`}></span>
-          </button>
-
-          <Link href="/request-demo" className={`${linkBase} ${linkTheme}`}>
-            {t("navigation.requestDemo", "Request Demo")}
-            <span className={`${underlineBase} ${underlineTheme}`}></span>
-          </Link>
-
-          <Link href="/blog" className={`${linkBase} ${linkTheme}`}>
-            {t("navigation.blog", "Blog")}
-            <span className={`${underlineBase} ${underlineTheme}`}></span>
-          </Link>
-          
-          <Link href="/about" className={`${linkBase} ${linkTheme}`}>
-            {t("navigation.about", "About")}
-            <span className={`${underlineBase} ${underlineTheme}`}></span>
-          </Link>
-
-        </nav>
-
-        {/* Right: Actions */}
-        <div className="flex items-center gap-4">
-          <div className="hidden sm:block">
-             <LanguageSwitcher />
-          </div>
-          
-          <div className="hidden lg:block">
-            <UserMenu variant={variant} />
+          {/* Left: Logo */}
+          <div className="flex-shrink-0">
+            <AceKyaLogo variant={variant}/>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className={`lg:hidden p-2 rounded-lg transition-colors ${mobileBtnTheme}`}
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
-        </div>
-      </div>
+          {/* Center: Desktop Navigation */}
+          <nav className="hidden lg:flex items-center gap-8">
+            <button onClick={() => smoothScrollTo('features')} className={`${linkBase} ${linkTheme}`}>
+              {t("navigation.features", "Features")}
+              <span className={`${underlineBase} ${underlineTheme}`}></span>
+            </button>
+            
+            <button onClick={() => smoothScrollTo('how-it-works')} className={`${linkBase} ${linkTheme}`}>
+              {t("navigation.how_it_works", "How It Works")}
+              <span className={`${underlineBase} ${underlineTheme}`}></span>
+            </button>
 
-      {/* --- MOBILE SLIDE-OVER MENU --- */}
-      {menuOpen && (
-        <div className="fixed inset-0 bg-stale-500 z-[60] lg:hidden">
+            <Link href="/request-demo" className={`${linkBase} ${linkTheme}`}>
+              {t("navigation.requestDemo", "Request Demo")}
+              <span className={`${underlineBase} ${underlineTheme}`}></span>
+            </Link>
+
+            <Link href="/blog" className={`${linkBase} ${linkTheme}`}>
+              {t("navigation.blog", "Blog")}
+              <span className={`${underlineBase} ${underlineTheme}`}></span>
+            </Link>
+            
+            <Link href="/about" className={`${linkBase} ${linkTheme}`}>
+              {t("navigation.about", "About")}
+              <span className={`${underlineBase} ${underlineTheme}`}></span>
+            </Link>
+
+          </nav>
+
+          {/* Right: Actions */}
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:block">
+               <LanguageSwitcher />
+            </div>
+            
+            <div className="hidden lg:block">
+              <UserMenu variant={variant} />
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className={`lg:hidden p-2 rounded-lg transition-colors ${mobileBtnTheme}`}
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <Menu className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* --- MOBILE SLIDE-OVER MENU (PORTAL) --- */}
+      {/*  Render logic using createPortal to break out of Header stacking context */}
+      {mounted && menuOpen && createPortal(
+        <div className="fixed inset-0 z-[100] lg:hidden">
           
           {/* Backdrop */}
           <div 
@@ -135,10 +148,22 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
 
             {/* Drawer Links */}
             <nav className="flex flex-col p-6 space-y-2">
+              {isAuthenticated && businessId && (
+                <Link 
+                  href={routes.DashboardId(businessId)}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex items-center px-4 py-3.5 rounded-xl font-medium transition-all duration-200
+                    ${variant === 'dark' 
+                      ? 'text-indigo-400 hover:text-white hover:bg-white/5 bg-indigo-500/10' 
+                      : 'text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50 bg-indigo-50'}
+                  `}
+                >
+                  {t("navigation.dashboard", "Dashboard")}
+                </Link>
+              )}
               {[
                 { label: t("navigation.features", "Features"), action: () => smoothScrollTo('features') },
                 { label: t("navigation.how_it_works", "How It Works"), action: () => smoothScrollTo('how-it-works') },
-                // { label: t("navigation.pricing", "Pricing"), action: () => smoothScrollTo('pricing') },
               ].map((item, idx) => (
                 <button 
                   key={idx}
@@ -176,9 +201,9 @@ export default function Header({ variant = 'dark' }: HeaderProps) {
             </div>
 
           </div>
-
-        </div> 
+        </div>,
+        document.body
       )}
-    </header>
+    </>
   );
 }

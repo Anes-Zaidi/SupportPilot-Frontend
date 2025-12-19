@@ -36,6 +36,8 @@ import {
   SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import routes from "@/app/lib/routes";
+
 
 interface CopilotSidebarProps {
   onClose?: () => void;
@@ -49,7 +51,7 @@ export default function CopilotSidebar({ onClose, collapsible = "offcanvas" }: C
   const copilotId = params?.id as string;
   
   const [expandedSections, setExpandedSections] = useState<Record<string, boolean>>({
-    knowledgeBase: true, // Default open for better discoverability
+    knowledgeBase: false, 
   });
 
   const isActive = (href: string) => pathname === href;

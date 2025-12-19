@@ -133,7 +133,7 @@ const WorkflowVisual = ({ scenarios }: { scenarios: any[] }) => {
             />
             {/* Path: Action -> Response */}
             <motion.path 
-            className={""}
+            className={"hidden md:block"}
                d="M 280 260 C 280 300, 320 300, 350 350"
                fill="none" stroke={theme.fill} strokeWidth="2" strokeDasharray="4,4" strokeOpacity="0.3"
                initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ delay: 2.2, duration: 0.5 }}

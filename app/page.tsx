@@ -12,9 +12,15 @@ import HowItWorks from "@/components/HowItWorks";
 import ComparisonSection from "@/components/ComparisonSection";
 import FAQ from "@/components/FAQ";
 import TrustSecurity from "@/components/TrustSecurity";
-
 import { COMPANY_NAME, config } from "./core/config";
 import { PricingPlans } from "@/components/PricingPlans";
+import { useRouter } from "next/navigation";
+import { useUserStore } from "./lib/states/UserState";
+import routes from "@/app/lib/routes";
+import { getLogger } from "./core";
+
+
+const logger = getLogger('landing')
 
 // Extend Window interface
 declare global {
@@ -36,6 +42,40 @@ declare global {
 
 function LandingPageContent() {
     const { t } = useTranslation("landing");
+    const router = useRouter();
+    const { isAuthenticated, businessId, isInitialized, initializeAuth } = useUserStore();
+
+    logger.debug("isAuthenticated", isAuthenticated)
+    logger.debug("businessId", businessId)
+    logger.debug("isInitialized", isInitialized)
+
+    // handle post-auth redirection
+    useEffect(() => {
+        const checkAndRedirect = async () => {
+            const hash = typeof window !== 'undefined' ? window.location.hash : '';
+            logger.debug("Redirect check:", { isAuthenticated, businessId, hasHash: !!hash, isInitialized });
+
+            if (hash && (hash.includes("access_token") || hash.includes("type=signup"))) {
+                if (!isInitialized) {
+                    logger.debug("Initializing auth for hash...");
+                    await initializeAuth();
+                    return; 
+                }
+
+                if (isAuthenticated && businessId) {
+                    const target = routes.DashboardId(businessId);
+                    logger.debug("Redirecting to:", target);
+                    window.location.href = target;
+                } else if (isInitialized && !isAuthenticated) {
+                    logger.debug("Auth initialization finished but user is not authenticated.");
+                } else if (isInitialized && isAuthenticated && !businessId) {
+                    logger.debug("Authenticated but no businessId found yet.");
+                }
+            }
+        };
+
+        checkAndRedirect();
+    }, [isAuthenticated, businessId, isInitialized, initializeAuth]);
 
     // Set the configuration immediately when component mounts
     useEffect(() => {
@@ -93,7 +133,7 @@ function LandingPageContent() {
             </div>
             {/* EcomCopilot Widget Script */}
             <Script
-                src="https://ecom-copilot-chat-web-widget.vercel.app/ecomcopilot/dist/ecomcopilot.min.js"
+                src="https://ecomcopilot.net/ecomcopilot/dist/ecomcopilot.min.js"
                 strategy="afterInteractive"
                 onError={(error) => {
                     console.error("Failed to load EcomCopilot script:", error);
