@@ -1,9 +1,11 @@
-import {  ApiResponseType } from "@/app/lib/api/response";
+"use server"
+
+import {  ApiResponse, ApiResponseType } from "@/app/lib/api/response";
 import {
     AgentConfig
 } from "@/app/lib/types/businessConfig.types";
 import type { Tables } from "@/app/lib/database.types";
-import { PublicSupabaseClient } from "@/app/lib/supabase";
+import { PrivateSupabaseClient } from "@/app/lib/api/privateSupabaseClient";
 import { api } from "@/app/lib/api";
 import { getLogger }  from "@/app/core/logger";
 import { ActionResult } from "@/app/lib/types/types";
@@ -15,31 +17,73 @@ const logger = getLogger("copilot-actions");
 
 export type Business = Tables<"business">;
 
-export const saveCopilotConfig = async (copilotId: string, config: AgentConfig ): Promise<ActionResult> => {
+export async function updateCopilotConfigToDB(
+  copilotId: string,
+  config: AgentConfig
+): Promise<ApiResponseType<string>> {
+  logger.info("Starting copilot config update", {
+    copilotId,
+    configKeys: Object.keys(config),
+  });
+
+  const cId = Number(copilotId);
+  if (!Number.isFinite(cId) || cId <= 0) {
+    const error = `Invalid copilotId: ${copilotId}`;
+    logger.error(error, { copilotId, parsedId: cId });
+    return ApiResponse.error(error);
+  }
+
   try {
-    logger.info(`Saving config for copilot ${copilotId}`);
-    const response = await api.put<ApiResponseType<Business>>(`/api/business/agent/update_config`, {
-      copilot_id: copilotId,
-      config: config
+    const updateData = {
+      prompt: config.prompt || null,
+      name: config.copilotName || null,
+      language_preference: config.languagePreference || null,
+      use_emojis: config.useEmojis || null,
+      use_markdown: config.useMarkdown ?? null,
+      pivot_and_pitch_protocol: config.pivot_and_pitch_protocol || null,
+    };
+
+    logger.info("Attempting to update copilot config", {
+      copilotId: cId,
+      updateData: updateData,
     });
-    if (response.data.success && response.data.data) {
-        logger.info(`Successfully saved config for copilot ${copilotId}`);
-      return {
-        success: true,
-        content: response.data.data
-      };
+
+    const update_resp = await PrivateSupabaseClient.from("copilot_config")
+      .update(updateData)
+      .eq("id", cId);
+
+    logger.info("Copilot config update response", {
+      response: update_resp,
+      hasError: !!update_resp.error,
+    });
+
+    if (update_resp.error) {
+      const errorMsg =
+        update_resp.error.message ||
+        update_resp.error.details ||
+        update_resp.error.hint ||
+        "Unknown database error";
+      logger.error("Failed to update copilot config", {
+        error: update_resp.error,
+        errorObject: JSON.stringify(update_resp.error),
+        copilotId: cId,
+        updateData: updateData,
+      });
+      return ApiResponse.error(`Copilot config update failed: ${errorMsg}`);
     }
-    logger.error(`Failed to save config for copilot ${copilotId}: ${response.data.error}`); 
-    return {
-      success: false,
-      message: response.data.error || "Failed to save copilot configuration"
-    };
+
+    logger.info("Copilot config updated successfully", {
+      copilotId: cId,
+    });
+
+    return ApiResponse.success("Copilot config updated successfully.");
   } catch (error: any) {
-    logger.error(`Unexpected error while saving config for copilot ${copilotId}: ${error.message || error}`);
-    return {
-      success: false,
-      message: error.response?.data?.error || "Failed to save copilot configuration"
-    };
+    logger.error("Failed to update copilot config", {
+      error: error.message || error,
+      errorStack: error.stack,
+      copilotId: cId,
+    });
+    return ApiResponse.error(`Unexpected error: ${error.message || error}`);
   }
 }
 

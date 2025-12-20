@@ -10,13 +10,14 @@ Welcome to **SupportPilot**! This comprehensive guide will walk you through buil
 2. [Creating Your First Copilot](#creating-your-first-copilot)
 3. [Configuring Your Copilot](#configuring-your-copilot)
 4. [Building Your Knowledge Base](#building-your-knowledge-base)
-5. [Getting Your API Token](#getting-your-api-token)
-6. [Integrating the Chat Widget](#integrating-the-chat-widget)
-7. [Testing Your Copilot](#testing-your-copilot)
-8. [Managing Integrations](#managing-integrations)
-9. [Monitoring and Analytics](#monitoring-and-analytics)
-10. [Advanced Configuration](#advanced-configuration)
-11. [Troubleshooting](#troubleshooting)
+5. [Copilot Actions](#copilot-actions)
+6. [Getting Your API Token](#getting-your-api-token)
+7. [Integrating the Chat Widget](#integrating-the-chat-widget)
+8. [Testing Your Copilot](#testing-your-copilot)
+9. [Managing Integrations](#managing-integrations)
+10. [Monitoring and Analytics](#monitoring-and-analytics)
+11. [Advanced Configuration](#advanced-configuration)
+12. [Troubleshooting](#troubleshooting)
 
 ---
 
@@ -309,6 +310,76 @@ Return Policy:
 
 ---
 
+## ⚡ Copilot Actions
+
+Copilot Actions allow your agent to interact with the real world by connecting to your own APIs and services. This enables your copilot to perform tasks like creating tickets, checking order status, or updating user information.
+
+### Accessing Actions
+
+Navigate to: `/dashboard/[business_id]/copilots/[id]/actions`
+
+### 1. The Action Registry
+
+The Action Registry is where you define and manage your copilot's capabilities. Each action represents a specific task your copilot can perform.
+
+### 2. Creating a New Action
+
+1. Click **"New Action"** in the Action Registry.
+2. **Name & Description**: Choose a clear name (e.g., `create_support_ticket`) and provide a detailed description. The AI uses this description to decide when to trigger the action.
+3. **Action Type**: Currently supports **Webhook** (sending HTTP requests to your server).
+4. **Configuration**:
+   - **Target URL**: The API endpoint on your server.
+   - **Method**: Select the HTTP method (`GET`, `POST`, `PUT`, `PATCH`, or `DELETE`).
+   - **Headers**: Add any required headers (e.g., `Authorization`). These are securely encrypted using **AES-256**.
+
+### 3. Defining Inputs
+
+Inputs are the parameters your API endpoint needs to process a request.
+
+- **Name**: The exact key name your backend expects.
+- **Type**: Choose from `String`, `Number`, `Boolean`, or `Email`.
+- **Description**: A short explanation for the AI to understand what this input represents.
+
+### 4. Implementation Guide (For Developers)
+
+Your backend must be configured to handle incoming requests from SupportPilot.
+
+#### Request Formats
+
+**POST / PUT / PATCH / DELETE**:
+Arguments are passed in a JSON body:
+```json
+{
+  "action": "action_name",
+  "args": {
+    "user_email": "customer@example.com",
+    "priority": "high"
+  }
+}
+```
+
+**GET Requests**:
+Arguments are passed as URL query parameters:
+`https://your-api.com/endpoint?user_email=customer@example.com&priority=high`
+
+#### Expected Response Schema
+
+Your API should return a JSON response so the copilot can confirm success to the user:
+```json
+{
+  "success": true,
+  "message": "Update successful",
+  "data": { "id": "12345" }
+}
+```
+
+### 5. Testing and Security
+
+- **Built-in Testing**: Click **"Test"** on any action to send a mock request and verify your backend implementation.
+- **Enterprise Security**: All custom headers and secret tokens are **encrypted at rest** (AES-256) and never exposed to the client-side widget.
+
+---
+
 ## 🔑 Getting Your API Token
 
 Your API token is required to integrate the chat widget with your website.
@@ -391,7 +462,7 @@ Add this code before the closing `</body>` tag of your website:
 
 <!-- Load the SupportPilot widget script -->
 <script 
-  src="https://ecom-copilot-chat-web-widget.vercel.app/ecomcopilot/dist/ecomcopilot.min.js"
+  src="https://ecomcopilot.net/ecomcopilot/dist/ecomcopilot.min.js"
   async
 ></script>
 ```
@@ -463,7 +534,7 @@ function App() {
 
     // Load script
     const script = document.createElement('script');
-    script.src = 'https://ecom-copilot-chat-web-widget.vercel.app/ecomcopilot/dist/ecomcopilot.min.js';
+    script.src = 'https://ecomcopilot.net/ecomcopilot/dist/ecomcopilot.min.js';
     script.async = true;
     document.body.appendChild(script);
 
@@ -496,7 +567,7 @@ export default function Layout({ children }) {
         `}
       </Script>
       <Script
-        src="https://ecom-copilot-chat-web-widget.vercel.app/ecomcopilot/dist/ecomcopilot.min.js"
+        src="https://ecomcopilot.net/ecomcopilot/dist/ecomcopilot.min.js"
         strategy="afterInteractive"
       />
     </>

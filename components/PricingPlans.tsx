@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Rocket, CreditCard, HelpCircle } from "lucide-react";
+import { Check, Rocket, CreditCard, HelpCircle, Building2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import routes from "@/app/lib/routes";
@@ -12,23 +12,45 @@ export function PricingPlans() {
   const initializeAuth = useUserStore((state) => state.initializeAuth);
   const { t } = useTranslation('landing'); 
 
-  // --- SAFE FEATURE LOADING ---
-  const rawFeatures = t('pricingPlans.launchSpecial.features', { returnObjects: true });
-  // If translation is missing/returns a string, fallback to an empty array to prevent build crash
-  const safeFeatures = Array.isArray(rawFeatures) ? rawFeatures : [];
+  const launchFeaturesRaw = t('pricingPlans.launchSpecial.features', { returnObjects: true });
+  const launchFeatures = Array.isArray(launchFeaturesRaw) ? launchFeaturesRaw : [];
+
+  const enterpriseFeaturesRaw = t('pricingPlans.enterprise.features', { returnObjects: true });
+  const enterpriseFeatures = Array.isArray(enterpriseFeaturesRaw) ? enterpriseFeaturesRaw : [];
 
   const plans = [
     {
+      id: "launch",
       name: t('pricingPlans.launchSpecial.name'),
       price: t('pricingPlans.launchSpecial.price'),
+      period: t('pricingPlans.launchSpecial.period'),
       description: t('pricingPlans.launchSpecial.description'),
-      features: safeFeatures, 
+      features: launchFeatures, 
       buttonText: t('pricingPlans.launchSpecial.button'),
-      highlighted: true
+      highlighted: true,
+      icon: Rocket,
+      isContact: false 
+    },
+    {
+      id: "enterprise",
+      name: t('pricingPlans.enterprise.name'),
+      price: t('pricingPlans.enterprise.price'),
+      period: t('pricingPlans.enterprise.period'),
+      description: t('pricingPlans.enterprise.description'),
+      features: enterpriseFeatures,
+      buttonText: t('pricingPlans.enterprise.button'),
+      highlighted: false,
+      icon: Building2,
+      isContact: true 
     }
   ];
 
-  async function handleSubmit() {
+  async function handlePlanClick(isContact: boolean) {
+    if (isContact) {
+      window.location.href = "mailto:sales@yourdomain.com?subject=Enterprise%20Plan%20Inquiry";
+      return;
+    }
+
     await initializeAuth();
     const currentState = useUserStore.getState();
     
@@ -47,10 +69,10 @@ export function PricingPlans() {
   return (
     <section className="relative min-h-screen py-24 bg-slate-950 overflow-hidden px-4 sm:px-6 lg:px-8">
       
-      {/* 1. BACKGROUND GRID */}
+      {/* BACKGROUND GRID */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
 
-      {/* 2. AMBIENT GLOWS */}
+      {/* AMBIENT GLOWS */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
 
@@ -74,80 +96,100 @@ export function PricingPlans() {
           </p>
         </div>
 
-        {/* Pricing Cards Grid */}
+        {/* Pricing Cards Grid  */}
         <div className="flex justify-center mb-20">
-          <div className="w-full max-w-lg">
-          {plans.map((plan, index) => (
-            <div
-              key={index}
-              className={`relative rounded-3xl border transition-all duration-300 hover:shadow-2xl overflow-hidden
-                ${plan.highlighted 
-                  ? "bg-slate-900/80 border-indigo-500 shadow-[0_0_40px_rgba(99,102,241,0.15)] scale-100 lg:scale-105" 
-                  : "bg-slate-900/40 border-slate-800"
-                }
-              `}
-            >
-              {/* Recommended Badge */}
-              {plan.highlighted && (
-                <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white py-1.5 text-center font-bold text-xs uppercase tracking-widest z-20">
-                  {t('pricingPlans.launchSpecial.badge')}
-                </div>
-              )}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl w-full">
+          {plans.map((plan, index) => {
+            const Icon = plan.icon;
+            
+            return (
+              <div
+                key={index}
+                className={`relative rounded-3xl border transition-all duration-300 hover:shadow-2xl overflow-hidden flex flex-col
+                  ${plan.highlighted 
+                    ? "bg-slate-900/80 border-indigo-500 shadow-[0_0_40px_rgba(99,102,241,0.15)] z-10 scale-100 lg:scale-105" 
+                    : "bg-slate-900/40 border-slate-800 hover:border-slate-600 hover:bg-slate-900/60"
+                  }
+                `}
+              >
+                {/* Recommended Badge */}
+                {plan.highlighted && (
+                  <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white py-1.5 text-center font-bold text-xs uppercase tracking-widest z-20">
+                    {t('pricingPlans.launchSpecial.badge')}
+                  </div>
+                )}
 
-              {/* Content */}
-              <div className={`relative p-8 md:p-10 ${plan.highlighted ? "pt-12" : ""}`}>
-                
-                {/* Plan Name and Price */}
-                <div className="mb-8 text-center border-b border-slate-800 pb-8">
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 text-indigo-400 mb-4 shadow-inner">
-                    <Rocket size={24} />
-                  </div>
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    {plan.name}
-                  </h3>
-                  <div className="flex items-baseline justify-center gap-1 mb-3">
-                    <span className="text-5xl font-bold text-white tracking-tight">
-                      {plan.price}
-                    </span>
-                    <span className="text-slate-500 font-medium">{t('pricingPlans.launchSpecial.period')}</span>
-                  </div>
-                  <p className="text-sm text-slate-400 max-w-xs mx-auto">
-                    {plan.description}
-                  </p>
-                </div>
-
-                {/* Features List */}
-                <div className="space-y-4 mb-8">
-                  <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
-                    {t('pricingPlans.everythingIncluded')}
-                  </div>
-                  {/* ADDED SAFETY CHECK HERE AS WELL */}
-                  {Array.isArray(plan.features) && plan.features.map((feature: any, featureIndex: number) => (
-                    <div key={featureIndex} className="flex items-start gap-3">
-                      <div className="mt-0.5 w-5 h-5 rounded-full bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
-                        <Check size={12} strokeWidth={3} />
-                      </div>
-                      <span className="text-sm text-slate-300 font-medium opacity-90">
-                        {feature}
-                      </span>
+                {/* Content */}
+                <div className={`relative p-8 md:p-10 flex-1 flex flex-col ${plan.highlighted ? "pt-12" : ""}`}>
+                  
+                  {/* Plan Name and Price */}
+                  <div className="mb-8 border-b border-slate-800 pb-8">
+                    <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl border mb-4 shadow-inner
+                      ${plan.highlighted 
+                        ? "bg-slate-800 border-slate-700 text-indigo-400" 
+                        : "bg-slate-800/50 border-slate-700/50 text-slate-300"
+                      }
+                    `}>
+                      <Icon size={24} />
                     </div>
-                  ))}
-                </div>
+                    <h3 className="text-2xl font-bold text-white mb-2">
+                      {plan.name}
+                    </h3>
+                    <div className="flex items-baseline gap-1 mb-3">
+                      <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight">
+                        {plan.price}
+                      </span>
+                      {plan.period && (
+                         <span className="text-slate-500 font-medium ml-2">{plan.period}</span>
+                      )}
+                    </div>
+                    <p className="text-sm text-slate-400 leading-relaxed">
+                      {plan.description}
+                    </p>
+                  </div>
 
-                {/* Button */}
-                <Button
-                  className="w-full py-6 font-bold text-lg rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg hover:shadow-indigo-500/25 transition-all duration-200 border border-white/10"
-                  onClick={handleSubmit}
-                >
-                  {plan.buttonText}
-                </Button>
-                
-                <p className="text-center text-xs text-slate-500 mt-4 flex items-center justify-center gap-2">
-                  <CreditCard size={12} /> {t('pricingPlans.noCreditCard')}
-                </p>
+                  {/* Features List */}
+                  <div className="space-y-4 mb-8 flex-1">
+                    <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">
+                      {plan.highlighted ? t('pricingPlans.everythingIncluded') : t('pricingPlans.everythingIncluded')}
+                    </div>
+                    {Array.isArray(plan.features) && plan.features.map((feature: any, featureIndex: number) => (
+                      <div key={featureIndex} className="flex items-start gap-3">
+                        <div className={`mt-0.5 w-5 h-5 rounded-full flex items-center justify-center shrink-0
+                          ${plan.highlighted ? "bg-indigo-500/20 text-indigo-400" : "bg-slate-700/30 text-slate-300"}
+                        `}>
+                          <Check size={12} strokeWidth={3} />
+                        </div>
+                        <span className="text-sm text-slate-300 font-medium opacity-90">
+                          {feature}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Button */}
+                  <Button
+                    className={`w-full py-6 font-bold text-lg rounded-xl shadow-lg transition-all duration-200 border
+                      ${plan.highlighted 
+                        ? "bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white hover:shadow-indigo-500/25 border-white/10"
+                        : "bg-slate-800 hover:bg-slate-700 text-white border-slate-700"
+                      }
+                    `}
+                    onClick={() => handlePlanClick(plan.isContact)}
+                  >
+                    {plan.buttonText}
+                    {plan.isContact && <ArrowRight className="ml-2 w-4 h-4" />}
+                  </Button>
+                  
+                  {!plan.isContact && (
+                    <p className="text-center text-xs text-slate-500 mt-4 flex items-center justify-center gap-2">
+                      <CreditCard size={12} /> {t('pricingPlans.noCreditCard')}
+                    </p>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
           </div>
         </div>
 
@@ -163,11 +205,11 @@ export function PricingPlans() {
               <div className="flex items-center gap-3 mb-3">
                 <HelpCircle className="text-indigo-400" size={20} />
                 <h3 className="font-semibold text-white">
-                  {t('pricingPlans.faq.trial.question')}
+                  {t('pricingPlans.faq.plans.question')}
                 </h3>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed pl-8 border-l border-slate-800 ml-2">
-                {t('pricingPlans.faq.trial.answer')}
+                {t('pricingPlans.faq.plans.answer')}
               </p>
             </div>
             <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-left hover:border-indigo-500/30 transition-all duration-300 hover:bg-slate-900/80">

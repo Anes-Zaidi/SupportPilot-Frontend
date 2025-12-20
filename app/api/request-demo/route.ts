@@ -4,8 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { createErrorResponse, createSuccessResponse } from "@/app/lib/api/response";
 import { emailService } from "@/services/emailService";
-import { withRateLimit, rateLimiters } from "@/lib/rateLimiter";
-import { botDetector } from "@/lib/botDetector";
+import { config } from "@/app/core";
 
 // Zod schema for demo request validation
 const DemoRequestSchema = z.object({
@@ -24,37 +23,18 @@ const DemoRequestSchema = z.object({
   message: z.string().optional(),
 });
 
-type DemoRequestSubmission = z.infer<typeof DemoRequestSchema>;
 
-interface DemoRequestEmailData {
-  name: string;
-  email: string;
-  company: string;
-  businessType?: string;
-  expectedConversations?: string;
-  preferredTime?: string;
-  message?: string;
-}
-
-async function handleDemoRequestPost(request: NextRequest) {
+export async function POST(request: NextRequest) {
   try {
-    // Detect bot
-    const botResult = botDetector.detect(request);
-    
-    // Log bot detection
-    if (botResult.isBot) {
-      logger.info(`Bot detected on demo request: ${botResult.botType} (${botResult.confidence}) - ${botResult.ip}`);
-      
-      // Allow search engines and LLM providers, block only scraping bots
-      if (botDetector.isScrapingBot(botResult) && !botDetector.isLLMProvider(botResult)) {
-        return NextResponse.json(
-          createErrorResponse("error.access_denied"),
-          { status: 403 }
-        );
-      }
-    }
 
     const body = await request.json();
+    const headers =  request.headers
+
+    if(headers.get("x-action-auth") != config.ACTIONS_AUTH_TOKEN ){
+      return NextResponse.json(createErrorResponse("error.unauthorized"), {
+        status: 401,
+      });
+    }
 
     // Validate with Zod
     const validationResult = DemoRequestSchema.safeParse(body);
@@ -153,7 +133,7 @@ async function handleDemoRequestPost(request: NextRequest) {
 
     return NextResponse.json(
       createSuccessResponse({
-        message: "Demo request submitted successfully",
+        message: `Demo request submitted successfully, A confirmation email is sent to : ${validatedData.email}`,
         data: data,
       }),
       { status: 200 }
@@ -167,7 +147,7 @@ async function handleDemoRequestPost(request: NextRequest) {
 }
 
 // Export with rate limiting
-export const POST = withRateLimit(handleDemoRequestPost, rateLimiters.waitlist);
+// export const POST = withRateLimit(handleDemoRequestPost, rateLimiters.waitlist);
 
 export async function GET() {
   return NextResponse.json(

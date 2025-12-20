@@ -17,7 +17,7 @@ import { BusinessLayout } from "@/components/business";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
 import { useParams } from "next/navigation";
-import { saveCopilotConfig, getCopilotConfig } from "./actions";
+import { updateCopilotConfigToDB, getCopilotConfig } from "./actions";
 import { LIMITS } from "@/app/lib/validation/agentConfig.validation";
 import { AccordionSection, SaveConfigurationSection } from "@/components/agent-config";
 import CharacterCounter from "@/components/agent-config/CharacterCounter";
@@ -154,7 +154,7 @@ export default function AgentConfigPage() {
         useMarkdown,
       };
       
-      const response = await saveCopilotConfig(id, config);
+      const response = await updateCopilotConfigToDB(id, config);
       if (response.success) {
         setSaveMessage({ type: 'success', text: t("settingsSavedSuccessfully") });
         initialConfigRef.current = {

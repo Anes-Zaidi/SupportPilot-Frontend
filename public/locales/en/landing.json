@@ -499,19 +499,34 @@
         "500 messages / month",
         "1 Copilot",
         "2 Copilot Actions",
-        "Access to premium models",
+        "Access to high end models",
         "1 MB Knowledge Base size",
+        "Web Widget & API Access"
+      ]
+    },
+    "enterprise": {
+      "name": "Enterprise",
+      "price": "Custom",
+      "period": " / month",
+      "description": "For agencies and businesses requiring high-volume processing and dedicated infrastructure.",
+      "button": "Get In Touch",
+      "features": [
+        "Up to 50,000 messages / month",
+        "Up to 10 Copilots",
+        "Up to 20 Actions per Copilot",
+        "1,000 MB Knowledge Base Size",
+        "Access to Premium Models",
         "Web Widget & API Access",
-        "All Social Media Channels"
+        "All Social Media Integrations"
       ]
     },
     "everythingIncluded": "Everything included:",
     "noCreditCard": "No credit card required",
     "faq": {
       "title": "Have questions before starting?",
-      "trial": {
-        "question": "How long is the free trial?",
-        "answer": "The free trial gives you full access to all features for a month, with the ability to renew it for free! Start exploring today."
+      "plans": {
+        "question": "Are these all the available plans?",
+        "answer": "Currently, we offer these foundational plans, but we are actively developing additional tiers to support businesses of all sizes."
       },
       "creditCard": {
         "question": "Do I need a credit card?",

@@ -501,20 +501,36 @@
         "500 messages / mois",
         "1 Copilote",
         "2 Actions de Copilote",
-        "Accès aux modèles premium",
+        "Accès aux modèles de pointe",
         "Taille Base de Connaissances 1Mo",
+        "Accès Widget Web & API"
+      ]
+    },
+    "enterprise": {
+      "name": "Entreprise",
+      "price": "Sur mesure",
+      "period": " / mois",
+      "description": "Pour les agences et les entreprises nécessitant un traitement à haut volume et une infrastructure dédiée.",
+      "button": "Contactez-nous",
+      "features": [
+        "Jusqu'à 50 000 messages / mois",
+        "Jusqu'à 10 Copilotes",
+        "Jusqu'à 20 Actions par Copilote",
+        "Taille Base de Connaissances 1 000 Mo",
+        "Accès aux modèles Premium",
         "Accès Widget Web & API",
-        "Tous les canaux réseaux sociaux"
+        "Toutes les intégrations réseaux sociaux"
       ]
     },
     "everythingIncluded": "Tout inclus :",
     "noCreditCard": "Aucune carte de crédit requise",
     "faq": {
       "title": "Des questions avant de commencer ?",
-      "trial": {
-        "question": "Combien de temps dure l'essai gratuit ?",
-        "answer": "L'essai gratuit vous donne un accès complet à toutes les fonctionnalités pendant un mois, avec la possibilité de le renouveler gratuitement ! Commencez à explorer dès aujourd'hui."
-      },
+      "plans": {
+        "question": "Est-ce que ce sont tous les plans disponibles ?",
+        "answer": "Actuellement, nous proposons ces plans fondamentaux, mais nous développons activement des niveaux supplémentaires pour soutenir les entreprises de toutes tailles."
+      }
+,
       "creditCard": {
         "question": "Ai-je besoin d'une carte de crédit ?",
         "answer": "Aucune carte de crédit n'est requise pour commencer votre essai gratuit. Inscrivez-vous et commencez immédiatement sans friction."

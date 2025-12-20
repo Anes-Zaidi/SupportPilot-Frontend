@@ -23,13 +23,22 @@ export interface WorkHours {
   }
   
   
+  export interface PivotAndPitchProtocol {
+    active: boolean;
+    competitors: string;
+    competitorLabel: string;
+    competitorDownside: string;
+    killerFeature: string;
+  }
+  
   export interface AgentConfig {
-    copilotName : string;
+    copilotName: string;
     languagePreference?: string;
-    prompt ?: string;
+    prompt?: string;
     useEmojis?: boolean;
     useMarkdown?: boolean;
     isActive?: boolean;
+    pivot_and_pitch_protocol?: PivotAndPitchProtocol;
   }
 
   export interface KnowledgeBaseConfig {

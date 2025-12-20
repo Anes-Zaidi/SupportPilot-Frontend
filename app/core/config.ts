@@ -62,6 +62,8 @@ interface Config {
   // Vector Database
   GLOBAL_TOP_K: number;
 
+  ACTIONS_AUTH_TOKEN : string;
+
   // E-commerce platforms that are mutually exclusive
   ECOMMERCE_PLATFORMS: string[];
 
@@ -242,6 +244,9 @@ class ConfigManager {
       // Resend Configuration
       RESEND_API_KEY: process.env.RESEND_API_KEY || "",
 
+      // Action auth token
+      ACTIONS_AUTH_TOKEN : process.env.ACTIONS_AUTH_TOKEN!,
+
       // Salt for encryption
       SALT: process.env.SALT || "copilot_salt_99",
 
@@ -334,6 +339,7 @@ export const {
   ENCRYPTION_KEY,
   ALGORITHM,
   NODE_ENV,
+  ACTIONS_AUTH_TOKEN,
   IS_DEVELOPMENT,
   IS_PRODUCTION,
   APP_NAME,
