@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     const validationResult = DemoRequestSchema.safeParse(body);
 
     if (!validationResult.success) {
-      return NextResponse.json(createErrorResponse("error.validation_failed"), {
+      return NextResponse.json(createErrorResponse(validationResult.error.errors[0].message), {
         status: 400,
       });
     }
@@ -51,7 +51,7 @@ export async function POST(request: NextRequest) {
       .eq("email", validationResult.data.email);
     
     if (existingData && existingData.length > 0) {
-      return NextResponse.json(createErrorResponse("error.email_already_exists"), {
+      return NextResponse.json(createErrorResponse("A demo request has been made already for this email"), {
         status: 400,
       });
     }
