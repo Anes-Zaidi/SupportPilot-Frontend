@@ -23,7 +23,8 @@ import {
   XCircle,
   Eye,
   EyeOff,
-  Loader2
+  Loader2,
+  Plus
 } from "lucide-react";
 import config from "@/app/core/config";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,6 +37,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Switch } from "@/components/ui/switch";
 import { ActionType , WebhookConfig , CopilotActionRow , ActionInput } from "./local_types";
 import { encryptValue , decryptValue } from "./actions";
 
@@ -357,7 +359,7 @@ export function CreateActionModal({ isOpen, onClose, onSave, initialData, payloa
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="bg-slate-900 border-slate-800 text-slate-300 max-w-4xl overflow-hidden flex flex-col h-[90vh] sm:h-auto">
+      <DialogContent className="bg-slate-900 border-slate-800 text-slate-300 max-w-4xl overflow-hidden flex flex-col h-[95vh]">
         <DialogHeader>
           <div className="flex items-center justify-between mb-2">
               <DialogTitle className="text-white">
@@ -604,10 +606,10 @@ export function CreateActionModal({ isOpen, onClose, onSave, initialData, payloa
 
             {/* STEP 4: PARAMETERS & PREVIEW */}
             {step === 4 && (
-               <div className="animate-in fade-in slide-in-from-right-4 duration-300 grid grid-cols-1 lg:grid-cols-2 gap-6 h-full">
+               <div className="animate-in fade-in slide-in-from-right-4 duration-300 grid grid-cols-1 gap-6 pb-6">
                   
                   {/* Left Column: Input Builder */}
-                  <div className="space-y-4 flex flex-col h-full">
+                  <div className="space-y-4 flex flex-col ">
                      <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3">
                         <p className="text-xs text-blue-200 flex gap-2">
                            <Info size={14} className="shrink-0 mt-0.5" />
@@ -615,56 +617,88 @@ export function CreateActionModal({ isOpen, onClose, onSave, initialData, payloa
                         </p>
                      </div>
 
-                     <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex-1 flex flex-col">
+                     <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col">
                         {/* Input Creator */}
-                        <div className="grid grid-cols-10 gap-2 items-end mb-4">
-                           <div className="col-span-4">
-                              <Label className="text-[10px] text-slate-500 mb-1 block">Variable Name</Label>
+                        <div className="space-y-4 mb-6 sticky top-0 bg-slate-950 z-10 pb-4 border-b border-slate-800">
+                           <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-1.5">
+                                 <Label className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Variable Name</Label>
+                                 <Input 
+                                    placeholder="e.g. order_id" 
+                                    className="bg-slate-900 border-slate-700 h-9 text-xs font-mono"
+                                    value={inputDraft.name}
+                                    onChange={e => setInputDraft({...inputDraft, name: e.target.value})}
+                                 />
+                              </div>
+                              <div className="space-y-1.5">
+                                 <Label className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Type</Label>
+                                 <Select 
+                                    value={inputDraft.type} 
+                                    onValueChange={(v: any) => setInputDraft({...inputDraft, type: v})}
+                                  >
+                                    <SelectTrigger className="h-9 text-xs bg-slate-900 border-slate-700"><SelectValue /></SelectTrigger>
+                                    <SelectContent className="bg-slate-900 border-slate-800 text-white">
+                                       <SelectItem value="string">String</SelectItem>
+                                       <SelectItem value="number">Number</SelectItem>
+                                       <SelectItem value="boolean">Boolean</SelectItem>
+                                    </SelectContent>
+                                 </Select>
+                              </div>
+                           </div>
+
+                           <div className="space-y-1.5">
+                              <Label className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Description</Label>
                               <Input 
-                                 placeholder="e.g. order_id" 
-                                 className="bg-slate-900 border-slate-700 h-9 text-xs font-mono"
-                                 value={inputDraft.name}
-                                 onChange={e => setInputDraft({...inputDraft, name: e.target.value})}
+                                 placeholder="Tell the AI what this parameter represents..." 
+                                 className="bg-slate-900 border-slate-700 h-9 text-xs"
+                                 value={inputDraft.description}
+                                 onChange={e => setInputDraft({...inputDraft, description: e.target.value})}
                               />
                            </div>
-                           <div className="col-span-3">
-                              <Label className="text-[10px] text-slate-500 mb-1 block">Type</Label>
-                              <Select 
-                                 value={inputDraft.type} 
-                                 onValueChange={(v: any) => setInputDraft({...inputDraft, type: v})}
-                               >
-                                 <SelectTrigger className="h-9 text-xs bg-slate-900 border-slate-700"><SelectValue /></SelectTrigger>
-                                 <SelectContent className="bg-slate-900 border-slate-800">
-                                    <SelectItem value="string">String</SelectItem>
-                                    <SelectItem value="number">Number</SelectItem>
-                                    <SelectItem value="boolean">Boolean</SelectItem>
-                                 </SelectContent>
-                              </Select>
+
+                           <div className="flex items-center justify-between bg-slate-900/50 p-2 rounded border border-slate-800">
+                              <div className="flex flex-col">
+                                 <span className="text-xs font-semibold text-white">Required Parameter</span>
+                                 <span className="text-[10px] text-slate-500">Should the AI always extract this?</span>
+                              </div>
+                              <Switch 
+                                 checked={inputDraft.required}
+                                 onCheckedChange={(checked) => setInputDraft({...inputDraft, required: checked})}
+                              />
                            </div>
-                           <div className="col-span-3">
-                              <Button size="sm" onClick={addInput} className="w-full h-9 bg-indigo-600 hover:bg-indigo-500 text-xs">Add</Button>
-                           </div>
+
+                           <Button size="sm" onClick={addInput} className="w-full bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold">
+                              <Plus className="w-3.5 h-3.5 mr-1.5" /> Append Parameter
+                           </Button>
                         </div>
                         
                         {/* List */}
-                        <div className="space-y-2 flex-1 overflow-y-auto pr-1 custom-scrollbar min-h-[150px]">
+                        <div className="space-y-2 mt-4">
                            {inputs.length === 0 && (
-                              <div className="text-center py-6 border border-dashed border-slate-800 rounded-lg h-full flex items-center justify-center">
+                              <div className="text-center py-10 border border-dashed border-slate-800 rounded-lg h-full flex flex-col items-center justify-center opacity-50">
+                                 <Terminal size={24} className="mb-2 text-slate-600" />
                                  <p className="text-xs text-slate-500">No parameters defined yet.</p>
                               </div>
                            )}
                            {inputs.map((input, idx) => (
-                              <div key={idx} className="flex justify-between items-center bg-slate-900 p-2.5 rounded border border-slate-800 group">
-                                 <div className="flex items-center gap-3">
-                                    <div className="p-1.5 bg-slate-800 rounded text-indigo-400 font-mono text-[10px] uppercase border border-slate-700">{input.type.substring(0,3)}</div>
-                                    <div>
-                                       <span className="font-mono text-sm text-white block">{input.name}</span>
-                                       <span className="text-[10px] text-slate-500 block">Required</span>
+                              <div key={idx} className="flex flex-col gap-2 bg-slate-900 p-3 rounded border border-slate-800 group relative">
+                                 <div className="flex justify-between items-start">
+                                    <div className="flex items-center gap-2">
+                                       <div className="p-1.5 bg-slate-800 rounded text-indigo-400 font-mono text-[10px] uppercase border border-slate-700 leading-none">{input.type.substring(0,3)}</div>
+                                       <span className="font-mono text-sm text-white font-bold">{input.name}</span>
+                                       <Badge variant="outline" className={`text-[9px] px-1.5 h-4 border-none ${input.required ? 'bg-indigo-500/20 text-indigo-400' : 'bg-slate-800 text-slate-500'}`}>
+                                          {input.required ? 'REQUIRED' : 'OPTIONAL'}
+                                       </Badge>
                                     </div>
+                                    <Button variant="ghost" size="icon" className="h-6 w-6 text-slate-500 hover:text-red-400 lg:opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeInput(idx)}>
+                                       <Trash2 size={12} />
+                                    </Button>
                                  </div>
-                                 <Button variant="ghost" size="icon" className="h-6 w-6 text-slate-500 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity" onClick={() => removeInput(idx)}>
-                                    <Trash2 size={12} />
-                                 </Button>
+                                 {input.description && (
+                                    <p className="text-[11px] text-slate-400 italic line-clamp-1 border-l-2 border-slate-700 pl-2 ml-1">
+                                       {input.description}
+                                    </p>
+                                 )}
                               </div>
                            ))}
                         </div>
@@ -672,7 +706,7 @@ export function CreateActionModal({ isOpen, onClose, onSave, initialData, payloa
                   </div>
 
                   {/* Right Column: Live JSON Preview */}
-                  <div className="flex flex-col h-full bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                  <div className="flex flex-col bg-slate-950 rounded-xl border border-slate-800 ">
                      <div className="p-3 border-b border-slate-800 bg-slate-900/50 flex items-center justify-between">
                         <span className="text-xs font-bold text-slate-300 flex items-center gap-2">
                            <Code size={14} className="text-indigo-400" />
@@ -680,7 +714,7 @@ export function CreateActionModal({ isOpen, onClose, onSave, initialData, payloa
                         </span>
                         <span className="text-[10px] text-slate-500 font-mono">Copilot &rarr; API</span>
                      </div>
-                     <div className="flex-1 p-4 bg-slate-950 relative">
+                     <div className="p-4 bg-slate-950 relative min-h-[200px]">
                         {payloadGenerator ? (
                            <pre className="text-xs text-slate-400 font-mono h-full overflow-auto custom-scrollbar">
                               {payloadGenerator(meta.name, inputs)}
