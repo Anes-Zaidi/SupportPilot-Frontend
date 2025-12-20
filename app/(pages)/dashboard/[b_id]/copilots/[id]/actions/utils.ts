@@ -13,7 +13,11 @@ export function generateDummyPayload(
 
     switch (input.type) {
       case "string":
-        payload[key] = `test_${key}`;
+        if (key.toLowerCase().includes("email")) {
+          payload[key] = "example@acme.com";
+        } else {
+          payload[key] = `test_${key}`;
+        }
         break;
       case "number":
         payload[key] = 123;

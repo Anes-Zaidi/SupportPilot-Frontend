@@ -33,8 +33,8 @@ const generateMockPayload = (name: string, inputs: any[], method: string = 'POST
       // Generate mock data based on input type
       if (input.type === 'number') args[input.name] = 101;
       else if (input.type === 'boolean') args[input.name] = true;
-      else if (input.name.includes('email')) args[input.name] = "user@example.com";
-      else if (input.name.includes('id')) args[input.name] = "8823";
+      else if (input.name.toLowerCase().includes('email')) args[input.name] = "example@acme.com";
+      else if (input.name.toLowerCase().includes('id')) args[input.name] = "8823";
       else args[input.name] = "sample_text";
     });
   }
