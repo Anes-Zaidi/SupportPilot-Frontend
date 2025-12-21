@@ -1,6 +1,7 @@
 /**
  * Email Service using Resend
  * Handles all email operations for the application
+ * Theme: Dark Mode / SaaS / Builder
  */
 
 import { Resend } from 'resend';
@@ -73,10 +74,21 @@ export interface EmailResult {
 class EmailService {
   private defaultFrom: string;
   private supportEmail: string;
+  // Brand colors matched to your React theme
+  private colors = {
+    bg: '#020617', // slate-950
+    card: '#0f172a', // slate-900
+    border: '#1e293b', // slate-800
+    textMain: '#f8fafc', // slate-50
+    textMuted: '#94a3b8', // slate-400
+    primary: '#4f46e5', // indigo-600
+    primaryHover: '#4338ca', // indigo-700
+    accentCyan: '#22d3ee', // cyan-400
+  };
 
   constructor() {
-    this.defaultFrom =  'noreply@ecomcopilot.net';
-    this.supportEmail = 'support@ecomcopilot.net';
+    this.defaultFrom = 'noreply@supportpilot.cc';
+    this.supportEmail = 'support@supportpilot.cc';
   }
 
   /**
@@ -142,20 +154,6 @@ class EmailService {
     );
   }
 
-  /**
-   * Send affiliate program email
-   */
-  async sendAffiliateEmail(data: AffiliateEmailData): Promise<EmailResult> {
-    const template = this.getAffiliateTemplate(data);
-    
-    return this.sendEmail(
-      {
-        to: data.email,
-        replyTo: this.supportEmail,
-      },
-      template
-    );
-  }
 
   /**
    * Send password reset email
@@ -221,278 +219,164 @@ class EmailService {
     );
   }
 
-  // Email Templates
+  // ==========================================
+  // EMAIL TEMPLATES
+  // ==========================================
 
   private getWaitlistWelcomeTemplate(data: WaitlistEmailData): EmailTemplate {
     return {
-      subject: 'Welcome to EcomCopilot Waitlist! 🚀',
+      subject: 'You\'re on the list. The future of automation awaits. 🚀',
       html: this.getEmailFrame(
-        'Welcome to EcomCopilot! 🎉',
-        'Hi ' + data.name + '!',
-        'Thank you for joining the EcomCopilot waitlist! We\'re excited to have you on board.',
+        'Waitlist Confirmed',
+        `Welcome to the inner circle, ${data.name}.`,
+        'You have successfully secured your spot. Stop settling for passive support—get ready to build active AI agents that actually resolve tickets.',
         [
-          'You\'ll be among the first to access our AI-powered customer service platform',
-          'Get exclusive early-bird pricing when we launch',
-          'We\'ll notify you with email about the launch',
-          'Join our community of forward-thinking businesses'
+          'Priority access to the builder platform',
+          'Exclusive early-bird pricing protocols',
+          'Direct launch notification signal',
+          'Access to our builder community'
         ],
-        'What\'s Next?',
-        'Join Our Discord Community',
+        'System Status: Standby',
+        'Join Builder Community',
         config.DISCORD_COMMUNITY_URL,
-        data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : '',
-        data.expectedConversations ? `Expected Volume: ${data.expectedConversations}` : '',
-        'primary'
+        'Join the Discord to chat with the engineering team.',
+        data.businessType ? `Business Sector: ${this.formatBusinessType(data.businessType)}` : ''
       ),
-      text: `
-        Welcome to EcomCopilot!
-        
-        Hi ${data.name}!
-        
-        Thank you for joining the EcomCopilot waitlist! We're excited to have you on board.
-        
-        What's Next?
-        - You'll be among the first to access our AI-powered customer service platform
-        - Get exclusive early-bird pricing when we launch
-        - We'll notify you with this email about the launch
-        - Join our community of forward-thinking businesses
-        
-        💬 Join our Discord community to chat with our team, get instant help, and stay updated on the latest features!
-        Discord: ${config.DISCORD_COMMUNITY_URL}
-        
-        ${data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : ''}
-        ${data.expectedConversations ? `Expected Volume: ${data.expectedConversations}` : ''}
-        
-        Visit our website: ${config.CLIENT_URL}
-        
-        Questions? Contact us at ${this.supportEmail}
-        
-        © 2025 EcomCopilot. All rights reserved.
-      `,
+      text: `Welcome to the inner circle, ${data.name}. You have secured your spot on the SupportPilot waitlist. Join the community: ${config.DISCORD_COMMUNITY_URL}`,
     };
   }
 
   private getUserWelcomeTemplate(data: WelcomeEmailData): EmailTemplate {
     return {
-      subject: 'Welcome to EcomCopilot! Your account is ready 🎯',
+      subject: 'System Initialized: Start Building Your Copilot ⚡',
       html: this.getEmailFrame(
-        'Welcome to EcomCopilot! 🎯',
-        'Hi ' + data.name + '!',
-        'Your EcomCopilot account is now active and ready to use! 🚀',
+        'Account Active',
+        `System Initialized for ${data.name}`,
+        'Your environment is ready. It\'s time to stop manually handling support and start building intelligent workflows.',
         [
-          'Set up your first AI Copilot',
-          'Connect your business channels',
-          'Train your Copilot with your business knowledge',
-          'Start automating customer support'
+          'Initialize your first AI Copilot',
+          'Integrate your business APIs',
+          'Train the neural knowledge base',
+          'Deploy automated resolution workflows'
         ],
-        'Get Started',
-        'Join Discord Community',
-        `${config.DISCORD_COMMUNITY_URL}`,
-        '',
-        'You will be notified with this email about the launch!',
-        'primary'
+        'Action Required',
+        'Enter Console',
+        config.CLIENT_URL,
+        'Log in now to configure your first agent.',
+        'We will notify you here when the platform hits v1.0.'
       ),
-      text: `
-        Welcome to EcomCopilot!
-        
-        Hi ${data.name}!
-        
-        Your EcomCopilot account is now active and ready to use! 🚀
-        
-        You will be able to:
-        1. Set up your first AI Copilot
-        2. Connect your business channels
-        3. Train your Copilot with your business knowledge
-        4. Start automating customer support
-        
-        We will notify you with this email about the launch!
-        
-        💬 Join our Discord community for instant support and updates!
-        Discord: ${config.DISCORD_COMMUNITY_URL}
-        
-        Need Help? Contact us at ${this.supportEmail}
-        
-        © 2025 EcomCopilot. All rights reserved.
-      `,
-    };
-  }
-
-  private getAffiliateTemplate(data: AffiliateEmailData): EmailTemplate {
-    return {
-      subject: 'Your EcomCopilot Affiliate Link is Ready! 💰',
-      html: this.getEmailFrame(
-        'Your Affiliate Link is Ready! 💰',
-        'Hi ' + data.name + '!',
-        'Start earning with your EcomCopilot affiliate link!',
-        [
-          'Earn 20% commission on every successful referral',
-          'Track your referrals in real-time',
-          'Get paid monthly for your referrals',
-          'Access exclusive affiliate resources'
-        ],
-        'Earn 20% Commission',
-        'Share Your Link',
-        data.affiliateLink,
-        `Your Affiliate Link: ${data.affiliateLink}`,
-        `Current Referrals: ${data.referralCount}`,
-        'info'
-      ),
-      text: `
-        Your Affiliate Link is Ready!
-        
-        Hi ${data.name}!
-        
-        Start earning with your EcomCopilot affiliate link!
-        
-        Earn 20% Commission:
-        - Earn 20% commission on every successful referral
-        - Track your referrals in real-time
-        - Get paid monthly for your referrals
-        - Access exclusive affiliate resources
-        
-        Your Affiliate Link: ${data.affiliateLink}
-        Current Referrals: ${data.referralCount}
-        
-        Share Your Link: ${data.affiliateLink}
-        
-        💬 Join our Discord community to connect with other affiliates and get support!
-        Discord: ${config.DISCORD_COMMUNITY_URL}
-        
-        © 2024 EcomCopilot. All rights reserved.
-      `,
+      text: `System Initialized. Your SupportPilot account is active. Log in to start building: ${config.CLIENT_URL}`,
     };
   }
 
   private getPasswordResetTemplate(data: PasswordResetEmailData): EmailTemplate {
     return {
-      subject: 'Reset Your EcomCopilot Password',
+      subject: 'Security Alert: Password Reset Request',
       html: this.getEmailFrame(
-        'Password Reset Request',
-        'Hi ' + data.name + '!',
-        'We received a request to reset your password for your EcomCopilot account.',
+        'Security Alert',
+        'Password Reset Requested',
+        `We received a signal to reset the credentials for ${data.name}. If this was you, proceed below.`,
         [
-          'Click the button below to reset your password',
-          'This link will expire in 1 hour',
-          'If you didn\'t request this reset, please ignore this email',
-          'For security, never share this link with anyone'
+          'Link expires in 60 minutes',
+          'Single-use secure token',
+          'Ignore if you did not initiate this request'
         ],
-        'Security Note',
-        'Reset Password',
+        'Authentication',
+        'Reset Credentials',
         data.resetLink,
-        '',
-        '',
-        'error'
+        'For security, do not share this link.'
       ),
-      text: `
-        Password Reset Request
-        
-        Hi ${data.name}!
-        
-        We received a request to reset your password for your EcomCopilot account.
-        
-        Security Note:
-        - Click the link below to reset your password
-        - This link will expire in 1 hour
-        - If you didn't request this reset, please ignore this email
-        - For security, never share this link with anyone
-        
-        Reset Password: ${data.resetLink}
-        
-        © 2024 EcomCopilot. All rights reserved.
-      `,
+      text: `Password reset requested. Use this link to reset your credentials: ${data.resetLink}`,
     };
   }
 
-  private getAdminNotificationTemplate(
-    subject: string,
-    message: string,
-    userEmail?: string
-  ): EmailTemplate {
+  private getAdminNotificationTemplate(subject: string, message: string, userEmail?: string): EmailTemplate {
     return {
-      subject: `Admin Notification: ${subject}`,
+      subject: `[System Alert] ${subject}`,
       html: this.getEmailFrame(
-        'Admin Notification',
+        'System Notification',
         subject,
         message,
         [
-          userEmail ? `User Email: ${userEmail}` : '',
+          userEmail ? `User Identity: ${userEmail}` : '',
           `Timestamp: ${new Date().toISOString()}`,
-          'Please review this notification and take appropriate action',
-          'Contact the development team if you need assistance'
+          'Action may be required'
         ].filter(Boolean),
-        'Notification Details',
-        'View Dashboard',
-        `${config.CLIENT_URL}/admin`,
-        '',
-        '',
-        'info'
+        'Log Details',
+        'Open Admin Console',
+        `${config.CLIENT_URL}/admin`
       ),
-      text: `
-        Admin Notification
-        
-        ${subject}
-        
-        ${message}
-        
-        Notification Details:
-        ${userEmail ? `- User Email: ${userEmail}` : ''}
-        - Timestamp: ${new Date().toISOString()}
-        - Please review this notification and take appropriate action
-        - Contact the development team if you need assistance
-        
-        View Dashboard: ${config.CLIENT_URL}/admin
-        
-        © 2024 EcomCopilot. All rights reserved.
-      `,
+      text: `System Notification: ${subject}. ${message}`,
     };
   }
 
+  private getDemoRequestConfirmationTemplate(data: DemoRequestEmailData): EmailTemplate {
+    return {
+      subject: 'Demo Request Received. Analyzing Requirements. 🔍',
+      html: this.getEmailFrame(
+        'Request Received',
+        `Hello ${data.name}`,
+        'We have received your request. Our team is analyzing your business profile to prepare a tailored demonstration of our AI capabilities.',
+        [
+          'Request status: Processing',
+          'SLA: Response within 24 hours',
+          'Goal: Showcase automated resolution',
+          'Next step: Personal outreach'
+        ],
+        'Status Report',
+        'View Documentation',
+        config.CLIENT_URL,
+        `Target Entity: ${data.company}`,
+        data.businessType ? `Sector: ${this.formatBusinessType(data.businessType)}` : ''
+      ),
+      text: `Demo request received for ${data.company}. We will be in touch within 24 hours to schedule your demo.`,
+    };
+  }
+
+  private getDemoRequestNotificationTemplate(data: DemoRequestEmailData): EmailTemplate {
+    const businessDetails = [
+      data.businessType ? `Sector: ${this.formatBusinessType(data.businessType)}` : '',
+      data.expectedConversations ? `Volume: ${data.expectedConversations}` : '',
+      data.preferredTime ? `Time Slot: ${this.formatPreferredTime(data.preferredTime)}` : '',
+      data.message ? `Payload: ${data.message}` : ''
+    ].filter(Boolean);
+
+    return {
+      subject: `New Lead: ${data.name} @ ${data.company}`,
+      html: this.getEmailFrame(
+        'New Lead Detected',
+        `Demo Request: ${data.company}`,
+        'A prospective client has requested a system demonstration. Review the payload below.',
+        [
+          `Contact: ${data.name}`,
+          `Email: ${data.email}`,
+          ...businessDetails
+        ],
+        'Lead Intelligence',
+        'Initiate Contact',
+        `mailto:${data.email}?subject=Re: SupportPilot Demo Request`,
+        'Reply immediately to secure the lead.',
+        `Raw Data: \nName: ${data.name}\nEmail: ${data.email}`
+      ),
+      text: `New Lead: ${data.name} from ${data.company} requested a demo. Email: ${data.email}`,
+    };
+  }
+
+  /**
+   * The Master Frame
+   */
   private getEmailFrame(
+    badgeText: string,
     title: string,
-    greeting: string,
     description: string,
     listItems: string[],
     listTitle: string,
     buttonText: string,
     buttonLink: string,
     extraInfo1: string = '',
-    extraInfo2: string = '',
-    theme: 'primary' | 'success' | 'warning' | 'error' | 'info' = 'primary'
+    extraInfo2: string = ''
   ): string {
-    const themes = {
-      primary: {
-        gradient: 'linear-gradient(135deg, #2563eb, #0891b2)',
-        accent: '#2563eb',
-        button: 'linear-gradient(135deg, #2563eb, #0891b2)',
-        border: '#2563eb'
-      },
-      success: {
-        gradient: 'linear-gradient(135deg, #0891b2, #0e7490)',
-        accent: '#0891b2',
-        button: 'linear-gradient(135deg, #0891b2, #0e7490)',
-        border: '#0891b2'
-      },
-      warning: {
-        gradient: 'linear-gradient(135deg, #f59e0b, #d97706)',
-        accent: '#f59e0b',
-        button: 'linear-gradient(135deg, #f59e0b, #d97706)',
-        border: '#f59e0b'
-      },
-      error: {
-        gradient: 'linear-gradient(135deg, #ef4444, #dc2626)',
-        accent: '#ef4444',
-        button: 'linear-gradient(135deg, #ef4444, #dc2626)',
-        border: '#ef4444'
-      },
-      info: {
-        gradient: 'linear-gradient(135deg, #2563eb, #0891b2)',
-        accent: '#2563eb',
-        button: 'linear-gradient(135deg, #2563eb, #0891b2)',
-        border: '#2563eb'
-      }
-    };
-
-    const currentTheme = themes[theme];
-
+    
     return `
       <!DOCTYPE html>
       <html>
@@ -502,196 +386,142 @@ class EmailService {
         <title>${title}</title>
         <style>
           @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+          
+          /* Reset */
+          body { margin: 0; padding: 0; width: 100%; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+          table, td { border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+          img { border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; -ms-interpolation-mode: bicubic; }
         </style>
       </head>
-      <body style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1f2937; margin: 0; padding: 0; background-color: #f9fafb;">
-        <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
-          
-          <!-- Header -->
-          <div style="background: ${currentTheme.gradient}; padding: 40px 30px; text-align: center; border-radius: 0;">
-            <div style="background: rgba(255, 255, 255, 0.1); padding: 20px; border-radius: 12px; backdrop-filter: blur(10px);">
-              <!-- Logo -->
-              <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; background: rgba(255, 255, 255, 0.2); border-radius: 16px; margin-bottom: 16px;">
-                <svg style="width: 32px; height: 32px; color: white;" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M10 2L3 7v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V7l-7-5z"/>
-                </svg>
-              </div>
-              <h1 style="color: white; margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.025em;">${title}</h1>
-            </div>
-          </div>
-          
-          <!-- Content -->
-          <div style="padding: 40px 30px;">
-            <h2 style="color: #1f2937; margin: 0 0 16px 0; font-size: 24px; font-weight: 600;">${greeting}</h2>
-            <p style="color: #6b7280; margin: 0 0 32px 0; font-size: 16px; line-height: 1.6;">${description}</p>
-            
-            <!-- List Section -->
-            <div style="background: #f8fafc; padding: 24px; border-radius: 12px; margin: 24px 0; border-left: 4px solid ${currentTheme.accent};">
-              <h3 style="color: #1f2937; margin: 0 0 16px 0; font-size: 18px; font-weight: 600;">${listTitle}</h3>
-              <ul style="margin: 0; padding-left: 20px; color: #4b5563;">
-                ${listItems.map(item => `<li style="margin-bottom: 8px;">${item}</li>`).join('')}
-              </ul>
-            </div>
-            
-            <!-- Extra Info -->
-            ${extraInfo1 ? `
-              <div style="background: #f3f4f6; padding: 16px; border-radius: 8px; margin: 16px 0; font-family: 'Monaco', 'Menlo', monospace; font-size: 14px; word-break: break-all; color: #374151;">
-                ${extraInfo1}
-              </div>
-            ` : ''}
-            
-            ${extraInfo2 ? `
-              <p style="color: #6b7280; margin: 16px 0; font-size: 14px;"><strong>${extraInfo2}</strong></p>
-            ` : ''}
-            
-            <!-- CTA Button -->
-            <div style="text-align: center; margin: 32px 0;">
-              <a href="${buttonLink}" 
-                 style="background: ${currentTheme.button}; color: white; padding: 16px 32px; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px; display: inline-block; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: all 0.2s;">
-                ${buttonText}
-              </a>
-            </div>
-          </div>
-          
-          <!-- Footer -->
-          <div style="background: #f9fafb; padding: 24px 30px; border-top: 1px solid #e5e7eb;">
-            <div style="text-align: center; margin-bottom: 16px;">
-              <p style="color: #6b7280; margin: 0; font-size: 14px;">
-                Questions? Contact us at <a href="mailto:${this.supportEmail}" style="color: ${currentTheme.accent}; text-decoration: none;">${this.supportEmail}</a>
-              </p>
-            </div>
-            <div style="text-align: center; padding-top: 16px; border-top: 1px solid #e5e7eb;">
-              <p style="color: #9ca3af; margin: 0; font-size: 12px;">
-                © 2025 EcomCopilot. All rights reserved.
-              </p>
-              <p style="color: #9ca3af; margin: 4px 0 0 0; font-size: 12px;">
-                You're receiving this email because you're part of the EcomCopilot community.
-              </p>
-            </div>
-          </div>
-        </div>
+      <body style="background-color: ${this.colors.bg}; margin: 0; padding: 0; font-family: 'Inter', Helvetica, Arial, sans-serif; color: ${this.colors.textMain};">
+        
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${this.colors.bg}; width: 100%;">
+          <tr>
+            <td align="center" style="padding: 40px 10px;">
+              
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; background-color: ${this.colors.card}; border: 1px solid ${this.colors.border}; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);">
+                
+                <tr>
+                  <td style="padding: 32px 32px 0 32px;">
+                    <span style="display: inline-block; background-color: rgba(79, 70, 229, 0.1); border: 1px solid rgba(79, 70, 229, 0.2); color: ${this.colors.accentCyan}; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.05em;">
+                      ${badgeText}
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding: 24px 32px;">
+                    <h1 style="margin: 0; font-size: 32px; font-weight: 700; color: #ffffff; line-height: 1.2; letter-spacing: -0.02em;">
+                      ${title}
+                    </h1>
+                    <p style="margin: 16px 0 0 0; font-size: 16px; line-height: 1.6; color: ${this.colors.textMuted};">
+                      ${description}
+                    </p>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding: 0 32px;">
+                    <div style="height: 1px; background-color: ${this.colors.border}; width: 100%;"></div>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding: 32px;">
+                    <p style="margin: 0 0 20px 0; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: ${this.colors.textMain};">
+                      ${listTitle}
+                    </p>
+                    <table role="presentation" border="0" cellspacing="0" cellpadding="0" width="100%">
+                      ${listItems.map(item => `
+                        <tr>
+                          <td valign="top" style="padding-bottom: 12px; width: 24px;">
+                            <span style="color: ${this.colors.primary}; font-size: 18px;">›</span>
+                          </td>
+                          <td valign="top" style="padding-bottom: 12px; color: ${this.colors.textMuted}; font-size: 15px;">
+                            ${item}
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </table>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="padding: 0 32px 40px 32px;">
+                    <table role="presentation" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td align="left" style="border-radius: 8px; background-color: ${this.colors.primary}; box-shadow: 0 0 20px rgba(79, 70, 229, 0.3);">
+                          <a href="${buttonLink}" target="_blank" style="display: inline-block; padding: 14px 32px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; color: #ffffff; text-decoration: none; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                            ${buttonText} &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+
+                    ${extraInfo1 ? `
+                      <div style="margin-top: 32px; padding: 16px; background-color: rgba(2, 6, 23, 0.5); border: 1px solid ${this.colors.border}; border-radius: 6px;">
+                        <p style="margin: 0; font-family: 'Monaco', 'Menlo', monospace; font-size: 12px; color: ${this.colors.textMuted}; word-break: break-all;">
+                          ${extraInfo1}
+                        </p>
+                        ${extraInfo2 ? `
+                        <p style="margin: 8px 0 0 0; font-size: 13px; font-weight: 500; color: ${this.colors.textMain};">
+                          ${extraInfo2}
+                        </p>` : ''}
+                      </div>
+                    ` : ''}
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="background-color: rgba(2, 6, 23, 0.5); border-top: 1px solid ${this.colors.border}; padding: 24px 32px; text-align: center;">
+                    <p style="margin: 0; font-size: 12px; color: ${this.colors.border}; color: #475569;">
+                      Questions? Contact <a href="mailto:${this.supportEmail}" style="color: ${this.colors.textMuted}; text-decoration: underline;">support</a>
+                    </p>
+                    <p style="margin: 8px 0 0 0; font-size: 12px; color: #475569;">
+                      © ${new Date().getFullYear()} SupportPilot. Automated Systems.
+                    </p>
+                  </td>
+                </tr>
+
+              </table>
+              
+              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px;">
+                <tr>
+                  <td align="center" style="padding-top: 24px;">
+                     <p style="margin: 0; font-size: 12px; color: #334155;">
+                       Ref ID: ${Math.random().toString(36).substring(7).toUpperCase()}
+                     </p>
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
       </body>
       </html>
     `;
   }
 
-  private getDemoRequestConfirmationTemplate(data: DemoRequestEmailData): EmailTemplate {
-    return {
-      subject: 'Demo Request Successful! 🎉',
-      html: this.getEmailFrame(
-        'Demo Request Successful! 🎉',
-        'Hi ' + data.name + '!',
-        'Your demo request has been successfully submitted! We\'re excited to show you how our AI copilot can transform your customer service.',
-        [
-          'Your request is being processed',
-          'Our team will contact you within 24 hours',
-          'Get ready for a personalized demo experience',
-          'See EcomCopilot in action with your business needs'
-        ],
-        'What Happens Next?',
-        'Keep Exploring Our Website!',
-        config.CLIENT_URL,
-        `Company: ${data.company}`,
-        data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : '',
-        'success'
-      ),
-      text: `
-        Demo Request Successful! 🎉
-        
-        Hi ${data.name}!
-        
-        Your demo request has been successfully submitted! We're excited to show you how our AI copilot can transform your customer service.
-        
-        What Happens Next?
-        - Your request is being processed
-        - Our team will contact you within 24 hours
-        - Get ready for a personalized demo experience
-        - See EcomCopilot in action with your business needs
-        
-        💬 Join our Discord community to chat with our team and get instant help!
-        Discord: ${config.CLIENT_URL}
-        
-        Company: ${data.company}
-        ${data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : ''}
-        
-        Visit our website: ${config.CLIENT_URL}
-        
-        Questions? Contact us at ${this.supportEmail}
-        
-        © 2025 EcomCopilot. All rights reserved.
-      `,
-    };
-  }
-
-  private getDemoRequestNotificationTemplate(data: DemoRequestEmailData): EmailTemplate {
-    const businessDetails = [
-      data.businessType ? `Business Type: ${this.formatBusinessType(data.businessType)}` : '',
-      data.expectedConversations ? `Expected Conversations: ${data.expectedConversations}` : '',
-      data.preferredTime ? `Preferred Time: ${this.formatPreferredTime(data.preferredTime)}` : '',
-      data.message ? `Additional Info: ${data.message}` : ''
-    ].filter(Boolean);
-
-    return {
-      subject: `New Demo Request from ${data.name} at ${data.company}`,
-      html: this.getEmailFrame(
-        'New Demo Request Received',
-        `Demo Request from ${data.name}`,
-        `A new demo request has been submitted through the website. Please follow up within 24 hours.`,
-        [
-          `Company: ${data.company}`,
-          `Email: ${data.email}`,
-          ...businessDetails
-        ],
-        'Contact Details',
-        'Reply to Customer',
-        `mailto:${data.email}?subject=Re: EcomCopilot Demo Request`,
-        `Full Request Details:`,
-        `Name: ${data.name}\nEmail: ${data.email}\nCompany: ${data.company}\n${businessDetails.join('\n')}`,
-        'info'
-      ),
-      text: `
-        New Demo Request Received
-        
-        Demo Request from ${data.name}
-        
-        A new demo request has been submitted through the website. Please follow up within 24 hours.
-        
-        Contact Details:
-        - Company: ${data.company}
-        - Email: ${data.email}
-        ${businessDetails.map(detail => `- ${detail}`).join('\n')}
-        
-        Full Request Details:
-        Name: ${data.name}
-        Email: ${data.email}
-        Company: ${data.company}
-        ${businessDetails.join('\n')}
-        
-        Reply to Customer: mailto:${data.email}?subject=Re: EcomCopilot Demo Request
-        
-        © 2025 EcomCopilot. All rights reserved.
-      `,
-    };
-  }
-
+  // Helpers
   private formatBusinessType(businessType: string): string {
     const types: Record<string, string> = {
-      ecommerce: 'E-commerce Store',
-      saas: 'SaaS Company',
-      agency: 'Digital Agency',
+      ecommerce: 'E-commerce',
+      saas: 'SaaS Protocol',
+      agency: 'Agency',
       consulting: 'Consulting',
-      retail: 'Retail Store',
-      other: 'Other',
+      retail: 'Retail',
+      other: 'Unclassified',
     };
     return types[businessType] || businessType;
   }
 
   private formatPreferredTime(preferredTime: string): string {
     const times: Record<string, string> = {
-      morning: 'Morning (9 AM - 12 PM)',
-      afternoon: 'Afternoon (12 PM - 5 PM)',
-      evening: 'Evening (5 PM - 8 PM)',
-      flexible: 'Flexible - I\'ll work with your schedule'
+      morning: '0900 - 1200',
+      afternoon: '1200 - 1700',
+      evening: '1700 - 2000',
+      flexible: 'Asynchronous / Any'
     };
     return times[preferredTime] || preferredTime;
   }

@@ -143,7 +143,7 @@ class ConfigManager {
       API_BASE_URL:
         process.env.NEXT_PUBLIC_API_URL || "https://supportpilot.cc",
       BACKEND_URL:
-        "https://acechat.up.railway.app",
+        process.env.NEXT_PUBLIC_BACKEND_URL!,
         
       // Webhook URL
       MESSAGING_WEBHOOK_URL: process.env.NEXT_PUBLIC_MESSAGING_WEBHOOK_URL!,

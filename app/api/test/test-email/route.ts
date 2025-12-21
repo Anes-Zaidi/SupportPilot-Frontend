@@ -3,23 +3,28 @@ import { emailService } from '@/services';
 
 export async function GET() {
   try {
-    // Send welcome email to echoai30@gmail.com
-    const result = await emailService.sendUserWelcome({
-      name: 'Test User',
-      email: 'ryderanes66@gmail.com',
-    });
 
-    if (result.success) {
+      const emailResult = await emailService.sendDemoRequestConfirmation({
+        name: "Test",
+        email: "ryderanes66@gmail.com",
+        company: "Anes corporations",
+        businessType: "Holding company",
+        expectedConversations: "2M+ / day",
+        preferredTime: "",
+        message: "cool ",
+      });
+
+    if (emailResult.success) {
       return NextResponse.json({
         success: true,
-        message: 'Waitlist welcome email sent successfully to echoai30@gmail.com',
-        messageId: result.messageId,
+        message: 'Admin notification email sent successfully',
+        messageId: emailResult.messageId,
       });
     } else {
       return NextResponse.json(
         {
           success: false,
-          error: result.error,
+          error: emailResult.error,
           message: 'Failed to send waitlist welcome email',
         },
         { status: 500 }
@@ -63,15 +68,6 @@ export async function POST(request: NextRequest) {
           email: targetEmail,
           businessType: 'ecommerce',
           expectedConversations: '100-1000',
-        });
-        break;
-
-      case 'affiliate':
-        result = await emailService.sendAffiliateEmail({
-          name: userName,
-          email: targetEmail,
-          affiliateLink: 'https://ecomcopilot.net/affiliateId=test123',
-          referralCount: 5,
         });
         break;
 

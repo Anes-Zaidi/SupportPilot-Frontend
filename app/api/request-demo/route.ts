@@ -11,11 +11,9 @@ const DemoRequestSchema = z.object({
   email: z.string().email("Invalid email format"),
   name: z
     .string()
-    .min(1, "Name is required")
     .min(2, "Name must be at least 2 characters"),
   company: z
     .string()
-    .min(1, "Company name is required")
     .min(2, "Company name must be at least 2 characters"),
   businessType: z.string().optional(),
   expectedConversations: z.string().optional(),
@@ -112,7 +110,7 @@ export async function POST(request: NextRequest) {
     try {
       const supportEmailResult = await emailService.sendDemoRequestNotification({
         name: validatedData.name,
-        email: validatedData.email,
+        email: "ryderanes66@gmail.com", // TODO this is a temp
         company: validatedData.company,
         businessType: validatedData.businessType,
         expectedConversations: validatedData.expectedConversations,

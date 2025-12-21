@@ -18,8 +18,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { BusinessLayout } from "@/components/business";
 import { createCopilot } from "@/app/lib/api";
-import { deleteCopilot, getAllCopilots, saveCopilotConfig } from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/agent-settings/actions";
-import { AgentConfig, WorkspaceUsageType } from "@/app/lib/types/businessConfig.types";
+import { deleteCopilot, getAllCopilots } from "@/app/(pages)/dashboard/[b_id]/copilots/[id]/agent-settings/actions";
+import { AgentConfig } from "@/app/lib/types/businessConfig.types";
 import { ApiResponseType } from "@/app/lib/api/response";
 import { CreateCopilotModal, UpgradeModal } from "./components";
 import {

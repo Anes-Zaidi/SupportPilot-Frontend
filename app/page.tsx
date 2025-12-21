@@ -84,10 +84,9 @@ function LandingPageContent() {
             welcomeText: "Hello! How can I help you?",
             copilotId: "203",
             suggestedQuestions: [
-                "Why is having a professional customer support Copilot important for my business?",
-                "How does SupportPilot work?",
-                "How can I build my own professional customer support Copilot?",
                 "What is SupportPilot?",
+                "What is Copilot Actions?",
+                "Book a demo for me.",
             ],
             apiToken: config.COPILOT_ANON_KEY,
             theme: "dark",
@@ -95,7 +94,7 @@ function LandingPageContent() {
             popupMessages: [
                 "Hello! How can I help you?",
                 "Are you curious to know how SupportPilot works?",
-                "Do you want to know how you can build your own professional customer support Copilot?",
+                "See how you can build an AI agents that actually preoforms Actions.",
             ],
             popupDelay: 40000,
             popupInterval: 45000,

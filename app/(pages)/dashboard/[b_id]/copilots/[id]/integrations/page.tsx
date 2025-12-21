@@ -7,6 +7,7 @@ import { Globe, MessageCircle, ServerCog, Copy, Check, Terminal } from "lucide-r
 import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { BusinessLayout } from "@/components/business";
 import { WebWidgetSection, SocialMediaSection, ApiSection } from "./tabContent";
+import { config } from "@/app/core";
 
 // --- DATA CONFIGURATION ---
 const socialPlatforms = [
@@ -169,7 +170,7 @@ export default function IntegrationsPage() {
             <ApiSection
               b_id={b_id}
               id={id}
-              apiBaseUrl={process.env.NEXT_PUBLIC_AI_API_URL || ''}
+              apiBaseUrl={config.BACKEND_URL}
             />
           </div>
         </Tabs>
