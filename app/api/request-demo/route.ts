@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
       .eq("email", validationResult.data.email);
     
     if (existingData && existingData.length > 0) {
-      return NextResponse.json(createErrorResponse(`A demo request was already made at ${existingData[0].requested_at} for the email ${existingData[0].requested_at} for the following day ${existingData[0].prefered_time}`), {
+      return NextResponse.json(createSuccessResponse(`A demo request was already made at ${existingData[0].requested_at} for the email ${existingData[0].requested_at} for the following day ${existingData[0].prefered_time}`), {
         status: 400,
       });
     }
