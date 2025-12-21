@@ -213,7 +213,7 @@ export async function executeAction(
     }
 
     const response = await fetch(
-      `${config.BACKEND_URL}/api/v1/actions/test`,
+      `${config.BACKEND_URL}api/v1/actions/test`,
       {
         method: "POST",
         headers: {
