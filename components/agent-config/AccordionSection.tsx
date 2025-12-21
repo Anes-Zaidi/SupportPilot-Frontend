@@ -28,8 +28,8 @@ export default function AccordionSection({
       >
         <SectionHeader
           title={title}
-          icon={Icon}
-         />
+          icon={Icon ? <Icon className="text-indigo-400 w-5 h-5 shrink-0" /> : null}
+        />
         {isOpen ? (
           <FaChevronUp className="text-gray-400 w-4 h-4 sm:w-5 sm:h-5 transition-transform" />
         ) : (

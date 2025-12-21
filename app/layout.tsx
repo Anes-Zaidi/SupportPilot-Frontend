@@ -16,10 +16,10 @@ const poppins = Poppins({
 
 export const metadata: Metadata = {
   title: {
-    default: 'SupportPilot - Platform to Build AI Agents That Take Action',
+    default: 'SupportPilot - Build AI Agents That Take Action',
     template: '%s | SupportPilot'
   },
-  description: 'SupportPilot is a professional platform to build AI agents that take action. Automate business processes with intelligent, actionable AI agents.',
+  description: 'SupportPilot is a platform to build AI agents that take action. Automate business processes with intelligent, actionable AI agents.',
   keywords: [
     'AI agents',
     'actionable AI',
