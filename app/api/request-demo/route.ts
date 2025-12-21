@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
     const validationResult = DemoRequestSchema.safeParse(body);
 
     if (!validationResult.success) {
-      return NextResponse.json(createErrorResponse(validationResult.error.errors[0].message), {
+      return NextResponse.json(createErrorResponse(validationResult.error.errors[0].message , JSON.stringify(body)), {
         status: 400,
       });
     }
