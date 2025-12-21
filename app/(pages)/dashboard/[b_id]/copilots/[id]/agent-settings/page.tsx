@@ -221,18 +221,105 @@ export default function AgentConfigPage() {
         ) : (
           <>
             {isMobile ? (
-              <div className="space-y-4">
-                <AccordionSection
-                  title="Copilot Settings & Prompt"
-                  isOpen={openSections.includes('personality')}
-                  onToggle={() => toggleSection('personality')}
-                  icon={User}
-                >
-                  <div className="py-4 space-y-6">
-                    {/* Mobile Form Inputs (Same logic as desktop below) */}
-                    {/* Simplified for brevity - reuse components/logic */}
-                  </div>
-                </AccordionSection>
+              <div className="space-y-6">
+                <Card className="bg-slate-900 border-slate-800 shadow-xl overflow-hidden">
+                  <CardHeader className="border-b border-slate-800 pb-4 bg-slate-950/30">
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                        <User size={16} className="text-indigo-500" />
+                        Identity & Behavior
+                      </CardTitle>
+                    </div>
+                  </CardHeader>
+                  
+                  <CardContent className="pt-6 space-y-8">
+                    {/* 1. Basic Settings Grid */}
+                    <div className="grid grid-cols-1 gap-6">
+                      <div>
+                        <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Display Name</label>
+                        <input
+                          type="text"
+                          value={copilotName}
+                          onChange={(e) => setCopilotName(e.target.value)}
+                          className="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder-slate-700"
+                          placeholder="e.g. Support Bot"
+                          maxLength={50}
+                        />
+                      </div>
+                      
+                      <div>
+                        <label className="block text-xs font-mono text-slate-500 mb-1 uppercase">Primary Language</label>
+                        <div className="relative">
+                           <Globe size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                           <select
+                            value={languagePreference}
+                            onChange={(e) => setLanguagePreference(e.target.value)}
+                            className="w-full bg-slate-950 border border-slate-800 rounded-lg pl-9 pr-4 py-2.5 text-white focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all appearance-none"
+                          >
+                            <option value="auto">Auto-Detect (Adaptive)</option>
+                            <option value="en">English</option>
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* 2. Formatting Toggles */}
+                    <div className="grid grid-cols-1 gap-6 p-4 bg-slate-950/50 rounded-xl border border-slate-800/50">
+                       {/* Emoji Toggle */}
+                       <div className="flex items-center justify-between">
+                          <div>
+                             <span className="text-white font-medium text-sm flex items-center gap-2">
+                               <MessageSquare size={14} className="text-yellow-500" /> Emoji Usage
+                             </span>
+                          </div>
+                          <label className="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked={useEmojis} onChange={(e) => setUseEmojis(e.target.checked)} className="sr-only peer" />
+                            <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 peer-checked:after:bg-white"></div>
+                          </label>
+                       </div>
+
+                       {/* Markdown Toggle */}
+                       <div className="flex items-center justify-between">
+                          <div>
+                             <span className="text-white font-medium text-sm flex items-center gap-2">
+                               <Code2 size={14} className="text-blue-500" /> Markdown Support
+                             </span>
+                          </div>
+                          <label className="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" checked={useMarkdown} onChange={(e) => setUseMarkdown(e.target.checked)} className="sr-only peer" />
+                            <div className="w-9 h-5 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 peer-checked:after:bg-white"></div>
+                          </label>
+                       </div>
+                    </div>
+
+                    {/* 3. System Prompt */}
+                    <div className="space-y-2">
+                      <div className="flex justify-between items-end">
+                         <label className="text-xs font-mono text-slate-500 uppercase">System Prompt Instructions</label>
+                         <CharacterCounter current={prompt.length} max={LIMITS.BUSINESS_IDENTITY} className="text-[10px]" />
+                      </div>
+                      
+                      <div className="bg-slate-950 border border-slate-800 rounded-lg overflow-hidden focus-within:ring-1 focus-within:ring-indigo-500 transition-all">
+                         <RichTextEditor
+                          value={prompt}
+                          onChange={(value) => {
+                            if (value.length <= LIMITS.BUSINESS_IDENTITY) setPrompt(value);
+                          }}
+                          placeholder="Define your agent's persona..."
+                          rows={6}
+                          t={t}
+                          maxLength={LIMITS.BUSINESS_IDENTITY}
+                          hasError={!!validationErrors.business_identity}
+                        />
+                      </div>
+                      <ValidationError error={validationErrors.business_identity} />
+                    </div>
+                  </CardContent>
+                </Card>
+                
                 <SaveConfigurationSection
                   onSave={handleSaveSettings}
                   isSaving={isSaving}
