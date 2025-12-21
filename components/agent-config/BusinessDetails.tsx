@@ -58,13 +58,22 @@ export const SectionHeader = ({
   subtitle 
 }: { 
   title: string; 
-  icon: ReactNode; 
+  icon: ReactNode | React.ComponentType<any>; 
   subtitle?: string 
 }) => {
+  const renderIcon = () => {
+    if (!icon) return null;
+    if (typeof icon === 'function') {
+      const Icon = icon;
+      return <Icon className="w-5 h-5 text-indigo-400" />;
+    }
+    return icon;
+  };
+
   return (
     <div className="flex items-start sm:items-center gap-4 mb-4">
       <div className="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 shadow-sm shrink-0">
-        {icon}
+        {renderIcon()}
       </div>
       <div>
         <h2 className="text-base font-medium text-white tracking-tight">{title}</h2>
