@@ -7,18 +7,18 @@ import { emailService } from "@/services/emailService";
 import { config } from "@/app/core";
 
 // Zod schema for demo request validation
-const DemoRequestSchema = z.object({
-  email: z.string().email("Invalid email format"),
-  name: z
-    .string()
-    .min(2, "Name must be at least 2 characters"),
-  company: z
-    .string(),
-  preferredTime: z.string(),
-  businessType: z.string().optional(),
-  expectedConversations: z.string().optional(),
-  message: z.string().optional(),
-});
+// const DemoRequestSchema = z.object({
+//   email: z.string().email("Invalid email format"),
+//   name: z
+//     .string()
+//     .min(2, "Name must be at least 2 characters"),
+//   company: z
+//     .string(),
+//   preferredTime: z.string(),
+//   businessType: z.string().optional(),
+//   expectedConversations: z.string().optional(),
+//   message: z.string().optional(),
+// });
 
 
 export async function POST(request: NextRequest) {
@@ -34,18 +34,18 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate with Zod
-    const validationResult = DemoRequestSchema.safeParse(body);
+    // const validationResult = DemoRequestSchema.safeParse(body);
 
-    if (!validationResult.success) {
-      return NextResponse.json(createErrorResponse(validationResult.error.errors[0].message , JSON.stringify(body)), {
-        status: 400,
-      });
-    }
+    // if (!validationResult.success) {
+    //   return NextResponse.json(createErrorResponse(validationResult.error.errors[0].message , JSON.stringify(body)), {
+    //     status: 400,
+    //   });
+    // }
 
     // Check if email already exists
     const { data: existingData } = await PrivateSupabaseClient.from("demo_requests")
       .select("*")
-      .eq("email", validationResult.data.email);
+      .eq("email", body.email);
     
     if (existingData && existingData.length > 0) {
       return NextResponse.json(createSuccessResponse(`A demo request was already made at ${existingData[0].requested_at} for the email ${existingData[0].requested_at} for the following day ${existingData[0].prefered_time}`), {
@@ -53,7 +53,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const validatedData = validationResult.data;
+    const validatedData = body;
 
     const dataToInsert = {
       email: validatedData.email,
