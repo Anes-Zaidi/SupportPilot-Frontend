@@ -313,7 +313,7 @@ export default function FeaturesBusiness() {
                    <div className="w-3 h-3 rounded-full bg-yellow-400/20 border border-yellow-400/50"></div>
                    <div className="w-3 h-3 rounded-full bg-green-400/20 border border-green-400/50"></div>
                 </div>
-                <div className="text-xs font-medium text-slate-500 uppercase tracking-widest">
+                <div className="text-xs text-center font-medium text-slate-500 uppercase tracking-widest">
                   {featureData.title} {t("preview")}
                 </div>
                 <div className="w-10"></div> {/* Spacer for centering */}
