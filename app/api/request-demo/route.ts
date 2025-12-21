@@ -27,11 +27,11 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const headers =  request.headers
 
-    if(headers.get("x-action-auth") != config.ACTIONS_AUTH_TOKEN ){
-      return NextResponse.json(createErrorResponse("error.unauthorized"), {
-        status: 401,
-      });
-    }
+    // if(headers.get("x-action-auth") != config.ACTIONS_AUTH_TOKEN ){
+    //   return NextResponse.json(createErrorResponse("error.unauthorized"), {
+    //     status: 401,
+    //   });
+    // }
 
     // Validate with Zod
     // const validationResult = DemoRequestSchema.safeParse(body);

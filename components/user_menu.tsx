@@ -131,7 +131,7 @@ function User({ variant = 'dark' }: UserMenuProps) {
         </button>
       </DropdownMenuTrigger>
 
-      <DropdownMenuContent className={`w-64 p-2 mt-2 ${dropdownStyles}`} align="end">
+      <DropdownMenuContent className={`w-64 p-2 mt-2 z-[110] ${dropdownStyles}`} align="end">
         
         {/* User Header */}
         <div className="px-2 py-3 mb-2 flex items-center gap-3">

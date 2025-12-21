@@ -47,7 +47,7 @@ export function PricingPlans() {
 
   async function handlePlanClick(isContact: boolean) {
     if (isContact) {
-      window.location.href = "mailto:sales@yourdomain.com?subject=Enterprise%20Plan%20Inquiry";
+      window.location.href = "mailto:support@supportpilot.cc?subject=Enterprise%20Plan%20Inquiry";
       return;
     }
 
