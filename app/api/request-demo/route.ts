@@ -13,11 +13,10 @@ const DemoRequestSchema = z.object({
     .string()
     .min(2, "Name must be at least 2 characters"),
   company: z
-    .string()
-    .min(2, "Company name must be at least 2 characters"),
+    .string(),
+  preferredTime: z.string(),
   businessType: z.string().optional(),
   expectedConversations: z.string().optional(),
-  preferredTime: z.string().optional(),
   message: z.string().optional(),
 });
 
@@ -50,7 +49,7 @@ export async function POST(request: NextRequest) {
     
     if (existingData && existingData.length > 0) {
       return NextResponse.json(createSuccessResponse(`A demo request was already made at ${existingData[0].requested_at} for the email ${existingData[0].requested_at} for the following day ${existingData[0].prefered_time}`), {
-        status: 400,
+        status: 200,
       });
     }
 
